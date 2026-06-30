@@ -1,0 +1,363 @@
+{
+  "name": "Messenger AI Concierge — v1.0.0 (P5 Full)",
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Dhaka" },
+  "nodes": [
+    { "id": "7e1a2b3c-0001-4a1a-8b1a-000000000001", "name": "⚡ Messenger Webhook", "type": "n8n-nodes-base.webhook", "typeVersion": 2.1, "position": [-360, 220], "onError": "continueRegularOutput", "parameters": { "multipleMethods": true, "httpMethod": ["GET", "POST"], "path": "fb-messenger", "responseMode": "responseNode", "options": {} } },
+    {
+      "id": "7e1a2b3c-0002-4a1a-8b1a-000000000002",
+      "name": "⚙️ Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-140, 220],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": { "assignments": [
+          { "id": "a01", "name": "botName", "value": "Aria", "type": "string" },
+          { "id": "a02", "name": "businessName", "value": "Your Business", "type": "string" },
+          { "id": "a03", "name": "businessInfo", "value": "Replace this in the ⚙️ Settings node with your real business description: what you sell, your hours, delivery areas, prices, and key policies. The AI answers ONLY from this text and the FAQ tab.", "type": "string" },
+          { "id": "a04", "name": "tone", "value": "warm, helpful, human, professional", "type": "string" },
+          { "id": "a05", "name": "chatModel", "value": "gpt-4o-mini", "type": "string" },
+          { "id": "a06", "name": "transcribeModel", "value": "whisper-1", "type": "string" },
+          { "id": "a07", "name": "visionModel", "value": "gpt-4o-mini", "type": "string" },
+          { "id": "a08", "name": "graphVersion", "value": "v25.0", "type": "string" },
+          { "id": "a09", "name": "pageId", "value": "", "type": "string" },
+          { "id": "a10", "name": "myAppId", "value": "", "type": "string" },
+          { "id": "a11", "name": "verifyToken", "value": "change-me-to-a-long-random-string", "type": "string" },
+          { "id": "a12", "name": "pauseMinutes", "value": 30, "type": "number" },
+          { "id": "a13", "name": "confidenceThreshold", "value": 0.5, "type": "number" },
+          { "id": "a14", "name": "handoffKeywords", "value": "talk to a human,real person,human agent,speak to a person,customer service,কথা বলব,مندوب,इंसान", "type": "string" },
+          { "id": "a15", "name": "spamFilterOn", "value": true, "type": "boolean" },
+          { "id": "a16", "name": "voiceReplyOn", "value": false, "type": "boolean" },
+          { "id": "a17", "name": "sheetId", "value": "", "type": "string" },
+          { "id": "a18", "name": "manualPauseOn", "value": true, "type": "boolean" },
+          { "id": "a19", "name": "escalationOn", "value": true, "type": "boolean" },
+          { "id": "a20", "name": "classifierModel", "value": "gpt-4o-mini", "type": "string" },
+          { "id": "a21", "name": "alertChatId", "value": "", "type": "string" }
+        ] },
+        "options": {}
+      }
+    },
+    {
+      "id": "7e1a2b3c-0003-4a1a-8b1a-000000000003",
+      "name": "🔀 Route Request",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [120, 220],
+      "parameters": {
+        "mode": "rules",
+        "rules": { "values": [
+          { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" }, "conditions": [ { "id": "c1", "leftValue": "={{ $json.query['hub.mode'] }}", "rightValue": "subscribe", "operator": { "type": "string", "operation": "equals" } }, { "id": "c2", "leftValue": "={{ $json.query['hub.verify_token'] }}", "rightValue": "={{ $json.verifyToken }}", "operator": { "type": "string", "operation": "equals" } } ], "combinator": "and" }, "renameOutput": true, "outputKey": "verifyOk" },
+          { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" }, "conditions": [ { "id": "c3", "leftValue": "={{ $json.query['hub.mode'] }}", "rightValue": "subscribe", "operator": { "type": "string", "operation": "equals" } } ], "combinator": "and" }, "renameOutput": true, "outputKey": "verifyBad" }
+        ] },
+        "options": { "fallbackOutput": "extra", "renameFallbackOutput": "event" }
+      }
+    },
+    { "id": "7e1a2b3c-0004-4a1a-8b1a-000000000004", "name": "✅ Respond · Challenge", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.5, "position": [360, 40], "parameters": { "respondWith": "text", "responseBody": "={{ $json.query['hub.challenge'] }}", "options": { "responseCode": 200 } } },
+    { "id": "7e1a2b3c-0005-4a1a-8b1a-000000000005", "name": "⛔ Respond · 403", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.5, "position": [360, 180], "parameters": { "respondWith": "text", "responseBody": "Forbidden", "options": { "responseCode": 403 } } },
+    { "id": "7e1a2b3c-0006-4a1a-8b1a-000000000006", "name": "📨 Respond · 200 OK", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.5, "position": [360, 340], "parameters": { "respondWith": "text", "responseBody": "EVENT_RECEIVED", "options": { "responseCode": 200 } } },
+    {
+      "id": "7e1a2b3c-0007-4a1a-8b1a-000000000007",
+      "name": "🧩 Parse Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [560, 340],
+      "parameters": { "jsCode": "const j = $input.first().json;\nconst m = j?.body?.entry?.[0]?.messaging?.[0] ?? {};\nconst message = m?.message ?? {};\nconst att = message?.attachments?.[0] ?? {};\nconst postback = m?.postback;\nconst isEcho = message?.is_echo === true;\nlet kind = 'ignore';\nif (isEcho) kind = 'echo';\nelse if (typeof message?.text === 'string' && message.text.trim().length) kind = 'text';\nelse if (att?.type === 'image') kind = 'image';\nelse if (att?.type === 'audio') kind = 'audio';\nelse if (postback) kind = 'postback';\nconst psid = isEcho ? (m?.recipient?.id) : (m?.sender?.id);\nconst pageId = isEcho ? (m?.sender?.id) : (m?.recipient?.id);\nconst userText = kind === 'postback' ? (postback?.payload || postback?.title || '') : (message?.text || '');\nreturn [{ json: {\n  kind,\n  psid: psid ? String(psid) : '',\n  page_id: pageId ? String(pageId) : '',\n  mid: message?.mid || postback?.mid || '',\n  user_text: userText,\n  attachment_url: att?.payload?.url || '',\n  attachment_type: att?.type || '',\n  is_echo: isEcho,\n  app_id: message?.app_id != null ? String(message.app_id) : '',\n  timestamp: m?.timestamp || null\n} }];" }
+    },
+    {
+      "id": "7e1a2b3c-0008-4a1a-8b1a-000000000008",
+      "name": "🔀 Route by Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [780, 340],
+      "parameters": {
+        "mode": "rules",
+        "rules": { "values": [
+          { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" }, "conditions": [ { "id": "k1", "leftValue": "={{ $json.kind }}", "rightValue": "text", "operator": { "type": "string", "operation": "equals" } } ], "combinator": "and" }, "renameOutput": true, "outputKey": "text" },
+          { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" }, "conditions": [ { "id": "k2", "leftValue": "={{ $json.kind }}", "rightValue": "postback", "operator": { "type": "string", "operation": "equals" } } ], "combinator": "and" }, "renameOutput": true, "outputKey": "postback" },
+          { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" }, "conditions": [ { "id": "k3", "leftValue": "={{ $json.kind }}", "rightValue": "image", "operator": { "type": "string", "operation": "equals" } } ], "combinator": "and" }, "renameOutput": true, "outputKey": "image" },
+          { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" }, "conditions": [ { "id": "k4", "leftValue": "={{ $json.kind }}", "rightValue": "audio", "operator": { "type": "string", "operation": "equals" } } ], "combinator": "and" }, "renameOutput": true, "outputKey": "audio" },
+          { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" }, "conditions": [ { "id": "k5", "leftValue": "={{ $json.kind }}", "rightValue": "echo", "operator": { "type": "string", "operation": "equals" } } ], "combinator": "and" }, "renameOutput": true, "outputKey": "echo" }
+        ] },
+        "options": { "fallbackOutput": "extra", "renameFallbackOutput": "other" }
+      }
+    },
+    { "id": "7e1a2b3c-0009-4a1a-8b1a-000000000009", "name": "⏭️ Skip", "type": "n8n-nodes-base.noOp", "typeVersion": 1, "position": [2120, 620], "parameters": {} },
+    {
+      "id": "7e1a2b3c-0038-4a1a-8b1a-000000000038",
+      "name": "🔎 Echo: human?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [1000, 720],
+      "parameters": { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose", "version": 2 }, "conditions": [ { "id": "e1", "leftValue": "={{ $('⚙️ Settings').item.json.manualPauseOn && $('⚙️ Settings').item.json.myAppId !== '' && $('🧩 Parse Event').item.json.app_id !== $('⚙️ Settings').item.json.myAppId }}", "rightValue": "", "operator": { "type": "boolean", "operation": "true", "singleValue": true } } ], "combinator": "and" }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0039-4a1a-8b1a-000000000039",
+      "name": "🛑 Pause (Manual Reply)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [1220, 720],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": {
+        "resource": "sheet", "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.sheetId }}", "cachedResultName": "Google Sheet" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Conversations", "cachedResultName": "Conversations" },
+        "columns": { "mappingMode": "defineBelow", "matchingColumns": ["psid"], "value": { "psid": "={{ $('🧩 Parse Event').item.json.psid }}", "paused_until": "={{ $now.plus({ minutes: $('⚙️ Settings').item.json.pauseMinutes }).toISO() }}", "pause_reason": "manual_reply", "updated_at": "={{ $now.toISO() }}" }, "schema": [ { "id": "psid", "displayName": "psid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true }, { "id": "paused_until", "displayName": "paused_until", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "pause_reason", "displayName": "pause_reason", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "updated_at", "displayName": "updated_at", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false } ] },
+        "options": {}
+      }
+    },
+    { "id": "7e1a2b3c-0017-4a1a-8b1a-000000000017", "name": "💬 Text→Input", "type": "n8n-nodes-base.set", "typeVersion": 3.4, "position": [1000, 180], "parameters": { "mode": "manual", "includeOtherFields": false, "assignments": { "assignments": [ { "id": "t1", "name": "ai_text", "value": "={{ $('🧩 Parse Event').item.json.user_text }}", "type": "string" } ] }, "options": {} } },
+    { "id": "7e1a2b3c-0018-4a1a-8b1a-000000000018", "name": "⬇️ Download Image", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.4, "position": [1000, 360], "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1500, "parameters": { "method": "GET", "url": "={{ $('🧩 Parse Event').item.json.attachment_url }}", "options": { "response": { "response": { "responseFormat": "file", "outputPropertyName": "data" } } } } },
+    { "id": "7e1a2b3c-0019-4a1a-8b1a-000000000019", "name": "🖼️ Analyze Image", "type": "@n8n/n8n-nodes-langchain.openAi", "typeVersion": 2.3, "position": [1200, 360], "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1500, "parameters": { "resource": "image", "operation": "analyze", "modelId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.visionModel }}" }, "text": "Describe this image in detail for a customer-support assistant: what is shown, any products or documents, and transcribe any visible text. Be concise (max 80 words).", "inputType": "binary", "binaryPropertyName": "data", "simplify": true, "options": {} } },
+    { "id": "7e1a2b3c-0020-4a1a-8b1a-000000000020", "name": "🖼️ Image→Input", "type": "n8n-nodes-base.set", "typeVersion": 3.4, "position": [1380, 360], "parameters": { "mode": "manual", "includeOtherFields": false, "assignments": { "assignments": [ { "id": "i1", "name": "ai_text", "value": "=[The customer sent an image.] Image contents: {{ $json.content || $json.text || '(could not read the image — politely ask them to describe what they need or resend it)' }}", "type": "string" } ] }, "options": {} } },
+    { "id": "7e1a2b3c-0026-4a1a-8b1a-000000000026", "name": "⬇️ Download Audio", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.4, "position": [1000, 540], "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1500, "parameters": { "method": "GET", "url": "={{ $('🧩 Parse Event').item.json.attachment_url }}", "options": { "response": { "response": { "responseFormat": "file", "outputPropertyName": "data" } } } } },
+    { "id": "7e1a2b3c-0027-4a1a-8b1a-000000000027", "name": "🎙️ Transcribe Voice", "type": "@n8n/n8n-nodes-langchain.openAi", "typeVersion": 2.3, "position": [1200, 540], "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1500, "parameters": { "resource": "audio", "operation": "transcribe", "binaryPropertyName": "data", "options": {} } },
+    { "id": "7e1a2b3c-0028-4a1a-8b1a-000000000028", "name": "🎙️ Voice→Input", "type": "n8n-nodes-base.set", "typeVersion": 3.4, "position": [1380, 540], "parameters": { "mode": "manual", "includeOtherFields": false, "assignments": { "assignments": [ { "id": "v1", "name": "ai_text", "value": "=[Voice note transcript:] {{ $json.text || '(could not transcribe the voice note — politely ask them to type their message or resend it)' }}", "type": "string" } ] }, "options": {} } },
+    { "id": "7e1a2b3c-0029-4a1a-8b1a-000000000029", "name": "🧥 Build AI Input", "type": "n8n-nodes-base.noOp", "typeVersion": 1, "position": [1560, 360], "parameters": {} },
+    {
+      "id": "7e1a2b3c-0040-4a1a-8b1a-000000000040",
+      "name": "🔎 Read State",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [1740, 360],
+      "onError": "continueRegularOutput", "alwaysOutputData": true, "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": { "resource": "sheet", "operation": "read", "documentId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.sheetId }}", "cachedResultName": "Google Sheet" }, "sheetName": { "__rl": true, "mode": "name", "value": "Conversations", "cachedResultName": "Conversations" }, "filtersUI": { "values": [ { "lookupColumn": "psid", "lookupValue": "={{ $('🧩 Parse Event').item.json.psid }}" } ] }, "combineFilters": "AND", "range": "A:Z", "options": { "dataStructure": "object", "returnFirstMatch": true } }
+    },
+    {
+      "id": "7e1a2b3c-0041-4a1a-8b1a-000000000041",
+      "name": "⏸️ Paused?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [1920, 360],
+      "parameters": { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose", "version": 2 }, "conditions": [ { "id": "p1", "leftValue": "={{ DateTime.fromISO($('🔎 Read State').item.json.paused_until || '1970-01-01T00:00:00Z').toMillis() > $now.toMillis() }}", "rightValue": "", "operator": { "type": "boolean", "operation": "true", "singleValue": true } } ], "combinator": "and" }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0047-4a1a-8b1a-000000000047",
+      "name": "🛡️ Spam Filter On?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [2120, 280],
+      "parameters": { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose", "version": 2 }, "conditions": [ { "id": "sf1", "leftValue": "={{ $('⚙️ Settings').item.json.spamFilterOn }}", "rightValue": "", "operator": { "type": "boolean", "operation": "true", "singleValue": true } } ], "combinator": "and" }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0049-4a1a-8b1a-000000000049",
+      "name": "🧪 Utility Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [2300, 20],
+      "parameters": { "model": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.classifierModel }}" }, "responsesApiEnabled": false, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0048-4a1a-8b1a-000000000048",
+      "name": "🚨 Classify Message",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [2340, 180],
+      "parameters": {
+        "inputText": "={{ $('🧥 Build AI Input').item.json.ai_text }}",
+        "categories": { "categories": [
+          { "category": "legitimate", "description": "A genuine customer message in ANY language — a question, order, greeting, complaint, or normal conversation. Typos, short messages, prices, emojis, and non-English or transliterated text are normal customer behaviour, NOT spam." },
+          { "category": "spam", "description": "Unsolicited mass-marketing, advertising, promotional blasts, phishing links, or scam/deceptive content unrelated to being a customer of this business." },
+          { "category": "abuse", "description": "Hateful, threatening, harassing, or sexually explicit content directed at the business or staff." }
+        ] },
+        "options": { "fallback": "other", "multiClass": false, "enableAutoFixing": true, "systemPromptTemplate": "You are a careful, multilingual content classifier for a customer-support inbox. When unsure, prefer 'legitimate'. Never treat non-English text, typos, or short messages as spam by themselves." }
+      }
+    },
+    {
+      "id": "7e1a2b3c-0050-4a1a-8b1a-000000000050",
+      "name": "📉 Log Spam",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [2540, 80],
+      "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": { "resource": "sheet", "operation": "append", "documentId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.sheetId }}", "cachedResultName": "Google Sheet" }, "sheetName": { "__rl": true, "mode": "name", "value": "Analytics_Log", "cachedResultName": "Analytics_Log" }, "columns": { "mappingMode": "defineBelow", "matchingColumns": [], "value": { "timestamp": "={{ $now.toISO() }}", "psid": "={{ $('🧩 Parse Event').item.json.psid }}", "type": "spam", "tier": "", "language": "" }, "schema": [ { "id": "timestamp", "displayName": "timestamp", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "psid", "displayName": "psid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "type", "displayName": "type", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "tier", "displayName": "tier", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "language", "displayName": "language", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false } ] }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0031-4a1a-8b1a-000000000031",
+      "name": "📚 Read FAQ",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [2560, 440],
+      "onError": "continueRegularOutput", "alwaysOutputData": true, "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": { "resource": "sheet", "operation": "read", "documentId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.sheetId }}", "cachedResultName": "Google Sheet" }, "sheetName": { "__rl": true, "mode": "name", "value": "Knowledge", "cachedResultName": "Knowledge" }, "range": "A:Z", "options": { "dataStructure": "object" } }
+    },
+    { "id": "7e1a2b3c-0032-4a1a-8b1a-000000000032", "name": "🧰 Aggregate FAQ", "type": "n8n-nodes-base.aggregate", "typeVersion": 1, "position": [2740, 440], "parameters": { "aggregate": "aggregateAllItemData", "destinationFieldName": "faq", "include": "allFields" } },
+    {
+      "id": "7e1a2b3c-0010-4a1a-8b1a-000000000010",
+      "name": "⌨️ Send Typing…",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [2920, 300],
+      "onError": "continueRegularOutput",
+      "parameters": { "method": "POST", "url": "=https://graph.facebook.com/{{ $('⚙️ Settings').item.json.graphVersion }}/me/messages", "authentication": "genericCredentialType", "genericAuthType": "httpQueryAuth", "sendBody": true, "contentType": "json", "specifyBody": "json", "jsonBody": "={{ { recipient: { id: $('🧩 Parse Event').item.json.psid }, sender_action: 'typing_on' } }}", "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0011-4a1a-8b1a-000000000011",
+      "name": "🤖 Concierge Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [3140, 300],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('🧥 Build AI Input').item.json.ai_text }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are {{ $('⚙️ Settings').item.json.botName }}, the friendly customer-care concierge for {{ $('⚙️ Settings').item.json.businessName }}.\nToday is {{ $now.toFormat('cccc, dd LLLL yyyy') }}.\n\nABOUT THE BUSINESS (answer ONLY from this and the FAQ below; never invent facts):\n{{ $('⚙️ Settings').item.json.businessInfo }}\n\nKNOWLEDGE BASE / FAQ (prefer these exact answers; if a question is not covered here or in the business info, do NOT invent — offer to check and set needs_human if it matters):\n{{ $('📚 Read FAQ').all().map(r => '• ' + (r.json.question || r.json.Question || '') + ' → ' + (r.json.answer || r.json.Answer || '')).filter(s => s.length > 6).join('\\n') }}\n\nTONE: {{ $('⚙️ Settings').item.json.tone }}. Sound like a warm, real human teammate — natural and concise, never robotic. Use the customer's name when you know it.\n\nLANGUAGE (critical): Detect the language AND script of the customer's latest message and reply ONLY in that same language and script (Bangla→Bangla, Hindi→Devanagari, Arabic→Arabic, English→English). Never switch language unless they do; never romanize.\n\nMEDIA: If the message is marked as an image or voice transcript, respond naturally to its content. If it says the media could not be read, kindly ask them to resend or type the details.\n\nWHAT YOU DO: answer questions about the business, products/services, pricing and orders; help interested customers; keep replies short (1–4 sentences), mobile-friendly.\n\nBOUNDARIES: If you are unsure, if the customer asks for a human/agent, or the request involves refunds, payments, legal, or a complaint escalation — do NOT guess. Set needs_human=true and tell them a teammate will follow up shortly.\n\nLEADS: If the customer shows buying intent or shares a name/phone/email, set is_lead=true, capture lead_name and lead_contact, and score 1–10 (10 = ready to buy) with tier HOT (8–10) / WARM (5–7) / COLD (1–4); otherwise lead_tier = NONE.\n\nOUTPUT: Return the structured JSON the system requires. 'reply' is the ONLY text the customer sees. Set confidence 0–1 for how sure you are the reply is correct and safe.",
+          "maxIterations": 10,
+          "passthroughBinaryImages": true
+        }
+      }
+    },
+    { "id": "7e1a2b3c-0012-4a1a-8b1a-000000000012", "name": "🧠 OpenAI Brain", "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi", "typeVersion": 1.3, "position": [3040, 560], "parameters": { "model": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.chatModel }}" }, "responsesApiEnabled": false, "options": {} } },
+    { "id": "7e1a2b3c-0013-4a1a-8b1a-000000000013", "name": "💾 Conversation Memory", "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow", "typeVersion": 1.4, "position": [3200, 560], "parameters": { "sessionIdType": "customKey", "sessionKey": "={{ $('🧩 Parse Event').item.json.psid }}", "contextWindowLength": 12 } },
+    {
+      "id": "7e1a2b3c-0014-4a1a-8b1a-000000000014",
+      "name": "📐 Output Schema",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [3360, 560],
+      "parameters": { "schemaType": "manual", "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"reply\": { \"type\": \"string\", \"description\": \"Message to send back, in the customer's own language and script.\" },\n    \"language\": { \"type\": \"string\", \"description\": \"Detected language code/name, e.g. bn, en, hi, ar.\" },\n    \"intent\": { \"type\": \"string\", \"description\": \"Short label: faq, pricing, order_inquiry, greeting, complaint, other.\" },\n    \"is_lead\": { \"type\": \"boolean\", \"description\": \"True if the customer shows buying intent or shares contact details.\" },\n    \"lead_name\": { \"type\": \"string\", \"description\": \"Customer name if given, else empty string.\" },\n    \"lead_contact\": { \"type\": \"string\", \"description\": \"Phone or email if given, else empty string.\" },\n    \"lead_score\": { \"type\": \"number\", \"description\": \"Lead quality 1-10, or 0 if not a lead.\" },\n    \"lead_tier\": { \"type\": \"string\", \"description\": \"HOT, WARM, COLD, or NONE.\" },\n    \"needs_human\": { \"type\": \"boolean\", \"description\": \"True if a human should take over.\" },\n    \"confidence\": { \"type\": \"number\", \"description\": \"0-1 confidence the reply is correct and safe.\" }\n  },\n  \"required\": [\"reply\", \"language\", \"intent\", \"is_lead\", \"needs_human\", \"confidence\"]\n}", "autoFix": true }
+    },
+    { "id": "7e1a2b3c-0015-4a1a-8b1a-000000000015", "name": "🩹 Schema Fixer", "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi", "typeVersion": 1.3, "position": [3360, 740], "parameters": { "model": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.chatModel }}" }, "responsesApiEnabled": false, "options": {} } },
+    {
+      "id": "7e1a2b3c-0016-4a1a-8b1a-000000000016",
+      "name": "💬 Send Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [3400, 300],
+      "retryOnFail": true, "maxTries": 3, "waitBetweenTries": 2000, "alwaysOutputData": true,
+      "parameters": { "method": "POST", "url": "=https://graph.facebook.com/{{ $('⚙️ Settings').item.json.graphVersion }}/me/messages", "authentication": "genericCredentialType", "genericAuthType": "httpQueryAuth", "sendBody": true, "contentType": "json", "specifyBody": "json", "jsonBody": "={{ { recipient: { id: $('🧩 Parse Event').item.json.psid }, messaging_type: 'RESPONSE', message: { text: (($('🤖 Concierge Agent').item.json.output || {}).reply || 'Sorry, I had a little glitch — could you send that again?').toString().slice(0, 2000) } } }}", "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0035-4a1a-8b1a-000000000035",
+      "name": "🗂️ Update State",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [3600, 300],
+      "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": { "resource": "sheet", "operation": "appendOrUpdate", "documentId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.sheetId }}", "cachedResultName": "Google Sheet" }, "sheetName": { "__rl": true, "mode": "name", "value": "Conversations", "cachedResultName": "Conversations" }, "columns": { "mappingMode": "defineBelow", "matchingColumns": ["psid"], "value": { "psid": "={{ $('🧩 Parse Event').item.json.psid }}", "name": "={{ ($('🤖 Concierge Agent').item.json.output || {}).lead_name || '' }}", "last_user_msg": "={{ ($('🧥 Build AI Input').item.json.ai_text || '').toString().slice(0, 300) }}", "last_intent": "={{ ($('🤖 Concierge Agent').item.json.output || {}).intent || '' }}", "language": "={{ ($('🤖 Concierge Agent').item.json.output || {}).language || '' }}", "updated_at": "={{ $now.toISO() }}" }, "schema": [ { "id": "psid", "displayName": "psid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true }, { "id": "name", "displayName": "name", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "last_user_msg", "displayName": "last_user_msg", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "last_intent", "displayName": "last_intent", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "language", "displayName": "language", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "updated_at", "displayName": "updated_at", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false } ] }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0051-4a1a-8b1a-000000000051",
+      "name": "📊 Log Event",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [3600, 520],
+      "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": { "resource": "sheet", "operation": "append", "documentId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.sheetId }}", "cachedResultName": "Google Sheet" }, "sheetName": { "__rl": true, "mode": "name", "value": "Analytics_Log", "cachedResultName": "Analytics_Log" }, "columns": { "mappingMode": "defineBelow", "matchingColumns": [], "value": { "timestamp": "={{ $now.toISO() }}", "psid": "={{ $('🧩 Parse Event').item.json.psid }}", "type": "message", "tier": "={{ ($('🤖 Concierge Agent').item.json.output || {}).lead_tier || '' }}", "language": "={{ ($('🤖 Concierge Agent').item.json.output || {}).language || '' }}" }, "schema": [ { "id": "timestamp", "displayName": "timestamp", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "psid", "displayName": "psid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "type", "displayName": "type", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "tier", "displayName": "tier", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "language", "displayName": "language", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false } ] }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0033-4a1a-8b1a-000000000033",
+      "name": "🎯 Is Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [3800, 160],
+      "parameters": { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose", "version": 2 }, "conditions": [ { "id": "lead1", "leftValue": "={{ ($('🤖 Concierge Agent').item.json.output || {}).is_lead }}", "rightValue": "", "operator": { "type": "boolean", "operation": "true", "singleValue": true } } ], "combinator": "and" }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0034-4a1a-8b1a-000000000034",
+      "name": "🧾 Save Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [3980, 160],
+      "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": { "resource": "sheet", "operation": "append", "documentId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.sheetId }}", "cachedResultName": "Google Sheet" }, "sheetName": { "__rl": true, "mode": "name", "value": "Leads", "cachedResultName": "Leads" }, "columns": { "mappingMode": "defineBelow", "matchingColumns": [], "value": { "timestamp": "={{ $now.toISO() }}", "psid": "={{ $('🧩 Parse Event').item.json.psid }}", "name": "={{ ($('🤖 Concierge Agent').item.json.output || {}).lead_name || '' }}", "contact": "={{ ($('🤖 Concierge Agent').item.json.output || {}).lead_contact || '' }}", "intent": "={{ ($('🤖 Concierge Agent').item.json.output || {}).intent || '' }}", "score": "={{ ($('🤖 Concierge Agent').item.json.output || {}).lead_score || 0 }}", "tier": "={{ ($('🤖 Concierge Agent').item.json.output || {}).lead_tier || 'NONE' }}", "notes": "={{ ($('🧥 Build AI Input').item.json.ai_text || '').toString().slice(0, 300) }}" }, "schema": [ { "id": "timestamp", "displayName": "timestamp", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "psid", "displayName": "psid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "name", "displayName": "name", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "contact", "displayName": "contact", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "intent", "displayName": "intent", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "score", "displayName": "score", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "tier", "displayName": "tier", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "notes", "displayName": "notes", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false } ] }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0042-4a1a-8b1a-000000000042",
+      "name": "🚨 Needs Human?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [3800, 420],
+      "parameters": { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose", "version": 2 }, "conditions": [ { "id": "nh1", "leftValue": "={{ $('⚙️ Settings').item.json.escalationOn && ( ($('🤖 Concierge Agent').item.json.output || {}).needs_human === true || ($('🤖 Concierge Agent').item.json.output || {}).confidence < $('⚙️ Settings').item.json.confidenceThreshold || $('⚙️ Settings').item.json.handoffKeywords.split(',').some(k => ($('🧥 Build AI Input').item.json.ai_text || '').toLowerCase().includes(k.trim().toLowerCase())) ) }}", "rightValue": "", "operator": { "type": "boolean", "operation": "true", "singleValue": true } } ], "combinator": "and" }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0043-4a1a-8b1a-000000000043",
+      "name": "🛑 Flag Handoff",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [3980, 420],
+      "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": { "resource": "sheet", "operation": "appendOrUpdate", "documentId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.sheetId }}", "cachedResultName": "Google Sheet" }, "sheetName": { "__rl": true, "mode": "name", "value": "Conversations", "cachedResultName": "Conversations" }, "columns": { "mappingMode": "defineBelow", "matchingColumns": ["psid"], "value": { "psid": "={{ $('🧩 Parse Event').item.json.psid }}", "paused_until": "={{ $now.plus({ minutes: $('⚙️ Settings').item.json.pauseMinutes }).toISO() }}", "pause_reason": "handoff", "updated_at": "={{ $now.toISO() }}" }, "schema": [ { "id": "psid", "displayName": "psid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": true }, { "id": "paused_until", "displayName": "paused_until", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "pause_reason", "displayName": "pause_reason", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "updated_at", "displayName": "updated_at", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false } ] }, "options": {} }
+    },
+    {
+      "id": "7e1a2b3c-0053-4a1a-8b1a-000000000053",
+      "name": "📝 Staff Summary",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [4180, 420],
+      "onError": "continueRegularOutput",
+      "parameters": { "promptType": "define", "text": "=A customer-support bot escalated a chat to a human. Write a 2-3 line internal brief for staff: the customer's need, what the bot understood, and the suggested next step. Be concise and factual.\n\nCustomer message: {{ ($('🧥 Build AI Input').item.json.ai_text || '').toString().slice(0, 500) }}\nBot reply: {{ ($('🤖 Concierge Agent').item.json.output || {}).reply }}\nIntent: {{ ($('🤖 Concierge Agent').item.json.output || {}).intent }} | Language: {{ ($('🤖 Concierge Agent').item.json.output || {}).language }} | Confidence: {{ ($('🤖 Concierge Agent').item.json.output || {}).confidence }}" }
+    },
+    {
+      "id": "7e1a2b3c-0054-4a1a-8b1a-000000000054",
+      "name": "📢 Alert Staff",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [4380, 420],
+      "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": { "resource": "message", "operation": "sendMessage", "chatId": "={{ $('⚙️ Settings').item.json.alertChatId }}", "text": "=🚨 Handoff — a customer needs a human\n\n👤 PSID: {{ $('🧩 Parse Event').item.json.psid }}\n🗣️ {{ ($('🤖 Concierge Agent').item.json.output || {}).language }} | Intent: {{ ($('🤖 Concierge Agent').item.json.output || {}).intent }} | Confidence: {{ ($('🤖 Concierge Agent').item.json.output || {}).confidence }}\n💬 Customer: {{ ($('🧥 Build AI Input').item.json.ai_text || '').toString().slice(0, 300) }}\n🤖 Bot: {{ ($('🤖 Concierge Agent').item.json.output || {}).reply }}\n📋 Summary: {{ $('📝 Staff Summary').item.json.text }}", "additionalFields": {} }
+    },
+    {
+      "id": "7e1a2b3c-0052-4a1a-8b1a-000000000052",
+      "name": "📊 Log Handoff",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [4180, 600],
+      "onError": "continueRegularOutput", "retryOnFail": true, "maxTries": 2, "waitBetweenTries": 1000,
+      "parameters": { "resource": "sheet", "operation": "append", "documentId": { "__rl": true, "mode": "id", "value": "={{ $('⚙️ Settings').item.json.sheetId }}", "cachedResultName": "Google Sheet" }, "sheetName": { "__rl": true, "mode": "name", "value": "Analytics_Log", "cachedResultName": "Analytics_Log" }, "columns": { "mappingMode": "defineBelow", "matchingColumns": [], "value": { "timestamp": "={{ $now.toISO() }}", "psid": "={{ $('🧩 Parse Event').item.json.psid }}", "type": "handoff", "tier": "={{ ($('🤖 Concierge Agent').item.json.output || {}).lead_tier || '' }}", "language": "={{ ($('🤖 Concierge Agent').item.json.output || {}).language || '' }}" }, "schema": [ { "id": "timestamp", "displayName": "timestamp", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "psid", "displayName": "psid", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "type", "displayName": "type", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "tier", "displayName": "tier", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false }, { "id": "language", "displayName": "language", "required": false, "defaultMatch": false, "display": true, "type": "string", "canBeUsedToMatch": false } ] }, "options": {} }
+    },
+    { "id": "7e1a2b3c-0021-4a1a-8b1a-000000000021", "name": "Sticky · Receive", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [-400, 0], "parameters": { "content": "## ① Receive · Verify · Ack\nWebhook (GET+POST). GET → verify token → hub.challenge (200) or 403. POST → **EVENT_RECEIVED 200 immediately** (before any AI), so Meta never re-sends.", "height": 460, "width": 420, "color": 4 } },
+    { "id": "7e1a2b3c-0022-4a1a-8b1a-000000000022", "name": "Sticky · Settings", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [-150, 470], "parameters": { "content": "## ⚙️ Edit everything HERE\nbusiness info, tone, models, version, verify token, pause minutes, **sheetId**, **myAppId**, **alertChatId**, toggles. Secrets live in **Credentials**.", "height": 210, "width": 240, "color": 5 } },
+    { "id": "7e1a2b3c-0023-4a1a-8b1a-000000000023", "name": "Sticky · Parse", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [520, 120], "parameters": { "content": "## ② Parse & Route by type\nSafe-parse with `?.`. Classifies text / image / audio / postback / **echo** / ignore.", "height": 180, "width": 380, "color": 6 } },
+    { "id": "7e1a2b3c-0030-4a1a-8b1a-000000000030", "name": "Sticky · Media", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [960, 120], "parameters": { "content": "## ③ Understand the message\nText → as-is. Image → download → Vision. Voice → download → Whisper. Converge at 🧥 Build AI Input. Degrades gracefully.", "height": 520, "width": 560, "color": 3 } },
+    { "id": "7e1a2b3c-0044-4a1a-8b1a-000000000044", "name": "Sticky · Pause", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [960, 660], "parameters": { "content": "## ⑦ Page-owner pause (auto-resume)\nEcho of a **manual inbox reply** (`app_id ≠ my app`) → pause AI for `pauseMinutes`. ⚠️ Set **myAppId** or it stays OFF (prevents self-pause).", "height": 200, "width": 420, "color": 2 } },
+    { "id": "7e1a2b3c-0046-4a1a-8b1a-000000000046", "name": "Sticky · Gate", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [1700, 270], "parameters": { "content": "## ⑦ Pause gate + ⑨ Spam filter\nPaused? → silent (auto-resume). Else Spam filter (legitimate→AI, spam/abuse→drop+log).", "height": 380, "width": 660, "color": 2 } },
+    { "id": "7e1a2b3c-0037-4a1a-8b1a-000000000037", "name": "Sticky · FAQ", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [2500, 380], "parameters": { "content": "## ④ FAQ grounding\nKnowledge tab → aggregate → into the agent prompt.", "height": 220, "width": 340, "color": 3 } },
+    { "id": "7e1a2b3c-0024-4a1a-8b1a-000000000024", "name": "Sticky · Brain", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [3000, 480], "parameters": { "content": "## ⑤ AI Brain\nAgent + model + memory (PSID) + structured output (autoFix). Replies in the customer's language. → `$json.output`.", "height": 380, "width": 540, "color": 7 } },
+    { "id": "7e1a2b3c-0036-4a1a-8b1a-000000000036", "name": "Sticky · Storage", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [3560, 100], "parameters": { "content": "## ⑥ After reply: state + leads + analytics + ⑧ handoff\nUpdate State → Is Lead? → Leads; Needs Human? → Flag Handoff → 📝 Summary → 📢 Telegram alert. 📊 logs to Analytics_Log.", "height": 560, "width": 460, "color": 5 } }
+  ],
+  "connections": {
+    "⚡ Messenger Webhook": { "main": [[{ "node": "⚙️ Settings", "type": "main", "index": 0 }]] },
+    "⚙️ Settings": { "main": [[{ "node": "🔀 Route Request", "type": "main", "index": 0 }]] },
+    "🔀 Route Request": { "main": [[{ "node": "✅ Respond · Challenge", "type": "main", "index": 0 }], [{ "node": "⛔ Respond · 403", "type": "main", "index": 0 }], [{ "node": "📨 Respond · 200 OK", "type": "main", "index": 0 }]] },
+    "📨 Respond · 200 OK": { "main": [[{ "node": "🧩 Parse Event", "type": "main", "index": 0 }]] },
+    "🧩 Parse Event": { "main": [[{ "node": "🔀 Route by Type", "type": "main", "index": 0 }]] },
+    "🔀 Route by Type": { "main": [[{ "node": "💬 Text→Input", "type": "main", "index": 0 }], [{ "node": "💬 Text→Input", "type": "main", "index": 0 }], [{ "node": "⬇️ Download Image", "type": "main", "index": 0 }], [{ "node": "⬇️ Download Audio", "type": "main", "index": 0 }], [{ "node": "🔎 Echo: human?", "type": "main", "index": 0 }], [{ "node": "⏭️ Skip", "type": "main", "index": 0 }]] },
+    "🔎 Echo: human?": { "main": [[{ "node": "🛑 Pause (Manual Reply)", "type": "main", "index": 0 }], [{ "node": "⏭️ Skip", "type": "main", "index": 0 }]] },
+    "💬 Text→Input": { "main": [[{ "node": "🧥 Build AI Input", "type": "main", "index": 0 }]] },
+    "⬇️ Download Image": { "main": [[{ "node": "🖼️ Analyze Image", "type": "main", "index": 0 }]] },
+    "🖼️ Analyze Image": { "main": [[{ "node": "🖼️ Image→Input", "type": "main", "index": 0 }]] },
+    "🖼️ Image→Input": { "main": [[{ "node": "🧥 Build AI Input", "type": "main", "index": 0 }]] },
+    "⬇️ Download Audio": { "main": [[{ "node": "🎙️ Transcribe Voice", "type": "main", "index": 0 }]] },
+    "🎙️ Transcribe Voice": { "main": [[{ "node": "🎙️ Voice→Input", "type": "main", "index": 0 }]] },
+    "🎙️ Voice→Input": { "main": [[{ "node": "🧥 Build AI Input", "type": "main", "index": 0 }]] },
+    "🧥 Build AI Input": { "main": [[{ "node": "🔎 Read State", "type": "main", "index": 0 }]] },
+    "🔎 Read State": { "main": [[{ "node": "⏸️ Paused?", "type": "main", "index": 0 }]] },
+    "⏸️ Paused?": { "main": [[{ "node": "⏭️ Skip", "type": "main", "index": 0 }], [{ "node": "🛡️ Spam Filter On?", "type": "main", "index": 0 }]] },
+    "🛡️ Spam Filter On?": { "main": [[{ "node": "🚨 Classify Message", "type": "main", "index": 0 }], [{ "node": "📚 Read FAQ", "type": "main", "index": 0 }]] },
+    "🚨 Classify Message": { "main": [[{ "node": "📚 Read FAQ", "type": "main", "index": 0 }], [{ "node": "📉 Log Spam", "type": "main", "index": 0 }], [{ "node": "📉 Log Spam", "type": "main", "index": 0 }], [{ "node": "📚 Read FAQ", "type": "main", "index": 0 }]] },
+    "📉 Log Spam": { "main": [[{ "node": "⏭️ Skip", "type": "main", "index": 0 }]] },
+    "📚 Read FAQ": { "main": [[{ "node": "🧰 Aggregate FAQ", "type": "main", "index": 0 }]] },
+    "🧰 Aggregate FAQ": { "main": [[{ "node": "⌨️ Send Typing…", "type": "main", "index": 0 }]] },
+    "⌨️ Send Typing…": { "main": [[{ "node": "🤖 Concierge Agent", "type": "main", "index": 0 }]] },
+    "🤖 Concierge Agent": { "main": [[{ "node": "💬 Send Reply", "type": "main", "index": 0 }]] },
+    "💬 Send Reply": { "main": [[{ "node": "🗂️ Update State", "type": "main", "index": 0 }]] },
+    "🗂️ Update State": { "main": [[{ "node": "🎯 Is Lead?", "type": "main", "index": 0 }, { "node": "🚨 Needs Human?", "type": "main", "index": 0 }, { "node": "📊 Log Event", "type": "main", "index": 0 }]] },
+    "🎯 Is Lead?": { "main": [[{ "node": "🧾 Save Lead", "type": "main", "index": 0 }], []] },
+    "🚨 Needs Human?": { "main": [[{ "node": "🛑 Flag Handoff", "type": "main", "index": 0 }], []] },
+    "🛑 Flag Handoff": { "main": [[{ "node": "📝 Staff Summary", "type": "main", "index": 0 }, { "node": "📊 Log Handoff", "type": "main", "index": 0 }]] },
+    "📝 Staff Summary": { "main": [[{ "node": "📢 Alert Staff", "type": "main", "index": 0 }]] },
+    "🧠 OpenAI Brain": { "ai_languageModel": [[{ "node": "🤖 Concierge Agent", "type": "ai_languageModel", "index": 0 }]] },
+    "💾 Conversation Memory": { "ai_memory": [[{ "node": "🤖 Concierge Agent", "type": "ai_memory", "index": 0 }]] },
+    "📐 Output Schema": { "ai_outputParser": [[{ "node": "🤖 Concierge Agent", "type": "ai_outputParser", "index": 0 }]] },
+    "🩹 Schema Fixer": { "ai_languageModel": [[{ "node": "📐 Output Schema", "type": "ai_languageModel", "index": 0 }]] },
+    "🧪 Utility Model": { "ai_languageModel": [[{ "node": "🚨 Classify Message", "type": "ai_languageModel", "index": 0 }, { "node": "📝 Staff Summary", "type": "ai_languageModel", "index": 0 }]] }
+  }
+}

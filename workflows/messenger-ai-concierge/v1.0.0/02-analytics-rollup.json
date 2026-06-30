@@ -1,0 +1,256 @@
+{
+  "name": "Messenger AI Concierge — Analytics Rollup (v1.0.0)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a1f3c9e2-4b6d-4e8a-9c1f-2d3e4f5a6b7c",
+      "name": "⏰ Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [-200, 300],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 23,
+              "triggerAtMinute": 55
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b2e4d8f1-5c7e-4f9b-8d2a-3e4f5a6b7c8d",
+      "name": "⚙️ Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [20, 300],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "sheetId",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c3f5e9a2-6d8f-4a1c-9e3b-4f5a6b7c8d9e",
+      "name": "📥 Read Analytics Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [240, 300],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('⚙️ Settings').item.json.sheetId }}",
+          "cachedResultName": "Google Sheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Analytics_Log",
+          "cachedResultName": "Analytics_Log"
+        },
+        "range": "A:Z",
+        "options": {
+          "dataStructure": "object"
+        }
+      }
+    },
+    {
+      "id": "d4a6f0b3-7e9a-4b2d-8f4c-5a6b7c8d9e0f",
+      "name": "🧮 Aggregate Yesterday",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json);\nconst tz = 'Asia/Dhaka';\nconst yesterday = DateTime.now().setZone(tz).minus({ days: 1 }).toISODate();\nconst inDay = rows.filter(r => {\n  const ts = String(r.timestamp || '');\n  try { return DateTime.fromISO(ts).setZone(tz).toISODate() === yesterday; }\n  catch (e) { return ts.slice(0, 10) === yesterday; }\n});\nconst msgs = inDay.filter(r => r.type === 'message');\nconst uniq = new Set(inDay.map(r => String(r.psid || '')).filter(Boolean)).size;\nconst tiers = ['HOT', 'WARM', 'COLD'];\nconst leads = msgs.filter(r => tiers.includes(String(r.tier || '').toUpperCase())).length;\nconst hot = msgs.filter(r => String(r.tier || '').toUpperCase() === 'HOT').length;\nconst handoffs = inDay.filter(r => r.type === 'handoff').length;\nconst spam = inDay.filter(r => r.type === 'spam').length;\nreturn [{ json: { date: yesterday, messages: msgs.length, unique_users: uniq, leads, hot_leads: hot, handoffs, spam } }];"
+      }
+    },
+    {
+      "id": "e5b7a1c4-8f0b-4c3e-9a5d-6b7c8d9e0f1a",
+      "name": "📤 Append Daily Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [680, 300],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('⚙️ Settings').item.json.sheetId }}",
+          "cachedResultName": "Google Sheet"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Daily_Analytics",
+          "cachedResultName": "Daily_Analytics"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "value": {
+            "date": "={{ $json.date }}",
+            "messages": "={{ $json.messages }}",
+            "unique_users": "={{ $json.unique_users }}",
+            "leads": "={{ $json.leads }}",
+            "hot_leads": "={{ $json.hot_leads }}",
+            "handoffs": "={{ $json.handoffs }}",
+            "spam": "={{ $json.spam }}"
+          },
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "messages",
+              "displayName": "messages",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "unique_users",
+              "displayName": "unique_users",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "leads",
+              "displayName": "leads",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "hot_leads",
+              "displayName": "hot_leads",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "handoffs",
+              "displayName": "handoffs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "spam",
+              "displayName": "spam",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f6c8b2d5-9a1c-4d4f-8b6e-7c8d9e0f1a2b",
+      "name": "📝 Flow Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-260, 100],
+      "parameters": {
+        "content": "## 📊 Analytics Rollup (Daily)\n\nRuns every day at 23:55 (Asia/Dhaka) and rolls **yesterday's** raw events into a daily summary row.\n\n**Flow:**\n1. ⏰ **Daily Schedule** — fires at 23:55.\n2. ⚙️ **Settings** — set `sheetId` to your Google Sheet ID (shared by both tabs).\n3. 📥 **Read Analytics Log** — reads the `Analytics_Log` tab (A:Z, object rows).\n4. 🧮 **Aggregate Yesterday** — filters to yesterday by `timestamp`, then counts messages, unique users (`psid`), leads, hot leads, handoffs, and spam by `type`/`tier`.\n5. 📤 **Append Daily Row** — appends one summary row to the `Daily_Analytics` tab.\n\n**Setup:**\n- Fill in `sheetId` in the Settings node.\n- Select your Google Sheets credential on both Sheets nodes.\n- `Daily_Analytics` header row: date, messages, unique_users, leads, hot_leads, handoffs, spam.",
+        "height": 460,
+        "width": 420
+      }
+    }
+  ],
+  "connections": {
+    "⏰ Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "⚙️ Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚙️ Settings": {
+      "main": [
+        [
+          {
+            "node": "📥 Read Analytics Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📥 Read Analytics Log": {
+      "main": [
+        [
+          {
+            "node": "🧮 Aggregate Yesterday",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧮 Aggregate Yesterday": {
+      "main": [
+        [
+          {
+            "node": "📤 Append Daily Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka"
+  }
+}
