@@ -11,7 +11,7 @@ metadata:
   author: Bello Sánchez
   version: "1.0.0"
   source: "Meta Official Documentation (developers.facebook.com)"
-compatibility: "Claude Code, Cursor, Windsurf, GitHub Copilot"
+  compatibility: "Claude Code, Cursor, Windsurf, GitHub Copilot, OpenCode"
 ---
 
 # WhatsApp Cloud API

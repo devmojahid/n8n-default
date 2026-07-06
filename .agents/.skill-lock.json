@@ -1,0 +1,230 @@
+{
+  "version": 3,
+  "skills": {
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "skillFolderHash": "c2f31172b6f256272305a5e6e7228b258446899f",
+      "installedAt": "2026-03-13T03:48:14.650Z",
+      "updatedAt": "2026-03-13T03:48:14.650Z"
+    },
+    "flutter-frontend-design": {
+      "source": "syeduzaif/flutter-frontend-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/syeduzaif/flutter-frontend-design.git",
+      "skillPath": "SKILL.md",
+      "skillFolderHash": "58e86dd8a545b46ba8219bd6f06085a5a984d703",
+      "installedAt": "2026-03-14T10:48:44.121Z",
+      "updatedAt": "2026-03-14T12:54:53.329Z"
+    },
+    "flutter-ui": {
+      "source": "dhruvanbhalara/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/dhruvanbhalara/skills.git",
+      "skillPath": "skills/flutter/flutter-ui/SKILL.md",
+      "skillFolderHash": "0e3c68058dc7f231b13404bfe48e90a89965aa48",
+      "installedAt": "2026-03-14T12:54:44.184Z",
+      "updatedAt": "2026-03-14T12:54:44.184Z"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "skillFolderHash": "928950704df8a8b885c03de5da626331e6f29cf8",
+      "pluginName": "example-skills",
+      "installedAt": "2026-03-16T13:49:01.765Z",
+      "updatedAt": "2026-03-16T13:49:01.765Z"
+    },
+    "humanizer": {
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "skillPath": "SKILL.md",
+      "skillFolderHash": "8b3a17889fbf12bedae20974a3c9f9de746ed754",
+      "installedAt": "2026-04-10T16:44:05.730Z",
+      "updatedAt": "2026-04-10T16:44:05.730Z"
+    },
+    "grill-me": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "skillFolderHash": "8320e7b87f7b208f50ce165b1dd43d1e93c8e801",
+      "pluginName": "mattpocock-skills",
+      "installedAt": "2026-07-02T06:46:03.421Z",
+      "updatedAt": "2026-07-02T06:46:03.421Z"
+    },
+    "grill-with-docs": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "skillFolderHash": "21adba95de7d93065d9fec725ddf37f871e01d05",
+      "pluginName": "mattpocock-skills",
+      "installedAt": "2026-07-02T06:46:03.424Z",
+      "updatedAt": "2026-07-02T06:46:03.424Z"
+    },
+    "improve-codebase-architecture": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "skillFolderHash": "e5beae48471adf87c513b5cbcb0ca347467546da",
+      "pluginName": "mattpocock-skills",
+      "installedAt": "2026-07-02T06:46:03.426Z",
+      "updatedAt": "2026-07-02T06:46:03.426Z"
+    },
+    "n8n-agents": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-agents/SKILL.md",
+      "skillFolderHash": "67ae22efb2f025a8b84db89a3550177123ce42d83a06b2483c5f595db8c885d7",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.563Z",
+      "updatedAt": "2026-07-06T06:34:19.563Z"
+    },
+    "n8n-binary-and-data": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-binary-and-data/SKILL.md",
+      "skillFolderHash": "6dbe7d0fcce1a5b7814fe77581bf9d70269c19cfe8d530ad785f20bab0fbcba1",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.567Z",
+      "updatedAt": "2026-07-06T06:34:19.567Z"
+    },
+    "n8n-code-javascript": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-code-javascript/SKILL.md",
+      "skillFolderHash": "83168e2fdd7bf76aa1ffb19f28b56497727932791b95d0ffba85d8614faf8b40",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.570Z",
+      "updatedAt": "2026-07-06T06:34:19.570Z"
+    },
+    "n8n-code-python": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-code-python/SKILL.md",
+      "skillFolderHash": "549c209e6f64e53f5886e5e808273bd29d06d7158c52f8d12a3188b495f35cb7",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.573Z",
+      "updatedAt": "2026-07-06T06:34:19.573Z"
+    },
+    "n8n-error-handling": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-error-handling/SKILL.md",
+      "skillFolderHash": "997385e60ff5a9008b7003ee95cc784d5767dbde09ed94a6407fd17d6af67b38",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.578Z",
+      "updatedAt": "2026-07-06T06:34:19.578Z"
+    },
+    "n8n-expression-syntax": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-expression-syntax/SKILL.md",
+      "skillFolderHash": "6e3fca0c2a007e27c20a6be820fac8b1598f89babd5d4f681ab669a934bea80b",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.581Z",
+      "updatedAt": "2026-07-06T06:34:19.581Z"
+    },
+    "n8n-mcp-tools-expert": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-mcp-tools-expert/SKILL.md",
+      "skillFolderHash": "6e0b4378553f8625eed259b57aebc051f4c4f2f9e2190079fd3dc459dc00d81e",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.584Z",
+      "updatedAt": "2026-07-06T06:34:19.584Z"
+    },
+    "n8n-multi-instance": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-multi-instance/SKILL.md",
+      "skillFolderHash": "964f6f0befd0bd7760d3ad1ec41bf12b897079a55129dd2690b3741a7d989a60",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.585Z",
+      "updatedAt": "2026-07-06T06:34:19.585Z"
+    },
+    "n8n-node-configuration": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-node-configuration/SKILL.md",
+      "skillFolderHash": "dfe7ecc6b8b8a9213d63ca2b97cd6dcea4629d6264adb488bb2ed71629df3d10",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.588Z",
+      "updatedAt": "2026-07-06T06:34:19.588Z"
+    },
+    "n8n-self-hosting": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-self-hosting/SKILL.md",
+      "skillFolderHash": "b6acc045c0d0313d1cdc39519ec37e331adaa6f4c86359446a6e10345ece1235",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.593Z",
+      "updatedAt": "2026-07-06T06:34:19.593Z"
+    },
+    "n8n-subworkflows": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-subworkflows/SKILL.md",
+      "skillFolderHash": "8cafe3bde8509dfca95b61716d2d862a22557c094cf4312c0056206a4c6417b6",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.596Z",
+      "updatedAt": "2026-07-06T06:34:19.596Z"
+    },
+    "n8n-validation-expert": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-validation-expert/SKILL.md",
+      "skillFolderHash": "bc5fbb51c318d52128036849f97e71d59b85a52a0eb93ffe7ec20d233b9462a9",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.599Z",
+      "updatedAt": "2026-07-06T06:34:19.599Z"
+    },
+    "n8n-workflow-patterns": {
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/czlonkowski/n8n-skills.git",
+      "skillPath": "skills/n8n-workflow-patterns/SKILL.md",
+      "skillFolderHash": "9ccf6e22a8a34cb732f8f2a40f6cb83e0b94d92a29f5a5422010c7a3aceadf77",
+      "pluginName": "n8n-mcp-skills",
+      "installedAt": "2026-07-06T06:34:19.601Z",
+      "updatedAt": "2026-07-06T06:34:19.601Z"
+    }
+  },
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "antigravity",
+    "antigravity-cli",
+    "cline",
+    "codex",
+    "cursor",
+    "deepagents",
+    "gemini-cli",
+    "github-copilot",
+    "kimi-code-cli",
+    "opencode",
+    "warp",
+    "zed",
+    "claude-code"
+  ]
+}

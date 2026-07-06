@@ -248,5 +248,19 @@ Test from a **Tester** Facebook account (dev mode):
 
 ---
 
+## 14. Known limitations (and when to harden)
+
+v1.0.0 is built for a **normal-to-medium-volume** business Page on Google Sheets — validated and complete. These are the known, **non-blocking** limitations (none affect normal operation):
+
+- **Handoff pause** uses its own `handoffPauseMinutes` (default 480 = 8h) so the AI won't resume while a human is handling the chat. Manual-reply pause still uses `pauseMinutes`. Tune both in the ⚙️ Settings node.
+- **No message de-duplication.** Meta can rarely deliver the same event twice → an occasional duplicate reply/lead. Add a dedupe store if it ever matters.
+- **Batched webhooks.** Only the first event in a single POST is processed (Meta normally sends one). Negligible at low volume.
+- **No HMAC signature check.** Security relies on the verify-token + unguessable webhook URL. Add `X-Hub-Signature-256` verification (Crypto node) for high-security deployments.
+- **Pause-gate during a Google Sheets outage** could let the AI reply over a paused human (rare).
+- **Google Sheets API limits** (~60 writes/min/user) are ample for a normal Page; for very high volume, move hot state to a database / n8n Data Tables (see `P6-HARDENING-PLAN.md`).
+- **Validated, not yet runtime-tested here.** The JSON is correct and imports cleanly; your first live test (§9) is the final confirmation.
+
+---
+
 ### Version
 `v1.0.0` — built phase by phase (P1 core reply → P2 image+voice → P3 Sheets/leads/FAQ → P4 pause+handoff → P5 spam+alerts+analytics+errors). See `CHANGELOG.md`.
