@@ -4,6 +4,7 @@ Create **one** Google Spreadsheet, then create these **tabs** (exact names — t
 
 | Tab (exact name) | Purpose | Headers (row 1) | Written by |
 |---|---|---|---|
+| **Config** | **All business settings — the one place to change anything** | `key, value, description` | you (fill it) |
 | **Knowledge** | FAQ the AI answers from | `question, answer, keywords, category` | you (fill it) |
 | **Leads** | Captured leads + AI score | `timestamp, psid, name, contact, intent, score, tier, notes` | 🧾 Save Lead (P3) |
 | **Conversations** | Per-user state + pause flag + memory | `psid, name, last_user_msg, last_intent, language, paused_until, pause_reason, history, updated_at` | 🗂️ Update State (P3), pause logic (P4) |
