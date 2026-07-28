@@ -1,0 +1,55 @@
+key,value,description
+botOn,true,MASTER SWITCH. true = bot replies. false = bot completely silent (webhook still logs). Change takes effect within 1 minute.
+botName,Mira,The name the AI uses for itself in chat.
+businessName,,Your business name. The AI always knows this. Leave blank ONLY before launch.
+businessInfo,NOT CONFIGURED. Owner: replace this cell with what you sell with prices and delivery areas and hours and policies. Until you do the AI will say it does not have business details yet.,The AI answers ONLY from this text plus the Knowledge and Products tabs. Write it like you are telling a new employee about your business.
+brandTone,"warm, helpful, human, professional",How the AI should sound. Examples: friendly and funny | formal and precise | casual young energetic.
+extraInstructions,,Optional. Any extra rules for the AI in plain language. Example: never promise same-day delivery. Added to the system prompt as-is.
+defaultLanguage,auto,auto = mirror the customer language (Bangla stays Bangla and Banglish stays Banglish). Or force one: bn / en / hi.
+chatModel,gpt-5.4-mini,The main AI brain model. gpt-4o-mini shuts down 2026-10-23 - do not use it.
+utilityModel,gpt-5.4-nano,Cheap model for classification and summaries.
+visionModel,gpt-5.4-mini,Model used to understand photos customers send.
+transcribeModel,whisper-1,Speech-to-text model for voice notes.
+voiceLang,bn,Language hint for voice transcription (ISO code). bn = Bangla. Leave EMPTY for auto-detect if your customers mix languages.
+bufferSeconds,8,How long to wait for more messages before replying (customers often send one thought as several messages). 5-12 recommended.
+memoryWindow,12,How many previous messages the AI remembers per customer.
+maxReplyChars,900,Maximum length of one reply. WhatsApp reads best under 900 characters.
+typingIndicatorOn,true,Show typing... while the AI thinks (also marks the message as read).
+markReadOn,true,Send read receipts (blue ticks) on customer messages.
+minReplyDelaySeconds,2,Minimum human-like pause before sending the reply.
+maxReplyDelaySeconds,6,Maximum human-like pause. Actual delay is random between min and max.
+quickRepliesOn,true,Answer greetings and common phrases from the Quick_Replies tab WITHOUT using the AI (free and instant).
+spamFilterOn,true,Classify and silently skip spam/abuse messages.
+pauseOnOwnerReply,true,When YOU reply to a customer manually the bot pauses for that customer.
+ownerPauseMinutes,30,How many minutes the bot stays quiet for a customer after you replied manually. 0 = never pause.
+handoffPauseMinutes,0,Minutes the bot pauses a customer after flagging them for human help. KEEP 0 until adminWaId alerts are working - otherwise customers get silence.
+handoffKeywords,"talk to a human,real person,human agent,speak to a person,customer service,manager,কথা বলব,মানুষ,এজেন্ট,इंसान से बात",If the customer says any of these the bot flags for human help.
+confidenceThreshold,0.5,If the AI is less confident than this (0-1) it flags for human help instead of guessing.
+escalationOn,true,Allow the AI to flag conversations for human help.
+adminWaId,,YOUR personal WhatsApp number with country code no plus sign (example 8801712345678). Gets alert messages when a customer needs a human.
+adminCommandsOn,true,Let the admin number control the bot from WhatsApp with commands.
+adminCommandPrefix,#,Commands the admin can send: #pause 8801XXXXXXXXX / #resume 8801XXXXXXXXX / #off / #on / #status.
+optOutKeywords,"STOP,UNSUBSCRIBE,স্টপ,বন্ধ করুন,আর মেসেজ দিবেন না",If a customer sends one of these they are opted out of ALL outbound messages forever (legal requirement).
+optOutConfirmText,You have been unsubscribed and will not receive further messages from us. Reply START anytime to hear from us again.,Confirmation sent once when someone opts out.
+optInKeywords,START,Words that re-subscribe an opted-out customer.
+unsupportedMediaText,"Sorry, right now I can understand text, photos and voice notes. Could you describe it in a message?",Sent when a customer sends stickers/videos/etc the bot cannot process.
+transcribeFailText,"Sorry, I could not hear that voice note clearly. Could you type it or resend?",Sent when voice transcription fails.
+agentFallbackText,"Sorry, I had a small hiccup. Could you send that again?",Sent ONLY if the AI fails completely. If customers ever see this often tell your developer - it means something is broken.
+handoffAckText,"Thanks! I am connecting you with a member of our team - someone will reply here shortly.",Sent when the bot flags the conversation for a human.
+followupsOn,false,Master switch for automatic follow-up messages. Keep false until your follow-up template is approved by Meta.
+followupTemplateName,,Name of your Meta-APPROVED template used for follow-ups outside the 24-hour window.
+followupTemplateLang,en,Language code of the approved template.
+followupDelayHours,20,Send the follow-up this many hours after the customer last wrote (20 keeps it inside the free 24h window).
+reengageDays,7,Win-back message after this many days of customer silence (uses the approved template - costs money per message).
+maxFollowupsPerCustomer,2,Never send more than this many follow-ups without the customer replying. Anti-ban protection.
+quietHoursStart,22,Never send outbound messages after this hour (24h clock local time).
+quietHoursEnd,9,Never send outbound messages before this hour.
+timezone,Asia/Dhaka,Timezone for quiet hours and analytics.
+maxMsgsPerCustomerPerDay,30,Safety cap of bot messages to one customer per day. Anti-ban protection.
+globalDailySendCap,2000,Safety cap of total OUTBOUND (business-initiated) messages per day. Anti-ban protection.
+phoneNumberId,,From Meta: WhatsApp > API Setup > Phone number ID. The guide shows where.
+wabaId,,From Meta: your WhatsApp Business Account ID. The guide shows where.
+graphApiVersion,v25.0,Meta Graph API version. Only change when upgrading deliberately.
+verifyToken,,A long random string YOU invent. Must be pasted identically here AND in the Meta webhook setup screen. The guide shows how to generate one.
+sheetId,,THIS spreadsheet's own ID (the long code in its URL between /d/ and /edit). Lets the bot write logs and leads back into this sheet.
+optInConfirmText,You are subscribed again. How can we help? 😊,Sent when an opted-out customer sends START.

@@ -1,0 +1,6 @@
+id,trigger_phrases,match_type,reply_text,language,active
+1,hi|hello|hey|hii|hlw,exact,Hello! 👋 Welcome to {businessName}. How can I help you today?,en,true
+2,salam|assalamu alaikum|আসসালামু আলাইকুম|সালাম,exact,ওয়ালাইকুম আসসালাম! 🙏 {businessName}-এ স্বাগতম। কীভাবে সাহায্য করতে পারি?,bn,true
+3,hello|হ্যালো|হাই,exact,হ্যালো! 👋 {businessName}-এ স্বাগতম। কীভাবে সাহায্য করতে পারি?,bn,true
+4,thanks|thank you|thx|ধন্যবাদ,exact,You're most welcome! 😊 Anything else I can help with?,en,true
+5,price|dam koto|দাম কত,contains,,bn,false

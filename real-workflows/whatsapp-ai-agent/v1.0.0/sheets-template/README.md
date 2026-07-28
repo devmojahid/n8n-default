@@ -1,0 +1,48 @@
+# Google Sheet Template — WhatsApp AI Agent (v1.0.0)
+
+One Google Spreadsheet = the merchant's complete control panel. **Nothing is hardcoded in
+n8n** — every text, prompt, toggle, timer and model name lives in the `Config` tab and can
+be changed without touching n8n. Changes take effect within ~1 minute (the Config Sync
+workflow caches the sheet into n8n Data Tables so heavy chat traffic never hits Google's
+API limits).
+
+## How to create the spreadsheet (5 minutes)
+
+1. Go to sheets.google.com → **Blank spreadsheet**. Name it `WhatsApp AI Agent`.
+2. For EACH `.csv` file in this folder: **File → Import → Upload** → choose the file →
+   Import location: **Insert new sheet(s)** → Import data.
+3. Rename each imported sheet tab to exactly the CSV filename without `.csv`
+   (e.g. `Config`, `Quick_Replies`, `Knowledge` …). Tab names are case-sensitive.
+4. Delete the default empty `Sheet1`.
+5. Copy the spreadsheet ID from the URL — the long code between `/d/` and `/edit` — you
+   will paste it into n8n once during setup.
+
+⚠️ **Do not rename columns and do not add spaces inside header cells.** A header like
+`" wa_id"` (leading space) silently breaks logging — this exact bug cost us hours on the
+Messenger build.
+
+## The tabs
+
+| Tab | Who edits it | What it does |
+|---|---|---|
+| **Config** | YOU | Every setting, text and prompt. The whole system is driven from here. Blank value = safe built-in default. |
+| **Quick_Replies** | YOU | Greetings/common phrases answered instantly WITHOUT the AI (zero token cost). `trigger_phrases` are separated by `|`. `match_type` = `exact` (message equals the phrase after cleanup) or `contains`. `{businessName}` and `{botName}` get substituted automatically. |
+| **Knowledge** | YOU | Your FAQ. The AI answers from this + `businessInfo` + Products, and refuses to invent anything else. |
+| **Products** | YOU | Catalog. `image_urls` separated by `|` — first image is sent when the AI recommends the product. Set `active` to `true` to enable a row. |
+| **Customers** | YOU + system | One row per customer. YOU may edit: `ai_enabled` (false = AI never replies to this person), `notes`, `tags`. The system writes: `last_seen`, `paused_until`, `pause_reason`, `opt_out`. |
+| **Leads** | system | Captured leads (name/contact/intent/score). Read-only for you. |
+| **Followups** | system (YOU may add rows) | Scheduled follow-up queue. Status: `pending → sent / failed / cancelled`. |
+| **OptOuts** | system | Everyone who said STOP. Never messaged again. Legal record — do not delete rows. |
+| **Conversations_Log** | system | Full message log (in + out) for audit and training. |
+| **Analytics_Log** | system | One row per event (message/quick_reply/handoff/spam/error/skip). |
+| **Daily_Analytics** | system | Daily rollup written by the analytics workflow. |
+
+## Rules that keep you safe (do not fight these)
+
+- `handoffPauseMinutes` stays **0** until `adminWaId` alerts are confirmed working —
+  otherwise "waiting for a human" = customer gets silence and nobody is told.
+- `followupsOn` stays **false** until your follow-up template is APPROVED in Meta.
+- `optOutKeywords` handling happens BEFORE the AI and cannot be disabled — it is a
+  WhatsApp policy requirement and the #1 ban protection.
+- Setting a pause/timer config to `0` immediately releases any pauses already stored
+  (live config vetoes stored state — by design).

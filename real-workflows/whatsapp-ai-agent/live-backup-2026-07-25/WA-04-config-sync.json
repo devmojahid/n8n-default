@@ -1,0 +1,468 @@
+{
+  "updatedAt": "2026-07-25T07:12:14.808Z",
+  "createdAt": "2026-07-22T13:57:12.512Z",
+  "id": "9nj2rDvOxQkRP0IO",
+  "name": "WA-04 · Config Sync (Sheets → Cache) — v1.0.0",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WA-04 · Config Sync\nEvery minute: copies the Google Sheet (Config, Quick_Replies, Knowledge tabs) into the n8n Data Table **wa_config_cache** so the chat hot-path NEVER touches the Sheets API (quota = 60 calls/min).\n\n**Merchant edits the Sheet → live within ~1 min. Nothing is hardcoded.**\n\n⚠️ ONE manual step: paste your Google Sheet ID into the three 📖 nodes (the only bootstrap value that cannot live in the sheet itself).",
+        "height": 320,
+        "width": 420,
+        "color": 5
+      },
+      "id": "b1a4c7de-1111-4a2b-9c3d-0e5f6a7b8c01",
+      "name": "🗒️ How this works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "7f2e9a10-2222-4b3c-8d4e-1f6a7b8c9d02",
+      "name": "⏰ Every Minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1KLmzTiAsWhPquoiJxo4BCD8arq2cxUTGngfwTIARi4A",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1469238306,
+          "mode": "list",
+          "cachedResultName": "Config",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KLmzTiAsWhPquoiJxo4BCD8arq2cxUTGngfwTIARi4A/edit#gid=1469238306"
+        },
+        "options": {}
+      },
+      "id": "c3d5e8f1-3333-4c4d-9e5f-2a7b8c9d0e03",
+      "name": "📖 Read Config Tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        304
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Fails soft: if Sheets is down, the cache keeps its last values."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Config tab rows -> one cache row per key. Blank keys are skipped. Values stay\n// raw strings; type coercion happens in the gateway where they are consumed\n// (Sheets returns everything as strings and \"false\" is a truthy string).\nconst out = [];\nfor (const item of $input.all()) {\n  const key = String(item.json.key ?? '').trim();\n  if (!key) continue;\n  out.push({ json: { key, value: String(item.json.value ?? '').trim() } });\n}\nout.push({ json: { key: '__synced_at', value: $now.toISO() } });\nreturn out;"
+      },
+      "id": "d4e6f9a2-4444-4d5e-af60-3b8c9d0e1f04",
+      "name": "🧰 Build Config Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        704,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "={{ $json.key }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "={{ $json.key }}",
+            "value": "={{ $json.value }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "e5f70ab3-5555-4e6f-b071-4c9d0e1f2a05",
+      "name": "💾 Upsert Config",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        928,
+        304
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1KLmzTiAsWhPquoiJxo4BCD8arq2cxUTGngfwTIARi4A",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 873142087,
+          "mode": "list",
+          "cachedResultName": "Quick_Replies",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KLmzTiAsWhPquoiJxo4BCD8arq2cxUTGngfwTIARi4A/edit#gid=873142087"
+        },
+        "options": {}
+      },
+      "id": "f6a81bc4-6666-4f70-8182-5d0e1f2a3b06",
+      "name": "📖 Read Quick_Replies",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1152,
+        304
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Active quick-reply rows -> ONE cache row (JSON blob) under key __quick_replies.\nconst rows = $input.all()\n  .map(i => i.json)\n  .filter(r => String(r.active ?? '').toLowerCase() === 'true'\n    && String(r.trigger_phrases ?? '').trim() !== ''\n    && String(r.reply_text ?? '').trim() !== '')\n  .map(r => ({\n    trigger_phrases: String(r.trigger_phrases).trim(),\n    match_type: String(r.match_type ?? 'exact').trim().toLowerCase(),\n    reply_text: String(r.reply_text).trim(),\n    language: String(r.language ?? '').trim()\n  }));\nreturn [{ json: { key: '__quick_replies', value: JSON.stringify(rows) } }];"
+      },
+      "id": "07b92cd5-7777-4081-9293-6e1f2a3b4c07",
+      "name": "🧰 Pack Quick Replies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "={{ $json.key }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "={{ $json.key }}",
+            "value": "={{ $json.value }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "18ca3de6-8888-4192-a3a4-7f2a3b4c5d08",
+      "name": "💾 Upsert Quick Replies",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1600,
+        304
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1KLmzTiAsWhPquoiJxo4BCD8arq2cxUTGngfwTIARi4A",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1853818543,
+          "mode": "list",
+          "cachedResultName": "Knowledge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KLmzTiAsWhPquoiJxo4BCD8arq2cxUTGngfwTIARi4A/edit#gid=1853818543"
+        },
+        "options": {}
+      },
+      "id": "29db4ef7-9999-42a3-b4b5-803b4c5d6e09",
+      "name": "📖 Read Knowledge",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1824,
+        304
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Active FAQ rows -> ONE cache row (JSON blob) under key __knowledge.\nconst rows = $input.all()\n  .map(i => i.json)\n  .filter(r => String(r.active ?? '').toLowerCase() === 'true'\n    && String(r.question ?? '').trim() !== ''\n    && String(r.answer ?? '').trim() !== '')\n  .map(r => ({\n    question: String(r.question).trim(),\n    answer: String(r.answer).trim(),\n    keywords: String(r.keywords ?? '').trim(),\n    category: String(r.category ?? '').trim()\n  }));\nreturn [{ json: { key: '__knowledge', value: JSON.stringify(rows) } }];"
+      },
+      "id": "3aec5f08-aaaa-43b4-c5c6-914c5d6e7f10",
+      "name": "🧰 Pack Knowledge",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2048,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "={{ $json.key }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "={{ $json.key }}",
+            "value": "={{ $json.value }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "4bfd6a19-bbbb-44c5-d6d7-a25d6e7f8021",
+      "name": "💾 Upsert Knowledge",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2272,
+        304
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000
+    }
+  ],
+  "connections": {
+    "⏰ Every Minute": {
+      "main": [
+        [
+          {
+            "node": "📖 Read Config Tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📖 Read Config Tab": {
+      "main": [
+        [
+          {
+            "node": "🧰 Build Config Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧰 Build Config Rows": {
+      "main": [
+        [
+          {
+            "node": "💾 Upsert Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "💾 Upsert Config": {
+      "main": [
+        [
+          {
+            "node": "📖 Read Quick_Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📖 Read Quick_Replies": {
+      "main": [
+        [
+          {
+            "node": "🧰 Pack Quick Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧰 Pack Quick Replies": {
+      "main": [
+        [
+          {
+            "node": "💾 Upsert Quick Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "💾 Upsert Quick Replies": {
+      "main": [
+        [
+          {
+            "node": "📖 Read Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📖 Read Knowledge": {
+      "main": [
+        [
+          {
+            "node": "🧰 Pack Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧰 Pack Knowledge": {
+      "main": [
+        [
+          {
+            "node": "💾 Upsert Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveManualExecutions": true,
+    "errorWorkflow": "Mpjm0J2RnXZV1azn",
+    "binaryMode": "separate"
+  },
+  "staticData": {
+    "node:⏰ Every Minute": {
+      "recurrenceRules": [
+        null
+      ],
+      "recurrenceRuleSignatures": [
+        null
+      ]
+    }
+  },
+  "meta": null,
+  "nodeGroups": [],
+  "pinData": {},
+  "versionId": "cf6df44a-9307-422e-b825-381547563629",
+  "activeVersionId": "cf6df44a-9307-422e-b825-381547563629",
+  "versionCounter": 14,
+  "triggerCount": 1,
+  "sourceWorkflowId": null,
+  "shared": [
+    {
+      "updatedAt": "2026-07-22T13:57:12.512Z",
+      "createdAt": "2026-07-22T13:57:12.512Z",
+      "role": "workflow:owner",
+      "workflowId": "9nj2rDvOxQkRP0IO",
+      "projectId": "j9SlAImLtvq8EKYJ",
+      "project": {
+        "updatedAt": "2026-06-29T10:36:33.249Z",
+        "createdAt": "2026-06-29T10:35:34.599Z",
+        "id": "j9SlAImLtvq8EKYJ",
+        "name": "Parvez Hasan <parvez.ph903@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "9140f2e6-0828-426a-bf3d-056dc0753524"
+      }
+    }
+  ],
+  "tags": []
+}

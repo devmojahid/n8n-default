@@ -1,0 +1,4 @@
+question,answer,keywords,category,active
+What are your opening hours?,We are open every day 10:00 AM to 10:00 PM.,hours|open|time|কখন খোলা,general,true
+Do you deliver?,"Yes! Delivery inside Dhaka in 24-48 hours (60 TK), outside Dhaka 3-5 days (120 TK).",delivery|shipping|ডেলিভারি,delivery,true
+How can I pay?,"We accept bKash, Nagad, and Cash on Delivery.",payment|pay|bkash|nagad|cod|পেমেন্ট,payment,true

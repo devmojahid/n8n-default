@@ -1,0 +1,3 @@
+id,name,price,currency,description,image_urls,stock,category,active
+P001,Sample T-Shirt (Red),450,BDT,Premium cotton t-shirt. Sizes M L XL. Color red.,https://example.com/red-front.jpg|https://example.com/red-back.jpg,25,clothing,false
+P002,Sample T-Shirt (Black),450,BDT,Premium cotton t-shirt. Sizes M L XL. Color black.,https://example.com/black-front.jpg,10,clothing,false

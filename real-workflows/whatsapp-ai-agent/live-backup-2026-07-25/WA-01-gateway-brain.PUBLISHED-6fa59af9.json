@@ -1,0 +1,2696 @@
+{
+  "id": "xMlUjN9d6G1YGAuj",
+  "name": "WA-01 · WhatsApp Gateway + Brain — v1.1.0 (Phase 2)",
+  "active": true,
+  "isArchived": false,
+  "tags": [],
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveManualExecutions": true,
+    "errorWorkflow": "Mpjm0J2RnXZV1azn",
+    "binaryMode": "separate"
+  },
+  "createdAt": "2026-07-22T13:59:00.760Z",
+  "updatedAt": "2026-07-25T14:31:43.215Z",
+  "activeVersionId": "6fa59af9-a7b0-4f8a-a45e-dbb61a6ad443",
+  "versionCreatedAt": "2026-07-25T14:08:57.546Z",
+  "versionName": "Version 6fa59af9",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## WA-01 · WhatsApp Gateway (Phase 1)\nReceives EVERYTHING from Meta on ONE webhook: customer messages, delivery statuses, owner echoes, quality alerts.\n\n**Read order:** 1·Receive → 2·Verify/Sign → 3·Ack → 4·Parse → 5·Route → 6·Dedupe → 7·Test reply.\n\nPhase 1 sends a simple connection-test reply. The AI brain, buffering and media replace the test reply in Phase 2/3 — everything left of it stays.\n\n**Settings live in the Google Sheet, cached by WA-04.** Debug: Executions → newest → follow the green line.",
+        "height": 380,
+        "width": 460,
+        "color": 7
+      },
+      "id": "a0e1b2c3-0001-4a01-8a01-000000000001",
+      "name": "🗒️ READ ME",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1 · Meta verification (GET)\nMeta calls GET with hub.challenge when you click **Verify and save**. Token comes from the Config sheet (via cache) — ONE source of truth. Run WA-04 once BEFORE verifying.",
+        "height": 140,
+        "width": 620,
+        "color": 4
+      },
+      "id": "a0e1b2c3-0002-4a02-8a02-000000000002",
+      "name": "🗒️ 1 · Verify (GET)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        208,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2 · Signature check (POST)\nHMAC-SHA256 of the RAW body vs the x-hub-signature-256 header, keyed with the Meta App Secret from env var **WA_APP_SECRET**. If the env var is not set yet, events pass as 'unverified' so setup never bricks — set it before going live.",
+        "height": 150,
+        "width": 620,
+        "color": 2
+      },
+      "id": "a0e1b2c3-0003-4a03-8a03-000000000003",
+      "name": "🗒️ 2 · Signature",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        208,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "path": "whatsapp-inbound",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "a0e1b2c3-0004-4a04-8a04-000000000004",
+      "name": "⚡ WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        608
+      ],
+      "webhookId": "4ac09f1e-f6a7-4177-a0cb-497a0ff4b300",
+      "notes": "GET = output 0 (verification). POST = output 1 (events). Raw body kept for signature check."
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "verifyToken"
+            }
+          ]
+        }
+      },
+      "id": "a0e1b2c3-0005-4a05-8a05-000000000005",
+      "name": "📖 Get Verify Token",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        256,
+        304
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "notes": "Reads verifyToken from the cache (synced from the Config sheet by WA-04)."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "v1",
+              "leftValue": "={{ $('⚡ WhatsApp Webhook').item.json.query['hub.mode'] || '' }}",
+              "rightValue": "subscribe",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "v2",
+              "leftValue": "={{ $('⚡ WhatsApp Webhook').item.json.query['hub.verify_token'] || '' }}",
+              "rightValue": "={{ $json.value || 'VERIFY-TOKEN-NOT-SYNCED-YET' }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a0e1b2c3-0006-4a06-8a06-000000000006",
+      "name": "🔎 Verify OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $('⚡ WhatsApp Webhook').item.json.query['hub.challenge'] }}",
+        "options": {}
+      },
+      "id": "a0e1b2c3-0007-4a07-8a07-000000000007",
+      "name": "✅ Respond Challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        704,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Forbidden",
+        "options": {
+          "responseCode": 403
+        }
+      },
+      "id": "a0e1b2c3-0008-4a08-8a08-000000000008",
+      "name": "⛔ Respond 403",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        704,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {}
+      },
+      "id": "a0e1b2c3-0009-4a09-8a09-000000000009",
+      "name": "📦 Raw→Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        256,
+        608
+      ],
+      "notes": "rawBody:true delivers the POST body as binary; this turns it back into the exact text Meta signed."
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "value": "={{ $json.data }}",
+        "dataPropertyName": "hmacHex"
+      },
+      "id": "a0e1b2c3-0010-4a10-8a10-000000000010",
+      "name": "🔐 HMAC (App Secret)",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        480,
+        608
+      ],
+      "credentials": {
+        "crypto": {
+          "id": "jnKP6PWu3U9WFcVF",
+          "name": "WhatsApp App Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "s1",
+                    "leftValue": "={{ ($env.WA_APP_SECRET || '') !== '' && ('sha256=' + $json.hmacHex) === ($('⚡ WhatsApp Webhook').item.json.headers['x-hub-signature-256'] || '') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "verified"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "s2",
+                    "leftValue": "={{ ($env.WA_APP_SECRET || '') === '' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "unverified"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "a0e1b2c3-0011-4a11-8a11-000000000011",
+      "name": "🛂 Signature Gate",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        704,
+        608
+      ],
+      "notes": "verified = signature matches. unverified = WA_APP_SECRET env var not set yet (setup grace). fallback = BAD signature → 401."
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "EVENT_RECEIVED",
+        "options": {}
+      },
+      "id": "a0e1b2c3-0012-4a12-8a12-000000000012",
+      "name": "📨 Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        928,
+        608
+      ],
+      "notes": "Ack Meta IMMEDIATELY — before any processing. Meta retries for 36h on non-200, which causes duplicate replies."
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "invalid signature",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "a0e1b2c3-0013-4a13-8a13-000000000013",
+      "name": "⛔ Respond 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        928,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": []
+        },
+        "returnAll": true
+      },
+      "id": "a0e1b2c3-0014-4a14-8a14-000000000014",
+      "name": "📖 Load Config",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1152,
+        608
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "notes": "All cached config rows. If the cache is empty every value falls back to a safe default in the next node."
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1) Build cfg from wa_config_cache rows. Blank = default. Sheets stores only\n// strings, so booleans/numbers are coerced HERE (\"false\" is a truthy string!).\nconst DEFAULTS = {\n  botOn: true, botName: 'Mira', businessName: '', brandTone: 'warm, helpful, human, professional',\n  typingIndicatorOn: true, markReadOn: true, quickRepliesOn: true, spamFilterOn: true,\n  pauseOnOwnerReply: true, adminCommandsOn: true, escalationOn: true, followupsOn: false,\n  bufferSeconds: 8, memoryWindow: 12, maxReplyChars: 900,\n  minReplyDelaySeconds: 2, maxReplyDelaySeconds: 6,\n  ownerPauseMinutes: 30, handoffPauseMinutes: 0, confidenceThreshold: 0.5,\n  followupDelayHours: 20, reengageDays: 7, maxFollowupsPerCustomer: 2,\n  quietHoursStart: 22, quietHoursEnd: 9, maxMsgsPerCustomerPerDay: 30, globalDailySendCap: 2000,\n  defaultLanguage: 'auto', chatModel: 'gpt-5.4-mini', utilityModel: 'gpt-5.4-nano',\n  visionModel: 'gpt-5.4-mini', transcribeModel: 'whisper-1', voiceLang: 'bn',\n  graphApiVersion: 'v25.0', phoneNumberId: '', wabaId: '', verifyToken: '',\n  adminWaId: '', adminCommandPrefix: '#',\n  optOutKeywords: 'STOP,UNSUBSCRIBE', optInKeywords: 'START', handoffKeywords: '',\n  businessInfo: '', extraInstructions: '',\n  optOutConfirmText: 'You have been unsubscribed. Reply START to hear from us again.',\n  unsupportedMediaText: 'Sorry, right now I can understand text, photos and voice notes.',\n  transcribeFailText: 'Sorry, I could not hear that voice note clearly. Could you type it?',\n  agentFallbackText: 'Sorry, I had a small hiccup. Could you send that again?',\n  handoffAckText: 'Thanks! I am connecting you with our team - someone will reply shortly.',\n  followupTemplateName: '', followupTemplateLang: 'en', timezone: 'Asia/Dhaka',\n  sheetId: '',\n  optInConfirmText: 'You are subscribed again. How can we help? 😊'\n};\nconst BOOL_KEYS = ['botOn','typingIndicatorOn','markReadOn','quickRepliesOn','spamFilterOn','pauseOnOwnerReply','adminCommandsOn','escalationOn','followupsOn'];\nconst NUM_KEYS = ['bufferSeconds','memoryWindow','maxReplyChars','minReplyDelaySeconds','maxReplyDelaySeconds','ownerPauseMinutes','handoffPauseMinutes','confidenceThreshold','followupDelayHours','reengageDays','maxFollowupsPerCustomer','quietHoursStart','quietHoursEnd','maxMsgsPerCustomerPerDay','globalDailySendCap'];\n\nconst cfg = Object.assign({}, DEFAULTS);\nlet qrBlob = '', knBlob = '', botOnOverride = '';\nfor (const item of $input.all()) {\n  const k = String(item.json.key ?? '').trim();\n  const v = item.json.value;\n  if (!k) continue;\n  if (k === '__quick_replies') { qrBlob = String(v || ''); continue; }\n  if (k === '__knowledge') { knBlob = String(v || ''); continue; }\n  if (k === '__botOnOverride') { botOnOverride = String(v || '').trim(); continue; }\n  if (k.startsWith('__')) continue;\n  if (v === undefined || v === null || String(v).trim() === '') continue;\n  cfg[k] = String(v).trim();\n}\nfor (const k of BOOL_KEYS) cfg[k] = String(cfg[k]).toLowerCase() === 'true';\nfor (const k of NUM_KEYS) { const n = Number(cfg[k]); cfg[k] = Number.isFinite(n) ? n : DEFAULTS[k]; }\ntry { cfg.quickReplies = qrBlob ? JSON.parse(qrBlob) : []; } catch (e) { cfg.quickReplies = []; }\ntry { cfg.knowledge = knBlob ? JSON.parse(knBlob) : []; } catch (e) { cfg.knowledge = []; }\nif (botOnOverride !== '') cfg.botOn = botOnOverride.toLowerCase() === 'true';\n\n// 2) Parse the RAW webhook body (kept raw upstream for the signature check).\nlet payload = {};\ntry {\n  payload = JSON.parse($('📦 Raw→Text').first().json.data || '{}');\n} catch (e) {\n  return [{ json: { kind: 'parse_error', error: String(e.message || e), cfg } }];\n}\n\n// 3) Fan out EVERY entry x change x message/status. Meta batches up to 1000\n// events per POST - reading only [0] silently drops the rest.\nconst out = [];\nfor (const entry of (payload.entry || [])) {\n  for (const change of (entry.changes || [])) {\n    const field = change.field || '';\n    const value = change.value || {};\n    if (field === 'messages') {\n      const meta = value.metadata || {};\n      const contact = (value.contacts || [])[0] || {};\n      for (const msg of (value.messages || [])) {\n        const t = msg.type || 'unknown';\n        const media = msg[t] || {};\n        out.push({ json: {\n          kind: 'message',\n          msg_type: t,\n          wa_id: String(msg.from || contact.wa_id || ''),\n          name: (contact.profile || {}).name || '',\n          wamid: msg.id || '',\n          text: t === 'text' ? ((msg.text || {}).body || '')\n            : t === 'button' ? ((msg.button || {}).text || '')\n            : t === 'interactive' ? (((msg.interactive || {}).button_reply || {}).title || (((msg.interactive || {}).list_reply || {}).title) || '')\n            : '',\n          caption: media.caption || '',\n          media_id: ['image','audio','video','document','sticker'].includes(t) ? (media.id || '') : '',\n          media_mime: media.mime_type || '',\n          is_voice: t === 'audio' ? media.voice === true : false,\n          interactive_id: t === 'interactive' ? (((msg.interactive || {}).button_reply || {}).id || (((msg.interactive || {}).list_reply || {}).id) || '') : '',\n          context_id: (msg.context || {}).id || '',\n          referral: msg.referral ? JSON.stringify(msg.referral) : '',\n          timestamp: msg.timestamp || '',\n          phone_number_id: meta.phone_number_id || '',\n          display_phone_number: meta.display_phone_number || '',\n          cfg\n        }});\n      }\n      for (const st of (value.statuses || [])) {\n        out.push({ json: {\n          kind: 'status',\n          status: st.status || '',\n          wamid: st.id || '',\n          recipient_id: st.recipient_id || '',\n          error_code: (((st.errors || [])[0]) || {}).code || '',\n          error_title: (((st.errors || [])[0]) || {}).title || '',\n          cfg\n        }});\n      }\n    } else if (field === 'smb_message_echoes') {\n      for (const echo of (value.message_echoes || [])) {\n        out.push({ json: { kind: 'owner_echo', to_wa_id: String(echo.to || ''), echo_type: echo.type || '', echo_wamid: echo.id || '', cfg } });\n      }\n    } else {\n      out.push({ json: { kind: 'account_event', field, payload: JSON.stringify(value), cfg } });\n    }\n  }\n}\nreturn out;"
+      },
+      "id": "a0e1b2c3-0015-4a15-8a15-000000000015",
+      "name": "🧩 Config + Parse Events",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        608
+      ],
+      "notes": "cfg (typed) + one item per event. Handles batched deliveries."
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.kind }}",
+                    "rightValue": "message",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.kind }}",
+                    "rightValue": "status",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "status"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r3",
+                    "leftValue": "={{ $json.kind }}",
+                    "rightValue": "owner_echo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "owner_echo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "r4",
+                    "leftValue": "={{ $json.kind }}",
+                    "rightValue": "account_event",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "account_event"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "a0e1b2c3-0016-4a16-8a16-000000000016",
+      "name": "🚦 Route Events",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1600,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "SHdggh75LwZDTw49",
+          "cachedResultName": "wa_dedupe"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wamid",
+              "keyValue": "={{ $json.wamid }}"
+            }
+          ]
+        }
+      },
+      "id": "a0e1b2c3-0017-4a17-8a17-000000000017",
+      "name": "🆔 New wamid?",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1824,
+        608
+      ],
+      "notes": "Meta redelivers events for up to 36h. Only messages NOT already seen pass through."
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "SHdggh75LwZDTw49",
+          "cachedResultName": "wa_dedupe"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wamid": "={{ $json.wamid }}",
+            "ts": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a0e1b2c3-0018-4a18-8a18-000000000018",
+      "name": "🆕 Record wamid",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2048,
+        608
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "b1",
+              "leftValue": "={{ $json.cfg.botOn }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a0e1b2c3-0019-4a19-8a19-000000000019",
+      "name": "🤖 Bot On?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2272,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $json.wa_id || $json.to }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wa_id": "={{ $json.wa_id || $json.to }}",
+            "name": "={{ $json.name || '' }}",
+            "last_inbound_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a0e1b2c3-0022-4a22-8a22-000000000022",
+      "name": "🗂️ Touch State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        6768,
+        560
+      ],
+      "onError": "continueRegularOutput",
+      "notes": "Per-customer state row (pause/AI toggles arrive in Phase 4)."
+    },
+    {
+      "parameters": {},
+      "id": "a0e1b2c3-0023-4a23-8a23-000000000023",
+      "name": "📊 Status (Phase 2)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1824,
+        832
+      ],
+      "notes": "Phase 2 wires failed-status logging + alerting here (statuses arrive for every sent message)."
+    },
+    {
+      "parameters": {},
+      "id": "a0e1b2c3-0024-4a24-8a24-000000000024",
+      "name": "🛑 Owner Echo (Phase 4)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1824,
+        976
+      ],
+      "notes": "Phase 4 wires the per-customer AI pause here (owner replied from WhatsApp Business App = coexistence echo)."
+    },
+    {
+      "parameters": {},
+      "id": "a0e1b2c3-0025-4a25-8a25-000000000025",
+      "name": "🚨 Account Event (Phase 7)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1824,
+        1120
+      ],
+      "notes": "Phase 7 wires quality-rating / template-status alerts + the anti-ban kill switch here."
+    },
+    {
+      "parameters": {},
+      "id": "a0e1b2c3-0026-4a26-8a26-000000000026",
+      "name": "⏭️ Skip",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2272,
+        1264
+      ],
+      "notes": "Deliberate no-op: unknown events and bot-off drops end here so they are visible in executions."
+    },
+    {
+      "parameters": {
+        "content": "### 3 · Gates & buffer\nOpt-out/opt-in keywords (policy requirement, runs BEFORE the AI) → admin # commands → per-customer AI toggle & pause → then the debounce buffer: rapid messages collapse into ONE reply. Loser executions exit silently at Winner+Merge.",
+        "height": 150,
+        "width": 700,
+        "color": 2
+      },
+      "id": "f1a2b3c4-0030-4e30-9e30-400000000030",
+      "name": "🗒️ 3 · Gates & Buffer",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2448,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 4 · Quick replies + AI brain\nGreetings answered from the sheet with ZERO AI cost. Everything else: sheet-driven system prompt → gpt-5.4-mini + per-customer memory → structured output (autoFix) → markdown stripped (WhatsApp renders none) → paced send via SUB-1. If you ever see the fallback text in chat, treat it as an alarm — check wa_errors + executions.",
+        "height": 170,
+        "width": 760,
+        "color": 7
+      },
+      "id": "f1a2b3c4-0031-4e31-9e31-400000000031",
+      "name": "🗒️ 4 · Brain",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4464,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $json.wa_id }}"
+            }
+          ]
+        }
+      },
+      "id": "f1a2b3c4-0032-4e32-9e32-400000000032",
+      "name": "📇 Read State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2496,
+        608
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pre-AI gates, evaluated per message event. Routes: proceed | opt_out | opt_in |\n// admin | blocked | ai_off | paused. Opt-out handling BEFORE the AI is a WhatsApp\n// policy requirement and the #1 anti-ban control.\nconst events = $('🆕 Record wamid').all().map(i => i.json);\nconst states = {};\nfor (const it of $input.all()) { const s = it.json || {}; if (s.wa_id) states[s.wa_id] = s; }\nconst now = Date.now();\nconst out = [];\nfor (const ev of events) {\n  const cfg = ev.cfg || {};\n  const s = states[ev.wa_id] || {};\n  const text = String(ev.text || '').trim();\n  const norm = text.toUpperCase();\n  const optOuts = String(cfg.optOutKeywords || '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean);\n  const optIns = String(cfg.optInKeywords || '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean);\n  let route = 'proceed';\n  if (cfg.adminCommandsOn && cfg.adminWaId && ev.wa_id === String(cfg.adminWaId) && text.startsWith(cfg.adminCommandPrefix || '#')) route = 'admin';\n  else if (optIns.includes(norm)) route = 'opt_in';\n  else if (optOuts.includes(norm)) route = 'opt_out';\n  else if (s.opt_out === true) route = 'blocked';\n  else if (s.ai_enabled === false) route = 'ai_off';\n  else {\n    const pu = s.paused_until ? Date.parse(s.paused_until) : 0;\n    const vetoOwner = s.pause_reason === 'manual_reply' && Number(cfg.ownerPauseMinutes) === 0;\n    const vetoHandoff = s.pause_reason === 'handoff' && Number(cfg.handoffPauseMinutes) === 0;\n    if (pu && pu > now && !vetoOwner && !vetoHandoff) route = 'paused';\n  }\n  out.push({ json: Object.assign({}, ev, { route: route, state: s }) });\n}\nreturn out;"
+      },
+      "id": "f1a2b3c4-0033-4e33-9e33-400000000033",
+      "name": "🚻 Gatekeeper",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2720,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "g1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "proceed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "proceed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "g2",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "opt_out",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "opt_out"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "g3",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "opt_in",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "opt_in"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "g4",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "admin",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "admin"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "f1a2b3c4-0034-4e34-9e34-400000000034",
+      "name": "🚥 Route Gate",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2944,
+        608
+      ],
+      "notes": "Fallback = blocked / ai_off / paused → deliberate silent skip (visible in executions)."
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $json.wa_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wa_id": "={{ $json.wa_id }}",
+            "opt_out": true,
+            "name": "={{ $json.name || '' }}",
+            "msg_count_today": 0
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "wa_id",
+              "displayName": "wa_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ai_enabled",
+              "displayName": "ai_enabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "opt_out",
+              "displayName": "opt_out",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "paused_until",
+              "displayName": "paused_until",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "pause_reason",
+              "displayName": "pause_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "last_inbound_at",
+              "displayName": "last_inbound_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "msg_count_today",
+              "displayName": "msg_count_today",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "count_date",
+              "displayName": "count_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0035-4e35-9e35-400000000035",
+      "name": "🚫 Save Opt-Out",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3168,
+        928
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "notes": "MUST persist (policy). If it truly fails, the crash alerts via WA-03."
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "UauPWBGKfCHRD2SH",
+          "cachedResultName": "WA: Send message (paced) — SUB-1 v1.0.0"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "to": "={{ $('🚻 Gatekeeper').item.json.wa_id }}",
+            "phone_number_id": "={{ $('🚻 Gatekeeper').item.json.phone_number_id }}",
+            "graph_version": "={{ $('🚻 Gatekeeper').item.json.cfg.graphApiVersion }}",
+            "kind": "text",
+            "text": "={{ $('🚻 Gatekeeper').item.json.cfg.optOutConfirmText }}",
+            "media_id": "",
+            "media_link": "",
+            "read_wamid": "={{ $('🚻 Gatekeeper').item.json.wamid }}",
+            "delay_seconds": 0,
+            "daily_cap": 0
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "f1a2b3c4-0036-4e36-9e36-400000000036",
+      "name": "📨 Confirm Opt-Out",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        3392,
+        928
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $json.wa_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wa_id": "={{ $json.wa_id }}",
+            "opt_out": false,
+            "name": "={{ $json.name || '' }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0037-4e37-9e37-400000000037",
+      "name": "✅ Clear Opt-Out",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3168,
+        1072
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "UauPWBGKfCHRD2SH",
+          "cachedResultName": "WA: Send message (paced) — SUB-1 v1.0.0"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "to": "={{ $('🚻 Gatekeeper').item.json.wa_id }}",
+            "phone_number_id": "={{ $('🚻 Gatekeeper').item.json.phone_number_id }}",
+            "graph_version": "={{ $('🚻 Gatekeeper').item.json.cfg.graphApiVersion }}",
+            "kind": "text",
+            "text": "={{ $('🚻 Gatekeeper').item.json.cfg.optInConfirmText }}",
+            "media_id": "",
+            "media_link": "",
+            "read_wamid": "={{ $('🚻 Gatekeeper').item.json.wamid }}",
+            "delay_seconds": 0,
+            "daily_cap": 0
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "f1a2b3c4-0038-4e38-9e38-400000000038",
+      "name": "📨 Confirm Opt-In",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        3392,
+        1072
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Owner controls the bot from their own WhatsApp. Commands:\n// #off  #on  #pause <number> [minutes]  #resume <number>  #status\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json; const cfg = j.cfg || {};\n  const prefix = cfg.adminCommandPrefix || '#';\n  const parts = String(j.text || '').slice(prefix.length).trim().split(/\\s+/);\n  const cmd = (parts[0] || '').toLowerCase();\n  let action = 'reply', value = '', target = '', paused_until = '', reply = '';\n  if (cmd === 'off') { action = 'override'; value = 'false'; reply = '🔴 Bot OFF (override). Send #on to re-enable. For a permanent change also set botOn in the sheet.'; }\n  else if (cmd === 'on') { action = 'override'; value = ''; reply = '🟢 Override cleared - the sheet botOn value applies again.'; }\n  else if (cmd === 'pause' && parts[1]) { action = 'pause'; target = parts[1].replace(/\\D/g, ''); const mins = Math.max(1, Number(parts[2] || 60)); paused_until = $now.plus({ minutes: mins }).toISO(); reply = '⏸️ AI paused for ' + target + ' (' + mins + ' min).'; }\n  else if (cmd === 'resume' && parts[1]) { action = 'pause'; target = parts[1].replace(/\\D/g, ''); paused_until = '1970-01-01T00:00:00.000Z'; reply = '▶️ AI resumed for ' + target + '.'; }\n  else if (cmd === 'status') { reply = '📊 botOn(effective)=' + cfg.botOn + ' · quickReplies=' + cfg.quickRepliesOn + ' · spamFilter=' + cfg.spamFilterOn + ' · followups=' + cfg.followupsOn + ' · model=' + cfg.chatModel; }\n  else { reply = 'Commands: #off · #on · #pause <number> [minutes] · #resume <number> · #status'; }\n  out.push({ json: Object.assign({}, j, { action: action, value: value, target: target, paused_until: paused_until, admin_reply: reply }) });\n}\nreturn out;"
+      },
+      "id": "f1a2b3c4-0039-4e39-9e39-400000000039",
+      "name": "🛠️ Admin Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3168,
+        1216
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "aa1",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "override",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "override"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "aa2",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "pause",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "pause"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "f1a2b3c4-0040-4e40-9e40-400000000040",
+      "name": "🔀 Admin Action",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        3392,
+        1216
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "__botOnOverride"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "__botOnOverride",
+            "value": "={{ $json.value }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0041-4e41-9e41-400000000041",
+      "name": "📝 Write Override",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3616,
+        1152
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $json.target }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wa_id": "={{ $json.target }}",
+            "paused_until": "={{ $json.paused_until }}",
+            "pause_reason": "admin"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0042-4e42-9e42-400000000042",
+      "name": "📝 Write Pause",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3616,
+        1280
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "UauPWBGKfCHRD2SH",
+          "cachedResultName": "WA: Send message (paced) — SUB-1 v1.0.0"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "to": "={{ $('🛠️ Admin Command').first().json.cfg.adminWaId }}",
+            "phone_number_id": "={{ $('🛠️ Admin Command').first().json.phone_number_id }}",
+            "graph_version": "={{ $('🛠️ Admin Command').first().json.cfg.graphApiVersion }}",
+            "kind": "text",
+            "text": "={{ $('🛠️ Admin Command').first().json.admin_reply }}",
+            "media_id": "",
+            "media_link": "",
+            "read_wamid": "={{ $('🛠️ Admin Command').first().json.wamid }}",
+            "delay_seconds": 0,
+            "daily_cap": 0
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "f1a2b3c4-0043-4e43-9e43-400000000043",
+      "name": "📨 Admin Reply",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        3840,
+        1216
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "vpH3FzH3Bsw7hbv7",
+          "cachedResultName": "wa_buffer"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wa_id": "={{ $json.wa_id }}",
+            "wamid": "={{ $json.wamid }}",
+            "kind": "={{ $json.msg_type }}",
+            "content": "={{ ['text','button','interactive'].includes($json.msg_type) ? $json.text : ($json.caption ? '[' + $json.msg_type + '] ' + $json.caption : '[' + $json.msg_type + ']') }}",
+            "name": "={{ $json.name || '' }}",
+            "processed": false,
+            "ts": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0044-4e44-9e44-400000000044",
+      "name": "📥 Buffer Insert",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3168,
+        608
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500
+    },
+    {
+      "parameters": {
+        "amount": "={{ Math.max(2, Number($('🚻 Gatekeeper').first().json.cfg.bufferSeconds || 8)) }}"
+      },
+      "id": "f1a2b3c4-0045-4e45-9e45-400000000045",
+      "name": "⏳ Debounce",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3392,
+        608
+      ],
+      "webhookId": "ecd98b88-081b-4fd6-9639-ecfada91c833",
+      "notes": "Customers send one thought as several messages - wait, then answer once."
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "vpH3FzH3Bsw7hbv7",
+          "cachedResultName": "wa_buffer"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $json.wa_id }}"
+            },
+            {
+              "keyName": "processed",
+              "keyValue": false
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "f1a2b3c4-0046-4e46-9e46-400000000046",
+      "name": "📤 Drain Buffer",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3616,
+        608
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Debounce winner election per customer: if a NEWER buffer row exists than the\n// ones this execution inserted, a newer execution owns the reply - exit silently.\n// Otherwise merge all unprocessed messages into one turn.\nconst seen = new Set();\nconst drained = [];\nfor (const it of $input.all()) {\n  const r = it.json || {};\n  if (r.id === undefined || seen.has(r.id)) continue;\n  seen.add(r.id);\n  drained.push(r);\n}\nconst myRows = $('📥 Buffer Insert').all().map(i => i.json);\nconst gkByWa = {};\nfor (const it of $('🚻 Gatekeeper').all()) { const j = it.json; if (j.route === 'proceed') gkByWa[j.wa_id] = j; }\nconst myMax = {};\nfor (const r of myRows) { const w = r.wa_id; const idn = Number(r.id); if (!myMax[w] || idn > myMax[w]) myMax[w] = idn; }\nconst groups = {};\nfor (const r of drained) { (groups[r.wa_id] = groups[r.wa_id] || []).push(r); }\nconst out = [];\nfor (const wa of Object.keys(groups)) {\n  const rows = groups[wa];\n  rows.sort((a, b) => Number(a.id) - Number(b.id));\n  const maxId = Number(rows[rows.length - 1].id);\n  if (!myMax[wa] || maxId > myMax[wa]) continue; // newer execution wins\n  const gk = gkByWa[wa] || {};\n  const texts = rows.map(r => String(r.content || '').trim()).filter(Boolean);\n  out.push({ json: {\n    wa_id: wa,\n    name: rows[rows.length - 1].name || gk.name || '',\n    user_text: texts.join('\\n'),\n    last_wamid: rows[rows.length - 1].wamid || '',\n    max_row_id: maxId,\n    msg_count: rows.length,\n    phone_number_id: gk.phone_number_id || '',\n    cfg: gk.cfg || {}\n  } });\n}\nreturn out;"
+      },
+      "id": "f1a2b3c4-0047-4e47-9e47-400000000047",
+      "name": "🏁 Winner + Merge",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3840,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "vpH3FzH3Bsw7hbv7",
+          "cachedResultName": "wa_buffer"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $json.wa_id }}"
+            },
+            {
+              "keyName": "processed",
+              "keyValue": false
+            },
+            {
+              "condition": "lte",
+              "keyValue": "={{ $json.max_row_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "processed": true
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0048-4e48-9e48-400000000048",
+      "name": "✔️ Mark Merged",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3840,
+        832
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "notes": "Only marks rows this reply merged (id <= max) - a message arriving mid-merge keeps its own row and gets its own reply."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Token-free layer: greetings/common phrases answered from the sheet, no AI cost.\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json; const cfg = j.cfg || {};\n  const norm = String(j.user_text || '').toLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim();\n  let hit = null;\n  if (cfg.quickRepliesOn && norm && norm.length <= 60 && (j.msg_count || 1) <= 2) {\n    for (const q of (cfg.quickReplies || [])) {\n      const phrases = String(q.trigger_phrases || '').split('|').map(p => p.toLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim()).filter(Boolean);\n      const contains = String(q.match_type || 'exact') === 'contains';\n      if (phrases.some(p => contains ? norm.includes(p) : norm === p)) { hit = q; break; }\n    }\n  }\n  const quick_text = hit ? String(hit.reply_text || '').split('{businessName}').join(cfg.businessName || 'our shop').split('{botName}').join(cfg.botName || 'Mira') : '';\n  out.push({ json: Object.assign({}, j, { quick_hit: !!hit && quick_text !== '', quick_text: quick_text }) });\n}\nreturn out;"
+      },
+      "id": "f1a2b3c4-0049-4e49-9e49-400000000049",
+      "name": "⚡ Quick Match",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4064,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "qb1",
+              "leftValue": "={{ $json.quick_hit }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0050-4e50-9e50-400000000050",
+      "name": "🔀 Quick or Brain",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4288,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "UauPWBGKfCHRD2SH",
+          "cachedResultName": "WA: Send message (paced) — SUB-1 v1.0.0"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "to": "={{ $json.wa_id }}",
+            "phone_number_id": "={{ $json.phone_number_id }}",
+            "graph_version": "={{ $json.cfg.graphApiVersion }}",
+            "kind": "text",
+            "text": "={{ $json.quick_text }}",
+            "media_id": "",
+            "media_link": "",
+            "read_wamid": "={{ $json.last_wamid }}",
+            "delay_seconds": "={{ $json.cfg.minReplyDelaySeconds }}",
+            "daily_cap": "={{ $json.cfg.maxMsgsPerCustomerPerDay }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "f1a2b3c4-0051-4e51-9e51-400000000051",
+      "name": "📨 Send Quick",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        4512,
+        400
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('⚡ Quick Match').first().json.cfg.sheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Conversations_Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.toISO() }}",
+            "wa_id": "={{ $json.to }}",
+            "name": "={{ $('⚡ Quick Match').first().json.name }}",
+            "direction": "both",
+            "kind": "text",
+            "content": "={{ ('Q: ' + $('⚡ Quick Match').first().json.user_text + ' | A: ' + $('⚡ Quick Match').first().json.quick_text).slice(0, 900) }}",
+            "intent": "quick_reply",
+            "language": "",
+            "tier": "",
+            "handled_by": "quick"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0052-4e52-9e52-400000000052",
+      "name": "📊 Log Quick",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4736,
+        400
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Best-effort log - never blocks. Fails harmlessly until sheetId is set in Config."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Sheet-driven system prompt. Every rule here exists because its absence broke the\n// Messenger bot (see tasks/lessons.md): grounding, banned phrases, bn/hi guard,\n// few-shot language mirroring, positive assertions, placeholder self-defense.\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json; const cfg = j.cfg || {};\n  const kb = (cfg.knowledge || []).slice(0, 40);\n  const kbText = kb.length ? kb.map(k => 'Q: ' + k.question + '\\nA: ' + k.answer).join('\\n---\\n') : '(no FAQ rows yet)';\n  const notConfigured = !cfg.businessInfo || /NOT CONFIGURED/i.test(cfg.businessInfo);\n  const lines = [];\n  lines.push('You are ' + (cfg.botName || 'Mira') + ', the WhatsApp assistant of \"' + (cfg.businessName || 'this business') + '\".');\n  lines.push('Today is ' + $now.toFormat('cccc, d LLLL yyyy') + '. You are chatting with a customer named ' + (j.name || 'unknown') + '.');\n  lines.push('');\n  lines.push('YOU ALWAYS KNOW TWO THINGS: your own name (' + (cfg.botName || 'Mira') + ') and the business name (' + (cfg.businessName || 'not set yet') + '). NEVER say you have no name.');\n  lines.push('');\n  lines.push('TONE: ' + (cfg.brandTone || 'warm, helpful, human, professional') + '.');\n  if (cfg.extraInstructions) lines.push('OWNER INSTRUCTIONS: ' + cfg.extraInstructions);\n  lines.push('');\n  lines.push('=== BUSINESS FACTS (the ONLY facts you may state about products, prices, hours, delivery, policies) ===');\n  lines.push(notConfigured ? 'The owner has NOT written the business description yet. You do NOT know the catalogue, prices, hours or policies (you still know your name and the business name). If asked about them, say you will check with the team and set needs_human=true.' : cfg.businessInfo);\n  lines.push('');\n  lines.push('=== FAQ ===');\n  lines.push(kbText);\n  lines.push('');\n  lines.push('RULES:');\n  lines.push('1. GROUNDING: answer ONLY from the business facts and FAQ above. Never invent products, prices, offers or policies. Banned sentences: \"We provide a range of products\", \"We have a wide range of products\", \"I am here to help you with any questions about our products, services, or anything else\".');\n  lines.push('2. LANGUAGE: reply in the same language AND script the customer used. Bangla is NOT Hindi - when unsure between them, assume Bangla. Examples:');\n  lines.push('   Customer: \"dam koto?\" -> You: \"Dam janate parbo! Kon product er dam jante chan?\"');\n  lines.push('   Customer: \"দাম কত?\" -> You: \"কোন প্রোডাক্টের দাম জানতে চান বলবেন? 😊\"');\n  lines.push('   Customer: \"how much is delivery?\" -> You: \"Sure! Which area should we deliver to? Charges depend on the area.\"');\n  lines.push('   Customer: \"क्या आप डिलीवरी करते हैं?\" -> You: \"जी हाँ! आप कहाँ डिलीवरी चाहते हैं?\"');\n  lines.push('3. STYLE: WhatsApp shows NO formatting - plain text only, no markdown, no bullet symbols. Keep replies under ' + (cfg.maxReplyChars || 900) + ' characters. Ask at most ONE question per reply. Never sound like a bot - no \"How may I assist you today\".');\n  lines.push('4. HONESTY: if you had to guess anything, set confidence below 0.5. If the customer asks for a human, is upset, or you cannot help from the facts above, set needs_human=true and keep the reply warm.');\n  lines.push('5. If asked whether you are a bot, answer honestly that you are the automated assistant of ' + (cfg.businessName || 'the business') + ' and a human teammate is available anytime.');\n  lines.push('6. LEADS: if the customer shares their name/phone/address or clear buying intent, set is_lead=true and fill lead_name/lead_contact from THEIR words only.');\n  out.push({ json: Object.assign({}, j, {\n    system_prompt: lines.join('\\n'),\n    session_id: j.wa_id,\n    chat_model: cfg.chatModel || 'gpt-5.4-mini',\n    utility_model: cfg.utilityModel || 'gpt-5.4-nano',\n    memory_window: Number(cfg.memoryWindow || 12)\n  }) });\n}\nreturn out;"
+      },
+      "id": "f1a2b3c4-0053-4e53-9e53-400000000053",
+      "name": "🧠 Build Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4512,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user_text }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "={{ $json.system_prompt }}",
+          "maxIterations": 10
+        }
+      },
+      "id": "f1a2b3c4-0054-4e54-9e54-400000000054",
+      "name": "🤖 AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        4736,
+        608
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "notes": "If the agent fails, Extract & Clean sends the graceful fallback and it is countable in the log (tier=FALLBACK)."
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('🧠 Build Prompt').item.json.chat_model }}"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "id": "f1a2b3c4-0055-4e55-9e55-400000000055",
+      "name": "🧠 Brain Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        4640,
+        880
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "8hpfrNbT6MvdLawl",
+          "name": "OpenAI account 156"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('🧠 Build Prompt').item.json.session_id }}",
+        "contextWindowLength": "={{ $('🧠 Build Prompt').item.json.memory_window }}"
+      },
+      "id": "f1a2b3c4-0056-4e56-9e56-400000000056",
+      "name": "💾 Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        4800,
+        880
+      ],
+      "notes": "ONE memory for all modalities, keyed by wa_id (lesson: never split memory per branch)."
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"reply\": { \"type\": \"string\", \"description\": \"The WhatsApp reply. Plain text only, no markdown.\" },\n    \"language\": { \"type\": \"string\" },\n    \"intent\": { \"type\": \"string\" },\n    \"needs_human\": { \"type\": \"boolean\" },\n    \"confidence\": { \"type\": \"number\" },\n    \"is_lead\": { \"type\": \"boolean\" },\n    \"lead_name\": { \"type\": \"string\" },\n    \"lead_contact\": { \"type\": \"string\" }\n  },\n  \"required\": [\"reply\", \"needs_human\", \"confidence\"]\n}",
+        "autoFix": true
+      },
+      "id": "f1a2b3c4-0057-4e57-9e57-400000000057",
+      "name": "📐 Output Schema",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        4960,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('🧠 Build Prompt').item.json.utility_model }}"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "id": "f1a2b3c4-0058-4e58-9e58-400000000058",
+      "name": "🩹 Fixer Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        4960,
+        1056
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "8hpfrNbT6MvdLawl",
+          "name": "OpenAI account 156"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Robust extraction (lesson: a || fallback chain must handle EVERY output shape),\n// markdown strip (WhatsApp renders none), human delay, handoff detection.\nconst src = $('🧠 Build Prompt').first().json;\nconst cfg = src.cfg || {};\nlet o = $json.output;\nif (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) { o = { reply: o }; } }\no = o || {};\nlet reply = String(o.reply || '').trim();\nconst kw = String(cfg.handoffKeywords || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);\nconst askedHuman = kw.some(k => String(src.user_text || '').toLowerCase().includes(k));\nlet needs = o.needs_human === true || askedHuman || Number(o.confidence ?? 1) < Number(cfg.confidenceThreshold || 0.5);\nif (!cfg.escalationOn) needs = false;\nlet fallback_used = false;\nif (!reply) { reply = needs ? String(cfg.handoffAckText || '') : String(cfg.agentFallbackText || ''); fallback_used = true; }\nreply = reply\n  .replace(/\\*\\*([^*]*)\\*\\*/g, '$1').replace(/\\*([^*]*)\\*/g, '$1')\n  .replace(/__([^_]*)__/g, '$1').replace(/~~([^~]*)~~/g, '$1')\n  .replace(/\\[([^\\]]*)\\]\\(([^)]*)\\)/g, '$1 $2')\n  .replace(/^#+\\s*/gm, '').replace(/```[a-zA-Z]*\\n?/g, '')\n  .trim().slice(0, Number(cfg.maxReplyChars || 900));\nconst mn = Number(cfg.minReplyDelaySeconds || 2);\nconst mx = Math.max(mn, Number(cfg.maxReplyDelaySeconds || 6));\nreturn [{ json: {\n  to: src.wa_id, wa_id: src.wa_id, name: src.name || '',\n  phone_number_id: src.phone_number_id,\n  graph_version: cfg.graphApiVersion || 'v25.0',\n  text: reply, read_wamid: src.last_wamid || '',\n  delay_seconds: Math.round(mn + Math.random() * (mx - mn)),\n  daily_cap: Number(cfg.maxMsgsPerCustomerPerDay || 0),\n  needs_human: needs, confidence: Number(o.confidence ?? 0),\n  intent: String(o.intent || ''), language: String(o.language || ''),\n  is_lead: o.is_lead === true, lead_name: String(o.lead_name || ''), lead_contact: String(o.lead_contact || ''),\n  fallback_used: fallback_used,\n  adminWaId: String(cfg.adminWaId || ''), handoffPauseMinutes: Number(cfg.handoffPauseMinutes || 0),\n  sheetId: String(cfg.sheetId || ''), user_text: src.user_text\n} }];"
+      },
+      "id": "f1a2b3c4-0059-4e59-9e59-400000000059",
+      "name": "🧾 Extract & Clean",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4960,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "UauPWBGKfCHRD2SH",
+          "cachedResultName": "WA: Send message (paced) — SUB-1 v1.0.0"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "to": "={{ $json.to }}",
+            "phone_number_id": "={{ $json.phone_number_id }}",
+            "graph_version": "={{ $json.graph_version }}",
+            "kind": "text",
+            "text": "={{ $json.text }}",
+            "media_id": "",
+            "media_link": "",
+            "read_wamid": "={{ $json.read_wamid }}",
+            "delay_seconds": "={{ $json.delay_seconds }}",
+            "daily_cap": "={{ $json.daily_cap }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "f1a2b3c4-0060-4e60-9e60-400000000060",
+      "name": "📨 Send AI Reply",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        5184,
+        608
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('🧾 Extract & Clean').first().json.sheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Conversations_Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.toISO() }}",
+            "wa_id": "={{ $('🧾 Extract & Clean').first().json.wa_id }}",
+            "name": "={{ $('🧾 Extract & Clean').first().json.name }}",
+            "direction": "both",
+            "kind": "text",
+            "content": "={{ ('Q: ' + $('🧾 Extract & Clean').first().json.user_text + ' | A: ' + $('🧾 Extract & Clean').first().json.text).slice(0, 1200) }}",
+            "intent": "={{ $('🧾 Extract & Clean').first().json.intent }}",
+            "language": "={{ $('🧾 Extract & Clean').first().json.language }}",
+            "tier": "={{ $('🧾 Extract & Clean').first().json.fallback_used ? 'FALLBACK' : '' }}",
+            "handled_by": "ai"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0061-4e61-9e61-400000000061",
+      "name": "📊 Log AI Chat",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5408,
+        608
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "tier=FALLBACK rows are the P1 alarm counter (agent produced nothing)."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "nh1",
+              "leftValue": "={{ $('🧾 Extract & Clean').first().json.needs_human }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0062-4e62-9e62-400000000062",
+      "name": "🚨 Needs Human?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5632,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $('🧾 Extract & Clean').first().json.wa_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wa_id": "={{ $('🧾 Extract & Clean').first().json.wa_id }}",
+            "paused_until": "={{ Number($('🧾 Extract & Clean').first().json.handoffPauseMinutes) > 0 ? $now.plus({ minutes: Number($('🧾 Extract & Clean').first().json.handoffPauseMinutes) }).toISO() : '1970-01-01T00:00:00.000Z' }}",
+            "pause_reason": "handoff"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0063-4e63-9e63-400000000063",
+      "name": "🛑 Flag Handoff",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        5856,
+        704
+      ],
+      "onError": "continueRegularOutput",
+      "notes": "handoffPauseMinutes=0 (default) = flag + alert but keep replying. Only pause once admin alerts are proven (lesson: silence with no alert = abandoned customer)."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ac1",
+              "leftValue": "={{ ($('🧾 Extract & Clean').first().json.adminWaId || '') !== '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0064-4e64-9e64-400000000064",
+      "name": "📣 Admin Configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6080,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "UauPWBGKfCHRD2SH",
+          "cachedResultName": "WA: Send message (paced) — SUB-1 v1.0.0"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "to": "={{ $('🧾 Extract & Clean').first().json.adminWaId }}",
+            "phone_number_id": "={{ $('🧾 Extract & Clean').first().json.phone_number_id }}",
+            "graph_version": "={{ $('🧾 Extract & Clean').first().json.graph_version }}",
+            "kind": "text",
+            "text": "={{ ('🔔 Customer needs a human!\\n' + ($('🧾 Extract & Clean').first().json.name || '') + ' (' + $('🧾 Extract & Clean').first().json.wa_id + ')\\nSaid: ' + $('🧾 Extract & Clean').first().json.user_text).slice(0, 900) }}",
+            "media_id": "",
+            "media_link": "",
+            "read_wamid": "",
+            "delay_seconds": 0,
+            "daily_cap": 0
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "f1a2b3c4-0065-4e65-9e65-400000000065",
+      "name": "📣 Alert Admin",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        6304,
+        704
+      ],
+      "onError": "continueRegularOutput",
+      "notes": "Free-form alert reaches you only if you messaged the bot within 24h - Phase 7 adds a template fallback."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ld1",
+              "leftValue": "={{ $('🧾 Extract & Clean').first().json.is_lead === true && ($('🧾 Extract & Clean').first().json.lead_contact || '') !== '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0066-4e66-9e66-400000000066",
+      "name": "🎯 Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5856,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('🧾 Extract & Clean').first().json.sheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.toISO() }}",
+            "wa_id": "={{ $('🧾 Extract & Clean').first().json.wa_id }}",
+            "name": "={{ $('🧾 Extract & Clean').first().json.lead_name || $('🧾 Extract & Clean').first().json.name }}",
+            "contact": "={{ $('🧾 Extract & Clean').first().json.lead_contact }}",
+            "intent": "={{ $('🧾 Extract & Clean').first().json.intent }}",
+            "score": "={{ $('🧾 Extract & Clean').first().json.confidence }}",
+            "tier": "",
+            "notes": "={{ $('🧾 Extract & Clean').first().json.user_text.slice(0, 300) }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "f1a2b3c4-0067-4e67-9e67-400000000067",
+      "name": "🧾 Save Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        6080,
+        480
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "⚡ WhatsApp Webhook": {
+      "main": [
+        [
+          {
+            "node": "📖 Get Verify Token",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "📦 Raw→Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📖 Get Verify Token": {
+      "main": [
+        [
+          {
+            "node": "🔎 Verify OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔎 Verify OK?": {
+      "main": [
+        [
+          {
+            "node": "✅ Respond Challenge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⛔ Respond 403",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📦 Raw→Text": {
+      "main": [
+        [
+          {
+            "node": "🔐 HMAC (App Secret)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔐 HMAC (App Secret)": {
+      "main": [
+        [
+          {
+            "node": "🛂 Signature Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛂 Signature Gate": {
+      "main": [
+        [
+          {
+            "node": "📨 Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "📨 Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⛔ Respond 401",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📨 Respond 200": {
+      "main": [
+        [
+          {
+            "node": "📖 Load Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📖 Load Config": {
+      "main": [
+        [
+          {
+            "node": "🧩 Config + Parse Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧩 Config + Parse Events": {
+      "main": [
+        [
+          {
+            "node": "🚦 Route Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🚦 Route Events": {
+      "main": [
+        [
+          {
+            "node": "🆔 New wamid?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "📊 Status (Phase 2)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🛑 Owner Echo (Phase 4)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🚨 Account Event (Phase 7)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⏭️ Skip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🆔 New wamid?": {
+      "main": [
+        [
+          {
+            "node": "🆕 Record wamid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🆕 Record wamid": {
+      "main": [
+        [
+          {
+            "node": "🤖 Bot On?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🤖 Bot On?": {
+      "main": [
+        [
+          {
+            "node": "📇 Read State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⏭️ Skip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📇 Read State": {
+      "main": [
+        [
+          {
+            "node": "🚻 Gatekeeper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🚻 Gatekeeper": {
+      "main": [
+        [
+          {
+            "node": "🚥 Route Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🚥 Route Gate": {
+      "main": [
+        [
+          {
+            "node": "📥 Buffer Insert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🚫 Save Opt-Out",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "✅ Clear Opt-Out",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🛠️ Admin Command",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⏭️ Skip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🚫 Save Opt-Out": {
+      "main": [
+        [
+          {
+            "node": "📨 Confirm Opt-Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ Clear Opt-Out": {
+      "main": [
+        [
+          {
+            "node": "📨 Confirm Opt-In",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛠️ Admin Command": {
+      "main": [
+        [
+          {
+            "node": "🔀 Admin Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔀 Admin Action": {
+      "main": [
+        [
+          {
+            "node": "📝 Write Override",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "📝 Write Pause",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "📨 Admin Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📝 Write Override": {
+      "main": [
+        [
+          {
+            "node": "📨 Admin Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📝 Write Pause": {
+      "main": [
+        [
+          {
+            "node": "📨 Admin Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📥 Buffer Insert": {
+      "main": [
+        [
+          {
+            "node": "⏳ Debounce",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏳ Debounce": {
+      "main": [
+        [
+          {
+            "node": "📤 Drain Buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📤 Drain Buffer": {
+      "main": [
+        [
+          {
+            "node": "🏁 Winner + Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🏁 Winner + Merge": {
+      "main": [
+        [
+          {
+            "node": "✔️ Mark Merged",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "⚡ Quick Match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚡ Quick Match": {
+      "main": [
+        [
+          {
+            "node": "🔀 Quick or Brain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔀 Quick or Brain": {
+      "main": [
+        [
+          {
+            "node": "📨 Send Quick",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧠 Build Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📨 Send Quick": {
+      "main": [
+        [
+          {
+            "node": "📊 Log Quick",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📊 Log Quick": {
+      "main": [
+        [
+          {
+            "node": "🗂️ Touch State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 Build Prompt": {
+      "main": [
+        [
+          {
+            "node": "🤖 AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 Brain Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "🤖 AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "💾 Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "🤖 AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📐 Output Schema": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "🤖 AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🩹 Fixer Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "📐 Output Schema",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🤖 AI Agent": {
+      "main": [
+        [
+          {
+            "node": "🧾 Extract & Clean",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Extract & Clean": {
+      "main": [
+        [
+          {
+            "node": "📨 Send AI Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📨 Send AI Reply": {
+      "main": [
+        [
+          {
+            "node": "📊 Log AI Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📊 Log AI Chat": {
+      "main": [
+        [
+          {
+            "node": "🚨 Needs Human?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🚨 Needs Human?": {
+      "main": [
+        [
+          {
+            "node": "🛑 Flag Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🎯 Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛑 Flag Handoff": {
+      "main": [
+        [
+          {
+            "node": "📣 Admin Configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📣 Admin Configured?": {
+      "main": [
+        [
+          {
+            "node": "📣 Alert Admin",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🎯 Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📣 Alert Admin": {
+      "main": [
+        [
+          {
+            "node": "🎯 Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🎯 Lead?": {
+      "main": [
+        [
+          {
+            "node": "🧾 Save Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🗂️ Touch State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Save Lead": {
+      "main": [
+        [
+          {
+            "node": "🗂️ Touch State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

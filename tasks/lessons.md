@@ -710,3 +710,163 @@ Add a `page_id` column to Config, one row-set per merchant, and filter the read 
 already present in the webhook payload. One workflow serves every Page. This is the reason to do the
 config layer **before** onboarding a second merchant, not after.
 
+---
+
+## 2026-07-19 — Canvas layout convention (follow this for every future node)
+
+The canvas had drifted into a mess: nodes at y=1392 next to nodes at y=64, x spanning 0→4912 with no
+alignment, new nodes dropped wherever there was space. Reorganised into a fixed grid. **Cosmetic
+only — 50 `moveNode` ops plus sticky rewrites, zero parameter or connection changes.**
+
+Proof it was non-functional: connection count (60) and expression count (94) were **identical**
+before and after. Always check those two numbers after a layout pass — if either moved, something
+other than position changed.
+
+### The grid
+
+**Columns are 200px apart. Lanes are horizontal bands. Flow runs strictly left → right.**
+
+| x range | Stage | Lane centre |
+|---|---|---|
+| 0 – 1100 | 1 · Receive · Configure · Verify | y 460 |
+| 1320 – 1540 | 2 · Parse & route | y 600 |
+| 1780 – 2180 | 3 · Understand (text / image / voice) | y 380 / 560 / 740 |
+| 2400 – 2800 | 4 · Gate (pause, spam) | y 560 |
+| 3020 – 3260 | 4b · Spam classify | y 560 |
+| 3500 – 4120 | 5 · Knowledge + 6 · AI | y 560 |
+| 4400 – 5220 | 7 · Reply (text / voice branch) | y 400 / 700 |
+| 5460 – 6280 | 8 · Store, leads, handoff | y 540 / 780 |
+
+**Rules for adding a node later:**
+
+1. **Put it in the lane that matches its stage**, not wherever there's whitespace.
+2. **AI sub-nodes sit ~260px directly below their parent** (model / memory / parser under the Agent).
+   They connect upward via `ai_*`, so below-and-centred reads correctly.
+3. **Terminal / drop paths go low** — `⏭️ Skip` at y 980, well clear of the main line.
+4. **Branches fan vertically, never horizontally** — the three media branches are three rows at the
+   same x, so the eye follows one line per modality.
+5. **Converge back to the main lane** as soon as a branch is done.
+6. Keep 200px horizontal / 180px vertical minimum spacing so labels never overlap.
+
+### Sticky note convention
+
+Numbered `1 ·` … `8 ·` in flow order, one per stage, sitting **above** the lane it describes.
+Colour carries meaning and is consistent:
+
+| Colour | Meaning | Used for |
+|---|---|---|
+| 4 green | entry point | 1 · Receive |
+| 6 purple | routing / branching | 2 · Parse, Voice branch |
+| 3 red | external data in | 3 · Understand, 5 · Knowledge |
+| 2 brown | gates & guards | 4 · Gate, 7 · Page-owner pause |
+| 7 grey | AI internals + title card | 6 · Brain, title |
+| 5 blue | config & storage | Config card, 8 · Store |
+
+Plus a **title card** at top-left: what the workflow does, the `1→8` reading order, where to change
+settings (the sheet, not the nodes), and how to debug (Executions → newest → follow the green line).
+Written for a person opening this in six months with no context.
+
+**Why bother:** a 50-node canvas nobody can read is a canvas nobody can safely change — and every
+outage in this session came from changing something without understanding what it touched. The
+layout *is* documentation.
+
+---
+
+## 2026-07-24 — Audit of the built-but-never-run WhatsApp agent: three gaps validation cannot see
+
+Phases 0–2 of `real-workflows/whatsapp-ai-agent/` were built and reported as "0 errors, 0 warnings,
+connections hand-audited". Re-checked against the live instance before the owner's first setup
+attempt. The build is real, but three problems were sitting in it — **none of them detectable by
+`validate_workflow`, `validate_node`, or a connections audit.**
+
+### 1. The Crypto node's HMAC secret now lives in a CREDENTIAL, not a parameter
+
+`🔐 HMAC (App Secret)` (WA-01) was configured as:
+
+```json
+{ "action": "hmac", "value": "={{ $json.data }}", "dataPropertyName": "hmacHex" }
+```
+
+No secret anywhere — and `validate_node` (profile `strict`) returns **valid: true**. Checked the
+live schema: searching all 22 properties of `nodes-base.crypto` for "secret" returns **0 matches**,
+and `metadata.hasCredentials: true`. n8n's live docs confirm: *"The Hmac, Sign, Encrypt, and Decrypt
+actions need Crypto credentials… Hmac uses the Hmac Secret."* Credential type is `crypto`, field
+`hmacSecret` (confirmed via `n8n_manage_credentials getSchema`).
+
+**Drift recorded:** older n8n had `secret` as a node parameter. Any remembered/pasted config from
+before is now silently secret-less.
+
+**Rules:**
+- **`validate_*` cannot see missing credentials.** It validates parameters only. A node that needs a
+  credential and has none passes every validator and then fails at publish or runtime. Add "does
+  every node that calls anything external have a credential selected?" to the manual audit —
+  alongside the connections check.
+- **When a node's required input is missing from `get_node`'s property list, suspect it moved into a
+  credential**, and check the live docs. Don't assume the tool is incomplete.
+
+### 2. A fail-closed security gate whose "on" switch and secret are two different things
+
+`🛂 Signature Gate` decides *whether to enforce* by reading `$env.WA_APP_SECRET`, but the HMAC is
+computed from the **credential**. Following the old setup guide (which says "set `WA_APP_SECRET`,
+restart") therefore flips the gate to enforce-mode while the Crypto node still has no secret →
+every real event lands on the bad-signature lane → **401 to Meta, zero replies, and Meta retries for
+36h.** The setup step that was supposed to harden the bot would have killed it.
+
+**Rules:**
+- **Two sources of truth for one secret is the same bug as the hardcoded verify token** (2026-07-19)
+  — here it's worse, because the two live in different systems (env var vs credential store) and
+  disagree silently.
+- **Ship security switches as "prove it works, then turn it on as one isolated change, then re-test
+  the same surface."** Sequencing is part of the design, not a doc detail. Recorded in
+  `START-HERE.md` Step 7 (grace lane first, enforcement after a green live test, with an explicit
+  rollback: remove the env var → back to the working lane).
+
+### 3. Documentation drift the moment nodes move between workflows
+
+Phase 2 moved the two Graph-calling HTTP nodes out of WA-01 into SUB-1. `v1.0.0/SETUP-GUIDE.md`
+still told the owner to attach the WhatsApp credential to `⌨️ Read + Typing` and `💬 Send Hello
+Reply` **in WA-01** — nodes that no longer exist there — and never mentioned WA-03's alert node.
+Its Part C list of Config values also predates the `sheetId` key that Phase 2's logging nodes read,
+and its expected test result ("✅ Mira is connected!") was replaced by real AI replies.
+
+A beginner following it would have hit three dead ends before the first message.
+
+**Rule: when a build phase moves a node between workflows or adds a config key, update the setup
+guide in the same pass.** A guide that names a node is a dependency of that node. Superseded here by
+`real-workflows/whatsapp-ai-agent/START-HERE.md` (single current guide; the old one is Phase-1 history).
+
+### Live state at audit time (so future sessions don't re-derive it)
+
+`n8n_executions` = **0** for the whole instance, `wa_config_cache` **empty**, all five WA workflows
+`active: false`, WA-04's three Sheets nodes still `REPLACE_WITH_YOUR_SHEET_ID`, no `WhatsApp Token`
+credential. Google Sheets + OpenAI credentials ARE attached where needed (verified node by node).
+**"Built and validated" ≠ "configured" ≠ "working."** Keep the three states separate in every report.
+
+---
+
+## 2026-07-25 — The gateway was dead for 3 days: `access to env vars denied`
+
+**Full write-up: [`lessons-2026-07-25-signature-gate-incident.md`](lessons-2026-07-25-signature-gate-incident.md).**
+Read that file before touching signature validation, `$env`/`$vars`, WA-04, or any Meta webhook.
+
+Short version: **n8n 2.0.0 flipped `N8N_BLOCK_ENV_ACCESS_IN_NODE` to `true` by default**, so the two
+`$env.WA_APP_SECRET` reads in WA-01's `🛂 Signature Gate` began *throwing* instead of returning empty.
+The `|| ''` grace-lane guard protects against an *empty* value, not a *throwing* accessor — so both
+Switch rules died, the fallback output never fired, and every real customer message was dropped before
+the 200 ACK. The `$env` habit came from `CLAUDE-previus.md` (correct on n8n 1.x); the upgrade
+invalidated it silently.
+
+Everything else was fine: real inbound messages **do** arrive in Development mode (proved by execution
+`5755923`), and the computed HMAC matched Meta's header **byte for byte** — the security design was
+correct and only its on/off switch was broken.
+
+Five rules earned, expanded in the deep-dive:
+- **A platform default is a dependency.** Record the version a design was validated against.
+- **`|| ''` is not a try/catch.** A guard that must keep a system alive belongs in `onError`.
+- **A switch and the thing it switches must live in the same store** (env toggle + credential secret = silent disagreement — second occurrence of this shape in this project).
+- **`errorWorkflow` unset = invisible failure.** WA-01/WA-04 had none, so 7 crashes produced 0 alerts and 0 `wa_errors` rows.
+- **Read the failing execution before proposing a fix.** Every wrong theory in this incident was disproved by data already sitting in execution `5755923`.
+
+Also: this is the **fourth** time here that `validate_workflow` reported 0 errors on a broken system.
+Validators cannot see missing credentials, dropped wires, or a throwing expression.
+
