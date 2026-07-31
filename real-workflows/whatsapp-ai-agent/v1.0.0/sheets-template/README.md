@@ -28,14 +28,14 @@ Messenger build.
 | **Config** | YOU | Every setting, text and prompt. The whole system is driven from here. Blank value = safe built-in default. |
 | **Quick_Replies** | YOU | Greetings/common phrases answered instantly WITHOUT the AI (zero token cost). `trigger_phrases` are separated by `|`. `match_type` = `exact` (message equals the phrase after cleanup) or `contains`. `{businessName}` and `{botName}` get substituted automatically. |
 | **Knowledge** | YOU | Your FAQ. The AI answers from this + `businessInfo` + Products, and refuses to invent anything else. |
-| **Products** | YOU | Catalog. `image_urls` separated by `|` — first image is sent when the AI recommends the product. Set `active` to `true` to enable a row. |
-| **Customers** | YOU + system | One row per customer. YOU may edit: `ai_enabled` (false = AI never replies to this person), `notes`, `tags`. The system writes: `last_seen`, `paused_until`, `pause_reason`, `opt_out`. |
+| **Products** | YOU | Catalog. `image_urls` separated by `|` — first image is sent when the AI recommends the product. Set `active` to `true` to enable a row. **[NOT YET WIRED — no workflow reads this tab until Phase 3.]** |
+| **Customers** | YOU + system | One row per customer. YOU may edit: `ai_enabled` (false = AI never replies to this person), `notes`, `tags`. The system writes: `last_seen`, `paused_until`, `pause_reason`, `opt_out`. **[NOT YET WIRED — per-customer state currently lives in the `wa_state` Data Table; this tab is not written until Phase 4.]** |
 | **Leads** | system | Captured leads (name/contact/intent/score). Read-only for you. |
-| **Followups** | system (YOU may add rows) | Scheduled follow-up queue. Status: `pending → sent / failed / cancelled`. |
-| **OptOuts** | system | Everyone who said STOP. Never messaged again. Legal record — do not delete rows. |
+| **Followups** | system (YOU may add rows) | Scheduled follow-up queue. Status: `pending → sent / failed / cancelled`. **[NOT YET WIRED — Phase 5.]** |
+| **OptOuts** | system | Everyone who said STOP. Never messaged again. Legal record — do not delete rows. **[NOT YET WIRED — opt-outs are currently recorded in the `wa_state` Data Table (`opt_out=true`), not in this tab. Do not treat this tab as the legal record yet.]** |
 | **Conversations_Log** | system | Full message log (in + out) for audit and training. |
-| **Analytics_Log** | system | One row per event (message/quick_reply/handoff/spam/error/skip). |
-| **Daily_Analytics** | system | Daily rollup written by the analytics workflow. |
+| **Analytics_Log** | system | One row per event (message/quick_reply/handoff/spam/error/skip). **[NOT YET WIRED.]** |
+| **Daily_Analytics** | system | Daily rollup written by the analytics workflow. **[NOT YET WIRED — no analytics workflow exists yet.]** |
 
 ## Rules that keep you safe (do not fight these)
 

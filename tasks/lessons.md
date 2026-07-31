@@ -870,3 +870,38 @@ Five rules earned, expanded in the deep-dive:
 Also: this is the **fourth** time here that `validate_workflow` reported 0 errors on a broken system.
 Validators cannot see missing credentials, dropped wires, or a throwing expression.
 
+---
+
+## 2026-07-28 — Audit + 9-defect fix round; two new tool traps caught in the act
+
+Full audit (3 agents + live MCP) then fixes. New defects and their lessons — details in
+`real-workflows/whatsapp-ai-agent/CHANGELOG.md` v1.1.1:
+
+1. **A dead credential + continue-on-error = an invisible outage that DESTROYS data.** The Google
+   OAuth credential died 07-26; every Sheets node continued-on-error, so WA-04 ran "green" every
+   minute while its Pack nodes overwrote `__quick_replies`/`__knowledge` with `[]` — and
+   `__synced_at` kept updating because it was pushed unconditionally.
+   **Rules:** a transform that writes to a store must emit NOTHING when its source read failed
+   (skip beats overwrite); a heartbeat must only beat on real success, so its silence becomes the
+   alarm; after adding continue-on-error anywhere, ask "what garbage does the next node write when
+   this fails?"
+2. **`rewireConnection` matches by target node — it can eat wires you didn't name.** Rewiring
+   Signature Gate output 1 (`from: Respond 200 → to: Respond 401`, `case: 1`) ALSO removed output
+   0's wire to Respond 200, because both outputs pointed at the same target. `validateOnly` passed;
+   only the post-edit `n8n_get_workflow` connections check caught the empty output-0 array — the
+   verified lane (all real Meta traffic) was dead for ~2 minutes on a published workflow.
+   **Rules:** never trust a rewire on a node where two outputs share a target — use
+   remove+add with explicit indices, or verify `connections` immediately after (the hook that
+   mandates this check earned its keep today); the 48 "not reachable from any trigger" warnings
+   in validate_workflow were the fingerprint — that warning class means a dropped wire upstream,
+   not 48 separate problems.
+3. **`validate_node` passes an empty `columns.schema` on Google Sheets `defineBelow` mode; runtime
+   rejects it every time** (07-25 lesson, now confirmed as a pattern — treat resourceMapper
+   `schema: []` as an error in any hand-built workflow).
+4. **Promised features must be greppable.** `spamFilterOn=true` shipped in the config with zero
+   implementing nodes — a switch wired to nothing, invisible to every validator. When a config key
+   claims behaviour, grep the workflow for a consumer before calling the feature done.
+5. **Filter conditions need every field.** `✔️ Mark Merged`'s `lte` condition was missing
+   `keyName` — structurally-legal JSON, validators silent, guarantee unenforced. Same family as
+   the dropped-wire class: **legal JSON ≠ meaningful config.**
+

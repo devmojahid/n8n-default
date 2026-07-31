@@ -1,8 +1,9 @@
 # START HERE — Configure & Test the WhatsApp AI Agent (beginner, click-by-click)
 
 > **Status when this was written (2026-07-24, verified live against `vibeacademy-cloud`):**
-> Phases 0, 1 and 2 are **BUILT**. **Nothing has ever run** — 0 executions, config cache empty,
-> every WA workflow unpublished, no WhatsApp credential, no Google Sheet.
+> HISTORICAL header (2026-07-24). Reality as of 2026-07-28: all 5 workflows PUBLISHED, config
+> cache populated, credentials created, Meta connected, first successful sends delivered
+> 2026-07-26. See the update box below and `NEXT-STEPS-2026-07-25.md`.
 > This file replaces `v1.0.0/SETUP-GUIDE.md` (that one was written for Phase 1 and now points
 > at nodes that moved into another workflow during Phase 2).
 >
@@ -41,6 +42,11 @@ Credentials that already exist and are already wired: **Google Sheets account**,
 ---
 
 ## The 3 gaps found on 2026-07-24 (fix these or the test cannot pass)
+
+> ✅ **ALL THREE GAPS BELOW WERE CLOSED (2026-07-25/26).** The HMAC credential exists and works;
+> the WhatsApp Token credential exists on the right 3 nodes; sheetId is filled. Kept for history —
+> do not act on them. Note gap 3's diagnosis was incomplete: the real logging blocker was empty
+> `columns.schema`, fixed 2026-07-25.
 
 1. **The signature check has no secret.** In this n8n version the Crypto node takes its HMAC
    secret from a **Crypto credential** (field: *Hmac Secret*), not from a node field or from an

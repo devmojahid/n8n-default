@@ -1,3 +1,8 @@
+> **UPDATE 2026-07-28:** Steps 1–3 and 6 were completed by the owner (first successful sends
+> 2026-07-26). All remaining code defects from the 2026-07-28 audit are FIXED on the instance
+> (see `CHANGELOG.md` v1.1.1). Outstanding: reconnect the Google Sheets credential (owner),
+> re-run the full test plan (`TEST-PLAN.md`), fill `businessInfo`, rotate `verifyToken`.
+
 # NEXT STEPS — 2026-07-25 (after the Signature Gate fix)
 
 > **What I changed on your n8n, and exactly what you do now.**
@@ -190,9 +195,9 @@ it safely: put a new random string in the Config tab, wait for WA-04 to sync, **
 the Verify Token field in Meta and click Verify and save. Do it in that order or verification
 will fail.
 
-**B. Nothing in `real-workflows/` is committed to git.** `git ls-files real-workflows` returns
-zero files — there is no version history for any of this. Now that a working state is near,
-commit it.
+**B. ✅ DONE — `real-workflows/` is now tracked in git** (commit `013ee1b`, 32 files). ⚠️ That
+commit put the `verifyToken` value and the business/admin phone numbers into permanent git
+history — rotating `verifyToken` (item A above) is now MANDATORY.
 
 ---
 

@@ -1,3 +1,10 @@
+> # ⛔ DO NOT RESTORE THESE FILES
+> Superseded by `../v1.1.1/` (2026-07-28). Restoring any file here REINTRODUCES fixed bugs:
+> the `$env` Signature-Gate crash, the empty Sheets `columns.schema`, the null-wa_id Touch
+> State write, the broken `Record wamid → Bot On?` chain, the open unsigned-request lane,
+> and the Mark Merged filter bug — and drops WA-04's cache-erasure guards. Historical
+> reference ONLY.
+
 # Live workflow backup — 2026-07-25
 
 These are **verbatim exports of the live WhatsApp AI Agent workflows as they existed on
@@ -54,5 +61,4 @@ it does not restore, move, or expose any secret. Credential IDs appearing here:
 - `XajpUM4Odwj70KOy` — Google Sheets account (googleSheetsOAuth2Api)
 - `8hpfrNbT6MvdLawl` — OpenAI account 156 (openAiApi)
 
-The Meta App Secret is additionally read at runtime from the `WA_APP_SECRET` environment variable,
-which is not part of these files either.
+The Meta App Secret lives in the `WhatsApp App Secret` Crypto credential (`jnKP6PWu3U9WFcVF`) and is not contained in these files.

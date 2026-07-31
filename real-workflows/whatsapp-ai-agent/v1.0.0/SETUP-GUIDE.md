@@ -1,3 +1,11 @@
+> # ⛔ SUPERSEDED — DO NOT FOLLOW THIS GUIDE
+> This Phase-1 guide is preserved as history only. Several steps are now WRONG and one is
+> HARMFUL: **Part D3 (setting `WA_APP_SECRET` on the server) must never be done** — `$env`
+> is blocked on this instance and this exact instruction caused a 3-day outage (see
+> `../../tasks/lessons-2026-07-25-signature-gate-incident.md`). The nodes named in Part D2
+> no longer exist in WA-01. The Part-H expected reply text no longer exists.
+> **Current guide: `../START-HERE.md` · Current status/runbook: `../NEXT-STEPS-2026-07-25.md`.**
+
 # WhatsApp AI Agent — Complete Beginner Setup Guide (Phase 1)
 
 > **Who this is for:** someone with ZERO WhatsApp API experience.

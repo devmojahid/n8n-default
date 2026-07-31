@@ -1,5 +1,58 @@
 # Changelog — WhatsApp AI Agent
 
+## v1.1.1 — 2026-07-28 · Full-audit fix round (9 defects closed on the live instance)
+
+Post-audit (3 agents + live MCP). Exports: `v1.1.1/` — **the new recovery source**.
+
+- **WA-04 cache-erasure guards**: all three transform nodes (`🧰 Build Config Rows`,
+  `🧰 Pack Quick Replies`, `🧰 Pack Knowledge`) now emit nothing when the Sheets read
+  failed/was empty — a dead Google credential can no longer wipe `__quick_replies` /
+  `__knowledge` or fake the `__synced_at` heartbeat (it did exactly that 07-26→07-28).
+- **Signature Gate hardened (fail-closed)**: `unverified` (no signature header) now → **401**.
+  Previously unsigned POSTs entered full processing and could forge admin `#` commands.
+  Meta always signs; the bot kill switch is `botOn=false` in the sheet, NOT the credential.
+- **`✔️ Mark Merged` filter fixed**: the `lte` condition was missing `keyName: "id"` — the
+  "only mark ids ≤ merged max" guarantee is now actually enforced (mid-merge messages keep
+  their own reply).
+- **`🧾 Extract & Clean` multi-item**: now emits one reply per input item; a webhook batch
+  carrying several customers no longer drops every reply but the first.
+- **Spam filter implemented** (was promised, absent): conservative heuristics in
+  `🚻 Gatekeeper` (len>1500 / 25+ repeated chars / >5 URLs) → route `spam` → silent skip.
+  Gated by `spamFilterOn`.
+- **`#status` is now a real report**: effective botOn, businessInfo configured?, quick-reply
+  + FAQ counts, model, buffer, caps, toggles.
+- **`globalDailySendCap` enforced**: SUB-1 gained input `global_daily_cap` + a
+  `🌐 Update Global Count` side node (wa_state row `__global__`); passed by `📨 Send Quick`
+  and `📨 Send AI Reply` (policy texts/admin replies deliberately exempt). SUB-1 = 15 nodes.
+- **SUB-1 send retry gap 5s → 7s** — now actually clears the 1-msg/6s pair limit (131056).
+- Docs corrected across the folder; superseded files banner-marked.
+- **Incident during this round (caught by the post-edit connection check):** a
+  `rewireConnection` op silently dropped the Signature Gate's *verified* lane wire; restored
+  within ~2 min, zero traffic during the window. `rewireConnection` matches by target node —
+  when two outputs point at the same target, verify `connections` after every rewire.
+
+Known open (not code): Google Sheets credential must be reconnected by the owner (OAuth
+revoked 07-26 — currently blocks config sync + logging); `businessInfo` still placeholder;
+`verifyToken` rotation mandatory (value is in git history); full TEST-PLAN run pending.
+
+## v1.1.0-hotfix — 2026-07-25 · The `$env` outage + first live traffic
+
+- **Root cause**: n8n 2.0 flipped `N8N_BLOCK_ENV_ACCESS_IN_NODE` to default `true` → the two
+  `$env.WA_APP_SECRET` reads in `🛂 Signature Gate` threw `access to env vars denied` on
+  every POST; the workflow died before the 200 ACK. 3 days of total message loss.
+  Full record: `tasks/lessons-2026-07-25-signature-gate-incident.md`.
+- Fixes applied to the instance: Signature Gate rewritten credential-only (HMAC proven
+  byte-identical against real Meta traffic); `🔐 HMAC` fail-soft; `errorWorkflow=WA-03`
+  attached to WA-01 + WA-04 (was unset — 7 crashes, 0 alerts); dedupe insert moved to a side
+  branch (`🆕 Record wamid` was replacing the message item — everything downstream saw the
+  dedupe row); `columns.schema` populated on all 3 Sheets logging nodes (empty schema =
+  runtime failure, nothing ever written); `🗂️ Touch State` re-sourced from `⚡ Quick Match`
+  (was writing `wa_id: null` from failed upstream items); WA-04 `executeOnce` on
+  Quick_Replies/Knowledge reads (were running ~55×/min; executions had grown to 3 min on a
+  60s cron).
+- **2026-07-26: owner completed token rotation (System User) — first 2 messages ever
+  delivered** (after one code-100 asset-permission error).
+
 ## v1.1.0 — 2026-07-22 · Phase 2 (core engine) — built & validated, awaiting live test
 
 - **SUB-1 · "WA: Send message (paced)"** (`UauPWBGKfCHRD2SH`, 14 nodes): the single door for

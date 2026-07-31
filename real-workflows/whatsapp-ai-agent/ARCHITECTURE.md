@@ -44,9 +44,9 @@ Sheet asynchronously — append-only, retry-tolerant, off the reply path (P2+).
 
 | WF | Instance ID | Trigger | Job |
 |---|---|---|---|
-| WA-01 Gateway | xMlUjN9d6G1YGAuj | Webhook `whatsapp-inbound` (GET+POST) | Everything inbound. GET: hub.challenge verification against sheet-driven token. POST: HMAC-SHA256 raw-body signature (env `WA_APP_SECRET`) → **ack 200 first** → parse ALL `entry[]×changes[]` → route messages / statuses / owner echoes / account events → wamid dedupe → gates → reply chain. |
+| WA-01 Gateway | xMlUjN9d6G1YGAuj | Webhook `whatsapp-inbound` (GET+POST) | Everything inbound. GET: hub.challenge verification against sheet-driven token. POST: HMAC-SHA256 of the raw body vs `x-hub-signature-256`, keyed from the **`WhatsApp App Secret` Crypto credential** (⛔ never `$env`/`$vars` — both are unusable on this instance and killed the gateway for 3 days, 2026-07-25) → **ack 200 early** (after 3 fast local nodes: Raw→Text, HMAC, Gate — all heavy work is after the ACK) → parse ALL `entry[]×changes[]` → route messages / statuses / owner echoes / account events → wamid dedupe (side branch) → gates → reply chain. Unsigned or wrong-signature requests → **401** (closed fail-open lane, 2026-07-28). |
 | WA-04 Config Sync | 9nj2rDvOxQkRP0IO | Schedule 1 min | Sheet (Config, Quick_Replies, Knowledge) → `wa_config_cache`. Blank value = built-in default. Type coercion happens at the consumer (strings only in the cache). |
-| WA-03 Error Handler | Mpjm0J2RnXZV1azn | Error Trigger | Log crash to `wa_errors` (always works) + best-effort WhatsApp alert to `adminWaId`. Set as errorWorkflow on WA-01/WA-04/WA-05. |
+| WA-03 Error Handler | Mpjm0J2RnXZV1azn | Error Trigger | Log crash to `wa_errors` (always works) → read config cache → best-effort WhatsApp alert to `adminWaId`. Set as errorWorkflow on WA-01/WA-04/WA-05/SUB-1 (attached 2026-07-25 — it was NOT attached to WA-01/WA-04 originally, which made 7 crashes invisible). Blind spot: most nodes continue-on-error, so WA-03 only sees hard crashes — soft failures must be caught by reading `wa_errors` and the sheet logs. |
 | WA-05 Maintenance | SFTYrhPr2xQKvFuf | Schedule 1h | Deletes: dedupe >48h, processed buffer >1h, errors >30d (Data Tables have no TTL). |
 | WA-02 Follow-up [P5] | — | Schedule | Reads state + Followups tab; inside 24h window = free-form; outside = approved template only; respects opt-outs, caps, quiet hours. |
 | SUB-1 Send [P2] | — | Execute Workflow | ALL outbound goes through it: pacing (pair limit ≈1 msg/6s/user), 131056/130429 backoff, per-day caps, failure logging. |
@@ -61,12 +61,23 @@ Sheet asynchronously — append-only, retry-tolerant, off the reply path (P2+).
    send node (v1.1, July 2026) still lacks interactive buttons/lists, mark-as-read,
    typing and reactions. One credential + `graphApiVersion` config key = one place to
    rotate the token and one place to bump the version.
-3. **Ack-first webhook.** Meta retries non-200 deliveries for 36h with duplicates —
-   the root cause of double replies in every reference workflow we audited. WA-01
-   responds 200 before any processing; dedupe catches redelivered events anyway.
-4. **Signature check with a setup-grace lane.** HMAC enforced when `WA_APP_SECRET` is
-   set; before that, events pass tagged `unverified` so a beginner's setup never bricks.
-   Fail-closed comes at go-live (set the env var; the `bad` lane always 401s).
+3. **Ack-early webhook (corrected 2026-07-28 — this was documented as "ack-first" but never
+   was).** The 200 ACK sits after exactly 3 fast local nodes (Raw→Text, HMAC, Signature
+   Gate — no network calls) and before ALL heavy work (config load, parse, dedupe, AI,
+   send). Meta retries non-200 WhatsApp deliveries for up to **7 days** with duplicates;
+   dedupe catches redelivered events.
+   **Accepted consequence — at-most-once delivery:** because we ACK before processing,
+   a crash *after* the ACK loses that message permanently (Meta got its 200 and will not
+   retry; there is no replay API). The compensations are: WA-03 alerts the admin on any
+   crash, and send failures are logged to `wa_errors`. This is a deliberate trade against
+   duplicate replies, stated here so nobody "fixes" it by accident.
+4. **Signature check, fail-closed (hardened 2026-07-28).** HMAC-SHA256 of the raw body,
+   keyed from the **`WhatsApp App Secret` Crypto credential** — n8n 2.7 moved the secret
+   into a credential; there is no node field and **`$env`/`$vars` must never be used on
+   this instance** (n8n 2.0 blocks `$env`; Variables are Enterprise-only — the 2026-07-25
+   3-day outage). Verified → process; no signature header → 401; wrong signature → 401.
+   Meta always signs, so unsigned = not Meta. The bot kill switch is `botOn=false` in the
+   Config sheet — NOT blanking the credential (that now 401s everything).
 5. **Parse ALL batched events.** `entry[]×changes[]×messages[]/statuses[]` fan-out in one
    Code node — the single biggest silent-loss bug in the Messenger project's P6 list.
 6. **Dedupe on `wamid` via Data Table if-row-not-exists.** Not perfectly atomic
@@ -87,18 +98,29 @@ Sheet asynchronously — append-only, retry-tolerant, off the reply path (P2+).
     automatic outbound kill switch; zero-retention LLM calls; scoped business-only prompt
     with a human escalation path (Meta's Jan-15-2026 AI terms).
 
-## 5. Message hot path (target state, P2–P4)
+## 5. Message hot path (AS DEPLOYED, v1.1.1 — 2026-07-28)
 
 ```
-message event → dedupe → opt-out keywords? → admin command? → per-customer ai_enabled?
-→ paused? (with config veto) → daily caps → INSERT wa_buffer row → Wait bufferSeconds
-→ drain unprocessed rows for wa_id → am I the newest row? (loser executions stop)
-→ merge texts → media? (voice→download→transcribe / image→download→vision, caption merged)
-→ quick-reply match? (exact/contains, from cache) → YES: templated reply, zero tokens
-→ NO: mark-read+typing → AI Agent (memory keyed wa_id, structured output: reply, intent,
-  language, needs_human, confidence, product_ids) → human delay (min–max s) → SUB-1 send
-→ product images if product_ids → state upsert → leads/log/analytics appends (async)
+POST → Raw→Text → HMAC(credential) → Signature Gate ─ verified ──▶ Respond 200 (ACK)
+                                        ├ unverified(no header) ▶ Respond 401
+                                        └ wrong signature ──────▶ Respond 401
+ACK → Load Config(cache) → Config+Parse(ALL entries, cfg incl. quickReplies/knowledge)
+→ Route Events(message/status/echo/account/skip) → New wamid? ─┬▶ Record wamid (side branch)
+                                                               └▶ Bot On? → Read State
+→ Gatekeeper(admin > opt-in > opt-out > blocked > ai_off > SPAM heuristics > paused w/veto)
+→ Route Gate(proceed/opt-out/opt-in/admin/fallback→Skip)
+→ INSERT wa_buffer → Wait bufferSeconds → drain → winner election (id ≤ max, losers exit)
+→ quick-reply match? ─ YES ▶ SUB-1 send (zero tokens) ─▶ log → state
+                     └ NO ▶ Build Prompt → AI Agent(memory=wa_id, structured out, autoFix)
+→ Extract & Clean (per item; markdown strip; cap; fallback text) → SUB-1 send
+→ log → handoff? → alert admin → lead? → save → Touch State
+SUB-1: read counters(customer + __global__) → caps → read+typing → human delay
+→ send (retry 7s clears pair limit) ─ ok ▶ update both counters → {ok,...}
+                                    └ err ▶ wa_errors → {ok:false,...}
 ```
+
+Media legs (voice STT / image vision) attach in Phase 3; `Status/Owner Echo/Account Event`
+routes are noOp placeholders until Phases 4/7.
 
 ## 6. Scale posture
 

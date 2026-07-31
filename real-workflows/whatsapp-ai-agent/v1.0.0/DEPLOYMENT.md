@@ -1,3 +1,12 @@
+> # ⚠️ HISTORICAL RECORD (2026-07-22) — SUPERSEDED
+> Almost every row below has changed. Current truth: all 5 workflows PUBLISHED; WA-01 is
+> v1.1.0 (62 nodes) with the AI brain; SUB-1 exists (15 nodes) and holds the WhatsApp Token
+> credential on its 2 HTTP nodes; the App Secret lives in the **WhatsApp App Secret** Crypto
+> credential (`jnKP6PWu3U9WFcVF`) — the `WA_APP_SECRET` env-var instruction below is the
+> root cause of the 2026-07-25 outage, NEVER follow it; errorWorkflow=WA-03 is set on
+> WA-01/WA-04/WA-05/SUB-1. Current exports: `../v1.1.1/`. Current deployment truth:
+> `../NEXT-STEPS-2026-07-25.md` + `../CHANGELOG.md`.
+
 # Deployment Record — WhatsApp AI Agent v1.0.0 (Phase 1)
 
 > What exists on the n8n instance `vibeacademy-cloud` as of 2026-07-22.
