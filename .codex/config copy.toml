@@ -1,0 +1,27 @@
+# Repository-scoped MCP servers for n8n automation work.
+[mcp_servers.n8n-docs]
+url = "https://docs.n8n.io/~gitbook/mcp"
+
+[mcp_servers.n8n-mcp]
+url = "https://api.n8n-mcp.com/mcp"
+
+[mcp_servers.n8n-mcp.tools.n8n_instances]
+approval_mode = "approve"
+
+[mcp_servers.n8n-mcp.tools.n8n_executions]
+approval_mode = "approve"
+
+[mcp_servers.n8n-mcp.tools.n8n_manage_credentials]
+approval_mode = "approve"
+
+[mcp_servers.n8n-mcp.tools.n8n_create_workflow]
+approval_mode = "approve"
+
+[mcp_servers.n8n-mcp.tools.n8n_manage_datatable]
+approval_mode = "approve"
+
+[mcp_servers.n8n-mcp.tools.n8n_test_workflow]
+approval_mode = "approve"
+
+[mcp_servers.n8n-mcp.tools.n8n_update_partial_workflow]
+approval_mode = "approve"
