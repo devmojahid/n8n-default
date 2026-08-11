@@ -10,6 +10,16 @@ chatModel,gpt-5.4-mini,The main AI brain model. gpt-4o-mini shuts down 2026-10-2
 utilityModel,gpt-5.4-nano,Cheap model for classification and summaries.
 visionModel,gpt-5.4-mini,Model used to understand photos customers send.
 transcribeModel,whisper-1,Speech-to-text model for voice notes.
+mediaPrimaryProvider,openai,Phase 3 primary media provider. Strictly allowlisted; keep openai.
+mediaFallbackProvider,gemini,Phase 3 fallback provider. It is used only after a real Gemini credential is wired and geminiConfigured is true.
+geminiConfigured,false,Keep false until the Gemini credential is wired and both audio and image fallback tests pass.
+openaiSttModel,gpt-transcribe,Primary configurable OpenAI speech-to-text model. whisper-1 remains the emergency native rollback.
+openaiVisionModel,gpt-5.6-luna,Current efficient OpenAI image-understanding model for Phase 3. Ordinary photos use low detail. Confirm account acceptance before cutover.
+geminiAudioModel,gemini-3.6-flash,Placeholder allowlisted Gemini audio model; confirm actual account acceptance before setting geminiConfigured true.
+geminiVisionModel,gemini-3.6-flash,Placeholder allowlisted Gemini image model; confirm actual account acceptance before setting geminiConfigured true.
+maxProductImages,3,Maximum product images sent after one AI reply. Unknown inactive and out-of-stock product IDs are removed deterministically.
+productImageGapSeconds,7,Minimum seconds between product image sends to one recipient. Values below 7 are forced to 7.
+maxProductsInPrompt,100,Maximum validated in-stock products included in one Agent prompt. Allowed range 1 to 250.
 voiceLang,bn,Language hint for voice transcription (ISO code). bn = Bangla. Leave EMPTY for auto-detect if your customers mix languages.
 bufferSeconds,8,How long to wait for more messages before replying (customers often send one thought as several messages). 5-12 recommended.
 memoryWindow,12,How many previous messages the AI remembers per customer.

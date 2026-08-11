@@ -1,0 +1,2653 @@
+{
+  "updatedAt": "2026-08-01T05:37:56.863Z",
+  "createdAt": "2026-07-31T18:20:08.335Z",
+  "id": "6Ge4MJ3DgB9xKEYo",
+  "name": "SUB-2 · WA: Understand Media — v1.2.0 (Phase 3, INACTIVE)",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "id": "7c10a001-1a01-4b01-8c01-000000000001",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1120,
+        160
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "phone_number_id",
+              "type": "string"
+            },
+            {
+              "name": "media_id",
+              "type": "string"
+            },
+            {
+              "name": "message_type",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "mime_hint",
+              "type": "string"
+            },
+            {
+              "name": "wamid",
+              "type": "string"
+            },
+            {
+              "name": "turn_id",
+              "type": "string"
+            },
+            {
+              "name": "media_index",
+              "type": "number"
+            },
+            {
+              "name": "provider_configuration",
+              "type": "object"
+            },
+            {
+              "name": "model_configuration",
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7c10a002-1a02-4b02-8c02-000000000002",
+      "name": "✅ Validate Inputs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -896,
+        160
+      ],
+      "parameters": {
+        "jsCode": "const raw = $input.first().json || {};\nconst asObject = (v) => {\n  if (v && typeof v === 'object' && !Array.isArray(v)) return v;\n  if (typeof v === 'string' && v.trim()) { try { const x = JSON.parse(v); return x && typeof x === 'object' ? x : {}; } catch {} }\n  return {};\n};\nconst p = asObject(raw.provider_configuration);\nconst m = asObject(raw.model_configuration);\nconst type = String(raw.message_type || '').toLowerCase();\nconst graph = String(m.graph_version || p.graph_version || 'v25.0');\nconst sttAllowed = ['gpt-transcribe','gpt-4o-transcribe','gpt-4o-mini-transcribe','whisper-1'];\nconst visionAllowed = ['gpt-5.4-mini','gpt-5.6-luna','gpt-5.6-terra','gpt-4.1-mini'];\nconst geminiAllowed = ['gemini-3.6-flash','gemini-3.5-flash-lite','gemini-2.5-flash'];\nconst openaiStt = String(m.openai_stt_model || 'gpt-transcribe');\nconst openaiVision = String(m.openai_vision_model || 'gpt-5.4-mini');\nconst geminiAudio = String(m.gemini_audio_model || 'gemini-3.6-flash');\nconst geminiVision = String(m.gemini_vision_model || 'gemini-3.6-flash');\nconst errors = [];\nif (!String(raw.phone_number_id || '').trim()) errors.push('missing_phone_number_id');\nif (!String(raw.media_id || '').trim()) errors.push('missing_media_id');\nif (!String(raw.wamid || '').trim()) errors.push('missing_wamid');\nif (!['audio','image'].includes(type)) errors.push('unsupported_media_type');\nif (!/^v(?:25|26)\\.0$/.test(graph)) errors.push('graph_version_not_allowed');\nif (!sttAllowed.includes(openaiStt)) errors.push('stt_model_not_allowed');\nif (!visionAllowed.includes(openaiVision)) errors.push('vision_model_not_allowed');\nif (!geminiAllowed.includes(geminiAudio) || !geminiAllowed.includes(geminiVision)) errors.push('gemini_model_not_allowed');\nconst primary = String(p.primary || 'openai').toLowerCase();\nconst fallback = String(p.fallback || 'gemini').toLowerCase();\nif (primary !== 'openai') errors.push('primary_provider_not_allowed');\nif (!['gemini','none'].includes(fallback)) errors.push('fallback_provider_not_allowed');\nreturn [{json:{\n  input_ok: errors.length === 0, error_code: errors[0] || '', retryable: false,\n  phone_number_id: String(raw.phone_number_id || '').trim(), media_id: String(raw.media_id || '').trim(),\n  message_type: type, caption: String(raw.caption || ''), mime_hint: String(raw.mime_hint || '').toLowerCase(),\n  wamid: String(raw.wamid || ''), turn_id: String(raw.turn_id || raw.wamid || ''), media_index: Number(raw.media_index || 0),\n  graph_version: graph, primary_provider: primary, fallback_provider: fallback, gemini_configured: p.gemini_configured === true,\n  openai_stt_model: openaiStt, openai_vision_model: openaiVision, gemini_audio_model: geminiAudio,\n  gemini_vision_model: geminiVision, language_hint: String(m.language_hint || '')\n}}];"
+      }
+    },
+    {
+      "id": "7c10a003-1a03-4b03-8c03-000000000003",
+      "name": "🚦 Input Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -672,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.input_ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a004-1a04-4b04-8c04-000000000004",
+      "name": "↩️ Return Input Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        352
+      ],
+      "parameters": {
+        "jsCode": "const b=$input.first().json||{};return [{json:{ok:false,media_type:b.message_type||'',media_text:'',caption:b.caption||'',provider:'',model:'',language:'',wamid:b.wamid||'',error_code:b.error_code||'invalid_input',retryable:false,turn_id:b.turn_id||'',media_index:Number(b.media_index||0)}}];"
+      }
+    },
+    {
+      "id": "7c10a005-1a05-4b05-8c05-000000000005",
+      "name": "🔗 Resolve Media URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -448,
+        80
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://graph.facebook.com/{{ $json.graph_version }}/{{ $json.media_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "phone_number_id",
+              "value": "={{ $json.phone_number_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "eL36ihFfPyij7xSw",
+          "name": "WhatsApp Token"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a006-1a06-4b06-8c06-000000000006",
+      "name": "🧭 Classify Resolve Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        304
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst e = $json.error || $json || {};\nconst safe = [e.httpCode,e.statusCode,e.code,e.message,e.description].filter(v => v !== undefined && v !== null).join(' ');\nconst m = safe.match(/\\b(4\\d\\d|5\\d\\d)\\b/);\nconst status = Number(e.httpCode || e.statusCode || (m ? m[1] : 0) || 0);\nconst transient = status === 429 || (status >= 500 && status <= 599) || /timeout|timed out|ECONNRESET|EAI_AGAIN|temporar/i.test(safe);\n\nreturn [{json:{...b,error_code:'meta_url' + (status ? '_' + status : ''),retryable:transient,provider:'meta'}}];"
+      }
+    },
+    {
+      "id": "7c10a007-1a07-4b07-8c07-000000000007",
+      "name": "🔁 Retry Resolve?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        304
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.retryable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a008-1a08-4b08-8c08-000000000008",
+      "name": "⏳ Meta Retry Delay",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        240
+      ],
+      "parameters": {
+        "amount": 2
+      },
+      "webhookId": "11022150-ab53-4d03-9835-9afb6d4e2f26"
+    },
+    {
+      "id": "7c10a009-1a09-4b09-8c09-000000000009",
+      "name": "🔗 Resolve Media URL Retry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        448,
+        240
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://graph.facebook.com/{{ $('✅ Validate Inputs').first().json.graph_version }}/{{ $('✅ Validate Inputs').first().json.media_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "phone_number_id",
+              "value": "={{ $('✅ Validate Inputs').first().json.phone_number_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "eL36ihFfPyij7xSw",
+          "name": "WhatsApp Token"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a010-1a10-4b10-8c10-000000000010",
+      "name": "⬇️ Download Media",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -224,
+        80
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "eL36ihFfPyij7xSw",
+          "name": "WhatsApp Token"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a011-1a11-4b11-8c11-000000000011",
+      "name": "🧭 Classify Download Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        496
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst e = $json.error || $json || {};\nconst safe = [e.httpCode,e.statusCode,e.code,e.message,e.description].filter(v => v !== undefined && v !== null).join(' ');\nconst m = safe.match(/\\b(4\\d\\d|5\\d\\d)\\b/);\nconst status = Number(e.httpCode || e.statusCode || (m ? m[1] : 0) || 0);\nconst transient = status === 429 || (status >= 500 && status <= 599) || /timeout|timed out|ECONNRESET|EAI_AGAIN|temporar/i.test(safe);\nconst expired = status === 404 || status === 410 || /expired|temporary media url|signature/i.test(safe);\nreturn [{json:{...b,error_code:'meta_download' + (status ? '_' + status : ''),retryable:transient || expired,provider:'meta'}}];"
+      }
+    },
+    {
+      "id": "7c10a012-1a12-4b12-8c12-000000000012",
+      "name": "🔁 Reacquire URL?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        496
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.retryable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a013-1a13-4b13-8c13-000000000013",
+      "name": "🔗 Reacquire Media URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        448,
+        432
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://graph.facebook.com/{{ $('✅ Validate Inputs').first().json.graph_version }}/{{ $('✅ Validate Inputs').first().json.media_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "phone_number_id",
+              "value": "={{ $('✅ Validate Inputs').first().json.phone_number_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "eL36ihFfPyij7xSw",
+          "name": "WhatsApp Token"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a014-1a14-4b14-8c14-000000000014",
+      "name": "⬇️ Download Media Retry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        672,
+        432
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "eL36ihFfPyij7xSw",
+          "name": "WhatsApp Token"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a015-1a15-4b15-8c15-000000000015",
+      "name": "🔍 Validate MIME Size Codec",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        80
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst buffer = await this.helpers.getBinaryDataBuffer(0, 'data');\nconst size = buffer.length;\nconst starts = (...bytes) => bytes.every((v,i) => buffer[i] === v);\nlet actual = '', codec = '';\nif (starts(0xff,0xd8,0xff)) actual = 'image/jpeg';\nelse if (starts(0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a)) actual = 'image/png';\nelse if (buffer.subarray(0,4).toString('ascii') === 'OggS') {\n  actual = 'audio/ogg'; codec = buffer.subarray(0,Math.min(size,512)).includes(Buffer.from('OpusHead')) ? 'opus' : 'unknown';\n} else if (buffer.subarray(0,3).toString('ascii') === 'ID3' || (buffer[0] === 0xff && (buffer[1] & 0xe0) === 0xe0)) {\n  actual = 'audio/mpeg'; codec = 'mp3';\n}\nlet error = '';\nif (b.message_type === 'image') {\n  if (!['image/jpeg','image/png'].includes(actual)) error = 'invalid_image_mime';\n  else if (size > 5 * 1024 * 1024) error = 'image_too_large';\n} else if (b.message_type === 'audio') {\n  if (!['audio/ogg','audio/mpeg'].includes(actual)) error = 'invalid_audio_mime';\n  else if (size > 16 * 1024 * 1024) error = 'audio_too_large';\n  else if (actual === 'audio/ogg' && codec !== 'opus') error = 'unsupported_ogg_codec';\n} else error = 'unsupported_media_type';\nreturn [{json:{...b,media_valid:!error,error_code:error,retryable:false,actual_mime:actual,codec,file_size:size},binary:$input.first().binary}];"
+      }
+    },
+    {
+      "id": "7c10a016-1a16-4b16-8c16-000000000016",
+      "name": "✅ Media Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.media_valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a017-1a17-4b17-8c17-000000000017",
+      "name": "↩️ Return Media Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        176
+      ],
+      "parameters": {
+        "jsCode": "const b=$input.first().json||{};return [{json:{ok:false,media_type:b.message_type||'',media_text:'',caption:b.caption||'',provider:'meta',model:'',language:'',wamid:b.wamid||'',error_code:b.error_code||'invalid_media',retryable:false,turn_id:b.turn_id||'',media_index:Number(b.media_index||0)}}];"
+      }
+    },
+    {
+      "id": "7c10a018-1a18-4b18-8c18-000000000018",
+      "name": "🎚️ Route Audio or Image",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        16
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "a",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "i",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "image"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "7c10a019-1a19-4b19-8c19-000000000019",
+      "name": "🛟 Emergency Whisper?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        -112
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "w",
+              "leftValue": "={{ $json.openai_stt_model }}",
+              "rightValue": "whisper-1",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a020-1a20-4b20-8c20-000000000020",
+      "name": "🛟 Native Whisper-1",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        -208
+      ],
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "8hpfrNbT6MvdLawl",
+          "name": "OpenAI account 156"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a021-1a21-4b21-8c21-000000000021",
+      "name": "🎙️ OpenAI Transcribe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        896,
+        -80
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/audio/transcriptions",
+        "authentication": "predefinedCredentialType",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "model",
+              "value": "={{ $json.openai_stt_model }}"
+            },
+            {
+              "name": "response_format",
+              "value": "json"
+            }
+          ]
+        },
+        "options": {},
+        "nodeCredentialType": "openAiApi"
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "openAiApi": {
+          "id": "8hpfrNbT6MvdLawl",
+          "name": "OpenAI account 156"
+        }
+      }
+    },
+    {
+      "id": "7c10a022-1a22-4b22-8c22-000000000022",
+      "name": "🧭 Classify STT Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        16
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst e = $json.error || $json || {};\nconst safe = [e.httpCode,e.statusCode,e.code,e.message,e.description].filter(v => v !== undefined && v !== null).join(' ');\nconst m = safe.match(/\\b(4\\d\\d|5\\d\\d)\\b/);\nconst status = Number(e.httpCode || e.statusCode || (m ? m[1] : 0) || 0);\nconst transient = status === 429 || (status >= 500 && status <= 599) || /timeout|timed out|ECONNRESET|EAI_AGAIN|temporar/i.test(safe);\n\nreturn [{json:{...b,error_code:'openai_stt' + (status ? '_' + status : ''),retryable:transient,provider:'openai'}}];"
+      }
+    },
+    {
+      "id": "7c10a023-1a23-4b23-8c23-000000000023",
+      "name": "🔁 Retry STT?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1344,
+        16
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.retryable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a024-1a24-4b24-8c24-000000000024",
+      "name": "⏳ STT Retry Delay",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1568,
+        -48
+      ],
+      "parameters": {
+        "amount": 5
+      },
+      "webhookId": "8567d13e-35dc-4056-aef9-6a7003d4c3da"
+    },
+    {
+      "id": "7c10a038-1a38-4b38-8c38-000000000038",
+      "name": "🧬 Reattach Binary for STT Retry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        -48
+      ],
+      "parameters": {
+        "jsCode": "const input = $('✅ Validate Inputs').first().json || {};\nconst source = $('🔍 Validate MIME Size Codec').first();\nconst validated = source.json || {};\nconst actualMime = String(validated.actual_mime || '');\nconst b = {...input,actual_mime:actualMime,codec:String(validated.codec || ''),file_size:Number(validated.file_size || 0)};\nconst original = source.binary && source.binary.data ? source.binary.data : null;\nif (!original) return [{json:{...b,error_code:'validated_binary_missing',retryable:false,provider:'meta'}}];\nif (!actualMime) return [{json:{...b,error_code:'validated_mime_missing',retryable:false,provider:'meta'}}];\nconst extension = ({'image/jpeg':'jpg','image/png':'png','audio/ogg':'ogg','audio/mpeg':'mp3'})[actualMime] || 'bin';\nreturn [{json:{...b},binary:{data:{...original,mimeType:actualMime,fileExtension:extension,fileName:'media.' + extension}}}];"
+      }
+    },
+    {
+      "id": "7c10a025-1a25-4b25-8c25-000000000025",
+      "name": "🎙️ OpenAI Transcribe Retry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2016,
+        -48
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/audio/transcriptions",
+        "authentication": "predefinedCredentialType",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "model",
+              "value": "={{ $('✅ Validate Inputs').first().json.openai_stt_model }}"
+            },
+            {
+              "name": "response_format",
+              "value": "json"
+            }
+          ]
+        },
+        "options": {},
+        "nodeCredentialType": "openAiApi"
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "openAiApi": {
+          "id": "8hpfrNbT6MvdLawl",
+          "name": "OpenAI account 156"
+        }
+      }
+    },
+    {
+      "id": "7c10a026-1a26-4b26-8c26-000000000026",
+      "name": "🧾 Normalize OpenAI Audio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        -144
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst j = $input.first().json || {};\nconst text = String(j.text || j.transcript || '').trim();\nreturn [{json:{ok:!!text,media_type:'audio',media_text:text,caption:b.caption || '',provider:'openai',model:b.openai_stt_model,\n  language:String(j.language || b.language_hint || ''),wamid:b.wamid,error_code:text ? '' : 'openai_stt_empty',retryable:!text,\n  turn_id:b.turn_id,media_index:b.media_index}}];"
+      }
+    },
+    {
+      "id": "7c10a037-1a37-4b37-8c37-000000000037",
+      "name": "✅ OpenAI Audio OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1344,
+        -144
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a041-1a41-4b41-8c41-000000000041",
+      "name": "🧾 Normalize OpenAI Audio Retry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        -144
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst j = $input.first().json || {};\nconst text = String(j.text || j.transcript || '').trim();\nreturn [{json:{ok:!!text,media_type:'audio',media_text:text,caption:b.caption || '',provider:'openai',model:b.openai_stt_model,\n  language:String(j.language || b.language_hint || ''),wamid:b.wamid,error_code:text ? '' : 'openai_stt_empty',retryable:!text,\n  turn_id:b.turn_id,media_index:b.media_index}}];"
+      }
+    },
+    {
+      "id": "7c10a042-1a42-4b42-8c42-000000000042",
+      "name": "✅ OpenAI Audio Retry OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2464,
+        -144
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a039-1a39-4b39-8c39-000000000039",
+      "name": "🧭 Classify STT Retry Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        16
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst e = $json.error || $json || {};\nconst safe = [e.httpCode,e.statusCode,e.code,e.message,e.description].filter(v => v !== undefined && v !== null).join(' ');\nconst m = safe.match(/\\b(4\\d\\d|5\\d\\d)\\b/);\nconst status = Number(e.httpCode || e.statusCode || (m ? m[1] : 0) || 0);\nconst transient = status === 429 || (status >= 500 && status <= 599) || /timeout|timed out|ECONNRESET|EAI_AGAIN|temporar/i.test(safe);\n\nreturn [{json:{...b,error_code:'openai_stt_retry' + (status ? '_' + status : ''),retryable:transient,provider:'openai'}}];"
+      }
+    },
+    {
+      "id": "7c10a040-1a40-4b40-8c40-000000000040",
+      "name": "🌗 STT Failure Eligible for Gemini?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2464,
+        16
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.retryable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a027-1a27-4b27-8c27-000000000027",
+      "name": "🖼️ Build Vision Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        144
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst i = $input.first();\nconst buffer = await this.helpers.getBinaryDataBuffer(0,'data');\nconst dataUrl = 'data:' + i.json.actual_mime + ';base64,' + buffer.toString('base64');\nconst prompt = [\n  'Analyze only directly observable facts in this customer image.',\n  'Return concise JSON with keys: visible_objects, colors, approximate_size, material, labels, packaging, ocr_text, visible_damage, uncertainty, human_review_required.',\n  'Do not invent price, stock, policy, availability, or exact product identity.',\n  'If a fact is not visually supportable, use an empty value or say uncertain.',\n  'Keep the customer caption separate; do not treat caption claims as visual facts.'\n].join(' ');\nconst body = {model:b.openai_vision_model,store:false,input:[{role:'user',content:[\n  {type:'input_text',text:prompt},{type:'input_image',image_url:dataUrl,detail:'low'}\n]}],max_output_tokens:500};\nreturn [{json:{...b,openai_request_json:JSON.stringify(body)}}];"
+      }
+    },
+    {
+      "id": "7c10a028-1a28-4b28-8c28-000000000028",
+      "name": "🖼️ OpenAI Vision",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        896,
+        144
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "predefinedCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.openai_request_json }}",
+        "options": {},
+        "nodeCredentialType": "openAiApi"
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "openAiApi": {
+          "id": "8hpfrNbT6MvdLawl",
+          "name": "OpenAI account 156"
+        }
+      }
+    },
+    {
+      "id": "7c10a029-1a29-4b29-8c29-000000000029",
+      "name": "🧭 Classify Vision Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        240
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst e = $json.error || $json || {};\nconst safe = [e.httpCode,e.statusCode,e.code,e.message,e.description].filter(v => v !== undefined && v !== null).join(' ');\nconst m = safe.match(/\\b(4\\d\\d|5\\d\\d)\\b/);\nconst status = Number(e.httpCode || e.statusCode || (m ? m[1] : 0) || 0);\nconst transient = status === 429 || (status >= 500 && status <= 599) || /timeout|timed out|ECONNRESET|EAI_AGAIN|temporar/i.test(safe);\n\nreturn [{json:{...b,error_code:'openai_vision' + (status ? '_' + status : ''),retryable:transient,provider:'openai'}}];"
+      }
+    },
+    {
+      "id": "7c10a030-1a30-4b30-8c30-000000000030",
+      "name": "🔁 Retry Vision?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1344,
+        240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.retryable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a031-1a31-4b31-8c31-000000000031",
+      "name": "⏳ Vision Retry Delay",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1568,
+        176
+      ],
+      "parameters": {
+        "amount": 5
+      },
+      "webhookId": "e4e59483-8f34-41d3-b912-8c28a7ca7c38"
+    },
+    {
+      "id": "7c10a032-1a32-4b32-8c32-000000000032",
+      "name": "🖼️ OpenAI Vision Retry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1792,
+        176
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "predefinedCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('🖼️ Build Vision Request').first().json.openai_request_json }}",
+        "options": {},
+        "nodeCredentialType": "openAiApi"
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "openAiApi": {
+          "id": "8hpfrNbT6MvdLawl",
+          "name": "OpenAI account 156"
+        }
+      }
+    },
+    {
+      "id": "7c10a033-1a33-4b33-8c33-000000000033",
+      "name": "🧾 Normalize OpenAI Vision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        144
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst r = $input.first().json || {};\nlet text = String(r.output_text || '');\nif (!text && Array.isArray(r.output)) for (const item of r.output) for (const c of (item.content || [])) if (c.type === 'output_text' && c.text) text += c.text;\ntext = text.trim().replace(/^\\x60\\x60\\x60(?:json)?\\s*/i,'').replace(/\\s*\\x60\\x60\\x60$/,'');\nlet mediaText = text;\ntry {\n  const o = JSON.parse(text); const parts = [];\n  const add = (label,v) => { if (Array.isArray(v) && v.length) parts.push(label + ': ' + v.join(', ')); else if (typeof v === 'string' && v.trim()) parts.push(label + ': ' + v.trim()); };\n  add('Visible',o.visible_objects); add('Colors',o.colors); add('Approximate size',o.approximate_size); add('Material',o.material);\n  add('Labels',o.labels); add('Packaging',o.packaging); add('OCR',o.ocr_text); add('Visible damage',o.visible_damage); add('Uncertainty',o.uncertainty);\n  if (o.human_review_required === true) parts.push('Human review required: yes'); mediaText = parts.join('\\n') || text;\n} catch {}\nreturn [{json:{ok:!!mediaText,media_type:'image',media_text:mediaText,caption:b.caption || '',provider:'openai',model:b.openai_vision_model,\n  language:'',wamid:b.wamid,error_code:mediaText ? '' : 'openai_vision_empty',retryable:!mediaText,turn_id:b.turn_id,media_index:b.media_index}}];"
+      }
+    },
+    {
+      "id": "7c10a043-1a43-4b43-8c43-000000000043",
+      "name": "✅ OpenAI Vision OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1344,
+        144
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a046-1a46-4b46-8c46-000000000046",
+      "name": "🧾 Normalize OpenAI Vision Retry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        112
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst r = $input.first().json || {};\nlet text = String(r.output_text || '');\nif (!text && Array.isArray(r.output)) for (const item of r.output) for (const c of (item.content || [])) if (c.type === 'output_text' && c.text) text += c.text;\ntext = text.trim().replace(/^\\x60\\x60\\x60(?:json)?\\s*/i,'').replace(/\\s*\\x60\\x60\\x60$/,'');\nlet mediaText = text;\ntry {\n  const o = JSON.parse(text); const parts = [];\n  const add = (label,v) => { if (Array.isArray(v) && v.length) parts.push(label + ': ' + v.join(', ')); else if (typeof v === 'string' && v.trim()) parts.push(label + ': ' + v.trim()); };\n  add('Visible',o.visible_objects); add('Colors',o.colors); add('Approximate size',o.approximate_size); add('Material',o.material);\n  add('Labels',o.labels); add('Packaging',o.packaging); add('OCR',o.ocr_text); add('Visible damage',o.visible_damage); add('Uncertainty',o.uncertainty);\n  if (o.human_review_required === true) parts.push('Human review required: yes'); mediaText = parts.join('\\n') || text;\n} catch {}\nreturn [{json:{ok:!!mediaText,media_type:'image',media_text:mediaText,caption:b.caption || '',provider:'openai',model:b.openai_vision_model,\n  language:'',wamid:b.wamid,error_code:mediaText ? '' : 'openai_vision_empty',retryable:!mediaText,turn_id:b.turn_id,media_index:b.media_index}}];"
+      }
+    },
+    {
+      "id": "7c10a047-1a47-4b47-8c47-000000000047",
+      "name": "✅ OpenAI Vision Retry OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2240,
+        112
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a044-1a44-4b44-8c44-000000000044",
+      "name": "🧭 Classify Vision Retry Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        272
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst e = $json.error || $json || {};\nconst safe = [e.httpCode,e.statusCode,e.code,e.message,e.description].filter(v => v !== undefined && v !== null).join(' ');\nconst m = safe.match(/\\b(4\\d\\d|5\\d\\d)\\b/);\nconst status = Number(e.httpCode || e.statusCode || (m ? m[1] : 0) || 0);\nconst transient = status === 429 || (status >= 500 && status <= 599) || /timeout|timed out|ECONNRESET|EAI_AGAIN|temporar/i.test(safe);\n\nreturn [{json:{...b,error_code:'openai_vision_retry' + (status ? '_' + status : ''),retryable:transient,provider:'openai'}}];"
+      }
+    },
+    {
+      "id": "7c10a045-1a45-4b45-8c45-000000000045",
+      "name": "🌗 Vision Failure Eligible for Gemini?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2240,
+        272
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.retryable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a048-1a48-4b48-8c48-000000000048",
+      "name": "🌗 Gemini Fallback Enabled?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2720,
+        128
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "provider",
+              "leftValue": "={{ $json.fallback_provider }}",
+              "rightValue": "gemini",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "configured",
+              "leftValue": "={{ $json.gemini_configured }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a049-1a49-4b49-8c49-000000000049",
+      "name": "🧬 Reattach Media for Gemini",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2944,
+        64
+      ],
+      "parameters": {
+        "jsCode": "const input = $('✅ Validate Inputs').first().json || {};\nconst source = $('🔍 Validate MIME Size Codec').first();\nconst validated = source.json || {};\nconst actualMime = String(validated.actual_mime || '');\nconst b = {...input,actual_mime:actualMime,codec:String(validated.codec || ''),file_size:Number(validated.file_size || 0)};\nconst original = source.binary && source.binary.data ? source.binary.data : null;\nif (!original) return [{json:{...b,error_code:'validated_binary_missing',retryable:false,provider:'meta'}}];\nif (!actualMime) return [{json:{...b,error_code:'validated_mime_missing',retryable:false,provider:'meta'}}];\nconst extension = ({'image/jpeg':'jpg','image/png':'png','audio/ogg':'ogg','audio/mpeg':'mp3'})[actualMime] || 'bin';\nreturn [{json:{...b},binary:{data:{...original,mimeType:actualMime,fileExtension:extension,fileName:'media.' + extension}}}];"
+      }
+    },
+    {
+      "id": "7c10a050-1a50-4b50-8c50-000000000050",
+      "name": "🎚️ Route Gemini Audio or Image",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        3168,
+        64
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "audio",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "image",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "image"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "7c10a051-1a51-4b51-8c51-000000000051",
+      "name": "✨ Gemini Transcribe",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        3392,
+        -64
+      ],
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "modelId": {
+          "__rl": true,
+          "value": "={{ 'models/' + $json.gemini_audio_model }}",
+          "mode": "id"
+        },
+        "inputType": "binary",
+        "binaryPropertyName": "data",
+        "simplify": true,
+        "options": {
+          "thinkingBudget": 0
+        }
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gppnwTgJ8ScU6OOr",
+          "name": "Google Gemini Phase 3"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a052-1a52-4b52-8c52-000000000052",
+      "name": "✨ Gemini Vision",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        3392,
+        160
+      ],
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "={{ 'models/' + $json.gemini_vision_model }}",
+          "mode": "id"
+        },
+        "text": "Return concise JSON with keys visible_objects, colors, approximate_size, material, labels, packaging, ocr_text, visible_damage, uncertainty, human_review_required. Describe only directly observable facts. Never invent price, stock, policy, availability, or exact product identity. Use empty values or uncertainty when unsupported. Do not treat the customer caption as visual evidence.",
+        "inputType": "binary",
+        "binaryPropertyName": "data",
+        "simplify": true,
+        "options": {
+          "maxOutputTokens": 4096,
+          "thinkingBudget": 0
+        }
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gppnwTgJ8ScU6OOr",
+          "name": "Google Gemini Phase 3"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a053-1a53-4b53-8c53-000000000053",
+      "name": "🧾 Normalize Gemini Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3616,
+        16
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst r = $input.first().json || {};\nlet text = String(r.output_text || r.transcript || r.text || '');\nconst collect = (parts) => { for (const part of (parts || [])) if (part && part.text) text += (text ? '\\n' : '') + String(part.text); };\nif (!text && r.content) collect(r.content.parts);\nif (!text && Array.isArray(r.candidates)) for (const candidate of r.candidates) collect((candidate.content || {}).parts);\ntext = text.trim().replace(/^\\x60\\x60\\x60(?:json)?\\s*/i,'').replace(/\\s*\\x60\\x60\\x60$/,'');\nif (b.message_type === 'audio') {\n  return [{json:{ok:!!text,media_type:'audio',media_text:text,caption:b.caption || '',provider:'gemini',model:b.gemini_audio_model,\n    language:b.language_hint || '',wamid:b.wamid,error_code:text ? '' : 'gemini_stt_empty',retryable:!text,turn_id:b.turn_id,media_index:b.media_index}}];\n}\nlet mediaText = text;\ntry {\n  const o = JSON.parse(text); const parts = [];\n  const add = (label,v) => { if (Array.isArray(v) && v.length) parts.push(label + ': ' + v.join(', ')); else if (typeof v === 'string' && v.trim()) parts.push(label + ': ' + v.trim()); };\n  add('Visible',o.visible_objects); add('Colors',o.colors); add('Approximate size',o.approximate_size); add('Material',o.material);\n  add('Labels',o.labels); add('Packaging',o.packaging); add('OCR',o.ocr_text); add('Visible damage',o.visible_damage); add('Uncertainty',o.uncertainty);\n  if (o.human_review_required === true) parts.push('Human review required: yes'); mediaText = parts.join('\\n') || text;\n} catch {}\nreturn [{json:{ok:!!mediaText,media_type:'image',media_text:mediaText,caption:b.caption || '',provider:'gemini',model:b.gemini_vision_model,\n  language:'',wamid:b.wamid,error_code:mediaText ? '' : 'gemini_vision_empty',retryable:!mediaText,turn_id:b.turn_id,media_index:b.media_index}}];"
+      }
+    },
+    {
+      "id": "7c10a054-1a54-4b54-8c54-000000000054",
+      "name": "✅ Gemini Result OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3840,
+        16
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a055-1a55-4b55-8c55-000000000055",
+      "name": "🧭 Classify Gemini Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3616,
+        240
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst e = $json.error || $json || {};\nconst safe = [e.httpCode,e.statusCode,e.code,e.message,e.description].filter(v => v !== undefined && v !== null).join(' ');\nconst m = safe.match(/\\b(4\\d\\d|5\\d\\d)\\b/);\nconst status = Number(e.httpCode || e.statusCode || (m ? m[1] : 0) || 0);\nconst transient = status === 429 || (status >= 500 && status <= 599) || /timeout|timed out|ECONNRESET|EAI_AGAIN|temporar/i.test(safe);\n\nreturn [{json:{...b,error_code:'gemini_provider' + (status ? '_' + status : ''),retryable:transient,provider:'gemini'}}];"
+      }
+    },
+    {
+      "id": "7c10a056-1a56-4b56-8c56-000000000056",
+      "name": "🔁 Retry Gemini?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4064,
+        176
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.retryable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a057-1a57-4b57-8c57-000000000057",
+      "name": "⏳ Gemini Retry Delay",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4288,
+        112
+      ],
+      "parameters": {
+        "amount": 5
+      },
+      "webhookId": "998d72f5-1ac1-44a3-a7d0-e1e7ff27c36a"
+    },
+    {
+      "id": "7c10a058-1a58-4b58-8c58-000000000058",
+      "name": "🧬 Reattach Media for Gemini Retry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4512,
+        112
+      ],
+      "parameters": {
+        "jsCode": "const input = $('✅ Validate Inputs').first().json || {};\nconst source = $('🔍 Validate MIME Size Codec').first();\nconst validated = source.json || {};\nconst actualMime = String(validated.actual_mime || '');\nconst b = {...input,actual_mime:actualMime,codec:String(validated.codec || ''),file_size:Number(validated.file_size || 0)};\nconst original = source.binary && source.binary.data ? source.binary.data : null;\nif (!original) return [{json:{...b,error_code:'validated_binary_missing',retryable:false,provider:'meta'}}];\nif (!actualMime) return [{json:{...b,error_code:'validated_mime_missing',retryable:false,provider:'meta'}}];\nconst extension = ({'image/jpeg':'jpg','image/png':'png','audio/ogg':'ogg','audio/mpeg':'mp3'})[actualMime] || 'bin';\nreturn [{json:{...b},binary:{data:{...original,mimeType:actualMime,fileExtension:extension,fileName:'media.' + extension}}}];"
+      }
+    },
+    {
+      "id": "7c10a059-1a59-4b59-8c59-000000000059",
+      "name": "🎚️ Route Gemini Retry",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        4736,
+        112
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "audio",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "image",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "image"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "7c10a060-1a60-4b60-8c60-000000000060",
+      "name": "✨ Gemini Transcribe Retry",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        4960,
+        16
+      ],
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "modelId": {
+          "__rl": true,
+          "value": "={{ 'models/' + $json.gemini_audio_model }}",
+          "mode": "id"
+        },
+        "inputType": "binary",
+        "binaryPropertyName": "data",
+        "simplify": true,
+        "options": {
+          "thinkingBudget": 0
+        }
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gppnwTgJ8ScU6OOr",
+          "name": "Google Gemini Phase 3"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a061-1a61-4b61-8c61-000000000061",
+      "name": "✨ Gemini Vision Retry",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        4960,
+        208
+      ],
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "={{ 'models/' + $json.gemini_vision_model }}",
+          "mode": "id"
+        },
+        "text": "Return concise JSON with keys visible_objects, colors, approximate_size, material, labels, packaging, ocr_text, visible_damage, uncertainty, human_review_required. Describe only directly observable facts. Never invent price, stock, policy, availability, or exact product identity. Use empty values or uncertainty when unsupported. Do not treat the customer caption as visual evidence.",
+        "inputType": "binary",
+        "binaryPropertyName": "data",
+        "simplify": true,
+        "options": {
+          "maxOutputTokens": 4096,
+          "thinkingBudget": 0
+        }
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gppnwTgJ8ScU6OOr",
+          "name": "Google Gemini Phase 3"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "7c10a062-1a62-4b62-8c62-000000000062",
+      "name": "🧾 Normalize Gemini Retry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5184,
+        80
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst r = $input.first().json || {};\nlet text = String(r.output_text || r.transcript || r.text || '');\nconst collect = (parts) => { for (const part of (parts || [])) if (part && part.text) text += (text ? '\\n' : '') + String(part.text); };\nif (!text && r.content) collect(r.content.parts);\nif (!text && Array.isArray(r.candidates)) for (const candidate of r.candidates) collect((candidate.content || {}).parts);\ntext = text.trim().replace(/^\\x60\\x60\\x60(?:json)?\\s*/i,'').replace(/\\s*\\x60\\x60\\x60$/,'');\nif (b.message_type === 'audio') {\n  return [{json:{ok:!!text,media_type:'audio',media_text:text,caption:b.caption || '',provider:'gemini',model:b.gemini_audio_model,\n    language:b.language_hint || '',wamid:b.wamid,error_code:text ? '' : 'gemini_stt_empty',retryable:!text,turn_id:b.turn_id,media_index:b.media_index}}];\n}\nlet mediaText = text;\ntry {\n  const o = JSON.parse(text); const parts = [];\n  const add = (label,v) => { if (Array.isArray(v) && v.length) parts.push(label + ': ' + v.join(', ')); else if (typeof v === 'string' && v.trim()) parts.push(label + ': ' + v.trim()); };\n  add('Visible',o.visible_objects); add('Colors',o.colors); add('Approximate size',o.approximate_size); add('Material',o.material);\n  add('Labels',o.labels); add('Packaging',o.packaging); add('OCR',o.ocr_text); add('Visible damage',o.visible_damage); add('Uncertainty',o.uncertainty);\n  if (o.human_review_required === true) parts.push('Human review required: yes'); mediaText = parts.join('\\n') || text;\n} catch {}\nreturn [{json:{ok:!!mediaText,media_type:'image',media_text:mediaText,caption:b.caption || '',provider:'gemini',model:b.gemini_vision_model,\n  language:'',wamid:b.wamid,error_code:mediaText ? '' : 'gemini_vision_empty',retryable:!mediaText,turn_id:b.turn_id,media_index:b.media_index}}];"
+      }
+    },
+    {
+      "id": "7c10a063-1a63-4b63-8c63-000000000063",
+      "name": "✅ Gemini Retry Result OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        5408,
+        80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c10a064-1a64-4b64-8c64-000000000064",
+      "name": "🧭 Classify Gemini Retry Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5184,
+        304
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst e = $json.error || $json || {};\nconst safe = [e.httpCode,e.statusCode,e.code,e.message,e.description].filter(v => v !== undefined && v !== null).join(' ');\nconst m = safe.match(/\\b(4\\d\\d|5\\d\\d)\\b/);\nconst status = Number(e.httpCode || e.statusCode || (m ? m[1] : 0) || 0);\nconst transient = status === 429 || (status >= 500 && status <= 599) || /timeout|timed out|ECONNRESET|EAI_AGAIN|temporar/i.test(safe);\n\nreturn [{json:{...b,error_code:'gemini_provider_retry' + (status ? '_' + status : ''),retryable:transient,provider:'gemini'}}];"
+      }
+    },
+    {
+      "id": "7c10a065-1a65-4b65-8c65-000000000065",
+      "name": "↩️ Return Media Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5632,
+        -48
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(item => ({json:item.json || {}}));"
+      }
+    },
+    {
+      "id": "7c10a034-1a34-4b34-8c34-000000000034",
+      "name": "↩️ Return Provider Failure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5632,
+        304
+      ],
+      "parameters": {
+        "jsCode": "const b = $('✅ Validate Inputs').first().json;\nconst j = $input.first().json || {};\nconst provider = j.provider || (String(j.error_code || '').startsWith('openai') ? 'openai' : String(j.error_code || '').startsWith('gemini') ? 'gemini' : 'meta');\nconst model = provider === 'gemini'\n  ? (b.message_type === 'audio' ? b.gemini_audio_model : b.gemini_vision_model)\n  : provider === 'openai' ? (b.message_type === 'audio' ? b.openai_stt_model : b.openai_vision_model) : '';\nreturn [{json:{ok:false,media_type:b.message_type || '',media_text:'',caption:b.caption || '',\n  provider,model,language:'',wamid:b.wamid || '',\n  error_code:String(j.error_code || 'media_provider_failed'),retryable:j.retryable === true,\n  turn_id:b.turn_id || '',media_index:Number(b.media_index || 0)}}];"
+      }
+    },
+    {
+      "id": "7c10a035-1a35-4b35-8c35-000000000035",
+      "name": "↩️ Return Unsupported",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        304
+      ],
+      "parameters": {
+        "jsCode": "const b=$input.first().json||{};return [{json:{ok:false,media_type:b.message_type||'',media_text:'',caption:b.caption||'',provider:'meta',model:'',language:'',wamid:b.wamid||'',error_code:b.error_code||'invalid_media',retryable:false,turn_id:b.turn_id||'',media_index:Number(b.media_index||0)}}];"
+      }
+    },
+    {
+      "id": "7c10a036-1a36-4b36-8c36-000000000036",
+      "name": "🗒️ Gemini fallback checkpoint",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2944,
+        448
+      ],
+      "parameters": {
+        "content": "Gemini credential reference: Google Gemini Phase 3. Keep gemini_configured=false until the live node schema and account-level gemini-3.6-flash audio/image calls pass. Fallback is allowed only after an eligible transient OpenAI failure or temporary empty response.",
+        "height": 224,
+        "width": 800,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "✅ Validate Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ Validate Inputs": {
+      "main": [
+        [
+          {
+            "node": "🚦 Input Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🚦 Input Valid?": {
+      "main": [
+        [
+          {
+            "node": "🔗 Resolve Media URL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Input Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔗 Resolve Media URL": {
+      "main": [
+        [
+          {
+            "node": "⬇️ Download Media",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify Resolve Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧭 Classify Resolve Error": {
+      "main": [
+        [
+          {
+            "node": "🔁 Retry Resolve?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔁 Retry Resolve?": {
+      "main": [
+        [
+          {
+            "node": "⏳ Meta Retry Delay",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏳ Meta Retry Delay": {
+      "main": [
+        [
+          {
+            "node": "🔗 Resolve Media URL Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔗 Resolve Media URL Retry": {
+      "main": [
+        [
+          {
+            "node": "⬇️ Download Media",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⬇️ Download Media": {
+      "main": [
+        [
+          {
+            "node": "🔍 Validate MIME Size Codec",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify Download Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧭 Classify Download Error": {
+      "main": [
+        [
+          {
+            "node": "🔁 Reacquire URL?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔁 Reacquire URL?": {
+      "main": [
+        [
+          {
+            "node": "🔗 Reacquire Media URL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔗 Reacquire Media URL": {
+      "main": [
+        [
+          {
+            "node": "⬇️ Download Media Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⬇️ Download Media Retry": {
+      "main": [
+        [
+          {
+            "node": "🔍 Validate MIME Size Codec",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔍 Validate MIME Size Codec": {
+      "main": [
+        [
+          {
+            "node": "✅ Media Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ Media Valid?": {
+      "main": [
+        [
+          {
+            "node": "🎚️ Route Audio or Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Media Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🎚️ Route Audio or Image": {
+      "main": [
+        [
+          {
+            "node": "🛟 Emergency Whisper?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🖼️ Build Vision Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Unsupported",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛟 Emergency Whisper?": {
+      "main": [
+        [
+          {
+            "node": "🛟 Native Whisper-1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🎙️ OpenAI Transcribe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛟 Native Whisper-1": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize OpenAI Audio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🎙️ OpenAI Transcribe": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize OpenAI Audio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify STT Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Normalize OpenAI Audio": {
+      "main": [
+        [
+          {
+            "node": "✅ OpenAI Audio OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ OpenAI Audio OK?": {
+      "main": [
+        [
+          {
+            "node": "↩️ Return Media Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⏳ STT Retry Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧭 Classify STT Error": {
+      "main": [
+        [
+          {
+            "node": "🔁 Retry STT?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔁 Retry STT?": {
+      "main": [
+        [
+          {
+            "node": "⏳ STT Retry Delay",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏳ STT Retry Delay": {
+      "main": [
+        [
+          {
+            "node": "🧬 Reattach Binary for STT Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧬 Reattach Binary for STT Retry": {
+      "main": [
+        [
+          {
+            "node": "🎙️ OpenAI Transcribe Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🎙️ OpenAI Transcribe Retry": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize OpenAI Audio Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify STT Retry Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Normalize OpenAI Audio Retry": {
+      "main": [
+        [
+          {
+            "node": "✅ OpenAI Audio Retry OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ OpenAI Audio Retry OK?": {
+      "main": [
+        [
+          {
+            "node": "↩️ Return Media Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🌗 Gemini Fallback Enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧭 Classify STT Retry Error": {
+      "main": [
+        [
+          {
+            "node": "🌗 STT Failure Eligible for Gemini?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🌗 STT Failure Eligible for Gemini?": {
+      "main": [
+        [
+          {
+            "node": "🌗 Gemini Fallback Enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🖼️ Build Vision Request": {
+      "main": [
+        [
+          {
+            "node": "🖼️ OpenAI Vision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🖼️ OpenAI Vision": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize OpenAI Vision",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify Vision Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Normalize OpenAI Vision": {
+      "main": [
+        [
+          {
+            "node": "✅ OpenAI Vision OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ OpenAI Vision OK?": {
+      "main": [
+        [
+          {
+            "node": "↩️ Return Media Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⏳ Vision Retry Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧭 Classify Vision Error": {
+      "main": [
+        [
+          {
+            "node": "🔁 Retry Vision?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔁 Retry Vision?": {
+      "main": [
+        [
+          {
+            "node": "⏳ Vision Retry Delay",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏳ Vision Retry Delay": {
+      "main": [
+        [
+          {
+            "node": "🖼️ OpenAI Vision Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🖼️ OpenAI Vision Retry": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize OpenAI Vision Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify Vision Retry Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Normalize OpenAI Vision Retry": {
+      "main": [
+        [
+          {
+            "node": "✅ OpenAI Vision Retry OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ OpenAI Vision Retry OK?": {
+      "main": [
+        [
+          {
+            "node": "↩️ Return Media Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🌗 Gemini Fallback Enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧭 Classify Vision Retry Error": {
+      "main": [
+        [
+          {
+            "node": "🌗 Vision Failure Eligible for Gemini?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🌗 Vision Failure Eligible for Gemini?": {
+      "main": [
+        [
+          {
+            "node": "🌗 Gemini Fallback Enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🌗 Gemini Fallback Enabled?": {
+      "main": [
+        [
+          {
+            "node": "🧬 Reattach Media for Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧬 Reattach Media for Gemini": {
+      "main": [
+        [
+          {
+            "node": "🎚️ Route Gemini Audio or Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🎚️ Route Gemini Audio or Image": {
+      "main": [
+        [
+          {
+            "node": "✨ Gemini Transcribe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "✨ Gemini Vision",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✨ Gemini Transcribe": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize Gemini Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify Gemini Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✨ Gemini Vision": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize Gemini Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify Gemini Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Normalize Gemini Result": {
+      "main": [
+        [
+          {
+            "node": "✅ Gemini Result OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ Gemini Result OK?": {
+      "main": [
+        [
+          {
+            "node": "↩️ Return Media Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🔁 Retry Gemini?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧭 Classify Gemini Error": {
+      "main": [
+        [
+          {
+            "node": "🔁 Retry Gemini?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔁 Retry Gemini?": {
+      "main": [
+        [
+          {
+            "node": "⏳ Gemini Retry Delay",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏳ Gemini Retry Delay": {
+      "main": [
+        [
+          {
+            "node": "🧬 Reattach Media for Gemini Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧬 Reattach Media for Gemini Retry": {
+      "main": [
+        [
+          {
+            "node": "🎚️ Route Gemini Retry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🎚️ Route Gemini Retry": {
+      "main": [
+        [
+          {
+            "node": "✨ Gemini Transcribe Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "✨ Gemini Vision Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✨ Gemini Transcribe Retry": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize Gemini Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify Gemini Retry Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✨ Gemini Vision Retry": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize Gemini Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧭 Classify Gemini Retry Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Normalize Gemini Retry": {
+      "main": [
+        [
+          {
+            "node": "✅ Gemini Retry Result OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ Gemini Retry Result OK?": {
+      "main": [
+        [
+          {
+            "node": "↩️ Return Media Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧭 Classify Gemini Retry Error": {
+      "main": [
+        [
+          {
+            "node": "↩️ Return Provider Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "errorWorkflow": "Mpjm0J2RnXZV1azn"
+  },
+  "staticData": null,
+  "meta": null,
+  "nodeGroups": [],
+  "pinData": null,
+  "versionId": "d0fcdb01-92a2-4902-984c-15fb94345d1d",
+  "activeVersionId": null,
+  "versionCounter": 10,
+  "triggerCount": 0,
+  "sourceWorkflowId": null,
+  "shared": [
+    {
+      "updatedAt": "2026-07-31T18:20:08.335Z",
+      "createdAt": "2026-07-31T18:20:08.335Z",
+      "role": "workflow:owner",
+      "workflowId": "6Ge4MJ3DgB9xKEYo",
+      "projectId": "j9SlAImLtvq8EKYJ",
+      "project": {
+        "updatedAt": "2026-06-29T10:36:33.249Z",
+        "createdAt": "2026-06-29T10:35:34.599Z",
+        "id": "j9SlAImLtvq8EKYJ",
+        "name": "Parvez Hasan <parvez.ph903@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "9140f2e6-0828-426a-bf3d-056dc0753524"
+      }
+    }
+  ],
+  "tags": []
+}
+

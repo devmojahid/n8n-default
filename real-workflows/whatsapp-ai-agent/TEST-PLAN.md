@@ -1,4 +1,4 @@
-# Test & Verification Plan — rewritten 2026-07-28 (matches the v1.1.1 deployed system)
+# Test & Verification Plan — updated 2026-08-01
 
 > Rule (from hard experience): `validate_workflow` passing and a green execution prove
 > NOTHING about correctness — most nodes deliberately continue on error so customers
@@ -15,15 +15,16 @@
 |---|---|---|
 | 1.1 Meta GET verification | 2026-07-25 | ✅ PASS (execution `5755445`) |
 | 1.2 Signature verified lane | 2026-07-25 | ✅ PASS (exec `5755923`, HMAC == header byte-for-byte) |
-| 1.3 Unsigned request → 401 | — | ⏳ not run since lane was closed 07-28 |
-| 1.4 End-to-end reply | 2026-07-26 | ✅ 2 sends delivered (wa_state proof) — re-run after 07-28 fixes |
+| 1.3 Unsigned request → 401 | 2026-07-31 | ✅ PASS (execution `6017047`) |
+| 1.4 End-to-end reply | 2026-08-01 | ✅ PASS — customer screenshot + inbound execution `6038991`; SUB-1 send execution `6038998`; sent/read/delivered callbacks `6039002`/`6039003`/`6039006` |
 | 1.5 Dedupe drop | — | ⏳ never run |
 | 1.6 botOn master switch | — | ⏳ never run |
-| 1.7 Config sync loop | partial | Sheet→cache proven; cache→reply half not re-proven |
+| 1.7 Config sync loop | 2026-07-31 | 🟡 Google auth + reads + guarded cache PASS (exec `6015739`); cache→reply not re-proven |
 | 1.8 Error handler fires | — | ⏳ never run (was mis-wired until 07-25) |
-| 1.9 Maintenance manual run | — | ⏳ never run |
-| 2.1–2.8 Core engine | — | ⏳ never run |
-| 3.x Media | — | Phase 3 not built |
+| 1.9 Maintenance manual run | 2026-07-31 | ✅ PASS (execution `6016218`) |
+| 2.1 Quick reply | 2026-08-01 | ✅ PASS — execution `6038991`: verified signature, `quick_hit=true`, no Agent node, one customer-visible greeting; SUB-1 returned `ok=true` (`6038998`) |
+| 2.2–2.8 Core engine | — | ⏳ remaining tests not yet run |
+| 3.x Media | 2026-08-01 | 🟡 62/62 offline; isolated primary/fallback runtime PASS: OpenAI audio `6022041`/SUB-2 `6022043`, OpenAI image `6022030`/SUB-2 `6022033`, Gemini audio `6022021`, Gemini image `6022360`, forced STT fallback `6038198`, forced vision fallback `6038404`; real-customer matrix pending |
 
 ## Phase 1 — Gateway foundation
 
@@ -56,13 +57,21 @@
 | 2.10 | Global cap (new 07-28) | Set `globalDailySendCap=1` in sheet, sync, send 2 messages from 2 phones | Second send returns blocked; `wa_state` row `__global__` shows the count. Reset cap after |
 | 2.11 | SUB-1 failure path | (Observational) any failed send | Row in `wa_errors` with the Graph error; SUB-1 returned `{ok:false, error, error_code}` |
 
-## Phase 3 — Media (defined now, run when P3 ships)
+## Phase 3 — Media acceptance matrix
 
-- Voice note (Bangla) → transcript in execution → contextual reply. Test bn AND English audio.
-- Image with caption → reply reflects BOTH image content and caption.
-- Unsupported type (sticker/video) → `unsupportedMediaText`, no crash.
-- Change ONLY one transcription option at a time and re-test voice immediately (lesson: a
-  "tidy" two-field change once killed voice entirely).
+None of these rows may be marked PASS without a live execution ID and customer-visible result.
+
+| Test | Current result |
+|---|---|
+| English voice, Bangla voice, actual WhatsApp OGG/Opus | Synthetic English OGG/Opus passed Meta upload/download + `gpt-transcribe` in harness execution `6022041` and SUB-2 execution `6022043`; real English/Bangla WhatsApp voice notes still required |
+| Image without caption; native caption; image then separate text | BLOCKED — real media required |
+| Multiple-image burst; voice plus separate clarification | BLOCKED — real media required |
+| Primary STT/vision transient failure with Gemini fallback | PASS in isolated live harness. OpenAI STT (`6022041` → SUB-2 `6022043`); OpenAI vision (`6022030` → SUB-2 `6022033`); direct Gemini audio (`6022021`); direct Gemini vision with `finishReason=STOP` (`6022360`); forced OpenAI 503 → Gemini STT (`6038198`, child ref `6038202`); forced OpenAI 503 → Gemini vision (`6038404`, child ref `6038407`) |
+| Sticker, video, unsupported document | Offline deterministic routing PASS; live pending |
+| Invalid MIME, oversized media, expired Meta URL retry | Offline structure/guards PASS; live pending |
+| One/several product images; hallucinated/unknown/inactive/out-of-stock ID | Offline allowlist PASS; live Products data + runtime pending |
+| Duplicate delivery and sent/delivered/failed statuses | Existing production parser received signed `sent` (`6039002`), `read` (`6039003`), and `delivered` (`6039006`) callbacks. Phase-3 idempotent status-table persistence and a real `failed` callback remain pending before cutover |
+| Text, quick reply, Bangla, memory, opt-out, handoff regressions | Pending before cutover |
 
 ## Phase 4 — Handover & control (defined now)
 

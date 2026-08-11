@@ -119,8 +119,33 @@ SUB-1: read counters(customer + __global__) → caps → read+typing → human d
                                     └ err ▶ wa_errors → {ok:false,...}
 ```
 
-Media legs (voice STT / image vision) attach in Phase 3; `Status/Owner Echo/Account Event`
-routes are noOp placeholders until Phases 4/7.
+Phase 3 inserts a versioned event envelope into `wa_buffer` before any provider call. The
+debounce winner orders burst members by Meta timestamp and row ID, sends image/audio items to
+SUB-2, and reconstructs one normalized text-only turn for the existing Agent and shared wa_id
+memory. SUB-2 resolves and immediately downloads temporary Meta media, validates actual bytes,
+and returns normalized JSON without binary. Agent product IDs never control a send node:
+WA-01 exact-matches them against guarded `__products`, downloads and validates the trusted
+HTTPS image, uploads it to WhatsApp, then sends serially through SUB-1.
+
+Provider policy in the inactive live SUB-2 is deterministic: OpenAI is primary;
+only timeout, 429, selected 5xx, or a temporary empty response receives one bounded primary
+retry. Only an eligible failure can reach the `gemini_configured` + `fallback_provider=gemini`
+gate. Gemini then receives the already byte-validated literal `data` binary through n8n's
+native audio/image operation, with one bounded transient retry, and its output is normalized
+before binary is stripped. Primary STT is the current `gpt-transcribe`; routine vision uses
+the cost-sensitive `gpt-5.6-luna`; fallback audio/image uses `gemini-3.6-flash`. The native
+node uses Gemini Files API (provider-side automatic 48-hour deletion), so workflow execution
+storage stays disabled and upload URLs/raw media are never copied into analytics. Isolated live
+tests proved synthetic OGG/Opus and a non-customer JPEG through the real Meta media path:
+OpenAI STT harness `6022041` / SUB-2 `6022043`, OpenAI vision harness `6022030` / SUB-2
+`6022033`, direct Gemini audio `6022021`, and direct Gemini vision `6022360` with
+`finishReason=STOP`. Controlled credential-free HTTP 503 injections also proved the complete
+transient handoff: STT harness `6038198` returned Gemini output (child ref `6038202`), and
+vision harness `6038404` returned Gemini output (child ref `6038407`). Actual customer WhatsApp
+media and full regression evidence remain the cutover gate.
+
+The Phase-3 candidate persists message statuses idempotently. `Owner Echo/Account Event`
+remain noOp placeholders until Phases 4/7.
 
 ## 6. Scale posture
 

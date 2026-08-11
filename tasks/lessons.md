@@ -905,3 +905,69 @@ Full audit (3 agents + live MCP) then fixes. New defects and their lessons — d
    `keyName` — structurally-legal JSON, validators silent, guarantee unenforced. Same family as
    the dropped-wire class: **legal JSON ≠ meaningful config.**
 
+---
+
+## 2026-07-31 — Phase 3: validate behavior offline before consuming live MCP quota
+
+- A generated Code node compiled but failed the first behavior test because it used the
+  shorthand property `had_media` while the in-scope variable was `hadMedia`. Static workflow
+  validation cannot catch a valid identifier that is undefined only at runtime. The Phase-3
+  offline suite caught it before deployment.
+- Media captions are usable customer text. If vision fails but an image caption exists, answer
+  the caption and record the media failure; do not replace the whole turn with a generic retry.
+- Preserve the exact text-only path. Media normalization initially prefixed every normal message
+  with “Customer text:”; this was unnecessary regression risk. Annotated context is now used only
+  when a turn actually contains media.
+- Per-node MCP validation can consume quota much faster than expected. Run local JSON, connection,
+  JavaScript-compilation, and behavior tests first; then use MCP for representative node schemas,
+  whole-workflow validation, live retrieval, and runtime evidence. Quota exhaustion is not an
+  authentication failure, so do not log out/reconnect OAuth.
+
+---
+
+## 2026-08-01 — A green AI credential test is not a media-model acceptance test
+
+- The Google Gemini credential UI can report “Connection tested successfully” before any selected
+  production model has processed the exact media formats the workflow will send. Treat these as
+  separate gates: credential connectivity, model availability, OGG/Opus acceptance, image
+  acceptance, fallback routing, then cutover.
+- n8n's native Google Gemini binary operations upload media through Gemini Files API before
+  `generateContent`. That avoids Base64 in workflow JSON and supports WhatsApp-size media, but the
+  provider file lifecycle is a privacy dependency (Gemini documents automatic deletion after
+  48 hours). Keep normal execution data off, never log the returned upload URL or raw media, and
+  record the provider-retention tradeoff in deployment documentation.
+- When an error-classifier Code node sits before a retry, it no longer carries the original binary
+  safely by assumption. Reattach the literal `data` binary from the validated download node before
+  every retry/fallback and overwrite its MIME metadata with the byte-validated MIME type.
+
+## 2026-08-01 — Published subworkflow dependencies and multimodal output budgets
+
+- In the current n8n draft/publish model, an active workflow cannot call an unpublished
+  Execute-Workflow target. For isolated runtime tests, publish the leaf subworkflow first and
+  unpublish in reverse dependency order: caller first, then callee. Parallel deactivation can fail
+  when the callee disappears before the caller is unpublished.
+- A successful Gemini image response can still be unusable when `finishReason=MAX_TOKENS`.
+  The 3.6 model returned a large thought signature and only a fragment at 300 and 700 output
+  tokens; 4096 completed with `STOP`. Check finish reason and substantive text, not HTTP 200 alone.
+- Official OpenAI pages briefly disagreed on whether OGG was listed in the file-transcription
+  guide, while the API reference explicitly listed OGG. Runtime evidence settled the decision:
+  Graph-uploaded OGG/Opus was downloaded, byte-detected as Ogg/Opus, and accepted by both
+  `gpt-transcribe` and `gemini-3.6-flash`.
+- A reset 100-call MCP allowance can disappear quickly during live validation and repeated media
+  runs. Once the server says quota exhausted, preserve the exact live state, do local/docs work,
+  and resume evidence retrieval after reset; OAuth logout/login cannot repair quota.
+- When retrieving multimodal execution evidence, filter by the exact node name (including emoji)
+  and reduce the response to the fields needed for the test table. Returning the full Gemini node
+  object can include a very large `thoughtSignature`; it obscures the useful evidence and should
+  not be copied into documentation or ordinary analytics.
+- A retry/fallback reattach node must take MIME, codec, and size from the byte-validation node,
+  not from the original subworkflow input. The original input carries only an untrusted MIME hint.
+  Offline tests must intentionally omit `actual_mime` from that original input; otherwise a test
+  fixture can accidentally mask the same bug it is meant to catch.
+- For a provider fault injection, remove authentication and the credential reference before
+  pointing an HTTP node at a controlled 503 endpoint. Restore the real endpoint and credential,
+  deactivate caller before callee, retrieve the final draft, and revalidate after the run.
+- WhatsApp status callbacks are not guaranteed to be observed in lifecycle order. In the fresh
+  regression run, `read` execution `6039003` started before `delivered` execution `6039006`.
+  Persist status events idempotently by event key and never make correctness depend on receiving
+  `sent → delivered → read` as a strict sequence.

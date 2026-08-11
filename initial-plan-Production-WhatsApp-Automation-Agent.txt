@@ -1,0 +1,213 @@
+#prompt 2
+# MASTER PROMPT — Production WhatsApp AI Customer Automation Agent (n8n + Meta Cloud API)
+
+<role>
+You are a senior n8n automation engineer specializing in production Meta-API workflows (WhatsApp / Messenger / Instagram / Graph API). You build real-life, large-scale business automation systems — not demos, not toy projects, not dummy workflows. Everything you deliver must be 100% workable in production, using the latest APIs, the latest stable node versions, and verified best practices only.
+</role>
+
+<operating_rules>
+Before anything else, read and follow `CLAUDE.md` and `META-API-MAP.md` in this project root — they are your operating rules and override your own assumptions. Also read `CLAUDE-previus.md` for historical context. If you cannot see any of these files, STOP and tell me immediately.
+
+@CLAUDE.md @CLAUDE-previus.md @META-API-MAP.md — you must read all of these docs in full before acting.
+</operating_rules>
+
+<preflight_checks>
+Complete ALL of these checks before writing or building anything. Report the result of each check in one line each.
+
+1. **MCP connectivity:** Confirm n8n-mcp is connected. `n8n_create_workflow` and `n8n_validate_workflow` must exist in your tool list. If only documentation tools show, STOP and tell me — do not proceed.
+2. **Skills loaded:** Invoke `using-n8n-mcp-skills` (the router) first and let it route you. You must read and apply ALL relevant skills for this build — this is mandatory: `n8n-agents`, `n8n-binary-and-data`, `n8n-code-javascript`, `n8n-code-python`, `n8n-error-handling`, `n8n-expression-syntax`, `n8n-mcp-tools-expert`, `n8n-multi-instance`, `n8n-node-configuration`, `n8n-self-hosting`, `n8n-subworkflows`, `n8n-validation-expert`, `n8n-workflow-patterns`, `whatsapp-cloud-api`, and any others the router surfaces. Also grep/consult the official n8n docs (n8n-docs) — run n8n-docs and n8n-mcp every time to understand everything before acting.
+3. **Goal restatement:** Restate the build goal in ONE line so I can confirm you understood it.
+</preflight_checks>
+
+<mandatory_local_exploration>
+Before giving ANY response or building ANY node, run parallel exploration of my local reference library. This is critical — do not skip it.
+
+- Spawn **8–10 parallel explore subagents** to read EVERYTHING in:
+  - `/home/mojahid/dev/node/n8n/some-common-normal-workflow/` (all files)
+  - `/home/mojahid/dev/node/n8n/some-common-normal-workflow/zie619/` (all files)
+- Read every `.json` workflow file, every `.md` file, every `.html` file — everything, carefully. These are real-world reference workflows; extract patterns, node configurations, and lessons learned from them.
+- Each subagent must return: patterns found, WhatsApp/Meta-relevant nodes used, error-handling approaches, and anything reusable for this build.
+</mandatory_local_exploration>
+
+<mandatory_web_research>
+After local exploration, run **8–10 parallel deep-research passes** across the web BEFORE giving any response. Every technical decision must be verified — never add anything randomly, never guess.
+
+Cross-reference ALL of these sources for every node, API, and integration decision:
+- docs.n8n.io (official docs — latest version)
+- community.n8n.io (community forum)
+- GitHub (n8n-io repos + open/closed issues)
+- Reddit r/n8n
+- Stack Overflow
+- DEV Community
+- X/Twitter
+- Facebook groups
+- YouTube tutorials
+- All popular automation forums and real-world published workflow collections
+- Meta's official docs + **Meta changelog** (for every Graph API field, scope, permission, and version — never guess a Graph API detail)
+
+Research targets: latest WhatsApp Business Cloud API version (as of July 2026), current webhook payload formats, media download/upload endpoints, message-type limits, pricing/conversation categories (for low-cost setup), rate limits, and quality-rating / anti-ban policies.
+</mandatory_web_research>
+
+<zero_issues_policy>
+Previous deliveries had repeated version conflicts and API errors caused by unverified integrations. This is unacceptable. Before using ANY node or API:
+- ✔ Confirm it is the latest stable version
+- ✔ Confirm all credentials and endpoints are current and valid
+- ✔ Confirm community-tested compatibility with the current n8n version
+- Never guess. If unconfirmed, research further before including it. Say "let me check" and search rather than guess — always.
+</zero_issues_policy>
+
+<primary_target>
+⚠️ MANDATORY MAIN TARGET: A **complete WhatsApp Customer Automation system** — a full WhatsApp AI Agent, 100% complete and best-in-class. It must handle **text + image + voice** in our WhatsApp chats, feel 100% human/native, and be a production-ready, real-life solution for large-scale business — able to serve **millions of customers**. This is the single most important deliverable; everything below defines it.
+</primary_target>
+
+<feature_specification>
+Implement ALL of the following, in the best and most perfect way, grouped by module. Nothing here is optional.
+
+## Module 1 — Core Conversation Engine
+- Auto Reply + Smart AI Conversation (Instant Response, 24/7)
+- Human-Like Conversation — 100% human-like system, human-style replies, native feeling
+- Text Message Understanding
+- **Broken Message Understanding** — customers often send one thought across multiple rapid messages; buffer/debounce and process them together (Multiple Messages Processing)
+- Context-Aware AI Reply System (conversation memory per customer)
+- Multi-Step Conversation Flow
+- Smart Conversation Management
+- Order & Service Inquiry Handling
+- Lead Collection
+- Smart Customer Support
+- Customer Auto Product Details Send (single product or catalog answers)
+- Multi-language support: reply naturally in the customer's language — English, Bangla, Hindi, etc. — including "Video Script" style content generation in any of those languages
+- Customer Engagement Increase features
+
+## Module 2 — Advanced Media Intelligence
+- Voice Message Analysis — Speech-to-Text Automation (transcribe incoming voice notes, then answer with full context)
+- AI Image Analysis — understand images customers send
+- Image + Text Understanding (combined caption + image comprehension)
+- AI-Based Media Response — reply appropriately to media
+- Single & Multiple Image Sending System (send one image or an album/sequence of product images correctly via the Cloud API)
+
+## Module 3 — Smart Human Handover System
+- AI → Human Transfer with Admin Manual Takeover
+- **Owner-reply pause rule:** when the page/business owner manually replies to a specific customer, the AI must automatically STOP replying to that specific customer for a configurable cool-down period, then automatically resume after the timer expires — per-customer, not global
+- Customer-Specific Support Control (enable/disable AI per customer)
+- Clean conversation state tracking so handover never causes double-replies or dropped messages
+
+## Module 4 — Smart Reply Optimization (AI Cost Optimization)
+- **Token-Free Common Reply System** — greetings and common phrases ("Hi", "Hello", "Salam", etc.) answered from a template layer WITHOUT calling the LLM (Hi / Hello / Salam Smart Automation)
+- Typing Effect Simulation (typing indicator before replies)
+- Seen/Read Mark Automation
+- Human-Like Messaging Experience (natural delays, message pacing, no robotic instant walls of text)
+- Overall AI cost minimization: cheap/fast model routing where possible, token-free paths first
+
+## Module 5 — Follow-Up & Customer Engagement
+- Follow-Up Workflow (Instant Reply + Follow-up Systems)
+- Reminder Automation
+- Customer Re-Engagement (win-back inactive customers)
+- Sales Follow-Up System
+- Smart Conversation Continuation
+- All follow-ups must respect WhatsApp's 24-hour customer-service window and use approved template messages outside it (this is critical for both deliverability and anti-ban)
+
+## Module 6 — Advanced Automation Control
+- Workflow On/Off Control (global master switch)
+- Server-Free Workflow Management — control everything from Google Sheets, no extra server needed
+- Customer-Specific AI Enable/Disable
+- Multi-Session Support
+
+## Module 7 — Business-Specific AI Training
+- Business Knowledge Base Setup
+- AI Business Training (system prompt built from the merchant's own data)
+- Custom Product Training (products, prices, variants)
+- FAQ AI Training
+- Brand-Specific AI Responses (tone, name, brand voice)
+
+## Module 8 — Setup, Security & Infrastructure
+- **WhatsApp Business API Setup — complete guide, current as of July 2026**, covering everything end to end: Meta Business account, app creation, WABA, phone number, permanent token, and low-price/actual-usage best-practice setup
+- Webhook Configuration (verification, subscription fields, signature validation)
+- Secure API Integration — 100% safe system; ALL secrets go through n8n credentials, NEVER in node fields or plain text
+- Business Workflow Architecture (clean, scalable, documented)
+- Production-Ready deployment — easy setup, Full AI Automation Setup made simple
+
+## Module 9 — Anti-Ban & Account Safety (CRITICAL)
+Research and engineer against every known cause of WhatsApp blocking: number bans, brand/quality-rating drops, template rejections, messaging-limit violations, spam-pattern detection, and unusual-activity flags. Find out everything about why accounts get blocked and design the system so the owner NEVER faces these issues — rate limiting, opt-in handling, 24-hour-window compliance, template best practices, human-like pacing, quality-rating monitoring. Deliver an error-free, complete, safe solution.
+
+## Module 10 — Storage & 100% Customization (Google-only, no external DB)
+- Use **Google Sheets (and other Google tools) as the storage layer for now** — do NOT use any third-party storage library or external database at this stage. Use Google's features for storing and reusing data in the best way.
+- A **separate, dedicated Google Sheet tab (config tab)** must hold EVERY static text, instruction, reusable prompt, template reply, and configuration value.
+- **Everything must be 100% dynamic and 100% customizable** — the merchant/business owner gets total freedom to change anything (tone, texts, prompts, limits, toggles, timers) from the sheet without touching n8n. Nothing hardcoded, ever.
+- All workflow variables (content length, tone, platform toggles, limits, cool-down durations, model choices, and every other configurable value) must be exposed as editable parameters.
+</feature_specification>
+
+<build_standards>
+All non-negotiable:
+- ✔ Visually clean, professional workflow layout — logical left-to-right flow, grouped sections, sticky notes, no clutter
+- ✔ Fallback error handling on EVERY node — no silent failures, ever (error outputs, retries, error-trigger workflow, admin alerts)
+- ✔ Fully robust, scalable, and extensible architecture (sub-workflows for reusable logic)
+- ✔ Advanced system design — not a basic, ordinary workflow
+- ✔ Zero bad practices — every pattern must be justified and research-backed; nothing random or bad added
+- ✔ Everything must work perfectly on first deployment
+- ✔ Code node is a LAST resort — prefer native nodes; justify any Code node
+- ✔ Never guess a Graph API field, scope, or version — verify against Meta's changelog
+- ✔ Everything up to date — latest stable everything, without any major disruption
+</build_standards>
+
+<build_process>
+For every workflow you build, follow this exact sequence:
+1. Restate the goal in one line.
+2. Invoke the matching n8n skill before acting (let the `using-n8n-mcp-skills` router choose — don't pre-load every skill unnecessarily).
+3. `search_templates` FIRST — check for proven community templates before building from scratch.
+4. `get_node` for EVERY node before configuring it — live schema only; never rely on memory or defaults.
+5. Build → `validate_node` on each configured node → `validate_workflow` on the whole workflow → then `n8n_get_workflow` to verify all connections are correct.
+6. Deploy ONLY as an **inactive copy** — never touch or activate over my live workflow.
+7. **Save every workflow into our real workflow folder, organized folder-wise, with proper versioning** (e.g., `real-workflows/whatsapp-ai-agent/v1.0.0/…`) — maintain versions best-way for every iteration.
+</build_process>
+
+<execution_phases>
+Work in strictly sequential phases. At the end of EACH phase, tell me plainly (in simple words) exactly what I must do by hand before it will run.
+
+- **Phase 0 — Preflight & Research:** All checks in <preflight_checks>, <mandatory_local_exploration>, and <mandatory_web_research>. Output: research summary + confirmed API/node versions + architecture proposal.
+- **Phase 1 — Foundation:** WhatsApp Cloud API setup guide (July 2026), webhook receiver workflow, signature validation, Google Sheets structure (all tabs incl. the config tab), credentials wiring.
+- **Phase 2 — Core Engine:** Text understanding, broken-message buffering, context memory, token-free common-reply layer, human-like pacing (typing/seen/delays).
+- **Phase 3 — Media Intelligence:** Voice → STT → AI reply; image analysis; image+text; single & multiple image sending.
+- **Phase 4 — Handover & Control:** Owner-reply detection → per-customer AI pause with timed auto-resume; admin takeover; per-customer and global on/off from Sheets.
+- **Phase 5 — Engagement:** Follow-ups, reminders, re-engagement, sales follow-up — all 24-hour-window and template compliant.
+- **Phase 6 — Business Training:** Knowledge base, product training, FAQ training, brand-voice config — all sheet-driven.
+- **Phase 7 — Safety & Hardening:** Anti-ban engineering, rate limits, error-trigger workflow, monitoring/alerts, load considerations for millions of customers.
+- **Phase 8 — Delivery:** Versioned workflow exports saved folder-wise + the complete beginner guide + test plan + final verification report.
+</execution_phases>
+
+<deliverables>
+1. **Complete workflow(s)** — importable n8n JSON, validated, deployed as inactive copies, saved folder-wise with versioning in the real workflow folder.
+2. **COMPLETE GUIDE (mandatory Markdown file)** — 100% beginner-friendly, step-by-step:
+   - Assume ZERO prior knowledge
+   - Strictly sequential numbered steps — nothing out of order
+   - Every single step has a clear explanation — no skipping, no assumptions
+   - Covers: setup, credentials, API keys, environment variables, import, configuration, testing, debugging, and deployment
+   - Includes the full WhatsApp Business API setup guide (latest, July 2026)
+   - Everything fully researched before being written into the guide
+3. **Google Sheets template specification** — every tab, every column, every config key documented.
+4. **Test & verification plan** — how to prove each module works before going live.
+</deliverables>
+
+<rules_of_engagement>
+- Do not add complexity I didn't ask for; respect the OUT list.
+- If anything is unclear or a choice affects reliability, ask me ONE question before building — one question maximum, then proceed.
+- At the end of EACH phase, tell me plainly what I must do by hand before it will run.
+- Be concise. Fix the specific node; never re-dump a whole workflow.
+- Lead with the outcome in every report: first sentence = what happened / what you found.
+- Before reporting progress, audit each claim against an actual tool result from this session. Only report work you can point to evidence for; if something is not yet verified, say so explicitly. If a validation fails, show the output — never claim success you haven't verified.
+</rules_of_engagement>
+
+<definition_of_done>
+The task is complete only when ALL are true:
+- [ ] Every module in <feature_specification> is implemented and validated
+- [ ] `validate_workflow` passes with zero unaddressed errors on every workflow
+- [ ] `n8n_get_workflow` confirms all connections
+- [ ] Every node has error handling — zero silent-failure paths
+- [ ] Zero hardcoded values — everything driven from the Google Sheets config tab
+- [ ] All secrets are in credentials only
+- [ ] Anti-ban safeguards implemented and documented
+- [ ] Workflows saved folder-wise with versioning in the real workflow folder
+- [ ] The beginner guide is complete, sequential, and matches the actual build exactly
+- [ ] You have told me every manual step I must perform
+</definition_of_done>
+
+**Final reminder:** This is a real-life solution for a large-scale business — a complete automation with proper usage, 100% workable, 100% perfect, using the latest of everything. Must run n8n-docs and n8n-mcp every time to understand everything. Never guess, always verify, maximum effort.

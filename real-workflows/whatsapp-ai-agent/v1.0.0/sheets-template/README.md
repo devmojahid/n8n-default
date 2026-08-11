@@ -28,7 +28,7 @@ Messenger build.
 | **Config** | YOU | Every setting, text and prompt. The whole system is driven from here. Blank value = safe built-in default. |
 | **Quick_Replies** | YOU | Greetings/common phrases answered instantly WITHOUT the AI (zero token cost). `trigger_phrases` are separated by `|`. `match_type` = `exact` (message equals the phrase after cleanup) or `contains`. `{businessName}` and `{botName}` get substituted automatically. |
 | **Knowledge** | YOU | Your FAQ. The AI answers from this + `businessInfo` + Products, and refuses to invent anything else. |
-| **Products** | YOU | Catalog. `image_urls` separated by `|` — first image is sent when the AI recommends the product. Set `active` to `true` to enable a row. **[NOT YET WIRED — no workflow reads this tab until Phase 3.]** |
+| **Products** | YOU | Phase-3 catalog candidate. `image_urls` are separated by `|`; the first trusted image is sent after deterministic ID/stock checks. Keep the inactive `__SYNC_OK__` row. Set a real product `active=true` only after its ID, stock, currency, and HTTPS JPEG/PNG URLs are correct. Production does not use this until Phase-3 cutover. |
 | **Customers** | YOU + system | One row per customer. YOU may edit: `ai_enabled` (false = AI never replies to this person), `notes`, `tags`. The system writes: `last_seen`, `paused_until`, `pause_reason`, `opt_out`. **[NOT YET WIRED — per-customer state currently lives in the `wa_state` Data Table; this tab is not written until Phase 4.]** |
 | **Leads** | system | Captured leads (name/contact/intent/score). Read-only for you. |
 | **Followups** | system (YOU may add rows) | Scheduled follow-up queue. Status: `pending → sent / failed / cancelled`. **[NOT YET WIRED — Phase 5.]** |
@@ -46,3 +46,16 @@ Messenger build.
   WhatsApp policy requirement and the #1 ban protection.
 - Setting a pause/timer config to `0` immediately releases any pauses already stored
   (live config vetoes stored state — by design).
+
+## Products tab — beginner-safe rules
+
+1. Never delete the `__SYNC_OK__` row and never set it active. It proves that an empty Products
+   read is intentional, so a failed Google read cannot erase a valid cache.
+2. Replace the sample rows or add your own. Use a stable ID such as `TSHIRT-RED-M`; IDs may use
+   letters, numbers, dots, underscores, colons, and hyphens.
+3. Use a three-letter currency such as `BDT`, a whole-number stock value, and one or more public
+   `https://` image URLs separated by `|`.
+4. The image itself must be JPEG or PNG and no larger than 5 MB. A URL ending in `.jpg` is not
+   enough—the workflow checks the downloaded bytes.
+5. Set `active=true` only when the row is ready. One invalid active row makes the whole Products
+   sync stop safely; the previous valid cache remains.

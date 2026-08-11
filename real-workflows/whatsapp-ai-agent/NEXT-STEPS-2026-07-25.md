@@ -3,6 +3,29 @@
 > (see `CHANGELOG.md` v1.1.1). Outstanding: reconnect the Google Sheets credential (owner),
 > re-run the full test plan (`TEST-PLAN.md`), fill `businessInfo`, rotate `verifyToken`.
 
+> **UPDATE 2026-08-01:** Google Sheets and Gate 0 are live-proven. The inactive live Phase-3
+> set now exists: SUB-2 `6Ge4MJ3DgB9xKEYo` (65 nodes), WA-01 `c4ln9FOjjUP30MsP` (90 nodes),
+> and WA-04 Products `zmfxTteR1sTrjvvX` (14 nodes). The isolated harness proved current
+> OpenAI/Gemini image handling and OGG/Opus transcription through real Meta upload/download.
+> Production WA-01 was not changed and cutover did not occur. After the MCP reset, exact runtime
+> evidence was recovered: OpenAI audio `6022041`/SUB-2 `6022043`, OpenAI image
+> `6022030`/SUB-2 `6022033`, Gemini audio `6022021`, and Gemini image `6022360`. Exact live
+> drafts were re-exported locally and all four Phase-3 workflows are inactive. Next, run one real
+> customer test at a time. Owner prerequisites remain: replace the
+> placeholder `businessInfo`, add valid active Products rows plus inactive `__SYNC_OK__`, and
+> complete the Phase-1/2 and Phase-3 customer-visible regression matrix. See
+> `v1.2.0-phase3/README.md`.
+
+> **FALLBACK UPDATE 2026-08-01:** A pre-cutover review corrected retry/fallback binary MIME
+> reattachment, then forced credential-free HTTP 503 failures proved Gemini STT (`6038198`) and
+> Gemini vision (`6038404`) handoff. Real endpoints were restored; test workflows are inactive.
+
+> **TEXT REGRESSION UPDATE 2026-08-01:** The pre-existing `Hi` Quick Reply still works. WA-01
+> execution `6038991` used the verified signature and zero-token Quick Reply path; SUB-1 child
+> execution `6038998` sent successfully. Signed `sent`, `read`, and `delivered` callbacks were
+> parsed in `6039002`, `6039003`, and `6039006`. Continue with Bangla next; do not treat this
+> single regression as completion of all Phase-1/2 tests.
+
 # NEXT STEPS — 2026-07-25 (after the Signature Gate fix)
 
 > **What I changed on your n8n, and exactly what you do now.**

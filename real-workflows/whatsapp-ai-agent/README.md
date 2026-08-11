@@ -18,14 +18,14 @@ handover, follow-ups, and anti-ban safeguards. Built on n8n (`vibeacademy-cloud`
 8. `tasks/lessons.md` + `tasks/lessons-2026-07-25-signature-gate-incident.md` (repo root) —
    read before changing signature validation, `$env`/`$vars`, WA-04, or any Meta webhook.
 
-## Phase tracker (honest status — updated 2026-07-28 after the full audit)
+## Phase tracker (honest status — updated 2026-08-01)
 
 | Phase | Scope | Status |
 |---|---|---|
 | 0 · Preflight & Research | 12-agent research sweep, confirmed versions, architecture | ✅ done 2026-07-22 (ARCHITECTURE.md corrected 2026-07-28) |
-| 1 · Foundation | Gateway (verify/HMAC/ack/parse/dedupe), Config Sync, Error Handler, Maintenance, Sheet templates, setup guide | ✅ built · ✅ verify+HMAC+config-sync **live-proven** · ⏳ tests 1.5/1.6/1.8/1.9 not yet run |
-| 2 · Core Engine | SUB-1 paced sender, gates (opt-out/admin/pause/spam), debounce buffer, quick replies, AI brain + memory + structured output, handoff + admin alert, leads + logging, caps | ✅ built (14/14 features after v1.1.1) · **first 2 messages delivered 2026-07-26** · ⏳ full test plan not yet run — NOT "done" until it is |
-| 3 · Media Intelligence | Voice→STT, image analysis, image+text, product image sending | ⛔ not started |
+| 1 · Foundation | Gateway (verify/HMAC/ack/parse/dedupe), Config Sync, Error Handler, Maintenance, Sheet templates, setup guide | ✅ built · ✅ verify/HMAC/config-sync live-proven · ✅ unsigned 401 exec `6017047` · ✅ maintenance `6016218` · ✅ fresh signed inbound `6038991` · ⏳ remaining live regressions |
+| 2 · Core Engine | SUB-1 paced sender, gates (opt-out/admin/pause/spam), debounce buffer, quick replies, AI brain + memory + structured output, handoff + admin alert, leads + logging, caps | ✅ built · ✅ fresh quick-reply regression `6038991`, SUB-1 send `6038998`, status callbacks `6039002`/`6039003`/`6039006` · ⏳ AI/Bangla/burst/memory/opt-out/handoff regressions still required |
+| 3 · Media Intelligence | Voice→STT, image analysis, image+text, Products sync, deterministic product image sending, status persistence | 🟡 inactive live build complete: SUB-2 `6Ge4MJ3DgB9xKEYo`, WA-01 `c4ln9FOjjUP30MsP`, WA-04 `zmfxTteR1sTrjvvX` · ✅ 62/62 offline · ✅ isolated primary + fallback runtime: OpenAI OGG/Opus `6022041`/SUB-2 `6022043`, OpenAI vision `6022030`/SUB-2 `6022033`, Gemini audio `6022021`, Gemini vision `6022360`, forced STT fallback `6038198`, forced vision fallback `6038404` · ⛔ real-customer acceptance, Products data, regressions, and cutover pending |
 | 4 · Handover & Control | Owner-reply pause + auto-resume, per-customer AI toggle UI, Customers-tab sync | ⛔ not started (admin `#` commands + pause veto already live from P2) |
 | 5 · Engagement | Follow-ups, reminders, re-engagement (24h-window + template compliant) | ⛔ not started |
 | 6 · Business Training | Knowledge base, products, FAQ, brand voice — all sheet-driven | ⛔ not started (data layer exists; `businessInfo` still placeholder — the current biggest quality gap) |
@@ -38,7 +38,8 @@ been run against the live bot and the results recorded — "built & validated" �
 ## Workflow naming
 
 `WA-NN · Name — vX.Y.Z` on the instance ↔ `vX.Y.Z/WA-NN-name.json` in this folder.
-Deployed copies are the source of truth; **`v1.1.1/` is the current recovery source**.
+Deployed copies are the source of truth; **`v1.1.1/` remains the production recovery source**.
+Phase-3 inactive live workflows and their exact blockers are recorded in `v1.2.0-phase3/README.md`.
 Never edit the live workflow with an n8n editor tab open elsewhere (last-write-wins
 silently — see `tasks/lessons.md`). SUB-1 (`UauPWBGKfCHRD2SH`, 15 nodes) is the single
 door for ALL outbound sends.

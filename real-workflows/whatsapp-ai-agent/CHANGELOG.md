@@ -1,5 +1,75 @@
 # Changelog — WhatsApp AI Agent
 
+## v1.2.0-phase3 — 2026-07-31 · Inactive media candidate (not cut over)
+
+- Gate 0 passed against the live vibeacademy instance. Google Sheets was proven by WA-04
+  execution 6015739; the guarded Phase-3 WA-04 copy passed execution 6018799.
+- Fresh immutable live baseline saved under `live-baseline-2026-07-31T17-20-33Z/`.
+- Created inactive SUB-2 (live ID `6Ge4MJ3DgB9xKEYo`): immediate Meta media download,
+  JPEG/PNG and OGG/Opus/MP3 inspection, size checks, selective retry, configurable OpenAI
+  transcription/vision, normalized JSON-only output, and privacy-safe execution settings.
+  Live structural validation: 0 errors and 0 warnings.
+- Created inactive WA-04 Products candidate (live ID `zmfxTteR1sTrjvvX`): guarded Products
+  read, fail-closed validation, versioned `__products` cache, and intentional-empty sentinel.
+- Created the 90-node inactive WA-01 Phase-3 candidate locally: versioned buffer envelopes,
+  ordered burst reconstruction, SUB-2 integration, status upsert, deterministic unsupported
+  handling, Agent `product_ids` followed by an exact cache allowlist, trusted product image
+  validation/upload, and serial SUB-1 sending with at least seven seconds.
+- Offline suite: 28/28 PASS. It found and closed one media-context variable defect before
+  deployment. No production workflow was edited.
+- Blocked honestly: the n8n-mcp daily quota was exhausted during per-node validation; no reset
+  tool is exposed. A real Gemini credential is absent, and live WhatsApp media/regression tests
+  have not run. Cutover did not occur.
+- 2026-08-01 checkpoint: the owner created and connection-tested `Google Gemini Phase 3` in
+  n8n. A separate 65-node SUB-2 Gemini candidate now uses the native binary audio/image
+  operations, transient-only fallback, one bounded retry, strict model allowlists, observable-
+  facts-only vision prompting, and binary-stripping normalized returns. Offline coverage is now
+  54/54 PASS. The live SUB-2 remains the prior 36-node export because a new read-only MCP call
+  returned `Daily quota exceeded` (about five hours to reset); no OAuth reconnect was attempted,
+  no live workflow changed, no model runtime result was invented, and cutover still did not occur.
+- 2026-08-01 continuation after the owner reset MCP quota: Gate 0 was re-proven with real
+  read-only calls. WA-04 production execution `6021130` read Config (54 rows), Quick Replies,
+  and Knowledge successfully. The inactive Products candidate execution `6021235` read two
+  inactive sample rows and correctly emitted no `__products` write, proving the non-erasure
+  guard. `businessInfo` remains the shipped placeholder and no usable Products are configured.
+- Deployed the 65-node Gemini-enabled SUB-2 to live ID `6Ge4MJ3DgB9xKEYo` and created the
+  90-node inactive WA-01 Phase-3 workflow at `c4ln9FOjjUP30MsP`. Both validate with zero
+  errors/warnings; production WA-01 `xMlUjN9d6G1YGAuj` remained active and unchanged.
+- Official current model verification changed primary STT from `gpt-4o-transcribe` to
+  `gpt-transcribe`. Vision remains the documented cost-sensitive `gpt-5.6-luna`; fallback is
+  `gemini-3.6-flash`. Gemini vision uses a 4096 output-token ceiling because live 300/700-token
+  calls ended at `MAX_TOKENS`; 4096 finished with `STOP`.
+- Isolated live harness `GRGbbZQ8BNJbZqgt` proved: Gemini image acceptance; Gemini OGG/Opus
+  transcription; Meta media upload → temporary URL → immediate binary download → OpenAI
+  `gpt-5.6-luna` vision; and the same full Meta path → `gpt-transcribe` for OGG/Opus. Synthetic
+  audio transcribed exactly: “This is a production WhatsApp media intelligence test.” No
+  customer media was used and no WhatsApp message was sent. Both harness and SUB-2 were restored
+  inactive. After the next MCP reset, the exact evidence was recovered: OpenAI audio harness
+  `6022041` / SUB-2 `6022043`, OpenAI image harness `6022030` / SUB-2 `6022033`, Gemini audio
+  `6022021`, and Gemini image `6022360` (`finishReason=STOP`). SUB-2, Phase-3 WA-01, and the
+  harness revalidated with zero errors/warnings; WA-04 revalidated with zero errors and two
+  intentional `executeOnce` advisories. All four exact live drafts were re-exported locally and
+  confirmed inactive. Production cutover still did not occur.
+- The first forced-fallback review found a real defect: three retry/Gemini reattach Code nodes
+  read `actual_mime` from the original SUB-2 input instead of the byte-validation result. That
+  could relabel OGG/Opus as MP3 or pass an undefined MIME on a retry. The shared generator and
+  all three live inactive nodes now copy `actual_mime`, codec, and size from
+  `🔍 Validate MIME Size Codec`; offline tests explicitly keep MIME absent from the original
+  input so this regression cannot hide again.
+- Controlled credential-free HTTP 503 injections proved both fallback transitions. STT harness
+  `6038198` returned the exact synthetic transcript from Gemini (`gemini-3.6-flash`, child ref
+  `6038202`). Vision harness `6038404` returned observable-facts-only Gemini output (child ref
+  `6038407`). The real OpenAI endpoints/credential references were restored, SUB-2 and the
+  harness were deactivated in dependency order, revalidated with zero errors/warnings, and
+  re-exported exactly. No credential was sent to the fault endpoint.
+- Fresh production regression evidence confirmed Phase 3 work did not break the pre-existing
+  text path. Customer `Hi` produced one Quick Reply in WA-01 execution `6038991`; the verified
+  signature lane ran, `quick_hit=true`, no Agent node executed, SUB-1 returned `ok=true` in
+  child execution `6038998`, and the customer supplied a screenshot of the delivered greeting.
+  Signed callbacks then parsed as `sent` (`6039002`), `read` (`6039003`), and `delivered`
+  (`6039006`). This proves the normal text regression only; it does not close the remaining
+  Bangla, AI, burst, memory, opt-out, handoff, or Phase-3 media tests.
+
 ## v1.1.1 — 2026-07-28 · Full-audit fix round (9 defects closed on the live instance)
 
 Post-audit (3 agents + live MCP). Exports: `v1.1.1/` — **the new recovery source**.
