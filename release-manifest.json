@@ -408,6 +408,7 @@
   },
   "prompt1k_product_source_fix": {
     "captured_at": "2026-08-13T22:12:30Z",
+    "commit_sha": "33f4a60",
     "evidence_path": "tasks/evidence/PROMPT-1K-P-product-source-fix.md",
     "target_instance": "https://vibeacademy.cloud",
     "management_route": "n8n-local",

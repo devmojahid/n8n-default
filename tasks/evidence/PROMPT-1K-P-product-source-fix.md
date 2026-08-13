@@ -112,6 +112,8 @@ customer-visible acceptance evidence.
 
 ## Production disposition
 
+Implementation commit: `33f4a60` (local only; no push).
+
 Production WA-01 and WA-04 remain on their recorded baseline versions and the
 current live cache still has no `__products` row. The smallest production
 promotion would be the corresponding WA-04 Products read/normalize/upsert
