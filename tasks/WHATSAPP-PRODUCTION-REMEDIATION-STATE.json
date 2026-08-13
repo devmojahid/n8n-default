@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T11:55:00Z",
-  "last_updated_by": "Codex Prompt 1 P0-08",
+  "last_updated_at": "2026-08-13T12:18:00Z",
+  "last_updated_by": "Codex Prompt 1 P0-09",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -47,9 +47,9 @@
     "implemented_staging": 1,
     "tested_staging": 0,
     "ready_for_approval": 1,
-    "blocked": 6,
+    "blocked": 7,
     "in_progress": 0,
-    "pending": 12
+    "pending": 11
   },
   "issues": [
     {
@@ -916,7 +916,7 @@
       "priority": "P0",
       "wave": "W9",
       "prompt_scope": 1,
-      "status": "PENDING",
+      "status": "BLOCKED_OWNER",
       "evidence_level": "STATIC_PRESENT",
       "dependencies": [
         "P0-02",
@@ -932,35 +932,88 @@
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
-        "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md"
+        "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
+        "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-retention-artifacts.mjs",
+        "tasks/evidence/P0-09-retention-matrix.md"
       ],
-      "root_cause_summary": "Active production workflows save manual executions and the project has no completed release retention matrix.",
-      "research": [],
+      "root_cause_summary": "Active workflows save manual executions and do not expose explicit success/error retention overrides in their returned settings; raw message, buffer, handoff preview, error, media, and provider trace retention is not covered by an accepted technical/legal matrix.",
+      "research": [
+        {
+          "source": "https://github.com/n8n-io/n8n-docs/blob/main/docs/deploy/host-n8n/configure-n8n/scaling/manage-execution-data.md",
+          "accessed_at": "2026-08-13",
+          "authority": "Official n8n documentation",
+          "claim": "Execution data saving and pruning are configurable deployment controls and must be selected intentionally for operational and privacy needs.",
+          "implementation_consequence": "Record active versus inactive settings separately; do not infer instance-wide effective pruning from absent workflow fields."
+        },
+        {
+          "source": "https://github.com/n8n-io/n8n-docs/blob/main/docs/integrations/builtin/core-nodes/n8n-nodes-base.webhook/README.md",
+          "accessed_at": "2026-08-13",
+          "authority": "Official n8n documentation",
+          "claim": "Webhook raw/binary handling is part of workflow data behavior and requires deliberate retention/cleanup treatment.",
+          "implementation_consequence": "Binary mode separate is not treated as deletion proof; media cleanup and execution pruning need runtime evidence."
+        }
+      ],
       "implementation": {
-        "planned": [],
-        "completed": [],
+        "planned": [
+          "Obtain owner/legal retention decisions for each data class without inventing statutory periods.",
+          "Apply approved minimization, pruning, binary cleanup, redaction, and access controls in a reversible non-production path first.",
+          "Verify execution, table, provider-trace, media, and artifact deletion behavior with synthetic data."
+        ],
+        "completed": [
+          "Re-read active and inactive workflow retention settings through n8n-local; active manual saves are true, inactive Phase-3 success/error/manual saves are none/none/false.",
+          "Mapped raw inbound, prompt/response, audio/image, transcript, lead, status, error, idempotency, consent, and handoff data classes.",
+          "Added a retention/minimization matrix with owner/legal decision markers and no guessed legal periods.",
+          "Added a secret-like artifact scan for the manifest, remediation state, evidence, and scripts; it passes with zero findings."
+        ],
         "not_done": [
-          "Define minimization matrix and verify safe candidate settings; do not mutate live retention without approval."
+          "No active production retention setting was changed.",
+          "Instance-level effective pruning and provider-side trace retention were not exposed by read-only evidence.",
+          "Owner/legal retention and erasure decisions remain open; no customer data was used for testing."
         ]
       },
-      "before_hashes": {},
-      "after_hashes": {},
-      "tests": [],
+      "before_hashes": {
+        "active_wa01_settings": "saveManualExecutions=true; saveDataSuccessExecution=unknown; saveDataErrorExecution=unknown; binaryMode=separate",
+        "active_sub1_settings": "saveManualExecutions=true; saveDataSuccessExecution=unknown; saveDataErrorExecution=unknown; binaryMode=separate",
+        "active_error_settings": "saveManualExecutions=true; saveDataSuccessExecution=unknown; saveDataErrorExecution=unknown",
+        "inactive_sub2_settings": "saveManualExecutions=false; saveDataSuccessExecution=none; saveDataErrorExecution=none",
+        "inactive_phase3_wa01_settings": "saveManualExecutions=false; saveDataSuccessExecution=none; saveDataErrorExecution=none"
+      },
+      "after_hashes": {
+        "retention_scan_script_sha256": "44beedc7fa21ec05690630bd301fd951cd6af2d0799a0a2c6970f4deb016aa6b",
+        "production_settings_changed": false
+      },
+      "tests": [
+        {
+          "test_id": "RETENTION-ARTIFACT-01..22",
+          "status": "CURRENT_PASS_STATIC",
+          "execution_ids": [],
+          "result": "Manifest/state/evidence/scripts scan passes with zero secret-like findings; JSON state and manifest parse; no raw customer payloads are stored by the scan.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-retention-artifacts.mjs"
+        },
+        {
+          "test_id": "RETENTION-RUNTIME-01..08",
+          "status": "BLOCKED_OWNER",
+          "execution_ids": [],
+          "result": "No live retention mutation or customer-data runtime test was run; owner/legal and instance-level decisions are required."
+        }
+      ],
       "execution_ids": [],
       "rollback": {
-        "documented": false,
+        "documented": true,
         "tested": false,
-        "result": ""
+        "result": "No runtime retention or workflow setting was changed. Existing active settings and the golden baseline remain rollback state."
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
-      "blocked_reason": "",
+      "security_privacy_impact": "Introduces a technical minimization matrix and artifact secret scan without storing customer data; active retention remains unchanged pending approval.",
+      "customer_behavior_impact": "No production behavior changed.",
+      "commit_sha": "69bafd2",
+      "blocked_reason": "Owner/legal retention decisions and instance-level effective pruning are not established; changing active retention requires approval and could reduce recovery evidence.",
       "remaining_risks": [
-        "Owner/legal retention decisions and instance-level controls remain pending."
+        "Active manual execution saving may retain customer data longer than necessary.",
+        "Effective success/error pruning and provider-side trace retention remain unknown.",
+        "New inbox/outbox/error/media retention rules cannot be verified until their data-plane primitives exist."
       ],
-      "next_action": "Define minimization matrix and verify safe candidate settings; do not mutate live retention without approval.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Obtain owner/legal retention decisions and approved instance settings, then verify candidate deletion/cleanup before any production retention change.",
+      "updated_at": "2026-08-13T12:18:00Z"
     },
     {
       "id": "P0-10",
