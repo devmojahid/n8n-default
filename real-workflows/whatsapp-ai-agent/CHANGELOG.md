@@ -1,5 +1,27 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1J — 2026-08-14 · True final current-text-pilot gate verification
+
+- Re-verified `https://vibeacademy.cloud` through `n8n-local`; active WA-01
+  `xMlUjN9d6G1YGAuj` and WA-04 `9nj2rDvOxQkRP0IO` still match the manifest,
+  and all Phase-3/media candidates remain inactive.
+- Confirmed the current WA-04 sync path is healthy. Latest inspected execution
+  `6566137` read 54 Config rows, built 55 rows, upserted 55 rows, and
+  synchronized three Knowledge rows without a credential error. The current
+  businessInfo and Knowledge delivery policy now agree on the approved current
+  values; the cache was observed synced at `2026-08-14T02:58:26.992+06:00`.
+- Verified the temporary botName path with real runtime evidence: WA-04
+  `6565603`–`6565876` plus latest `6566137` used `Mira-Test`; real Meta-shaped WA-01 `6565615`
+  consumed it; SUB-1 `6565619` returned `ok=true`; callbacks `6565625`–`6565628`
+  reached sent/delivered/read. The required post-test restore is still absent;
+  the current cache remains `Mira-Test`, so TEST 1.7 is not PASS.
+- Recorded one delivered/read real identity reply as service-window evidence,
+  but did not upgrade the prior synthetic factual cases. The seven-case P0-06
+  real matrix remains owner-test work, so the current text pilot remains
+  **NOT_YET_ACCEPTED**.
+- Kept PostgreSQL, Redis, queue mode, media, P0-11, and Prompt 2 out of scope.
+  Git push: **NO**.
+
 ## Prompt 1I — 2026-08-13 · Final current-text-pilot gate verification
 
 - Re-verified the approved `n8n-local` target, active WA-01/WA-04 IDs, inactive

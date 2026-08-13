@@ -1,4 +1,4 @@
-# Test & Verification Plan — updated 2026-08-13
+# Test & Verification Plan — updated 2026-08-14
 
 > Rule (from hard experience): `validate_workflow` passing and a green execution prove
 > NOTHING about correctness — most nodes deliberately continue on error so customers
@@ -19,7 +19,7 @@
 | 1.4 End-to-end reply | 2026-08-01 | ✅ PASS — customer screenshot + inbound execution `6038991`; SUB-1 send execution `6038998`; sent/read/delivered callbacks `6039002`/`6039003`/`6039006` |
 | 1.5 Dedupe drop | 2026-08-13 | ✅ PASS for supervised replay `6558658`/`6558670`; current Data Table race remains a future-risk limitation |
 | 1.6 botOn master switch | 2026-08-13 | ✅ PASS for owner-admin `#off` → ordinary-message skip → `#on` restore (`6559265`/`6559273`/`6559281`) |
-| 1.7 Config sync loop | 2026-08-13 | 🟠 READY_FOR_OWNER_TEST — WA-04 read/build/upsert remains proven (`6564973`), but no temporary botName → runtime reply → restore sequence is evidenced |
+| 1.7 Config sync loop | 2026-08-14 | 🟠 READY_FOR_OWNER_TEST — temporary `Mira-Test` was consumed by real WA-01 `6565615` and delivered/read via `6565619`/`6565625`–`6565628`, but the required restore to `Mira` is not evidenced; latest WA-04 `6566137` still syncs the temporary value |
 | 1.8 Error handler fires | 2026-08-13 | ✅ PASS — isolated fault harness reached WA-03 execution `6560013`, wrote `wa_errors`, and completed the configured alert path; harness returned inactive |
 | 1.9 Maintenance manual run | 2026-07-31 | ✅ PASS (execution `6016218`) |
 | 2.1 Quick reply | 2026-08-01 | ✅ PASS — execution `6038991`: verified signature, `quick_hit=true`, no Agent node, one customer-visible greeting; SUB-1 returned `ok=true` (`6038998`) |
@@ -262,6 +262,37 @@ real authorized service-window conversation.
 See `tasks/evidence/PROMPT-1I-final-current-text-pilot.md`. PostgreSQL,
 Redis, queue mode, media activation, and P0-11 remain out of scope. The
 current text pilot remains `NOT_YET_ACCEPTED`.
+
+## Prompt 1J — true final current-text-pilot gate verification (2026-08-14)
+
+The latest inspected successful WA-04 execution `6566137` (started at
+`2026-08-13T20:57:26Z`) read 54 Config rows, built 55 rows, upserted 55 rows,
+and completed the three-row Knowledge sync. The current cache was observed at
+`2026-08-14T02:58:26.992+06:00`. The stale
+delivery Knowledge answer from the earlier history is no longer present in the
+current cache: `businessInfo` and `__knowledge` agree on `70 BDT` inside Dhaka,
+`130 BDT` outside Dhaka, and the current timing rules.
+
+TEST 1.7 now has real temporary-value consumption evidence. WA-04 executions
+`6565603` through `6565876`, plus the latest `6566137`, read/build/upserted
+`Mira-Test`; real Meta-shaped
+WA-01 execution `6565615` consumed that value, and SUB-1 `6565619` returned
+`ok=true`. Meta callbacks `6565625`–`6565628` reached `sent`, `delivered`, and
+`read` without a provider error. The source/cache was not restored: the latest
+WA-04 execution and current cache still contain `Mira-Test`; restore to `Mira`
+remains required.
+Therefore row 1.7 is still `READY_FOR_OWNER_TEST`, not PASS.
+
+The one real identity reply proves the authorized service-window path, but the
+full P0-06 real matrix (English hours, Bangla identity, product/price, unknown,
+delivery, conflict, and prompt-injection) has not been run after reconciliation.
+The prior synthetic cases remain internal evidence only. P0-06 remains
+`BLOCKED_OWNER` until the botName restore and all seven real factual cases are
+recorded with final provider statuses.
+
+See `tasks/evidence/PROMPT-1J-true-final-current-text-pilot.md`. No workflow,
+credential, webhook, media, PostgreSQL, Redis, queue-mode, P0-11, or Prompt-2
+change occurred.
 
 ## Phase 1 — Gateway foundation
 

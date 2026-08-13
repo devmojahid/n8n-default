@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T20:19:09Z",
-  "last_updated_by": "Codex Prompt 1I final current-text-pilot gate verification",
+  "last_updated_at": "2026-08-13T20:58:26Z",
+  "last_updated_by": "Codex Prompt 1J true final current-text-pilot gate verification",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
@@ -328,6 +328,77 @@
     "remaining_owner_actions": [
       "Provide verifiable TEST 1.7 temporary botName → runtime reply → restore evidence.",
       "Reconcile or supersede the stale delivery Knowledge row, sync WA-04, and repeat factual checks in a real authorized service-window conversation with final provider delivery evidence."
+    ]
+  },
+  "prompt1j_true_final_current_text_pilot": {
+    "captured_at": "2026-08-13T20:58:26Z",
+    "commit_sha": "",
+    "evidence_path": "tasks/evidence/PROMPT-1J-true-final-current-text-pilot.md",
+    "target_instance": "https://vibeacademy.cloud",
+    "manifest_parity": "PASS",
+    "unexpected_production_drift": false,
+    "active_wa01_workflow_id": "xMlUjN9d6G1YGAuj",
+    "active_wa01_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+    "active_wa04_workflow_id": "9nj2rDvOxQkRP0IO",
+    "wa04_latest_execution_id": "6566137",
+    "wa04_latest_result": {
+      "read_config_rows": 54,
+      "built_config_rows": 55,
+      "upserted_config_rows": 55,
+      "knowledge_rows": 3,
+      "credential_error": false
+    },
+    "config_cache_table_id": "B1fxIalYyWzk4zkk",
+    "config_cache_synced_at": "2026-08-14T02:58:26.992+06:00",
+    "config_cache_bot_name": "Mira-Test",
+    "original_bot_name": "Mira",
+    "delivery_source_reconciliation": "PASS_CURRENT_SNAPSHOT; businessInfo and __knowledge agree on 70/130 BDT delivery policy and current timing rules",
+    "test_1_7": {
+      "status": "READY_FOR_OWNER_TEST",
+      "temporary_value": "Mira-Test",
+      "temporary_wa04_execution_ids": ["6565603", "6565641", "6565675", "6565702", "6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137"],
+      "real_inbound_execution_id": "6565615",
+      "real_sub1_execution_id": "6565619",
+      "provider_callback_execution_ids": ["6565625", "6565626", "6565627", "6565628"],
+      "temporary_runtime_consumed": true,
+      "temporary_reply_provider_statuses": ["sent", "delivered", "delivered", "read"],
+      "restore_to_mira": false,
+      "current_cache_value": "Mira-Test"
+    },
+    "real_inbound_service_window": {
+      "execution_id": "6565615",
+      "meta_shaped_request": true,
+      "authorized_test_number_match": true,
+      "hmac_gate": "PASS",
+      "respond_200": "PASS",
+      "entry_count": 1,
+      "message_count": 1,
+      "ai_intent": "identity",
+      "send_ok": true,
+      "final_statuses": ["sent", "delivered", "delivered", "read"],
+      "error_131047": false
+    },
+    "p0_06": {
+      "status": "BLOCKED_OWNER",
+      "source_completeness": "PRESENT",
+      "delivery_conflict": "RESOLVED_CURRENT_SNAPSHOT",
+      "real_supporting_identity_case": "PROVEN_DELIVERED_READ",
+      "required_real_matrix_cases_completed": 0,
+      "required_real_matrix_cases": 7,
+      "customer_visible_factual_acceptance": "NOT_PROVEN"
+    },
+    "media_active": false,
+    "postgresql_redis_queue_created": false,
+    "p0_11_started": false,
+    "prompt2_started": false,
+    "production_workflow_logic_changed": false,
+    "credential_mutation": false,
+    "git_push_performed": false,
+    "current_text_pilot_scope": "NOT_YET_ACCEPTED",
+    "full_production_hardening": "NOT_COMPLETE_DEFERRED",
+    "remaining_owner_actions": [
+      "Restore Config-sheet botName from Mira-Test to Mira, run one successful WA-04 sync, and verify Read Config, Build Config Rows, Upsert Config, and current cache all show Mira.",
+      "Using the same authorized test number while the real service window is open, run the seven required P0-06 factual cases (English hours, Bangla identity, product/price, unknown product, delivery, unsupported/conflicting claim, prompt injection) and capture inbound, WA-01, SUB-1, and final Meta status evidence."
     ]
   },
   "production_workflows": [
@@ -979,10 +1050,10 @@
       "P0-01 real Meta retry/redelivery acceptance remains unproven even though the owner-approved active raw-byte boundary and authorized test-number evidence passed",
       "P0-02/P0-03/P0-05/P0-08/P0-10 transactional/high-concurrency guarantees are intentionally deferred for the current supervised pilot; existing isolated staging evidence is future-only",
       "P0-04 automatic owner-echo/account-mode confirmation remains unproven; manual/admin fallback is accepted for the pilot",
-      "P0-06 source completeness is now present in cache, but one older delivery Knowledge row conflicts with the newer business snapshot and synthetic factual checks ended with provider status 131047; customer-visible acceptance remains unproven",
+      "P0-06 current businessInfo and __knowledge now agree on the approved 70/130 BDT delivery policy; the required seven-case real service-window factual matrix remains unrun, so customer-visible acceptance is unproven",
       "P0-07 approved real WhatsApp media canary",
       "P0-09 effective n8n pruning/legal retention remains a known limitation accepted for the pilot",
-      "1.7 temporary botName value-change → runtime reply → restore sequence remains unproven even though WA-04 read/build/upsert now passes",
+      "1.7 temporary Mira-Test value was consumed by real WA-01 and delivered/read, but restoration to Mira is not evidenced and the current cache still contains Mira-Test",
       "The pre-existing active WA-01 Debounce.amount strict-validation error is accepted as a known validator limitation for the current pilot"
     ],
     "production_behavior_changed": true,
