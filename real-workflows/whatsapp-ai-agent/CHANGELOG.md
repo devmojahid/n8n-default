@@ -1,5 +1,26 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1B — 2026-08-13 · Isolated transactional staging proof (not cut over)
+
+- Added a namespace-scoped PostgreSQL staging contract for the shared Prompt-1
+  inbox/outbox/policy/error/backpressure dependency. It is not an n8n internal
+  database migration and does not modify the live instance.
+- Added deterministic inbox claims with scoped unique event keys, leases,
+  bounded retry/dead-letter states, minimized payload references, and
+  correlation IDs.
+- Added deterministic outbound intents with idempotency, per-customer order,
+  atomic cap reservation, policy/human vetoes, provider `wamid` reconciliation,
+  ambiguous-send handling, and typed failure dispositions.
+- Added bounded optional logging and last-known-good configuration primitives so
+  Sheets remains a human control panel rather than a transaction boundary.
+- Disposable local PostgreSQL runtime proof passed **34/34** synthetic cases,
+  including duplicate/concurrency/restart/retry/policy/cap/backpressure cases.
+- No remote n8n workflow, credential, webhook, Google Sheet, Meta endpoint,
+  production database, or customer recipient was changed or contacted. The
+  remote n8n API does not expose credential/database reads and no authorized
+  project PostgreSQL endpoint was available, so live integration gates remain
+  open.
+
 ## v1.2.0-phase3 — 2026-07-31 · Inactive media candidate (not cut over)
 
 - Gate 0 passed against the live vibeacademy instance. Google Sheets was proven by WA-04

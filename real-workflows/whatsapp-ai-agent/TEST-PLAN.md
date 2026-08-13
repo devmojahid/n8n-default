@@ -26,6 +26,28 @@
 | 2.2–2.8 Core engine | — | ⏳ remaining tests not yet run |
 | 3.x Media | 2026-08-01 | 🟡 62/62 offline; isolated primary/fallback runtime PASS: OpenAI audio `6022041`/SUB-2 `6022043`, OpenAI image `6022030`/SUB-2 `6022033`, Gemini audio `6022021`, Gemini image `6022360`, forced STT fallback `6038198`, forced vision fallback `6038404`; real-customer matrix pending |
 
+## Prompt 1B — isolated transactional staging evidence (2026-08-13)
+
+This section is staging evidence only. It is not a live n8n execution and does
+not authorize a production migration. The harness uses a disposable
+PostgreSQL 17 container with `--network none`, no published port, synthetic
+references/hashes only, and removes the container after each run.
+
+| Test IDs | Result | Evidence |
+|---|---|---|
+| `DP-SCHEMA-01` | ✅ PASS | `wa_prompt1_stage` namespace loads with 9 tables |
+| `P0-02-INBOX-SEQ-01`, `CONC-01`, `MULTI-01`, `CLAIM-01`, `ACK-01`, `REPLAY-01`, `RESTART-01..02`, `RETRY-DLQ-01`, `PERM-01` | ✅ PASS | Atomic unique event claim, concurrent/sequential dedupe, multi-event rows, lease recovery, bounded retry, permanent failure and DLQ |
+| `P0-03-OUTBOX-CONC-01`, `ORDER-01..04`, `AMBIG-01..03`, `RETRY-01`, `CAP-01` | ✅ PASS | Durable intent dedupe, per-customer order, cap reservation, bounded retry, ambiguous-send reconciliation and provider ID storage |
+| `P0-04-STATE-01..03` | ✅ PASS | Customer-specific human veto and explicit resume at the staging outbox boundary |
+| `P0-05-POLICY-01..04` | ✅ PASS | Window/template/suppression/locale policy decisions fail closed or allow only approved cases |
+| `P0-08-ERROR-01..02` | ✅ PASS | Typed retry/degraded dispositions without raw content |
+| `P0-10-BACKPRESSURE-01..02`, `CONFIG-01` | ✅ PASS | Bounded optional logging, core inbound independence, last-known-good config |
+| `DP-EVIDENCE-01` | ✅ PASS | Final status rows queryable without raw payloads |
+
+Run command: `node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs`.
+The full run passed **34/34** synthetic cases. Remote n8n integration, live
+Sheets/provider outage behavior, and production cutover remain separate gates.
+
 ## Phase 1 — Gateway foundation
 
 | # | Test | How | Pass looks like |
