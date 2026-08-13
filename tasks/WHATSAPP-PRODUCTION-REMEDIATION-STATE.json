@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T11:35:00Z",
-  "last_updated_by": "Codex Prompt 1 P0-07",
+  "last_updated_at": "2026-08-13T11:55:00Z",
+  "last_updated_by": "Codex Prompt 1 P0-08",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -46,11 +46,10 @@
     "closed": 0,
     "implemented_staging": 1,
     "tested_staging": 0,
-    "ready_for_approval": 0,
-    "blocked": 5,
     "ready_for_approval": 1,
+    "blocked": 6,
     "in_progress": 0,
-    "pending": 13
+    "pending": 12
   },
   "issues": [
     {
@@ -806,7 +805,7 @@
       "priority": "P0",
       "wave": "W4",
       "prompt_scope": 1,
-      "status": "PENDING",
+      "status": "BLOCKED_DEPENDENCY",
       "evidence_level": "STATIC_PRESENT",
       "dependencies": [
         "P0-02",
@@ -822,35 +821,94 @@
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
-        "tasks/lessons.md"
+        "tasks/lessons.md",
+        "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-soft-failures.mjs",
+        "tasks/evidence/P0-08-error-visibility-decision.md"
       ],
-      "root_cause_summary": "Many active nodes continue on error and WA-03 lacks a typed DLQ/error envelope for required business failures.",
-      "research": [],
+      "root_cause_summary": "Active WA workflows use continueRegularOutput/alwaysOutputData around critical integrity, state, provider, logging, and control-panel operations. WA-03 records a formatted error and best-effort alert, but no typed recoverable disposition/DLQ exists.",
+      "research": [
+        {
+          "source": "https://n8n-io-n8n.mintlify.app/workflows/error-handling",
+          "accessed_at": "2026-08-13",
+          "authority": "Official n8n documentation",
+          "claim": "n8n error workflows and node error behavior are separate controls; continuing after an error must be deliberate and should preserve observability.",
+          "implementation_consequence": "Do not remove all continuations mechanically; classify required, transient, optional, and security failures and attach recovery destinations."
+        },
+        {
+          "source": "https://github.com/n8n-io/n8n-docs/blob/main/docs/deploy/host-n8n/configure-n8n/scaling/manage-execution-data.md",
+          "accessed_at": "2026-08-13",
+          "authority": "Official n8n documentation",
+          "claim": "Execution retention and failure data are deployment/runtime concerns that must be configured intentionally.",
+          "implementation_consequence": "Typed error evidence must be safe and minimized; P0-09 owns the detailed retention decision."
+        }
+      ],
       "implementation": {
-        "planned": [],
-        "completed": [],
+        "planned": [
+          "Introduce the typed safe envelope at shared required-operation boundaries after the inbox/outbox/DLQ foundation exists.",
+          "Route security failures fail-closed, required failures to bounded retry/DLQ/alert, transient provider errors to bounded backoff, and optional work to explicit degradation metrics.",
+          "Run fault injection for signature, auth, 4xx/5xx, 429, timeout, malformed provider output, storage failure, and optional logging failure."
+        ],
+        "completed": [
+          "Re-read all five active WhatsApp workflow settings and nodes through n8n-local.",
+          "Counted continuations/always-output/retry settings and identified 19 critical continued nodes in the repository baseline.",
+          "Confirmed WA-03 is attached as the error workflow for the five active application workflows, while its own logging/alert operations can continue on failure.",
+          "Added a static audit and eight-case typed safe-error envelope contract that excludes raw content and secrets."
+        ],
         "not_done": [
-          "Inventory and classify failure paths; add safe typed observability on staging without blanket removal."
+          "No live continuation setting was removed or altered.",
+          "No durable DLQ/lease/error envelope consumer exists yet because P0-02/P0-03 primitives are unavailable.",
+          "No fault-injection runtime test was run."
         ]
       },
-      "before_hashes": {},
-      "after_hashes": {},
-      "tests": [],
+      "before_hashes": {
+        "wa01_workflow_id": "xMlUjN9d6G1YGAuj",
+        "sub1_workflow_id": "UauPWBGKfCHRD2SH",
+        "error_workflow_id": "Mpjm0J2RnXZV1azn",
+        "config_sync_workflow_id": "9nj2rDvOxQkRP0IO",
+        "maintenance_workflow_id": "SFTYrhPr2xQKvFuf"
+      },
+      "after_hashes": {
+        "soft_failure_audit_script_sha256": "9dc105c4cd42ee3fea3516325a5ba6e3ed6f9707e578ecf8aa1d01da6ac24245",
+        "production_workflows_changed": false
+      },
+      "tests": [
+        {
+          "test_id": "SOFTFAIL-STATIC-01..05",
+          "status": "CURRENT_PASS_STATIC",
+          "execution_ids": [],
+          "result": "Static audit reports five active workflows, 19 critical continued nodes, attached WA-03 error workflow on application workflows, and no typed runtime envelope consumer.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-soft-failures.mjs"
+        },
+        {
+          "test_id": "ERROR-ENVELOPE-01..08",
+          "status": "CURRENT_PASS_STATIC",
+          "execution_ids": [],
+          "result": "Eight deterministic error classes pass; envelope excludes raw customer content, raw payload, and secrets."
+        },
+        {
+          "test_id": "P0-08-FAULT-01..08",
+          "status": "BLOCKED_DEPENDENCY",
+          "execution_ids": [],
+          "result": "No runtime fault-injection or recoverable DLQ test was run because the shared durable error destination is unavailable."
+        }
+      ],
       "execution_ids": [],
       "rollback": {
-        "documented": false,
+        "documented": true,
         "tested": false,
-        "result": ""
+        "result": "No runtime change was made. Active workflows and the golden baseline remain rollback state."
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
-      "blocked_reason": "",
+      "security_privacy_impact": "The safe envelope excludes raw customer content, raw payload, and secrets; no new runtime logging or retention was introduced.",
+      "customer_behavior_impact": "No production workflow behavior changed.",
+      "commit_sha": "d2bb7d6",
+      "blocked_reason": "Required typed dispositions, durable retry/DLQ, and shared error consumers depend on the unavailable P0-02/P0-03 transactional data plane. Removing continuations without a replacement would risk the working text path.",
       "remaining_risks": [
-        "Critical paths need a durable recoverable error destination."
+        "Critical failures can still be converted into apparently successful continuation paths.",
+        "WA-03 logging/alert failure can itself be soft-continued without a second durable destination.",
+        "No runtime fault-injection evidence proves final disposition for required failures."
       ],
-      "next_action": "Inventory and classify failure paths; add safe typed observability on staging without blanket removal.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Implement the typed envelope and recoverable error destination with the shared P0-02/P0-03 foundation, then run bounded fault injection.",
+      "updated_at": "2026-08-13T11:55:00Z"
     },
     {
       "id": "P0-09",
