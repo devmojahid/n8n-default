@@ -1,5 +1,49 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1G continuation — 2026-08-13 · Current-pilot test gates
+
+- Completed the owner-authorized isolated error-handler test without breaking
+  active production: temporary harness `1F4PliSUWox7oY99` reached WA-03
+  execution `6560013`, wrote the redacted error record, completed the alert
+  path, and was returned inactive.
+- Completed the reversible global-cap test: the temporary cached cap allowed
+  one send, blocked the next with the cap disposition, and the original cap
+  and state were restored (`6559907`/`6559914`, SUB-1
+  `6559910`/`6559917`).
+- Recorded a natural isolated SUB-1 provider rejection as visible failure
+  evidence (`6559850`/`6559857`, SUB-1 `6559854`/`6559861`); no customer
+  message was delivered and no retry storm was observed.
+- Kept the live business source, Sheet value-change sync, pre-existing
+  Debounce validator error, media acceptance, and future transactional
+  guarantees honestly open/deferred. No PostgreSQL, Redis, queue mode, media
+  activation, P0-11 work, or Git push occurred.
+
+## Prompt 1G — 2026-08-13 · Owner-approved current-pilot live reconciliation
+
+- Applied the owner-approved raw-byte HMAC boundary to active text workflow
+  `xMlUjN9d6G1YGAuj`: Webhook binary data now feeds Crypto HMAC directly;
+  GET verification, the parser branch, and signature gate were preserved.
+- Added the secret-free contract record
+  `staging/prompt1g-active-text-contract.json` and re-read both active and
+  draft graphs. The current version has 62 nodes, 43 connection keys, and 0
+  invalid connections; the only strict error remains the pre-existing dynamic
+  `Debounce.amount` type issue.
+- Corrected the admin recovery gate so `#on` can clear a bot-off override while
+  ordinary messages remain skipped during the override. The owner-authorized
+  `#off` → skip → `#on` sequence passed and the override was restored.
+- Recorded live authorized test-number evidence for dedupe, burst,
+  mid-merge, AI/memory, structured output, admin controls, opt-out/in, spam,
+  cache-driven quick reply, and corrected Meta-shaped Bangla quick reply.
+- Kept P0-06 blocked on the still-unconfigured business source; kept P0-02,
+  P0-03, durable P0-05/P0-08, and P0-10 future transactional risks deferred;
+  kept P0-07 media inactive; accepted P0-09 technical minimization with its
+  known instance-retention limitation.
+- Error-handler fault injection, reversible global-cap proof, and natural
+  SUB-1 failure evidence are now recorded as pilot PASS. Prompt 1 remains not
+  yet accepted because the business source, Sheet value-change sync, and
+  pre-existing validator issue remain open; P0-11 was not started and no Git
+  push occurred.
+
 ## Prompt 1F — 2026-08-13 · Current supervised-pilot scope reconciliation (not full hardening)
 
 - Recorded the owner decision that the current release is a

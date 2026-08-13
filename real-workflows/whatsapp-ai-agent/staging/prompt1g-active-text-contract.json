@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-08-13T17:15:28Z",
+  "purpose": "Secret-free contract record for the owner-approved Prompt-1G text-pilot changes.",
+  "target": {
+    "management_route": "n8n-local",
+    "instance_identity": "https://vibeacademy.cloud",
+    "workflow_id": "xMlUjN9d6G1YGAuj",
+    "workflow_name": "WA-01 · WhatsApp Gateway + Brain — v1.1.0 (Phase 2)",
+    "active": true,
+    "active_and_draft_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+    "node_count": 62,
+    "connection_key_count": 43
+  },
+  "p0_01_hmac": {
+    "webhook_raw_body": true,
+    "crypto_action": "hmac",
+    "crypto_algorithm": "SHA256",
+    "binary_data": true,
+    "binary_property_name": "data",
+    "output_property": "hmacHex",
+    "output_encoding": "hex",
+    "credential_reference": {
+      "name": "WhatsApp App Secret",
+      "id": "jnKP6PWu3U9WFcVF"
+    },
+    "post_branch": "Webhook POST output -> HMAC directly; Raw→Text remains a parallel parser branch.",
+    "get_branch_preserved": true,
+    "signature_gate_preserved": true,
+    "relevant_contract_sha256_before": "17237c0d98290f1dbf000c1f981ccc7b8dd4737f17cbd1fd8d850dc8f7ae8b5b",
+    "relevant_contract_sha256_after": "a6ce6380368fa8d2c3eea70be6c16d8b09beaa81c6a2eeebaaf7b54058ac8df4"
+  },
+  "pilot_admin_gate": {
+    "node": "🤖 Bot On?",
+    "behavior": "botOn=true OR an admin-number message with the configured command prefix may reach the admin command branch; ordinary customer messages remain gated by botOn.",
+    "admin_commands": ["#status", "#off", "#on", "#pause <number> [minutes]", "#resume <number>"],
+    "global_override_restore_proven": true,
+    "customer_skip_while_override_off_proven": true
+  },
+  "validation": {
+    "strict_valid_connections": 65,
+    "strict_invalid_connections": 0,
+    "strict_expression_count": 109,
+    "strict_error_count": 1,
+    "strict_error_scope": "Pre-existing active WA-01 Debounce.amount dynamic string typing; not changed by Prompt 1G.",
+    "strict_warning_count": 17
+  },
+  "safety": {
+    "meta_webhook_configuration_changed": false,
+    "credential_values_changed": false,
+    "media_workflows_activated": false,
+    "postgresql_redis_queue_infrastructure_created": false,
+    "p0_11_started": false,
+    "git_push_performed": false
+  }
+}

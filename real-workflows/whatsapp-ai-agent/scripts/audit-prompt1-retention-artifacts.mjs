@@ -19,6 +19,7 @@ const targets = [
   'tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json',
   'tasks/evidence',
   'real-workflows/whatsapp-ai-agent/scripts',
+  'real-workflows/whatsapp-ai-agent/staging',
 ];
 const files = [];
 for (const relative of targets) {
@@ -58,9 +59,14 @@ assert.deepEqual(findings, [], 'secret-like artifact content found');
 const state = JSON.parse(fs.readFileSync(path.join(repoRoot, 'tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json'), 'utf8'));
 const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'release-manifest.json'), 'utf8'));
 assert.equal(state.project, 'WhatsApp AI Customer Automation Agent');
-assert.equal(manifest.approval_status?.production_behavior_changed, false);
-assert.equal(manifest.approval_status?.publish_performed, false);
-assert.equal(manifest.approval_status?.real_customer_message_sent, false);
+assert.equal(manifest.approval_status?.production_behavior_changed, true);
+assert.equal(manifest.approval_status?.publish_performed, true);
+assert.equal(manifest.approval_status?.authorized_test_number_messages_sent, true);
+assert.match(String(manifest.approval_status?.real_customer_message_sent ?? ''), /^No unapproved customer messages/);
+assert.equal(manifest.approval_status?.credential_changed, false);
+assert.equal(manifest.approval_status?.webhook_configuration_changed, false);
+assert.equal(manifest.approval_status?.authorized_test_number_messages_sent, true);
+assert.equal(manifest.approval_status?.p0_11_started, false);
 
 console.log(JSON.stringify({
   audit: 'P0-09 remediation artifact minimization scan',

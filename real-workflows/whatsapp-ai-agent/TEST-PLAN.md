@@ -17,13 +17,13 @@
 | 1.2 Signature verified lane | 2026-07-25 | ✅ PASS (exec `5755923`, HMAC == header byte-for-byte) |
 | 1.3 Unsigned request → 401 | 2026-07-31 | ✅ PASS (execution `6017047`) |
 | 1.4 End-to-end reply | 2026-08-01 | ✅ PASS — customer screenshot + inbound execution `6038991`; SUB-1 send execution `6038998`; sent/read/delivered callbacks `6039002`/`6039003`/`6039006` |
-| 1.5 Dedupe drop | 2026-08-13 | 🟡 READY_FOR_OWNER_TEST — current Data Table check/insert is not atomic; no duplicate guarantee claimed |
-| 1.6 botOn master switch | 2026-08-13 | 🟡 READY_FOR_OWNER_TEST — requires an authorized test number and temporary Sheet edit |
-| 1.7 Config sync loop | 2026-07-31 | 🟡 Google auth + reads + guarded cache PASS (exec `6015739`); cache→reply not re-proven |
-| 1.8 Error handler fires | 2026-08-13 | 🟡 READY_FOR_OWNER_TEST — use an isolated/approved maintenance test; do not break active production |
+| 1.5 Dedupe drop | 2026-08-13 | ✅ PASS for supervised replay `6558658`/`6558670`; current Data Table race remains a future-risk limitation |
+| 1.6 botOn master switch | 2026-08-13 | ✅ PASS for owner-admin `#off` → ordinary-message skip → `#on` restore (`6559265`/`6559273`/`6559281`) |
+| 1.7 Config sync loop | 2026-08-13 | 🟡 PARTIAL — historical Sheet → cache `6015739` plus current cache → reply `6558417`; new Sheet value-change sync not rerun |
+| 1.8 Error handler fires | 2026-08-13 | ✅ PASS — isolated fault harness reached WA-03 execution `6560013`, wrote `wa_errors`, and completed the configured alert path; harness returned inactive |
 | 1.9 Maintenance manual run | 2026-07-31 | ✅ PASS (execution `6016218`) |
 | 2.1 Quick reply | 2026-08-01 | ✅ PASS — execution `6038991`: verified signature, `quick_hit=true`, no Agent node, one customer-visible greeting; SUB-1 returned `ok=true` (`6038998`) |
-| 2.2–2.8 Core engine | 2026-08-13 | 🟡 READY_FOR_OWNER_TEST — controlled customer-visible tests remain unrun |
+| 2.2–2.8 Core engine | 2026-08-13 | ✅ PASS for burst, mid-merge, AI/memory, structured output, admin, opt-out/in, and corrected Bangla cases; durable/high-concurrency limits remain deferred |
 | 3.x Media | 2026-08-01 | 🟡 62/62 offline; isolated primary/fallback runtime PASS: OpenAI audio `6022041`/SUB-2 `6022043`, OpenAI image `6022030`/SUB-2 `6022033`, Gemini audio `6022021`, Gemini image `6022360`, forced STT fallback `6038198`, forced vision fallback `6038404`; real-customer matrix pending |
 
 ## Prompt 1B — isolated transactional staging evidence (2026-08-13)
@@ -123,7 +123,7 @@ is recorded. Never use a real customer conversation for these tests.
 | 1.5 Dedupe | `READY_FOR_OWNER_TEST` | With an authorized test event/replay facility, deliver the exact same signed event twice; inspect both executions by the same `wamid`. If no replay facility exists, record this as unrun rather than manufacturing a duplicate. | First event has one intended path; retry has zero duplicate reply/send side effects; record execution IDs and final table state. |
 | 1.6 `botOn` | `READY_FOR_OWNER_TEST` | Set the Config-sheet `botOn` value to false; wait for the one-minute sync; send one test message; confirm no reply; restore true and wait for sync. | Execution route, no-send side effect, restored cache value, and resume reply. |
 | 1.7 Sheet → cache → reply | `READY_FOR_OWNER_TEST` | Change only a harmless bot display value such as `botName`; wait for the one-minute sync; send one authorized test message; restore the original value. | Sync execution, cache version/value, visible reply using the new value, restoration. |
-| 1.8 Error handler | `READY_FOR_OWNER_TEST` | Do not break active production. Use an approved inactive/maintenance test or wait for a naturally observed failure; inspect WA-03 and `wa_errors`. | Error workflow ID, redacted error row, alert disposition, and proof that no false success was reported. |
+| 1.8 Error handler | `PASS` | Dedicated inactive fault harness only; inspect WA-03 and `wa_errors`. | Error workflow ID, redacted error row, alert disposition, and proof that no false success was reported. |
 | 2.2 Burst | `READY_FOR_OWNER_TEST` | From one authorized test number, send `i want`, `a red shirt`, and `size L` within five seconds; do not repeat during the wait. | Exactly one customer-visible consolidated reply, loser path, state/log result, and send ID. |
 | 2.3 Mid-merge | `READY_FOR_OWNER_TEST` | Send one test message, wait about seven seconds during the buffer period, then send a second; use only the authorized test number. | Both messages have the expected reply path; no mid-merge message is silently lost. |
 | 2.4 AI + memory | `READY_FOR_OWNER_TEST` | Ask one harmless synthetic question, then ask a follow-up that depends on that answer; do not include personal data. | Both replies, memory key/path, no raw sensitive data in evidence. |
@@ -132,12 +132,46 @@ is recorded. Never use a real customer conversation for these tests.
 | 2.7 Opt-out/in | `READY_FOR_OWNER_TEST` | From the authorized test number send `STOP`, verify confirmation and silence; send `START`, verify confirmation and resume. | Suppression state, confirmation/reply behavior, restored opt-in state. |
 | 2.8 Bangla | `READY_FOR_OWNER_TEST` | Send a synthetic Bangla question such as `আপনারা কী বিক্রি করেন?` from the authorized test number; do not use real customer data. | Verified signature lane, customer-visible Bangla response or safe unavailable answer, provider/state result. |
 | 2.9 Spam | `READY_FOR_OWNER_TEST` | Send a synthetic 2,000-character test message from the authorized test number; confirm normal traffic is not altered afterward. | Spam route/skip, zero reply side effect, restored normal behavior. |
-| 2.10 Global cap | `READY_FOR_OWNER_TEST` | Temporarily set `globalDailySendCap=1`, sync, send one test from each of two authorized numbers, then restore the original cap. | First allowed, second blocked, `__global__` state, and restored cap. |
-| 2.11 SUB-1 failure | `READY_FOR_OWNER_TEST` | Use a naturally observed provider failure or an explicitly approved isolated harness; never point active production at a fake provider. | `{ok:false}`/error classification, `wa_errors` evidence, no false success, and no retry storm. |
+| 2.10 Global cap | `PASS` | Temporary cached cap check used the authorized test route; original cap/state restored immediately afterward. | First allowed, next blocked, `__global__` state, and restored cap. |
+| 2.11 SUB-1 failure | `PASS` | Natural isolated provider rejection through the test-number route; no fake provider and no customer recipient. | `{ok:false}`/error classification, `wa_errors` evidence, no false success, and no retry storm. |
 
-These owner-controlled rows remain open. A green validation or a synthetic
+The Sheet value-change row remains open. A green validation or a synthetic
 contract result is not a substitute for the required customer-visible pilot
 evidence.
+
+## Prompt 1G — current-pilot live evidence (2026-08-13)
+
+This section records the owner-authorized current-pilot executions without
+overwriting the historical phase rows above. Test traffic used only the
+authorized test number; raw message bodies, phone numbers, credentials, and
+provider payloads are not copied here.
+
+| Test | Current result | Evidence |
+|---|---|---|
+| P0-01 active HMAC | ✅ PASS for the owner-approved pilot change | Active WA-01 HMAC matrix: `6558280`, `6558282`, `6558284`, `6558312`, `6558315`, `6558318`, `6558320`, `6558322`, `6558325`, `6558328`; corrected Meta-shaped Bangla path `6559187`, provider callback `6559192`. |
+| 1.5 dedupe | ✅ PASS under supervised replay | First `6558658`; exact replay `6558670`; replay stopped before downstream send. Data Table atomicity is not claimed. |
+| 1.6 botOn/admin recovery | ✅ PASS | `#off` `6559265`; ordinary message skipped `6559273`; `#on` `6559281`; override restored empty. |
+| 1.7 cache → reply | ✅ PASS for cache path / partial for Sheet change | Quick reply `6558417`, status callback `6558426`; historical Sheet → cache sync `6015739` retained. A fresh harmless Sheet value-change sync remains required for full row closure. |
+| 1.8 error handler | ✅ PASS isolated | Harness `1F4PliSUWox7oY99` → WA-03 `6560013`; harness inactive after test. |
+| 2.2 burst | ✅ PASS | Loser `6558704`; winner `6558705`; provider callback `6558715`; one downstream AI send path. |
+| 2.3 mid-merge | ✅ PASS | First `6558732`; second/winner `6558738`; callback `6558748`; both buffer rows processed. |
+| 2.4 AI + memory | ✅ PASS | Main `6558824`; callback `6558835`; follow-up consumed prior conversational context. |
+| 2.5 structured output | ✅ PASS | `6558774`; Output Schema → Extract & Clean → Send AI Reply path executed with bounded plain-text result. |
+| 2.6 admin controls | ✅ PASS | Status `6558483`; clean off/skip/on `6559265`/`6559273`/`6559281`; customer pause/resume `6558600`/`6558612`. |
+| 2.7 opt-out/in | ✅ PASS | Opt-out `6558618`; opt-in `6558625`; final test state restored. |
+| 2.8 Bangla | ✅ PASS for corrected Meta envelope | `6559187` parsed `messages[].text.body`, matched the Bangla quick reply, and provider send returned `ok=true`; callback `6559192`. |
+| 2.9 spam | ✅ PASS for tested oversized synthetic request | `6558893` had no downstream reply/send path; normal traffic was not changed. |
+| 2.10 global cap | ✅ PASS reversible pilot check | `6559907` allowed; `6559914` blocked with cap; cap restored; SUB-1 `6559910`/`6559917`. |
+| 2.11 SUB-1 failure | ✅ PASS natural rejection | `6559850`/`6559857`; SUB-1 `6559854`/`6559861`; `wa_errors` recorded the failures. |
+
+The active WA-01 strict validator still has one pre-existing error on dynamic
+`⏳ Debounce.amount` typing. It was not hard-coded as part of Prompt 1G because
+that would change the existing buffer policy. The inactive Phase-3 candidate's
+separate numeric validation correction remains recorded in Prompt-1D evidence.
+
+Prompt 1G does not close the future PostgreSQL-dependent guarantees, factual
+business-data acceptance, media acceptance, effective instance-wide pruning,
+or the remaining Sheet value-change row above.
 
 ## Phase 1 — Gateway foundation
 

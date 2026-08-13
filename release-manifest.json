@@ -2,9 +2,9 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T15:34:13Z",
-  "last_updated_by": "Codex Prompt 1F commit reconciliation c122e09",
-  "purpose": "Secret-free Prompt 1 golden baseline and current supervised-pilot scope record; no production workflow behavior was changed.",
+  "last_updated_at": "2026-08-13T17:49:42Z",
+  "last_updated_by": "Codex Prompt 1G owner-approved live text-pilot acceptance continuation",
+  "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
     "CURRENT_STORAGE_STRATEGY": "Google Sheets plus existing n8n Data Tables for lightweight configuration, knowledge, control data, and existing pilot state.",
@@ -181,19 +181,51 @@
     "p0_11_started": false,
     "push_performed": false
   },
+  "prompt1g_current_pilot_live_acceptance": {
+    "captured_at": "2026-08-13T17:49:42Z",
+    "evidence_path": "tasks/evidence/PROMPT-1G-current-pilot-live-acceptance.md",
+    "contract_artifact": "real-workflows/whatsapp-ai-agent/staging/prompt1g-active-text-contract.json",
+    "contract_artifact_sha256": "d772075aa59fc0401e356a737a2bbb95dc80d83cfe282bd2c17603270bd8361b",
+    "owner_approved_scope": "SUPERVISED_SMALL_BUSINESS_TEXT_PILOT",
+    "postgresql_redis_queue_mode": "DEFERRED_FUTURE",
+    "manifest_parity_before_write": "PASS",
+    "unexpected_drift_before_write": false,
+    "active_text_workflow_changed": true,
+    "active_workflow_id": "xMlUjN9d6G1YGAuj",
+    "active_and_draft_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+    "hmac_change": "Owner-approved direct Webhook binary data to Crypto HMAC; GET and parser branches preserved.",
+    "admin_gate_change": "Admin command messages can recover botOn after #off; ordinary messages remain gated.",
+    "authorized_test_number_messages": true,
+    "isolated_error_harness_workflow_id": "1F4PliSUWox7oY99",
+    "isolated_error_harness_final_active_state": false,
+    "error_handler_execution_id": "6560013",
+    "global_cap_test_execution_ids": ["6559907", "6559914", "6559910", "6559917"],
+    "sub1_failure_execution_ids": ["6559850", "6559857", "6559854", "6559861"],
+    "meta_webhook_configuration_changed": false,
+    "credential_changed": false,
+    "media_activated": false,
+    "current_text_pilot_scope": "NOT_YET_ACCEPTED",
+    "full_production_hardening": "NOT_COMPLETE_DEFERRED",
+    "p0_11_started": false,
+    "push_performed": false
+  },
   "production_workflows": [
     {
       "workflow_name": "WA-01 · WhatsApp Gateway + Brain — v1.1.0 (Phase 2)",
       "workflow_id": "xMlUjN9d6G1YGAuj",
       "role": "production inbound gateway and AI/text path",
       "active": true,
-      "published_version_id": "58ef4891-f791-4d21-a226-c88e8ffb5f5b",
-      "draft_version_id": "58ef4891-f791-4d21-a226-c88e8ffb5f5b",
-      "last_modified_at": "2026-07-28T14:29:13.653Z",
+      "published_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+      "draft_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+      "last_modified_at": "2026-08-13T16:51:54.482Z",
       "node_count": 62,
-      "connection_count": 44,
+      "connection_count": 43,
       "export_file": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/WA-01-gateway-brain.json",
       "sha256": "0891047333d91f0366bfc6d2a74f968fd37eebe991dfb1c6d7245a5f1e1ee28a",
+      "current_live_contract_artifact": "real-workflows/whatsapp-ai-agent/staging/prompt1g-active-text-contract.json",
+      "current_live_contract_sha256": "d772075aa59fc0401e356a737a2bbb95dc80d83cfe282bd2c17603270bd8361b",
+      "baseline_sha256_still_rollback_reference": true,
+      "workflow_version_history_ids": [492, 503],
       "rollback_release": "v1.1.1",
       "error_workflow_id": "Mpjm0J2RnXZV1azn",
       "dependency_workflow_ids": [
@@ -211,8 +243,8 @@
         {
           "name": "Google Sheets account",
           "id": "XajpUM4Odwj70KOy"
-        }
-      ],
+  }
+  ],
       "settings": {
         "saveManualExecutions": true,
         "binaryMode": "separate",
@@ -448,6 +480,22 @@
           "id": "jnKP6PWu3U9WFcVF"
         }
       ]
+    },
+    {
+      "workflow_name": "TEST-P1G · Error Handler Isolated Fault (INACTIVE)",
+      "workflow_id": "1F4PliSUWox7oY99",
+      "role": "inactive isolated error-handler visibility harness",
+      "active": false,
+      "draft_version_id": "bc0648c9-65c9-4fdb-a0f5-33a6c4bf3631",
+      "last_modified_at": "2026-08-13T17:46:37.101Z",
+      "node_count": 2,
+      "connection_count": 1,
+      "export_file": "real-workflows/whatsapp-ai-agent/staging/prompt1g-error-handler-harness.json",
+      "sha256": "fe047c910b426816904c04ebeed97448d0b4c7772663eeb8f3a5b39c73c9efb8",
+      "error_workflow_id": "Mpjm0J2RnXZV1azn",
+      "depends_on": [],
+      "test_only": true,
+      "credential_references": []
     }
   ],
   "related_active_workflows": [
@@ -696,6 +744,31 @@
       "scope": "62 deterministic synthetic candidate checks"
     },
     {
+      "test_id": "PROMPT1G-TEXT-PILOT",
+      "execution_ids": [
+        "6558658",
+        "6558670",
+        "6558704",
+        "6558705",
+        "6558732",
+        "6558738",
+        "6558774",
+        "6558824",
+        "6558893",
+        "6559187",
+        "6559265",
+        "6559273",
+        "6559281",
+        "6559850",
+        "6559857",
+        "6559907",
+        "6559914",
+        "6560013"
+      ],
+      "status": "CURRENT_PASS_WITH_OPEN_GATES",
+      "scope": "owner-authorized supervised text pilot evidence; Sheet sync, business data, and validator gates remain open"
+    },
+    {
       "test_id": "PHASE3-ISOLATED-PROVIDER",
       "execution_ids": [
         "6022030",
@@ -715,19 +788,23 @@
     "primary_artifact": "real-workflows/whatsapp-ai-agent/v1.1.1/",
     "immutable_baseline": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/",
     "readable_and_parsed": true,
-    "live_active_version_ids_match_baseline": true,
+    "live_active_version_ids_match_baseline": false,
     "exact_live_body_hash_recomputed": false,
+    "current_active_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+    "current_live_contract_artifact": "real-workflows/whatsapp-ai-agent/staging/prompt1g-active-text-contract.json",
+    "current_live_contract_sha256": "d772075aa59fc0401e356a737a2bbb95dc80d83cfe282bd2c17603270bd8361b",
+    "workflow_version_history_read": true,
     "forbidden_artifact": "real-workflows/whatsapp-ai-agent/live-backup-2026-07-25/ (pre-fix; never restore)",
     "rollback_method": "Use version history or restore only the matching v1.1.1/baseline artifact after explicit approval; re-read, validate, and keep inactive until approved."
   },
   "drift_check": {
     "status": "NO_UNEXPECTED_VERSION_DRIFT_OBSERVED",
-    "basis": "All five production workflow published and draft version IDs, names, node counts, connection counts, settings, and relevant nodes re-read from n8n-local match the 2026-07-31 baseline metadata; health/list/credential/database checks were re-run during Prompt 1B.",
+    "basis": "All tracked workflow IDs and states matched before the owner-approved WA-01 write. After the write, active/draft WA-01 version d3c83768-9f9b-4b54-a378-f0a068ad5ebd and the changed HMAC/admin nodes were re-read and recorded; unrelated workflows remained unchanged.",
     "limitations": [
       "Exact live body SHA-256 was not recomputed from MCP payloads.",
       "Config values not required for baseline comparison were not exported.",
       "Credential reads and built-in database audit were rejected with HTTP 403.",
-      "No production workflow was written, activated, deactivated, published, or executed."
+      "The active WA-01 graph was changed under explicit owner approval; no Meta webhook configuration or credential value was changed."
     ]
   },
   "last_accepted_test_ids": [
@@ -736,7 +813,21 @@
     "TEST-PLAN-1.3",
     "TEST-PLAN-1.4",
     "TEST-PLAN-1.7",
-    "TEST-PLAN-1.9"
+    "TEST-PLAN-1.9",
+    "PROMPT1G-TEXT-PILOT",
+    "P1G-1.5-DEDUPE",
+    "P1G-1.6-BOTON",
+    "P1G-1.8-ERROR-HANDLER",
+    "P1G-2.2-BURST",
+    "P1G-2.3-MID-MERGE",
+    "P1G-2.4-AI-MEMORY",
+    "P1G-2.5-STRUCTURED-OUTPUT",
+    "P1G-2.6-ADMIN-CONTROLS",
+    "P1G-2.7-OPTOUT-OPTIN",
+    "P1G-2.8-BANGLA",
+    "P1G-2.9-SPAM",
+    "P1G-2.10-GLOBAL-CAP",
+    "P1G-2.11-SUB1-FAILURE"
   ],
   "prompt1b_staging_test_ids": [
     "DP-SCHEMA-01",
@@ -764,23 +855,26 @@
     "full_production_hardening": "NOT_COMPLETE_DEFERRED",
     "future_transactional_risks_owner_accepted": true,
     "prompt1_remaining_gates": [
-      "P0-01 production promotion and live Meta retry acceptance; isolated staging gate is proven",
+      "P0-01 real Meta retry/redelivery acceptance remains unproven even though the owner-approved active raw-byte boundary and authorized test-number evidence passed",
       "P0-02/P0-03/P0-05/P0-08/P0-10 transactional/high-concurrency guarantees are intentionally deferred for the current supervised pilot; existing isolated staging evidence is future-only",
-      "P0-04 owner account-mode/subscription confirmation",
+      "P0-04 automatic owner-echo/account-mode confirmation remains unproven; manual/admin fallback is accepted for the pilot",
       "P0-06 owner-approved business/catalog/policy data",
       "P0-07 approved real WhatsApp media canary",
-      "P0-09 owner/legal retention and effective n8n pruning proof",
-      "Phase-1/Phase-2 customer-visible regression rows marked READY_FOR_OWNER_TEST"
+      "P0-09 effective n8n pruning/legal retention remains a known limitation accepted for the pilot",
+      "1.7 new Sheet value-change sync",
+      "The pre-existing active WA-01 Debounce.amount strict-validation error remains unresolved"
     ],
-    "production_behavior_changed": false,
+    "production_behavior_changed": true,
     "activation_performed": false,
-    "publish_performed": false,
+    "publish_performed": true,
     "webhook_configuration_changed": false,
     "credential_changed": false,
-    "real_customer_message_sent": false,
+    "real_customer_message_sent": "No unapproved customer messages; authorized test-number messages only",
+    "authorized_test_number_messages_sent": true,
     "test_only_workflows_temporarily_activated_and_returned_inactive": true,
     "human_approval_required_for_next_live_behavior_change": true,
     "postgres_infrastructure_created_in_prompt1f": false,
+    "postgres_infrastructure_created_in_prompt1g": false,
     "p0_11_started": false,
     "push_performed": false
   }

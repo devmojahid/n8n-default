@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T15:34:13Z",
-  "last_updated_by": "Codex Prompt 1F commit reconciliation c122e09",
+  "last_updated_at": "2026-08-13T17:49:42Z",
+  "last_updated_by": "Codex Prompt 1G owner-approved live text-pilot acceptance continuation",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -175,6 +175,68 @@
     },
     "closure": "Prompt 1 current-pilot reconciliation is complete as documentation/evidence. The text pilot is not accepted yet because non-deferred owner approval, business-data, retention, HMAC promotion, and live regression gates remain open. PostgreSQL-dependent guarantees are deferred future accepted risks, not closed."
   },
+  "prompt1g_owner_inputs": {
+    "captured_at": "2026-08-13T17:49:42Z",
+    "current_release_scope": "SUPERVISED_SMALL_BUSINESS_TEXT_PILOT",
+    "postgresql": "DEFERRED_FUTURE_ACCEPTED_RISK",
+    "redis": "DEFERRED_FUTURE",
+    "n8n_queue_mode": "DEFERRED_FUTURE",
+    "p0_01_hmac_production_approval": "APPROVED",
+    "p0_04_human_control": "MANUAL_ADMIN_FALLBACK_ACCEPTED_FOR_PILOT; automatic owner echo is not claimed",
+    "p0_07_media": "DEFERRED_FEATURE_OWNER_DECISION; all Phase-3 workflows remain inactive",
+    "p0_09_privacy": "ACCEPT_TECHNICAL_MINIMIZATION_WITH_KNOWN_LIMITATION",
+    "authorized_text_tests": ["1.5", "1.6", "1.7", "1.8", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11"],
+    "business_data_live_check": "businessInfo remains the explicit NOT CONFIGURED placeholder; no factual business-data acceptance claimed",
+    "no_postgresql_requested": true,
+    "no_prompt2_or_p0_11_started": true,
+    "active_wa01_change_approved_and_applied": true,
+    "active_wa01_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+    "active_contract_artifact": "real-workflows/whatsapp-ai-agent/staging/prompt1g-active-text-contract.json",
+    "active_contract_artifact_sha256": "d772075aa59fc0401e356a737a2bbb95dc80d83cfe282bd2c17603270bd8361b",
+    "authorized_test_number_messages_sent": true,
+    "current_text_pilot_scope": "NOT_YET_ACCEPTED"
+  },
+  "prompt1g_live_reconciliation": {
+    "captured_at": "2026-08-13T17:49:42Z",
+    "evidence_path": "tasks/evidence/PROMPT-1G-current-pilot-live-acceptance.md",
+    "n8n_local_health": "PASS",
+    "target_instance": "https://vibeacademy.cloud",
+    "manifest_parity_before_write": "PASS",
+    "unexpected_production_drift": false,
+    "active_wa01_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+    "active_wa01_contract_sha256": "d772075aa59fc0401e356a737a2bbb95dc80d83cfe282bd2c17603270bd8361b",
+    "active_hmac_and_admin_changes": true,
+    "authorized_text_execution_evidence": true,
+    "authorized_test_number_messages": true,
+    "isolated_error_harness_workflow_id": "1F4PliSUWox7oY99",
+    "isolated_error_harness_final_active_state": false,
+    "isolated_error_harness_version_id": "bc0648c9-65c9-4fdb-a0f5-33a6c4bf3631",
+    "isolated_error_harness_strict_validation": "0 errors, 3 warnings",
+    "isolated_error_harness_artifact": "real-workflows/whatsapp-ai-agent/staging/prompt1g-error-handler-harness.json",
+    "isolated_error_harness_artifact_sha256": "fe047c910b426816904c04ebeed97448d0b4c7772663eeb8f3a5b39c73c9efb8",
+    "error_handler_execution_id": "6560013",
+    "global_cap_test": {
+      "first_allowed_execution_id": "6559907",
+      "second_blocked_execution_id": "6559914",
+      "first_sender_execution_id": "6559910",
+      "second_sender_execution_id": "6559917",
+      "result": "PASS; temporary cached cap blocked the second send and original cap was restored"
+    },
+    "sub1_failure_test": {
+      "gateway_execution_ids": ["6559850", "6559857"],
+      "sender_execution_ids": ["6559854", "6559861"],
+      "result": "PASS; natural provider rejection returned ok=false and was recorded in wa_errors without a customer delivery"
+    },
+    "test_workflows_finally_inactive": true,
+    "media_finally_inactive": true,
+    "postgresql_redis_queue_created": false,
+    "meta_webhook_configuration_changed": false,
+    "credential_changed": false,
+    "p0_11_started": false,
+    "git_push_performed": false,
+    "current_text_pilot_scope": "NOT_YET_ACCEPTED",
+    "full_production_hardening": "NOT_COMPLETE_DEFERRED"
+  },
   "bootstrap": {
     "id": "W0.01 / P0-18 FOUNDATION",
     "status": "COMPLETED_STATIC_BASELINE",
@@ -189,8 +251,8 @@
     "closed": 0,
     "implemented_staging": 0,
     "tested_staging": 5,
-    "ready_for_approval": 2,
-    "blocked": 3,
+    "ready_for_approval": 4,
+    "blocked": 1,
     "in_progress": 0,
     "pending": 10,
     "deferred_future_accepted_risk": 5,
@@ -205,9 +267,9 @@
       "wave": "W1/W2",
       "prompt_scope": 1,
       "status": "READY_FOR_APPROVAL",
-      "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "evidence_level": "PRODUCTION_RUNTIME_PROVEN",
       "release_scope_disposition": "READY_FOR_PRODUCTION_APPROVAL",
-      "pilot_scope_note": "Raw-byte candidate is proven in an isolated n8n path; the active WA-01 HMAC path remains unchanged. Production migration, Meta retry acceptance, and any active webhook change require explicit approval.",
+      "pilot_scope_note": "Owner approved and the active text-only raw-byte HMAC migration is applied. Live synthetic authentication and authorized test-number text evidence passed; real Meta retry/redelivery proof remains unproven.",
       "dependencies": [],
       "live_workflows": [
         "xMlUjN9d6G1YGAuj",
@@ -227,7 +289,7 @@
         "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-gate.json",
         "tasks/evidence/PROMPT-1D-live-closure.md"
       ],
-      "root_cause_summary": "The published production path remains unchanged and still requires a future raw-byte migration. The inactive Phase-3 candidate already consumes Webhook binary data directly for HMAC, but Prompt 1D lacked isolated n8n runtime proof for Unicode, mutation, missing, and wrong-signature cases.",
+      "root_cause_summary": "The former active POST path fed HMAC from the decoded Raw→Text branch, creating a byte-integrity risk. The owner-approved correction now feeds the Webhook binary data directly while retaining the parser branch.",
       "research": [
         {
           "source": "https://github.com/fbsamples/whatsapp-api-examples/blob/main/signature-validation-with-webhooks-payloads/app.py",
@@ -256,12 +318,14 @@
           "Added 12 synthetic fixture IDs and a constant-time comparison test harness.",
           "Exported the post-change inactive draft to the versioned P0-01 artifact.",
           "Created inactive no-provider HMAC probe PKOZSMwI261FMAlj and isolated authentication gate Up6ArQI8ZdUPB2UO using the existing credential reference without changing credentials.",
-          "Temporarily activated only the isolated test workflows, ran 11 synthetic HTTP raw-byte cases, and returned both workflows to inactive state."
+          "Temporarily activated only the isolated test workflows, ran 11 synthetic HTTP raw-byte cases, and returned both workflows to inactive state.",
+          "Applied the owner-approved direct-binary HMAC boundary to active WA-01, re-read active and draft graphs, and confirmed the GET/parser/signature branches remained connected.",
+          "Ran the active synthetic Unicode/mutation/missing/wrong/GET matrix and a corrected Meta-shaped Bangla text path with an authorized test-number provider result."
         ],
         "not_done": [
-          "The active production workflow xMlUjN9d6G1YGAuj was not changed.",
-          "Production GET/POST acceptance, Meta retry behavior, and production promotion remain unverified/approval-gated.",
-          "No n8n execution IDs were retained because both isolated workflows were configured with execution data saving disabled; direct HTTP request results are recorded without fabricated execution IDs."
+          "A real Meta-generated retry/redelivery event has not been observed after the change.",
+          "No customer-recipient test beyond the owner-authorized test number was performed.",
+          "The isolated HMAC probe/gate do not retain execution data; their direct HTTP results remain request evidence without fabricated execution IDs."
         ]
       },
       "before_hashes": {
@@ -269,7 +333,12 @@
         "candidate_draft_version_id": "1599098f-7abd-464e-a8b5-da5514b7e670",
         "candidate_repo_export_sha256": "d1268c96f8eb5e09cc003577397c2baf3d2d4f3bd3a03f4c9b924af0a9a564ea",
         "candidate_node_count": 90,
-        "candidate_connection_count": 70
+        "candidate_connection_count": 70,
+        "active_workflow_id": "xMlUjN9d6G1YGAuj",
+        "active_version_id": "58ef4891-f791-4d21-a226-c88e8ffb5f5b",
+        "active_node_count": 62,
+        "active_connection_count": 44,
+        "active_relevant_contract_sha256": "17237c0d98290f1dbf000c1f981ccc7b8dd4737f17cbd1fd8d850dc8f7ae8b5b"
       },
       "after_hashes": {
         "candidate_workflow_id": "c4ln9FOjjUP30MsP",
@@ -282,7 +351,13 @@
         "isolated_probe_workflow_id": "PKOZSMwI261FMAlj",
         "isolated_probe_export_sha256": "8932a664629dc267f4a185d74365b2d81774a307d1890aab11397b9369a38476",
         "isolated_gate_workflow_id": "Up6ArQI8ZdUPB2UO",
-        "isolated_gate_export_sha256": "cff783150479e407fc3510c57dd88e47b3c014d570337f1116ee234249cf59d2"
+        "isolated_gate_export_sha256": "cff783150479e407fc3510c57dd88e47b3c014d570337f1116ee234249cf59d2",
+        "active_workflow_id": "xMlUjN9d6G1YGAuj",
+        "active_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+        "active_node_count": 62,
+        "active_connection_count": 43,
+        "active_relevant_contract_sha256": "a6ce6380368fa8d2c3eea70be6c16d8b09beaa81c6a2eeebaaf7b54058ac8df4",
+        "active_contract_artifact_sha256": "d772075aa59fc0401e356a737a2bbb95dc80d83cfe282bd2c17603270bd8361b"
       },
       "tests": [
         {
@@ -312,25 +387,37 @@
           "execution_ids": [],
           "result": "11/11 direct synthetic HTTP cases passed in the isolated n8n gate: eight valid raw-byte fixtures returned 200, missing signature returned 401, wrong signature returned 401, and one-byte mutation returned 401. No provider/customer side effect path existed.",
           "request_evidence": "P1D-HMAC-20260813-01..11"
+        },
+        {
+          "test_id": "P1G-ACTIVE-HMAC-01..09",
+          "status": "CURRENT_PASS_LIVE_SYNTHETIC",
+          "execution_ids": ["6558280", "6558282", "6558284", "6558312", "6558315", "6558318", "6558320", "6558322", "6558325", "6558328"],
+          "result": "Active WA-01 authentication passed valid ASCII/Unicode/GET cases with 200 and rejected missing, wrong, and one-byte-mutated signatures with 401; invalid paths did not reach config/parser nodes."
+        },
+        {
+          "test_id": "P1G-BANGLA-CORRECTED-01",
+          "status": "CURRENT_PASS_AUTHORIZED_TEST_NUMBER",
+          "execution_ids": ["6559187", "6559192"],
+          "result": "Correct Meta envelope parsed messages[].text.body as Bangla, selected the Bangla quick reply, and the provider returned ok=true; 6559192 is the status callback."
         }
       ],
-      "execution_ids": [],
+      "execution_ids": ["6558280", "6558282", "6558284", "6558312", "6558315", "6558318", "6558320", "6558322", "6558325", "6558328", "6559187", "6559192"],
       "rollback": {
         "documented": true,
         "tested": false,
-        "result": "Rollback is documented: restore the pre-Prompt-1D inactive artifact/hash a4003cc7... or discard the inactive candidate; production v1.1.1 remains unchanged. The two isolated test workflows were independently deactivated after testing; production rollback was not exercised."
+        "result": "Rollback is documented: restore the recorded pre-change WA-01 version/export through version history or the v1.1.1/live-baseline artifact after explicit approval. The HMAC probe/gate were independently deactivated after testing; rollback was not exercised because no failure required it."
       },
       "security_privacy_impact": "Improves candidate authenticity by preventing lossy text conversion before HMAC; synthetic fixtures contain no customer data or secrets.",
-      "customer_behavior_impact": "No production behavior change; only inactive candidate c4ln9FOjjUP30MsP was edited.",
+      "customer_behavior_impact": "Owner-approved active HMAC/admin-gate behavior changed; authorized test-number text behavior passed. No media or unrelated workflow behavior changed.",
       "commit_sha": "0733d4d",
-      "blocked_reason": "Isolated staging authentication proof is complete. Production promotion, live Meta retry acceptance, and any active workflow change remain approval-gated.",
+      "blocked_reason": "None for the owner-approved write. Real Meta retry/redelivery evidence remains a release-approval limitation.",
       "remaining_risks": [
-        "Active production xMlUjN9d6G1YGAuj still uses Raw→Text before HMAC.",
-        "Crypto node failure still has continueRegularOutput on the inactive candidate; P0-08 owns failure classification.",
-        "The isolated test proof used the existing credential reference but did not prove current Meta delivery/retry behavior."
+        "A Meta-generated retry/redelivery event has not been observed after the active change.",
+        "Crypto failure disposition remains part of the deferred P0-08 runtime-hardening risk.",
+        "The strict active validator retains the unrelated dynamic Debounce.amount type error."
       ],
-      "next_action": "Keep production unchanged; obtain explicit approval only if promoting the raw-byte candidate and run live Meta acceptance separately.",
-      "updated_at": "2026-08-13T14:20:12Z"
+      "next_action": "Keep the owner-approved HMAC boundary under supervised pilot observation; do not alter Meta webhook settings; capture a real signed retry only if it occurs naturally or is separately approved.",
+      "updated_at": "2026-08-13T17:15:28Z"
     },
     {
       "id": "P0-02",
@@ -560,10 +647,10 @@
       "priority": "P0",
       "wave": "W5",
       "prompt_scope": 1,
-      "status": "BLOCKED_OWNER",
-      "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "PRODUCTION_RUNTIME_PROVEN",
       "release_scope_disposition": "MANUAL_ADMIN_FALLBACK_ACCEPTED_FOR_PILOT",
-      "pilot_scope_note": "Automatic owner-echo support is not proven and the live Owner Echo node is a no-op. The pilot uses explicit administrator commands only; the Data Table state/read and direct sender are best-effort and do not prove atomic send veto.",
+      "pilot_scope_note": "Automatic owner-echo support is not claimed and the live Owner Echo node is a no-op. The owner accepted explicit administrator commands for the pilot; the Data Table state/read and direct sender remain best-effort and do not prove atomic send veto.",
       "manual_fallback_commands": [
         "#pause <number> [minutes]",
         "#resume <number>",
@@ -618,12 +705,14 @@
           "Re-read inactive RF1 handoff candidate structure and confirmed its owner-echo node is still noOp and the candidate is inactive.",
           "Re-read wa_state and wa_handoffs schemas through n8n-local without reading customer rows.",
           "Added a seven-case repository-only state-machine contract harness and a decision record.",
-          "Exercised the customer-specific HUMAN_OWNED veto and explicit resume through the staging outbox boundary."
+          "Exercised the customer-specific HUMAN_OWNED veto and explicit resume through the staging outbox boundary.",
+          "Applied the smallest active Bot On gate correction so authorized admin commands remain operable after #off while ordinary messages remain gated.",
+          "Ran the owner-authorized manual admin and customer-state sequence: status, off, ordinary-message skip, on, customer pause/resume, and opt-out/in; final override and opt-in state were restored."
         ],
         "not_done": [
-          "No owner/account mode or webhook subscription acceptance test was run.",
-          "No workflow, webhook subscription, table, credential, or production state was changed.",
-          "The atomic state/outbox veto remains dependent on P0-02/P0-03."
+          "No automatic owner/account-mode or webhook subscription acceptance test was run; automatic owner echo remains unclaimed.",
+          "The atomic state/outbox veto remains dependent on P0-02/P0-03.",
+          "No real owner/customer conversation was used outside the authorized test number."
         ]
       },
       "before_hashes": {
@@ -631,14 +720,16 @@
         "live_published_version_id": "58ef4891-f791-4d21-a226-c88e8ffb5f5b",
         "candidate_workflow_id": "RF1x7PyBvOOYTB6Z",
         "handoffs_table_id": "9XlNfTMvs52yHWPc",
-        "state_table_id": "xu57AN4YfBMPqKLo"
+        "state_table_id": "xu57AN4YfBMPqKLo",
+        "active_version_id": "58ef4891-f791-4d21-a226-c88e8ffb5f5b"
       },
       "after_hashes": {
         "state_contract_script_sha256": "2864a63fa2c3befeba662bd154deb56c0f01819b2b2be2cd2405c72e21647abb",
         "staging_sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
         "staging_harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
         "staging_evidence_sha256": "2c909243d966e44618fa56af8da3149fbb5565f75b38c4231b394f032bc57c5e",
-        "production_workflow_changed": false,
+        "production_workflow_changed": true,
+        "active_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
         "candidate_workflow_changed": false
       },
       "tests": [
@@ -651,29 +742,29 @@
         },
         {
           "test_id": "P0-04-LIVE-01..08",
-          "status": "BLOCKED_OWNER",
-          "execution_ids": [],
-          "result": "No live owner/account-mode or customer-visible handoff test run; owner-echo availability and production approval are not established. Staging state-veto cases passed under P0-04-STATE-01..03.",
-          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs"
+          "status": "CURRENT_PASS_MANUAL_FALLBACK",
+          "execution_ids": ["6558483", "6559265", "6559273", "6559281", "6558600", "6558612", "6558618", "6558625"],
+          "result": "Owner-authorized manual/admin pilot controls passed: status, off, ordinary-message skip, on recovery, customer pause/resume, and opt-out/in. Automatic owner echo/account-mode support remains unclaimed; staging state-veto cases passed under P0-04-STATE-01..03.",
+          "command": "n8n-local execution inspection plus node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs"
         }
       ],
-      "execution_ids": [],
+      "execution_ids": ["6558483", "6559265", "6559273", "6559281", "6558600", "6558612", "6558618", "6558625"],
       "rollback": {
         "documented": true,
         "tested": false,
-        "result": "No runtime change was made. Active WA-01 and the inactive handoff candidate remain unchanged; the live-baseline exports remain the rollback reference."
+        "result": "The admin-gate correction is reversible through the recorded prior Bot On expression or the v1.1.1/live-baseline version after explicit approval. Test-state overrides and opt-out were restored; no rollback was required."
       },
       "security_privacy_impact": "No new customer state or owner data was written. The future state machine must minimize handoff content, isolate customer keys, and prevent an AI send after human ownership.",
-      "customer_behavior_impact": "No production or inactive candidate behavior changed.",
+      "customer_behavior_impact": "Owner-approved admin recovery behavior changed; ordinary messages were confirmed skipped while botOff and resumed after #on. Automatic owner echo remains unchanged/unclaimed.",
       "commit_sha": "7c8d91d",
-      "blocked_reason": "Automatic owner-echo/account-mode capability is unverified and the live Owner Echo node is a no-op. The pilot therefore accepts only the explicit manual/admin fallback; atomic send-veto integration is deferred with the future transactional data plane.",
+      "blocked_reason": "Automatic owner-echo/account-mode capability is unverified and the live Owner Echo node is a no-op; the pilot accepts the explicit manual/admin fallback. Atomic send-veto integration remains deferred with the future transactional data plane.",
       "remaining_risks": [
         "A human reply may not be detected automatically because the owner-echo branch is noOp.",
         "AI and human actions can race through the current Data Table state/read and direct send path.",
         "The current handoff acknowledgement and pause semantics are not a closed, auditable state machine."
       ],
       "next_action": "For the pilot, use and audit #pause/#resume/#status/#off/#on only. Reopen automatic owner-echo/state-machine integration after authoritative account-mode confirmation and a future transactional-boundary decision.",
-      "updated_at": "2026-08-13T12:00:11Z"
+      "updated_at": "2026-08-13T17:15:28Z"
     },
     {
       "id": "P0-05",
@@ -800,7 +891,7 @@
       "wave": "W6",
       "prompt_scope": 1,
       "status": "BLOCKED_OWNER",
-      "evidence_level": "STATIC_PRESENT",
+      "evidence_level": "PRODUCTION_RUNTIME_PROVEN",
       "release_scope_disposition": "BLOCKED_OWNER_DATA_REQUIRED",
       "pilot_scope_note": "The fail-safe grounding contract passes 8/8, but the current cache is incomplete and not owner-approved. No factual business acceptance or invention-free live answer claim is made.",
       "required_owner_data": [
@@ -854,7 +945,8 @@
         "completed": [
           "Re-read active config loading, Build Prompt, AI Agent, Extract & Clean, and inactive Phase-3 products structure through n8n-local.",
           "Confirmed the existing prompt-level guard and documented why it is not a deterministic acceptance gate.",
-          "Added an eight-case repository-only readiness/grounding contract that fails closed for missing or conflicting business facts."
+          "Added an eight-case repository-only readiness/grounding contract that fails closed for missing or conflicting business facts.",
+          "Ran the active missing-business-data price-question path and confirmed the response used the safe unavailable-information behavior without inventing a price."
         ],
         "not_done": [
           "No live or inactive workflow was modified and no real business data was loaded.",
@@ -886,9 +978,15 @@
           "status": "BLOCKED_OWNER",
           "execution_ids": [],
           "result": "No customer-accepted business-data answer test was run because owner catalog/policy data is not established."
+        },
+        {
+          "test_id": "P1G-P0-06-GUARD-01",
+          "status": "CURRENT_PASS_LIVE_SAFE_DEGRADATION",
+          "execution_ids": ["6558774"],
+          "result": "Active AI path answered a synthetic price question without a fabricated price and used the unavailable-business-information fallback. This does not accept factual business data."
         }
       ],
-      "execution_ids": [],
+      "execution_ids": ["6558774"],
       "rollback": {
         "documented": true,
         "tested": false,
@@ -904,7 +1002,7 @@
         "The inactive products candidate is not a production-accepted catalog source."
       ],
       "next_action": "Provide and approve the required business/catalog/policy fields, then validate the cached snapshot and run controlled English/Bangla factual tests. Keep the AI text path unchanged until that evidence exists.",
-      "updated_at": "2026-08-13T11:18:00Z"
+      "updated_at": "2026-08-13T17:15:28Z"
     },
     {
       "id": "P0-07",
@@ -1027,14 +1125,14 @@
       "security_privacy_impact": "Candidate retains explicit MIME/size/codec checks, provider allowlists, bounded fallback, binary reattachment, and normalized failures; real retention/cleanup proof remains outstanding.",
       "customer_behavior_impact": "No production or candidate activation; current text production behavior is unchanged.",
       "commit_sha": "0733d4d",
-      "blocked_reason": "Ready for explicit owner approval/canary only; real WhatsApp modality tests and customer-visible evidence are unavailable. The inactive gateway candidate is now validation-clean, but its fixed 8-second debounce is a staging-safe value and not a production configuration decision.",
+      "blocked_reason": "Owner explicitly deferred the media feature for the text-only pilot; real WhatsApp modality tests and customer-visible evidence remain intentionally unrun. The inactive gateway candidate's fixed 8-second debounce is staging-only.",
       "remaining_risks": [
         "Provider/model compatibility is not independently current-account verified.",
         "Real voice/image and Bangla voice customer-visible acceptance is unproven.",
         "Privacy/execution retention cleanup needs a real candidate inspection."
       ],
       "next_action": "Keep all media workflows inactive. Reopen the real canary only after the owner explicitly approves it and the current text-pilot owner/data/privacy gates are resolved.",
-      "updated_at": "2026-08-13T14:20:12Z"
+      "updated_at": "2026-08-13T17:15:28Z"
     },
     {
       "id": "P0-08",
@@ -1066,7 +1164,8 @@
         "real-workflows/whatsapp-ai-agent/staging/prompt1-data-plane.sql",
         "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs",
         "tasks/evidence/P0-08-error-visibility-decision.md",
-        "tasks/evidence/PROMPT-1B-staging-data-plane.md"
+        "tasks/evidence/PROMPT-1B-staging-data-plane.md",
+        "real-workflows/whatsapp-ai-agent/staging/prompt1g-error-handler-harness.json"
       ],
       "root_cause_summary": "Active WA workflows use continueRegularOutput/alwaysOutputData around critical integrity, state, provider, logging, and control-panel operations. WA-03 records a formatted error and best-effort alert, but no typed recoverable disposition/DLQ exists.",
       "research": [
@@ -1138,9 +1237,16 @@
           "execution_ids": [],
           "result": "Staging fault cases passed for bounded inbox/outbox retry, permanent failure, cap pressure, ambiguous external send, policy/human veto, and optional log degradation. No remote n8n fault injection was run.",
           "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs"
+        },
+        {
+          "test_id": "P1G-P0-08-ERROR-HANDLER-01",
+          "status": "CURRENT_PASS_ISOLATED_RUNTIME",
+          "execution_ids": ["6560013"],
+          "result": "A dedicated inactive webhook/code fault harness reached WA-03, wrote a redacted error row, completed the configured admin-alert path, and was returned inactive. This proves pilot visibility only; durable retry/DLQ remains deferred.",
+          "harness_workflow_id": "1F4PliSUWox7oY99"
         }
       ],
-      "execution_ids": [],
+      "execution_ids": ["6560013"],
       "rollback": {
         "documented": true,
         "tested": true,
@@ -1164,10 +1270,10 @@
       "priority": "P0",
       "wave": "W9",
       "prompt_scope": 1,
-      "status": "BLOCKED_OWNER",
+      "status": "READY_FOR_APPROVAL",
       "evidence_level": "STATIC_PRESENT",
-      "release_scope_disposition": "TECHNICAL_MINIMIZATION_DOCUMENTED_OWNER_LEGAL_APPROVAL_REQUIRED",
-      "pilot_scope_note": "No live retention setting was changed. The current pilot uses the existing effective settings, with candidate workflows minimizing execution data; instance-wide pruning and owner/legal periods remain unverified.",
+      "release_scope_disposition": "ACCEPTED_PILOT_WITH_KNOWN_LIMITATION",
+      "pilot_scope_note": "The owner accepted technical minimization for the supervised pilot with a known limitation. No live retention setting was changed; instance-wide pruning and legal/long-term periods remain unverified and are not guessed.",
       "retention_policy_status": "Technical minimization documented; legal/business retention periods intentionally not guessed.",
       "dependencies": [
         "P0-02",
@@ -1234,7 +1340,7 @@
         "inactive_phase3_wa01_settings": "saveManualExecutions=false; saveDataSuccessExecution=none; saveDataErrorExecution=none"
       },
       "after_hashes": {
-        "retention_scan_script_sha256": "44beedc7fa21ec05690630bd301fd951cd6af2d0799a0a2c6970f4deb016aa6b",
+        "retention_scan_script_sha256": "06d5afe4819ce914dc382805cd03021eacc0db8654d52f5324fbe2836704687a",
         "staging_sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
         "staging_harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
         "staging_evidence_sha256": "2c909243d966e44618fa56af8da3149fbb5565f75b38c4231b394f032bc57c5e",
@@ -1253,6 +1359,12 @@
           "status": "BLOCKED_OWNER",
           "execution_ids": [],
           "result": "No live retention mutation or customer-data runtime test was run; owner/legal and instance-level decisions are required. Staging data-plane tests stored no raw payloads but do not establish n8n execution pruning."
+        },
+        {
+          "test_id": "P1G-P0-09-OWNER-POLICY-01",
+          "status": "OWNER_ACCEPTED_PILOT_LIMITATION",
+          "execution_ids": [],
+          "result": "Owner accepted technical minimization with the known effective-instance-retention limitation; no production retention change was authorized or performed."
         }
       ],
       "execution_ids": [],
@@ -1264,14 +1376,14 @@
       "security_privacy_impact": "Introduces a technical minimization matrix and artifact secret scan without storing customer data; active retention remains unchanged pending approval.",
       "customer_behavior_impact": "No production behavior changed.",
       "commit_sha": "7c8d91d",
-      "blocked_reason": "Owner/legal retention decisions and instance-level effective pruning are not established; changing active retention requires approval and could reduce recovery evidence.",
+      "blocked_reason": "Full production-hardening retention remains unproven because effective instance pruning and legal/long-term retention decisions are not established. The current supervised pilot limitation is owner-accepted.",
       "remaining_risks": [
         "Active manual execution saving may retain customer data longer than necessary.",
         "Effective success/error pruning and provider-side trace retention remain unknown.",
         "New inbox/outbox/error/media retention rules cannot be verified until their data-plane primitives exist."
       ],
-      "next_action": "Obtain owner/legal retention decisions and approved instance settings, then verify candidate deletion/cleanup before any production retention change.",
-      "updated_at": "2026-08-13T12:18:00Z"
+      "next_action": "Keep technical minimization controls in force. Reopen instance-pruning/legal retention work only with an approved setting, debugging/recovery tradeoff, and rollback plan.",
+      "updated_at": "2026-08-13T17:15:28Z"
     },
     {
       "id": "P0-10",
@@ -1834,7 +1946,7 @@
     }
   ],
   "next_session": {
-    "start_with": "Prompt-1 current-pilot owner actions: approve the isolated HMAC promotion plan if desired, provide the missing owner business data, resolve technical/owner retention decisions, and run the READY_FOR_OWNER_TEST text rows; do not start P0-11",
+    "start_with": "Reconcile the remaining Prompt-1 current-pilot gates from PROMPT-1G evidence; do not start P0-11 or Prompt 2",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
@@ -1842,18 +1954,21 @@
       "tasks/evidence/PROMPT-1C-live-gate-reconciliation.md",
       "tasks/evidence/PROMPT-1D-live-closure.md",
       "tasks/evidence/PROMPT-1F-current-pilot-scope-final.md",
+      "tasks/evidence/PROMPT-1G-current-pilot-live-acceptance.md",
       "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-probe.json",
       "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-gate.json",
+      "real-workflows/whatsapp-ai-agent/staging/prompt1g-active-text-contract.json",
       "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
       "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
       "real-workflows/whatsapp-ai-agent/CHANGELOG.md"
     ],
     "blocked_dependencies": [
-      "P0-01 raw-byte production migration and live Meta acceptance require explicit approval; active WA-01 remains unchanged.",
+      "P0-01 real Meta retry/redelivery evidence remains unproven; the owner-approved active raw-byte boundary and authorized test-number evidence passed.",
       "P0-04 automatic owner-echo/account-mode capability is unverified; use the documented manual/admin fallback for the pilot.",
       "P0-06 owner-approved business/catalog/policy data is still required for factual acceptance.",
-      "P0-09 effective instance pruning and owner/legal retention decisions remain unverified; no live setting was changed.",
-      "Phase-1/Phase-2 customer-visible regression rows remain READY_FOR_OWNER_TEST where controlled side effects are required.",
+      "P0-09 effective instance pruning and owner/legal retention decisions remain unverified; the owner accepted the technical pilot limitation and no live setting was changed.",
+      "1.7 new Sheet value-change sync remains READY_FOR_OWNER_TEST because the connected Drive/Sheets test route was unavailable in this session.",
+      "The active WA-01 strict validator retains the pre-existing dynamic Debounce.amount type error.",
       "P0-07 real media canary remains an owner decision; all Phase-3 workflows stay inactive."
     ],
     "deferred_future_accepted_risks": [

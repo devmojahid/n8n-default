@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "purpose": "Prompt 1G isolated error-handler visibility harness",
+  "workflow_id": "1F4PliSUWox7oY99",
+  "name": "TEST-P1G · Error Handler Isolated Fault (INACTIVE)",
+  "active_after_test": false,
+  "error_workflow_id": "Mpjm0J2RnXZV1azn",
+  "nodes": [
+    {
+      "name": "P1G Error Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "method": "POST",
+      "path": "p1g-error-handler-isolated-20260813",
+      "response_mode": "onReceived"
+    },
+    {
+      "name": "P1G Synthetic Required Failure",
+      "type": "n8n-nodes-base.code",
+      "purpose": "throw deterministic synthetic required-operation failure"
+    }
+  ],
+  "settings": {
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "Asia/Dhaka"
+  },
+  "runtime_evidence": {
+    "trigger_execution": "not retained by harness settings",
+    "error_workflow_execution": "6560013",
+    "result": "WA-03 logged the redacted error, completed the configured alert path, and the harness was deactivated"
+  },
+  "side_effect_boundary": "No customer/provider message path; the configured admin alert was the only owner-authorized notification side effect.",
+  "rollback": "Leave the harness inactive; remove only with explicit cleanup approval if no longer needed."
+}
