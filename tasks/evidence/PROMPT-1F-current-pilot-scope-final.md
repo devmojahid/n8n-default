@@ -218,6 +218,8 @@ SUB-1 failure handling.
 6. If any check fails, restore the recorded active version/baseline. No
    production promotion occurred in Prompt 1F.
 
+Repository evidence commit: `c122e09`
+
 ## Final classification
 
 ```text

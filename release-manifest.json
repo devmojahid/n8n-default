@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T15:23:18Z",
-  "last_updated_by": "Codex Prompt 1F current-pilot scope reconciliation",
+  "last_updated_at": "2026-08-13T15:34:13Z",
+  "last_updated_by": "Codex Prompt 1F commit reconciliation c122e09",
   "purpose": "Secret-free Prompt 1 golden baseline and current supervised-pilot scope record; no production workflow behavior was changed.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
@@ -166,6 +166,7 @@
   "prompt1f_current_pilot_scope": {
     "captured_at": "2026-08-13T15:23:18Z",
     "evidence_path": "tasks/evidence/PROMPT-1F-current-pilot-scope-final.md",
+    "commit_sha": "c122e09",
     "owner_decision": "Current release is a supervised small-business pilot. Do not introduce PostgreSQL, Redis, queue mode, or a new external transactional data plane now.",
     "current_storage": "Google Sheets plus existing n8n Data Tables for lightweight configuration, knowledge, control data, and existing pilot state.",
     "future_scaling": "Dedicated transactional PostgreSQL inbox/outbox/data plane; Redis or n8n queue mode only when traffic/reliability requirements justify it.",
