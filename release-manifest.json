@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "release_id": "wa-prompt1-golden-baseline-2026-08-13",
+  "captured_at": "2026-08-13T09:46:25.836Z",
+  "purpose": "Secret-free Prompt 1 golden baseline; no production workflow behavior was changed.",
+  "environment": {
+    "repository_root": "/home/mojahid/dev/n8n",
+    "git_branch": "main",
+    "n8n_mcp_server": "n8n-local",
+    "n8n_mcp_endpoint": "http://127.0.0.1:17321/mcp",
+    "n8n_api_identity": "https://vibeacademy.cloud",
+    "n8n_api_identity_source": "n8n-local health/diagnostic and workflow reads",
+    "installed_n8n_version": "UNKNOWN (API diagnostic returned unknown)",
+    "n8n_control_plane_version": "2.69.0 (reported by MCP; not an installed n8n version)",
+    "node_runtime": "v22.23.2",
+    "platform": "linux",
+    "docker_detected": true,
+    "upstream_stable_n8n_version": "2.32.6",
+    "upstream_version_source": "Official n8n GitHub release listing accessed 2026-08-13",
+    "upstream_version_verified_at": "2026-08-13"
+  },
+  "version_truth": {
+    "graph_api_version_configured": "v25.0",
+    "graph_api_version_source": "wa_config_cache key graphApiVersion, read-only on 2026-08-13",
+    "graph_api_version_verified_at": "2026-08-13T09:48:00Z",
+    "meta_current_supported_recommended_version": "UNKNOWN; no upgrade performed",
+    "model_ids": {
+      "chat": "gpt-5.4-mini",
+      "utility": "gpt-5.4-nano",
+      "vision": "gpt-5.4-mini",
+      "transcription": "whisper-1",
+      "phase3_openai_stt": "gpt-transcribe",
+      "phase3_openai_vision": "gpt-5.6-luna",
+      "phase3_gemini_audio": "gemini-3.6-flash",
+      "phase3_gemini_vision": "gemini-3.6-flash"
+    },
+    "model_support_status": "Account/provider support for configured custom-looking IDs was not independently API-verified; do not change model IDs from this manifest."
+  },
+  "production_workflows": [
+    {
+      "workflow_name": "WA-01 · WhatsApp Gateway + Brain — v1.1.0 (Phase 2)",
+      "workflow_id": "xMlUjN9d6G1YGAuj",
+      "role": "production inbound gateway and AI/text path",
+      "active": true,
+      "published_version_id": "58ef4891-f791-4d21-a226-c88e8ffb5f5b",
+      "draft_version_id": "58ef4891-f791-4d21-a226-c88e8ffb5f5b",
+      "last_modified_at": "2026-07-28T14:29:13.653Z",
+      "node_count": 62,
+      "connection_count": 44,
+      "export_file": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/WA-01-gateway-brain.json",
+      "sha256": "0891047333d91f0366bfc6d2a74f968fd37eebe991dfb1c6d7245a5f1e1ee28a",
+      "rollback_release": "v1.1.1",
+      "error_workflow_id": "Mpjm0J2RnXZV1azn",
+      "dependency_workflow_ids": [
+        "UauPWBGKfCHRD2SH"
+      ],
+      "credential_references": [
+        {
+          "name": "WhatsApp App Secret",
+          "id": "jnKP6PWu3U9WFcVF"
+        },
+        {
+          "name": "OpenAI account 156",
+          "id": "8hpfrNbT6MvdLawl"
+        },
+        {
+          "name": "Google Sheets account",
+          "id": "XajpUM4Odwj70KOy"
+        }
+      ],
+      "settings": {
+        "saveManualExecutions": true,
+        "binaryMode": "separate",
+        "timezone": "Asia/Dhaka"
+      }
+    },
+    {
+      "workflow_name": "WA: Send message (paced) — SUB-1 v1.0.0",
+      "workflow_id": "UauPWBGKfCHRD2SH",
+      "role": "single outbound sender adapter",
+      "active": true,
+      "published_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc",
+      "draft_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc",
+      "last_modified_at": "2026-07-28T14:28:24.173Z",
+      "node_count": 15,
+      "connection_count": 10,
+      "export_file": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/SUB-1-send-message-paced.json",
+      "sha256": "7bd2b1f5c9db4188043397628ddd7604599ae060363195209494b83426456634",
+      "rollback_release": "v1.1.1",
+      "error_workflow_id": "Mpjm0J2RnXZV1azn",
+      "dependency_workflow_ids": [],
+      "credential_references": [
+        {
+          "name": "WhatsApp Token",
+          "id": "eL36ihFfPyij7xSw"
+        }
+      ],
+      "settings": {
+        "saveManualExecutions": true,
+        "binaryMode": "separate",
+        "timezone": "Asia/Dhaka"
+      }
+    },
+    {
+      "workflow_name": "WA-03 · Error Handler — v1.0.0",
+      "workflow_id": "Mpjm0J2RnXZV1azn",
+      "role": "workflow-level error handler",
+      "active": true,
+      "published_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2",
+      "draft_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2",
+      "last_modified_at": "2026-07-25T06:47:21.153Z",
+      "node_count": 9,
+      "connection_count": 6,
+      "export_file": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/WA-03-error-handler.json",
+      "sha256": "c522a2fd350c9bab06b5bf971fbcbb3be613a650a89786cd748e41bb3fd7c3fc",
+      "rollback_release": "v1.1.1",
+      "error_workflow_id": null,
+      "dependency_workflow_ids": [],
+      "credential_references": [
+        {
+          "name": "WhatsApp Token",
+          "id": "eL36ihFfPyij7xSw"
+        },
+        {
+          "name": "Google Sheets account",
+          "id": "XajpUM4Odwj70KOy"
+        }
+      ],
+      "settings": {
+        "saveManualExecutions": true,
+        "binaryMode": "separate",
+        "timezone": "Asia/Dhaka"
+      }
+    },
+    {
+      "workflow_name": "WA-04 · Config Sync (Sheets → Cache) — v1.0.0",
+      "workflow_id": "9nj2rDvOxQkRP0IO",
+      "role": "scheduled human-control-panel to cache sync",
+      "active": true,
+      "published_version_id": "b4a96a2d-7723-43b1-b584-a3855234f0b3",
+      "draft_version_id": "b4a96a2d-7723-43b1-b584-a3855234f0b3",
+      "last_modified_at": "2026-07-28T14:24:18.240Z",
+      "node_count": 11,
+      "connection_count": 9,
+      "export_file": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/WA-04-config-sync.json",
+      "sha256": "ab434e6c5643fa8986324c3bba6abd21ee2e5e3ce0e2522700623023abef772e",
+      "rollback_release": "v1.1.1",
+      "error_workflow_id": "Mpjm0J2RnXZV1azn",
+      "dependency_workflow_ids": [],
+      "credential_references": [
+        {
+          "name": "Google Sheets account",
+          "id": "XajpUM4Odwj70KOy"
+        }
+      ],
+      "settings": {
+        "saveManualExecutions": true,
+        "binaryMode": "separate",
+        "timezone": "Asia/Dhaka"
+      }
+    },
+    {
+      "workflow_name": "WA-05 · Maintenance (Table Cleanup) — v1.0.0",
+      "workflow_id": "SFTYrhPr2xQKvFuf",
+      "role": "scheduled retention/cleanup",
+      "active": true,
+      "published_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0",
+      "draft_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0",
+      "last_modified_at": "2026-07-22T14:17:21.532Z",
+      "node_count": 5,
+      "connection_count": 3,
+      "export_file": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/WA-05-maintenance.json",
+      "sha256": "d8756019fb5dcbbe51331cad0a30e77c5202aa5f412b886f14503d1fb701fd87",
+      "rollback_release": "v1.1.1",
+      "error_workflow_id": "Mpjm0J2RnXZV1azn",
+      "dependency_workflow_ids": [],
+      "credential_references": [],
+      "settings": {
+        "saveManualExecutions": true,
+        "binaryMode": "separate",
+        "timezone": "Asia/Dhaka"
+      }
+    }
+  ],
+  "inactive_candidates": [
+    {
+      "workflow_name": "WA-01 · WhatsApp Gateway + Brain — v1.2.0 (Phase 3, INACTIVE)",
+      "workflow_id": "c4ln9FOjjUP30MsP",
+      "role": "inactive media candidate",
+      "active": false,
+      "draft_version_id": "1599098f-7abd-464e-a8b5-da5514b7e670",
+      "last_modified_at": "2026-07-31T20:00:56.511Z",
+      "node_count": 90,
+      "connection_count": 70,
+      "export_file": "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/WA-01-gateway-brain-media.json",
+      "sha256": "d1268c96f8eb5e09cc003577397c2baf3d2d4f3bd3a03f4c9b924af0a9a564ea",
+      "error_workflow_id": "Mpjm0J2RnXZV1azn",
+      "depends_on": [
+        "6Ge4MJ3DgB9xKEYo",
+        "UauPWBGKfCHRD2SH"
+      ]
+    },
+    {
+      "workflow_name": "SUB-2 · WA: Understand Media — v1.2.0 (Phase 3, INACTIVE)",
+      "workflow_id": "6Ge4MJ3DgB9xKEYo",
+      "role": "inactive media subworkflow",
+      "active": false,
+      "draft_version_id": "d0fcdb01-92a2-4902-984c-15fb94345d1d",
+      "last_modified_at": "2026-08-01T05:37:56.863Z",
+      "node_count": 65,
+      "connection_count": 59,
+      "export_file": "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/SUB-2-understand-media.json",
+      "sha256": "c5bd2fbec54ae51fa4eb2d4ba40c57ffa7cbaaad0f0d84941a37fd33d4777296",
+      "error_workflow_id": "Mpjm0J2RnXZV1azn",
+      "depends_on": []
+    },
+    {
+      "workflow_name": "WA-04 · Config Sync + Products — v1.2.0 (Phase 3, INACTIVE)",
+      "workflow_id": "zmfxTteR1sTrjvvX",
+      "role": "inactive products/config candidate",
+      "active": false,
+      "draft_version_id": "4032bcee-35c5-4865-8593-ac4fc2926ea8",
+      "last_modified_at": "2026-07-31T19:42:11.169Z",
+      "node_count": 14,
+      "connection_count": 12,
+      "export_file": "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/WA-04-config-sync-products.json",
+      "sha256": "a85512c53ad1ac695b7dfa9b76d62b547fbc3e8382739f80129bebbbbdcd2502",
+      "error_workflow_id": "Mpjm0J2RnXZV1azn",
+      "depends_on": []
+    },
+    {
+      "workflow_name": "TEST-03 · Phase 3 Media Providers (INACTIVE)",
+      "workflow_id": "GRGbbZQ8BNJbZqgt",
+      "role": "inactive provider test harness",
+      "active": false,
+      "draft_version_id": "ced3a2ec-30a1-425a-a316-0e5f0bd1e794",
+      "last_modified_at": "2026-08-01T05:37:43.064Z",
+      "node_count": 16,
+      "connection_count": 15,
+      "export_file": "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/TEST-03-provider-harness.json",
+      "sha256": "940c11c2e52fb205d5083771c9004e4180337bb91a9767db8ce1b0ab875319f1",
+      "depends_on": [
+        "6Ge4MJ3DgB9xKEYo"
+      ]
+    },
+    {
+      "workflow_name": "WA-01 · WhatsApp Gateway + Brain — v1.1.2 (Handoff Queue + Self-Alert Guard, INACTIVE)",
+      "workflow_id": "RF1x7PyBvOOYTB6Z",
+      "role": "inactive handoff candidate",
+      "active": false,
+      "draft_version_id": "4e66f6ea-ef31-46b8-b1d6-b4e612320098",
+      "last_modified_at": "2026-08-01T06:31:49.211Z",
+      "node_count": 62,
+      "connection_count": 44,
+      "export_file": null,
+      "sha256": null,
+      "error_workflow_id": "Mpjm0J2RnXZV1azn",
+      "depends_on": [
+        "UauPWBGKfCHRD2SH"
+      ]
+    }
+  ],
+  "related_active_workflows": [
+    {
+      "workflow_name": "🟢 STEP 1 — Meta Webhook Verify (start here)",
+      "workflow_id": "N3Yfiqgo6ZvjpS3A",
+      "role": "active standalone verification utility; not part of production WA-01 set",
+      "active": true,
+      "published_version_id": "4e5000d0-bd16-4783-972f-30a93107b5c9",
+      "draft_version_id": "bf79e836-75e2-4589-b37d-eff6bc0efffb",
+      "last_modified_at": "2026-07-19T11:10:44.570Z",
+      "node_count": 6,
+      "connection_count": 2,
+      "security_note": "Active unauthenticated verification utility; excluded from production set but requires separate review."
+    }
+  ],
+  "storage_resources": [
+    {
+      "name": "wa_config_cache",
+      "id": "B1fxIalYyWzk4zkk",
+      "purpose": "cached configuration/quick replies/knowledge/products",
+      "columns": [
+        "key",
+        "value",
+        "updated_at"
+      ]
+    },
+    {
+      "name": "wa_dedupe",
+      "id": "SHdggh75LwZDTw49",
+      "purpose": "historical wamid dedupe; non-atomic read/insert",
+      "columns": [
+        "wamid",
+        "ts"
+      ]
+    },
+    {
+      "name": "wa_buffer",
+      "id": "vpH3FzH3Bsw7hbv7",
+      "purpose": "message burst buffer",
+      "columns": [
+        "wa_id",
+        "wamid",
+        "kind",
+        "content",
+        "name",
+        "ts",
+        "processed"
+      ]
+    },
+    {
+      "name": "wa_state",
+      "id": "xu57AN4YfBMPqKLo",
+      "purpose": "customer state, opt-out, AI toggle, pause, counters",
+      "columns": [
+        "wa_id",
+        "name",
+        "ai_enabled",
+        "opt_out",
+        "paused_until",
+        "pause_reason",
+        "last_inbound_at",
+        "msg_count_today",
+        "count_date"
+      ]
+    },
+    {
+      "name": "wa_errors",
+      "id": "l3Nl1jHAhkUGtrdF",
+      "purpose": "error records; current schema lacks typed failure/DLQ fields",
+      "columns": [
+        "workflow_name",
+        "node",
+        "error_message",
+        "execution_id",
+        "execution_url",
+        "ts"
+      ]
+    },
+    {
+      "name": "wa_handoffs",
+      "id": "9XlNfTMvs52yHWPc",
+      "purpose": "inactive/current handoff records; contains PII-capable columns",
+      "columns": [
+        "event_key",
+        "wamid",
+        "wa_id",
+        "customer_name",
+        "message_preview",
+        "language",
+        "intent",
+        "confidence",
+        "priority",
+        "status",
+        "assigned_to",
+        "created_at",
+        "updated_at",
+        "resolved_at",
+        "resolution_note",
+        "alert_channel",
+        "alert_status",
+        "source_execution_id"
+      ]
+    },
+    {
+      "name": "wa_message_status",
+      "id": "qs196N0zzqGnFKGL",
+      "purpose": "phase3 candidate status metadata",
+      "columns": [
+        "event_key",
+        "wamid",
+        "status",
+        "recipient_id",
+        "error_code",
+        "error_title",
+        "event_timestamp",
+        "received_at"
+      ]
+    }
+  ],
+  "google_sheet_control_plane": {
+    "spreadsheet_id": "1KLmzTiAsWhPquoiJxo4BCD8arq2cxUTGngfwTIARi4A",
+    "source": "repository recovery export and live workflow configuration",
+    "tabs": [
+      "Config",
+      "Quick_Replies",
+      "Knowledge",
+      "Products",
+      "Customers",
+      "Leads",
+      "Followups",
+      "OptOuts",
+      "Conversations_Log",
+      "Analytics_Log",
+      "Daily_Analytics"
+    ],
+    "secret_values_included": false
+  },
+  "credentials": [
+    {
+      "name": "WhatsApp App Secret",
+      "type": "crypto",
+      "id": "jnKP6PWu3U9WFcVF",
+      "purpose": "HMAC credential; secret value omitted"
+    },
+    {
+      "name": "WhatsApp Token",
+      "type": "httpHeaderAuth",
+      "id": "eL36ihFfPyij7xSw",
+      "purpose": "Graph API sender credential; secret value omitted"
+    },
+    {
+      "name": "Google Sheets account",
+      "type": "googleSheetsOAuth2Api",
+      "id": "XajpUM4Odwj70KOy",
+      "purpose": "control-panel sync/logging; secret value omitted"
+    },
+    {
+      "name": "OpenAI account 156",
+      "type": "openAiApi",
+      "id": "8hpfrNbT6MvdLawl",
+      "purpose": "text/AI/media provider; secret value omitted"
+    },
+    {
+      "name": "Google Gemini Phase 3",
+      "type": "googlePalmApi",
+      "id": "gppnwTgJ8ScU6OOr",
+      "purpose": "inactive Phase 3 fallback; secret value omitted"
+    }
+  ],
+  "webhook_surface": [
+    {
+      "workflow_id": "xMlUjN9d6G1YGAuj",
+      "node_name": "⚡ WhatsApp Webhook",
+      "path": "whatsapp-inbound",
+      "multiple_methods": true,
+      "response_mode": "responseNode",
+      "raw_body": true,
+      "active": true
+    },
+    {
+      "workflow_id": "N3Yfiqgo6ZvjpS3A",
+      "node_name": "standalone verification utility",
+      "active": true,
+      "production_role": false,
+      "review_required": true
+    }
+  ],
+  "historical_accepted_tests": [
+    {
+      "test_id": "TEST-PLAN-1.1",
+      "execution_ids": [
+        "5755445"
+      ],
+      "status": "HISTORICAL_PASS",
+      "scope": "GET webhook verification"
+    },
+    {
+      "test_id": "TEST-PLAN-1.2",
+      "execution_ids": [
+        "5755923"
+      ],
+      "status": "HISTORICAL_PASS",
+      "scope": "one ASCII signature-verified event"
+    },
+    {
+      "test_id": "TEST-PLAN-1.3",
+      "execution_ids": [
+        "6017047"
+      ],
+      "status": "HISTORICAL_PASS",
+      "scope": "unsigned POST returns 401"
+    },
+    {
+      "test_id": "TEST-PLAN-1.4",
+      "execution_ids": [
+        "6038991",
+        "6038998",
+        "6039002",
+        "6039003",
+        "6039006"
+      ],
+      "status": "HISTORICAL_PASS",
+      "scope": "text end-to-end/customer screenshot/status callbacks"
+    },
+    {
+      "test_id": "TEST-PLAN-1.7",
+      "execution_ids": [
+        "6015739"
+      ],
+      "status": "HISTORICAL_PARTIAL",
+      "scope": "config sync"
+    },
+    {
+      "test_id": "TEST-PLAN-1.9",
+      "execution_ids": [
+        "6016218"
+      ],
+      "status": "HISTORICAL_PASS",
+      "scope": "maintenance"
+    },
+    {
+      "test_id": "PHASE3-OFFLINE",
+      "execution_ids": [],
+      "status": "CURRENT_PASS",
+      "scope": "62 deterministic synthetic candidate checks"
+    },
+    {
+      "test_id": "PHASE3-ISOLATED-PROVIDER",
+      "execution_ids": [
+        "6022030",
+        "6022033",
+        "6022041",
+        "6022043",
+        "6022021",
+        "6022360",
+        "6038198",
+        "6038404"
+      ],
+      "status": "HISTORICAL_ISOLATED_PASS",
+      "scope": "non-customer media/provider and fallback evidence; not real WhatsApp acceptance"
+    }
+  ],
+  "rollback": {
+    "primary_artifact": "real-workflows/whatsapp-ai-agent/v1.1.1/",
+    "immutable_baseline": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/",
+    "readable_and_parsed": true,
+    "live_active_version_ids_match_baseline": true,
+    "exact_live_body_hash_recomputed": false,
+    "forbidden_artifact": "real-workflows/whatsapp-ai-agent/live-backup-2026-07-25/ (pre-fix; never restore)",
+    "rollback_method": "Use version history or restore only the matching v1.1.1/baseline artifact after explicit approval; re-read, validate, and keep inactive until approved."
+  },
+  "drift_check": {
+    "status": "NO_UNEXPECTED_VERSION_DRIFT_OBSERVED",
+    "basis": "All five production workflow published and draft version IDs, names, node counts, connection counts, settings, and relevant nodes re-read from n8n-local match the 2026-07-31 baseline metadata.",
+    "limitations": [
+      "Exact live body SHA-256 was not recomputed from MCP payloads.",
+      "Config values not required for baseline comparison were not exported.",
+      "No production workflow was written, activated, deactivated, published, or executed."
+    ]
+  },
+  "last_accepted_test_ids": [
+    "TEST-PLAN-1.1",
+    "TEST-PLAN-1.2",
+    "TEST-PLAN-1.3",
+    "TEST-PLAN-1.4",
+    "TEST-PLAN-1.7",
+    "TEST-PLAN-1.9"
+  ],
+  "approval_status": {
+    "production_behavior_changed": false,
+    "activation_performed": false,
+    "publish_performed": false,
+    "webhook_configuration_changed": false,
+    "credential_changed": false,
+    "real_customer_message_sent": false,
+    "human_approval_required_for_next_live_behavior_change": true
+  }
+}

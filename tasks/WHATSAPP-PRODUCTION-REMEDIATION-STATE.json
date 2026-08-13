@@ -1,0 +1,1006 @@
+{
+  "schema_version": 1,
+  "project": "WhatsApp AI Customer Automation Agent",
+  "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
+  "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
+  "last_updated_at": "2026-08-13T09:46:25.836Z",
+  "last_updated_by": "Codex Prompt 1 W0.01",
+  "environment": {
+    "repo_root": "/home/mojahid/dev/n8n",
+    "git_branch": "main",
+    "n8n_instance": "https://vibeacademy.cloud (reported by approved n8n-local MCP)",
+    "n8n_mcp_route": "n8n-local via http://127.0.0.1:17321/mcp",
+    "installed_n8n_version": "UNKNOWN (local API diagnostic returned version unknown)",
+    "n8n_control_plane_version": "2.69.0 (MCP/control-plane report; not treated as installed n8n)",
+    "upstream_n8n_version": "2.32.6 stable observed in official release listing on 2026-08-13",
+    "upstream_n8n_version_verified_at": "2026-08-13",
+    "graph_api_version_configured": "v25.0",
+    "graph_api_version_verified_at": "2026-08-13T09:48:00Z",
+    "configured_models_verified_at": "2026-08-13T09:48:00Z"
+  },
+  "release_baseline": {
+    "manifest_path": "release-manifest.json",
+    "release_id": "wa-prompt1-golden-baseline-2026-08-13",
+    "captured_at": "2026-08-13T09:46:25.836Z",
+    "verified": true,
+    "rollback_artifact": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/",
+    "rollback_verified": true
+  },
+  "prompt_scope": {
+    "prompt_number": 1,
+    "first_issue": "P0-01",
+    "last_issue": "P0-10",
+    "stop_after": "P0-10"
+  },
+  "bootstrap": {
+    "id": "W0.01 / P0-18 FOUNDATION",
+    "status": "COMPLETED_STATIC_BASELINE",
+    "production_behavior_changed": false,
+    "local_commit_pending": true,
+    "live_version_ids_reconciled": true,
+    "live_body_sha256_recomputed": false,
+    "limitation": "Current activeVersionId/versionId, node counts, connection counts, settings, workflow names, and relevant node configurations were re-read through n8n-local. Existing v1.1.1/live-baseline exports are the rollback artifacts; exact live body hashes were not recomputed from MCP payloads."
+  },
+  "summary": {
+    "p0_total": 20,
+    "closed": 0,
+    "ready_for_approval": 0,
+    "blocked": 0,
+    "in_progress": 0,
+    "pending": 20
+  },
+  "issues": [
+    {
+      "id": "P0-01",
+      "title": "Webhook authenticity/replay proof for Unicode/duplicate/retry fixtures",
+      "priority": "P0",
+      "wave": "W1/W2",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "HISTORICAL_RUNTIME",
+      "dependencies": [],
+      "live_workflows": [
+        "xMlUjN9d6G1YGAuj",
+        "c4ln9FOjjUP30MsP"
+      ],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
+        "tasks/lessons-2026-07-25-signature-gate-incident.md"
+      ],
+      "root_cause_summary": "Current published path uses Raw→Text before Crypto HMAC; only historical ASCII signature proof exists. Canonical Unicode/mutation/retry corpus is absent.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Open after bootstrap; use exact-byte staging candidate and deterministic fixtures."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [
+        {
+          "test_id": "TEST-PLAN-1.2",
+          "status": "HISTORICAL_PASS",
+          "execution_ids": [
+            "5755923"
+          ],
+          "result": "Historical ASCII signature proof only; not Prompt-1 acceptance."
+        }
+      ],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "P0-01 acceptance is not proven."
+      ],
+      "next_action": "Open after bootstrap; use exact-byte staging candidate and deterministic fixtures.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-02",
+      "title": "Atomic inbound idempotent claim",
+      "priority": "P0",
+      "wave": "W2",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [
+        "P0-01"
+      ],
+      "live_workflows": [
+        "xMlUjN9d6G1YGAuj"
+      ],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
+      ],
+      "root_cause_summary": "wa_dedupe uses a separate existence check and insert; the acknowledged-before-claim crash window remains.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Choose/provision an approved transactional staging primitive, then implement inbox claim."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "No transactional unique-claim primitive is currently available."
+      ],
+      "next_action": "Choose/provision an approved transactional staging primitive, then implement inbox claim.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-03",
+      "title": "Durable idempotent outbound outbox",
+      "priority": "P0",
+      "wave": "W3",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [
+        "P0-02"
+      ],
+      "live_workflows": [
+        "UauPWBGKfCHRD2SH"
+      ],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
+      ],
+      "root_cause_summary": "SUB-1 is a sender adapter but has no durable intent, lease, ordering, or ambiguous-send reconciliation.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Reuse the P0-02 transactional foundation; keep SUB-1 as adapter."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "No approved outbox store or safe ambiguity strategy is available."
+      ],
+      "next_action": "Reuse the P0-02 transactional foundation; keep SUB-1 as adapter.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-04",
+      "title": "Customer-specific owner pause/resume state machine",
+      "priority": "P0",
+      "wave": "W5",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [
+        "P0-02",
+        "P0-03"
+      ],
+      "live_workflows": [
+        "xMlUjN9d6G1YGAuj",
+        "RF1x7PyBvOOYTB6Z"
+      ],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
+        "real-workflows/whatsapp-ai-agent/START-HERE.md"
+      ],
+      "root_cause_summary": "Current admin pause is partial; owner echo and closed-loop customer state machine are not accepted.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Verify account mode/subscriptions; implement state transitions on an inactive path."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Owner-echo support and human acceptance are unverified."
+      ],
+      "next_action": "Verify account mode/subscriptions; implement state transitions on an inactive path.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-05",
+      "title": "24-hour window + approved-template hard gate",
+      "priority": "P0",
+      "wave": "W5",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [
+        "P0-03"
+      ],
+      "live_workflows": [
+        "UauPWBGKfCHRD2SH"
+      ],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
+      ],
+      "root_cause_summary": "No deterministic final outbound service-window/template eligibility gate exists before the external send.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Implement one deterministic gate at the outbox/send boundary after the shared primitive exists."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Template registry/status and approved owner policy data are absent."
+      ],
+      "next_action": "Implement one deterministic gate at the outbox/send boundary after the shared primitive exists.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-06",
+      "title": "Placeholder business information / invention risk",
+      "priority": "P0",
+      "wave": "W6",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "STATIC_PRESENT",
+      "dependencies": [],
+      "live_workflows": [
+        "xMlUjN9d6G1YGAuj",
+        "c4ln9FOjjUP30MsP"
+      ],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/README.md",
+        "real-workflows/whatsapp-ai-agent/NEXT-STEPS-2026-07-25.md"
+      ],
+      "root_cause_summary": "businessInfo remains placeholder/empty in the documented release; real catalog and policy data are not owner-accepted.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Add deterministic readiness and fail-safe grounding checks; do not invent business facts."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Owner business data is required for customer-accepted proof."
+      ],
+      "next_action": "Add deterministic readiness and fail-safe grounding checks; do not invent business facts.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-07",
+      "title": "Media workflows inactive; voice/image not yet accepted",
+      "priority": "P0",
+      "wave": "W7",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "HISTORICAL_RUNTIME",
+      "dependencies": [
+        "P0-03",
+        "P0-06"
+      ],
+      "live_workflows": [
+        "xMlUjN9d6G1YGAuj",
+        "6Ge4MJ3DgB9xKEYo",
+        "GRGbbZQ8BNJbZqgt"
+      ],
+      "candidate_workflows": [
+        "6Ge4MJ3DgB9xKEYo",
+        "c4ln9FOjjUP30MsP",
+        "zmfxTteR1sTrjvvX",
+        "GRGbbZQ8BNJbZqgt"
+      ],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/README.md",
+        "real-workflows/whatsapp-ai-agent/scripts/test-phase3-offline.mjs",
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
+      ],
+      "root_cause_summary": "Phase 3 has strong inactive synthetic/provider evidence but no approved real WhatsApp media acceptance.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Keep all media workflows inactive; complete safe structural/staging evidence only."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [
+        {
+          "test_id": "PHASE3-OFFLINE",
+          "status": "CURRENT_PASS",
+          "execution_ids": [],
+          "result": "62/62 deterministic offline checks; no real WhatsApp acceptance."
+        }
+      ],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Real WhatsApp voice/image canary requires explicit approval."
+      ],
+      "next_action": "Keep all media workflows inactive; complete safe structural/staging evidence only.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-08",
+      "title": "Silent soft-error continuation / incident visibility",
+      "priority": "P0",
+      "wave": "W4",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "STATIC_PRESENT",
+      "dependencies": [
+        "P0-02",
+        "P0-03"
+      ],
+      "live_workflows": [
+        "xMlUjN9d6G1YGAuj",
+        "UauPWBGKfCHRD2SH",
+        "Mpjm0J2RnXZV1azn",
+        "9nj2rDvOxQkRP0IO",
+        "SFTYrhPr2xQKvFuf"
+      ],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
+        "tasks/lessons.md"
+      ],
+      "root_cause_summary": "Many active nodes continue on error and WA-03 lacks a typed DLQ/error envelope for required business failures.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Inventory and classify failure paths; add safe typed observability on staging without blanket removal."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Critical paths need a durable recoverable error destination."
+      ],
+      "next_action": "Inventory and classify failure paths; add safe typed observability on staging without blanket removal.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-09",
+      "title": "PII / execution retention unsafe or incomplete",
+      "priority": "P0",
+      "wave": "W9",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "STATIC_PRESENT",
+      "dependencies": [
+        "P0-02",
+        "P0-03",
+        "P0-08"
+      ],
+      "live_workflows": [
+        "xMlUjN9d6G1YGAuj",
+        "UauPWBGKfCHRD2SH",
+        "Mpjm0J2RnXZV1azn",
+        "6Ge4MJ3DgB9xKEYo"
+      ],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
+        "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md"
+      ],
+      "root_cause_summary": "Active production workflows save manual executions and the project has no completed release retention matrix.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Define minimization matrix and verify safe candidate settings; do not mutate live retention without approval."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Owner/legal retention decisions and instance-level controls remain pending."
+      ],
+      "next_action": "Define minimization matrix and verify safe candidate settings; do not mutate live retention without approval.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-10",
+      "title": "Sheets/Data Tables hot-path quota/backpressure risk",
+      "priority": "P0",
+      "wave": "W4/W10",
+      "prompt_scope": 1,
+      "status": "PENDING",
+      "evidence_level": "HISTORICAL_RUNTIME",
+      "dependencies": [
+        "P0-02",
+        "P0-03",
+        "P0-08"
+      ],
+      "live_workflows": [
+        "xMlUjN9d6G1YGAuj",
+        "UauPWBGKfCHRD2SH",
+        "9nj2rDvOxQkRP0IO"
+      ],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
+      ],
+      "root_cause_summary": "Customer-path Sheets logging and non-transactional Data Table state remain; bounded queue/backpressure is not proven.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Map actual reads/writes and design reuse of the shared durable data plane; keep Sheets as control panel."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [
+        {
+          "test_id": "TEST-PLAN-1.7",
+          "status": "HISTORICAL_PARTIAL",
+          "execution_ids": [
+            "6015739"
+          ],
+          "result": "Historical config-sync evidence; no load/backpressure proof."
+        }
+      ],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Implementation depends on an approved transactional/queue foundation."
+      ],
+      "next_action": "Map actual reads/writes and design reuse of the shared durable data plane; keep Sheets as control panel.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-11",
+      "title": "Recovery objective / restore / failover proof missing",
+      "priority": "P0",
+      "wave": "W10",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
+      ],
+      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not start in Prompt 1."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope."
+      ],
+      "next_action": "Do not start in Prompt 1.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-12",
+      "title": "Live load/order/cap/memory/retry proof missing",
+      "priority": "P0",
+      "wave": "W10",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
+      ],
+      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not start in Prompt 1."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope."
+      ],
+      "next_action": "Do not start in Prompt 1.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-13",
+      "title": "Consent evidence model missing/incomplete",
+      "priority": "P0",
+      "wave": "W5/W9",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
+      ],
+      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not start in Prompt 1."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope."
+      ],
+      "next_action": "Do not start in Prompt 1.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-14",
+      "title": "Prompt-injection/security threat model incomplete",
+      "priority": "P0",
+      "wave": "W6/W9",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
+      ],
+      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not start in Prompt 1."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope."
+      ],
+      "next_action": "Do not start in Prompt 1.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-15",
+      "title": "Tenant-isolation contract missing",
+      "priority": "P0",
+      "wave": "W9",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
+      ],
+      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not start in Prompt 1."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope."
+      ],
+      "next_action": "Do not start in Prompt 1.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-16",
+      "title": "Independent monitoring/SLO evidence missing",
+      "priority": "P0",
+      "wave": "W4/W11",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
+      ],
+      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not start in Prompt 1."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope."
+      ],
+      "next_action": "Do not start in Prompt 1.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-17",
+      "title": "Full E2E language/media/malformed acceptance matrix missing",
+      "priority": "P0",
+      "wave": "W1/W7/W10",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
+      ],
+      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not start in Prompt 1."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope."
+      ],
+      "next_action": "Do not start in Prompt 1.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-18",
+      "title": "Machine-readable live/candidate manifest + deployment lock missing",
+      "priority": "P0",
+      "wave": "W0",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "release-manifest.json",
+        "tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json"
+      ],
+      "root_cause_summary": "Bootstrap foundation is created in W0.01; canonical P0-18 repair remains future scope under the Prompt 1 boundary.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not open as a repair in Prompt 1; use bootstrap artifacts as baseline only."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope; manifest does not authorize deployment."
+      ],
+      "next_action": "Do not open as a repair in Prompt 1; use bootstrap artifacts as baseline only.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-19",
+      "title": "Continuous Meta/API/model version verification missing",
+      "priority": "P0",
+      "wave": "W0 + ongoing",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
+      ],
+      "root_cause_summary": "Future Prompt 2+ blocker; only baseline identifiers are captured now.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not start in Prompt 1."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope."
+      ],
+      "next_action": "Do not start in Prompt 1.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    },
+    {
+      "id": "P0-20",
+      "title": "Product marketing claim exceeds proven phases",
+      "priority": "P0",
+      "wave": "W0 + release gates",
+      "prompt_scope": 2,
+      "status": "PENDING",
+      "evidence_level": "UNVERIFIED",
+      "dependencies": [],
+      "live_workflows": [],
+      "candidate_workflows": [],
+      "repo_files": [
+        "real-workflows/whatsapp-ai-agent/README.md"
+      ],
+      "root_cause_summary": "Future Prompt 2+ blocker; current classification remains supervised text pilot with inactive media candidate.",
+      "research": [],
+      "implementation": {
+        "planned": [],
+        "completed": [],
+        "not_done": [
+          "Do not start in Prompt 1."
+        ]
+      },
+      "before_hashes": {},
+      "after_hashes": {},
+      "tests": [],
+      "execution_ids": [],
+      "rollback": {
+        "documented": false,
+        "tested": false,
+        "result": ""
+      },
+      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
+      "customer_behavior_impact": "No production behavior change at bootstrap.",
+      "commit_sha": "",
+      "blocked_reason": "",
+      "remaining_risks": [
+        "Future scope."
+      ],
+      "next_action": "Do not start in Prompt 1.",
+      "updated_at": "2026-08-13T09:46:25.836Z"
+    }
+  ],
+  "next_session": {
+    "start_with": "P0-01",
+    "must_read": [
+      "AGENTS.md",
+      "release-manifest.json",
+      "tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json",
+      "real-workflows/whatsapp-ai-agent/MASTER REMEDIATION PROMPT 1 — WhatsApp Production Hardening_ Bootstrap + First 10 P0 Blockers.md",
+      "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
+      "real-workflows/whatsapp-ai-agent/CHANGELOG.md"
+    ],
+    "blocked_dependencies": [],
+    "notes": "W0.01 baseline is ready for local commit. Open P0-01 next. Do not edit active production first; require inactive/staging path and close or hard-refresh any stale browser editor before an n8n write."
+  }
+}
