@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T10:25:00Z",
-  "last_updated_by": "Codex Prompt 1 P0-03",
+  "last_updated_at": "2026-08-13T10:40:00Z",
+  "last_updated_by": "Codex Prompt 1 P0-04",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -47,9 +47,9 @@
     "implemented_staging": 1,
     "tested_staging": 0,
     "ready_for_approval": 0,
-    "blocked": 2,
+    "blocked": 3,
     "in_progress": 0,
-    "pending": 17
+    "pending": 16
   },
   "issues": [
     {
@@ -372,8 +372,8 @@
       "priority": "P0",
       "wave": "W5",
       "prompt_scope": 1,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "BLOCKED_OWNER",
+      "evidence_level": "STATIC_PRESENT",
       "dependencies": [
         "P0-02",
         "P0-03"
@@ -385,35 +385,90 @@
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
-        "real-workflows/whatsapp-ai-agent/START-HERE.md"
+        "real-workflows/whatsapp-ai-agent/START-HERE.md",
+        "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/README.md",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-owner-state-machine.mjs",
+        "tasks/evidence/P0-04-owner-state-decision.md"
       ],
-      "root_cause_summary": "Current admin pause is partial; owner echo and closed-loop customer state machine are not accepted.",
-      "research": [],
+      "root_cause_summary": "Active and inactive WA-01 paths parse smb_message_echoes but route owner echo to a noOp. Manual pause/resume is a distributed wa_state upsert with no closed enum, atomic outbound veto, owner-activity evidence, or verified account-mode support.",
+      "research": [
+        {
+          "source": "https://www.postman.com/meta/whatsapp-business-platform/folder/ypn8q0n/webhook-subscriptions",
+          "accessed_at": "2026-08-13",
+          "authority": "Meta-maintained official reference",
+          "claim": "Webhook field subscriptions and delivered event surfaces must be verified for the actual WhatsApp account rather than inferred from a workflow branch.",
+          "implementation_consequence": "Do not treat smb_message_echoes parsing as proof that owner echo events are available or subscribed."
+        },
+        {
+          "source": "https://www.postman.com/meta/whatsapp-business-platform/folder/vzaxn16/webhook-payload-reference",
+          "accessed_at": "2026-08-13",
+          "authority": "Meta-maintained official reference",
+          "claim": "Webhook payloads can contain multiple event types and must be handled according to the account's subscribed surface.",
+          "implementation_consequence": "Keep owner activity as an explicitly verified input and maintain a documented manual fallback when it is unavailable."
+        }
+      ],
       "implementation": {
-        "planned": [],
-        "completed": [],
+        "planned": [
+          "Verify actual account mode, subscriptions, and owner/manual event availability.",
+          "Implement a per-customer state machine with a deterministic outbound send veto on the shared transactional boundary.",
+          "Test isolation, owner activity, handoff race, manual pause/resume, expiry, renewed activity, restart, stale handoff, and fallback behavior."
+        ],
+        "completed": [
+          "Re-read active owner-echo, handoff, gatekeeper, admin, send, and state nodes through n8n-local.",
+          "Re-read inactive RF1 handoff candidate structure and confirmed its owner-echo node is still noOp and the candidate is inactive.",
+          "Re-read wa_state and wa_handoffs schemas through n8n-local without reading customer rows.",
+          "Added a seven-case repository-only state-machine contract harness and a decision record."
+        ],
         "not_done": [
-          "Verify account mode/subscriptions; implement state transitions on an inactive path."
+          "No owner/account mode or webhook subscription acceptance test was run.",
+          "No workflow, webhook subscription, table, credential, or production state was changed.",
+          "The atomic state/outbox veto remains dependent on P0-02/P0-03."
         ]
       },
-      "before_hashes": {},
-      "after_hashes": {},
-      "tests": [],
+      "before_hashes": {
+        "live_workflow_id": "xMlUjN9d6G1YGAuj",
+        "live_published_version_id": "58ef4891-f791-4d21-a226-c88e8ffb5f5b",
+        "candidate_workflow_id": "RF1x7PyBvOOYTB6Z",
+        "handoffs_table_id": "9XlNfTMvs52yHWPc",
+        "state_table_id": "xu57AN4YfBMPqKLo"
+      },
+      "after_hashes": {
+        "state_contract_script_sha256": "2864a63fa2c3befeba662bd154deb56c0f01819b2b2be2cd2405c72e21647abb",
+        "production_workflow_changed": false,
+        "candidate_workflow_changed": false
+      },
+      "tests": [
+        {
+          "test_id": "OWNER-SM-01..07",
+          "status": "CURRENT_PASS_STATIC",
+          "execution_ids": [],
+          "result": "Seven deterministic contract checks pass: customer isolation, owner activity, handoff recording, explicit resume, expiry protection, restart persistence, and send-veto race semantics.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-owner-state-machine.mjs"
+        },
+        {
+          "test_id": "P0-04-LIVE-01..08",
+          "status": "BLOCKED_OWNER",
+          "execution_ids": [],
+          "result": "No live owner/account-mode or customer-visible handoff test run; owner-echo availability and production approval are not established."
+        }
+      ],
       "execution_ids": [],
       "rollback": {
-        "documented": false,
+        "documented": true,
         "tested": false,
-        "result": ""
+        "result": "No runtime change was made. Active WA-01 and the inactive handoff candidate remain unchanged; the live-baseline exports remain the rollback reference."
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
-      "blocked_reason": "",
+      "security_privacy_impact": "No new customer state or owner data was written. The future state machine must minimize handoff content, isolate customer keys, and prevent an AI send after human ownership.",
+      "customer_behavior_impact": "No production or inactive candidate behavior changed.",
+      "commit_sha": "e2455cd",
+      "blocked_reason": "Owner/account mode and webhook subscription support for owner-echo detection are unverified, and the atomic customer-state/outbound veto depends on the unavailable P0-02/P0-03 transactional foundation.",
       "remaining_risks": [
-        "Owner-echo support and human acceptance are unverified."
+        "A human reply may not be detected automatically because the owner-echo branch is noOp.",
+        "AI and human actions can race through the current Data Table state/read and direct send path.",
+        "The current handoff acknowledgement and pause semantics are not a closed, auditable state machine."
       ],
-      "next_action": "Verify account mode/subscriptions; implement state transitions on an inactive path.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Obtain owner/account-mode and webhook subscription confirmation, then implement the state machine only on the shared transactional data plane.",
+      "updated_at": "2026-08-13T10:40:00Z"
     },
     {
       "id": "P0-05",
