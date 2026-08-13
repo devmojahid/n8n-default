@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T11:18:00Z",
-  "last_updated_by": "Codex Prompt 1 P0-06",
+  "last_updated_at": "2026-08-13T11:35:00Z",
+  "last_updated_by": "Codex Prompt 1 P0-07",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -48,8 +48,9 @@
     "tested_staging": 0,
     "ready_for_approval": 0,
     "blocked": 5,
+    "ready_for_approval": 1,
     "in_progress": 0,
-    "pending": 14
+    "pending": 13
   },
   "issues": [
     {
@@ -681,8 +682,8 @@
       "priority": "P0",
       "wave": "W7",
       "prompt_scope": 1,
-      "status": "PENDING",
-      "evidence_level": "HISTORICAL_RUNTIME",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "STATIC_PRESENT",
       "dependencies": [
         "P0-03",
         "P0-06"
@@ -701,42 +702,103 @@
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/README.md",
         "real-workflows/whatsapp-ai-agent/scripts/test-phase3-offline.mjs",
-        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
+        "tasks/evidence/P0-07-media-acceptance.md"
       ],
-      "root_cause_summary": "Phase 3 has strong inactive synthetic/provider evidence but no approved real WhatsApp media acceptance.",
-      "research": [],
+      "root_cause_summary": "Phase-3 media candidates have structural/offline safeguards but remain inactive; real WhatsApp voice/image customer acceptance, current provider compatibility, and privacy cleanup are not proven.",
+      "research": [
+        {
+          "source": "https://github.com/n8n-io/n8n-docs/blob/main/docs/integrations/builtin/core-nodes/n8n-nodes-base.webhook/README.md",
+          "accessed_at": "2026-08-13",
+          "authority": "Official n8n documentation",
+          "claim": "Webhook and binary data behavior must be validated against the current node/runtime contract.",
+          "implementation_consequence": "Candidate media checks retain explicit binary retrieval, validation, and cleanup evidence; no production activation is inferred from saved JSON."
+        },
+        {
+          "source": "https://www.postman.com/meta/whatsapp-business-platform/folder/o48mro7/messages",
+          "accessed_at": "2026-08-13",
+          "authority": "Meta-maintained official reference",
+          "claim": "WhatsApp Cloud API supports distinct audio/image message paths and provider status identifiers, which require modality-specific acceptance.",
+          "implementation_consequence": "Voice, Bangla voice, image, image-plus-caption, provider failure, and text regression must be tested separately."
+        }
+      ],
       "implementation": {
-        "planned": [],
-        "completed": [],
+        "planned": [
+          "Keep all Phase-3 workflows inactive until explicit canary approval.",
+          "Run approved real WhatsApp modality tests and inspect customer-visible results, provider status, privacy cleanup, and text regression.",
+          "Resolve or explicitly accept the unrelated gateway Debounce validation error before any activation decision."
+        ],
+        "completed": [
+          "Re-read current inactive media gateway, SUB-2, provider harness, and products/config candidate through n8n-local.",
+          "Confirmed media safeguards and candidate IDs/version metadata without exposing credentials or payloads.",
+          "Ran current offline Phase-3 suite: 62/62 passed.",
+          "Ran strict n8n-local validation: SUB-2 0 errors/36 warnings; gateway 1 pre-existing Debounce error/30 warnings; zero invalid connections.",
+          "Recorded the real WhatsApp media acceptance matrix and approval boundary."
+        ],
         "not_done": [
-          "Keep all media workflows inactive; complete safe structural/staging evidence only."
+          "No candidate was activated or published.",
+          "No real WhatsApp voice/image/Bangla voice test or customer-visible media response was run.",
+          "No provider compatibility or retention claim was promoted to production proof."
         ]
       },
-      "before_hashes": {},
-      "after_hashes": {},
+      "before_hashes": {
+        "gateway_workflow_id": "c4ln9FOjjUP30MsP",
+        "gateway_draft_version_id": "0b37f8d2-7f3a-4705-ada7-5f7c7513c691",
+        "sub2_workflow_id": "6Ge4MJ3DgB9xKEYo",
+        "sub2_draft_version_id": "d0fcdb01-92a2-4902-984c-15fb94345d1d",
+        "provider_harness_workflow_id": "GRGbbZQ8BNJbZqgt",
+        "products_workflow_id": "zmfxTteR1sTrjvvX"
+      },
+      "after_hashes": {
+        "acceptance_record_sha256": "c129654647297948242af17a80b57c5b25993fe621833900db572d9f76dfd976",
+        "candidate_workflows_changed": false,
+        "production_workflow_changed": false
+      },
       "tests": [
         {
-          "test_id": "PHASE3-OFFLINE",
-          "status": "CURRENT_PASS",
+          "test_id": "PHASE3-OFFLINE-01..62",
+          "status": "CURRENT_PASS_OFFLINE",
           "execution_ids": [],
-          "result": "62/62 deterministic offline checks; no real WhatsApp acceptance."
+          "result": "62/62 offline structural/behavior checks passed.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-phase3-offline.mjs"
+        },
+        {
+          "test_id": "N8N-VALIDATE-SUB2",
+          "status": "CURRENT_PASS_WITH_WARNINGS",
+          "execution_ids": [],
+          "result": "Strict validation: 0 errors, 36 warnings, 0 invalid connections."
+        },
+        {
+          "test_id": "N8N-VALIDATE-PHASE3-WA01",
+          "status": "BLOCKED_BASELINE",
+          "execution_ids": [],
+          "result": "Strict validation: one pre-existing Debounce.amount type error, 30 warnings, 0 invalid connections; not changed in P0-07."
+        },
+        {
+          "test_id": "P0-07-REAL-MEDIA-01..07",
+          "status": "BLOCKED_OWNER",
+          "execution_ids": [],
+          "result": "Real WhatsApp modality/canary tests require explicit approval; no real customer media was sent."
         }
       ],
       "execution_ids": [],
       "rollback": {
-        "documented": false,
+        "documented": true,
         "tested": false,
-        "result": ""
+        "result": "No runtime change was made. All candidates remain inactive and the live-baseline exports remain the rollback reference."
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
-      "blocked_reason": "",
+      "security_privacy_impact": "Candidate retains explicit MIME/size/codec checks, provider allowlists, bounded fallback, binary reattachment, and normalized failures; real retention/cleanup proof remains outstanding.",
+      "customer_behavior_impact": "No production or candidate activation; current text production behavior is unchanged.",
+      "commit_sha": "39cffed",
+      "blocked_reason": "Ready for explicit owner approval/canary only; real WhatsApp modality tests and customer-visible evidence are unavailable. The gateway also retains an unrelated pre-existing Debounce validation error.",
       "remaining_risks": [
-        "Real WhatsApp voice/image canary requires explicit approval."
+        "Provider/model compatibility is not independently current-account verified.",
+        "Real voice/image and Bangla voice customer-visible acceptance is unproven.",
+        "The gateway candidate's unrelated Debounce validation error remains.",
+        "Privacy/execution retention cleanup needs a real candidate inspection."
       ],
-      "next_action": "Keep all media workflows inactive; complete safe structural/staging evidence only.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Obtain explicit media-canary approval, resolve the gateway baseline validation error, then run the modality-specific acceptance matrix without activating production by default.",
+      "updated_at": "2026-08-13T11:35:00Z"
     },
     {
       "id": "P0-08",
