@@ -156,7 +156,7 @@
       },
       "security_privacy_impact": "Improves candidate authenticity by preventing lossy text conversion before HMAC; synthetic fixtures contain no customer data or secrets.",
       "customer_behavior_impact": "No production behavior change; only inactive candidate c4ln9FOjjUP30MsP was edited.",
-      "commit_sha": "PENDING_LOCAL_COMMIT",
+      "commit_sha": "74c2769",
       "blocked_reason": "Staging n8n runtime/Meta delivery proof was not run because the inactive candidate still has external send/provider paths and no isolated test endpoint was approved.",
       "remaining_risks": [
         "Active production xMlUjN9d6G1YGAuj still uses Raw→Text before HMAC.",
@@ -164,7 +164,7 @@
         "The candidate has an unrelated pre-existing validator error on Debounce."
       ],
       "next_action": "Commit bounded P0-01 artifacts locally; retain production unchanged. Revisit runtime proof only with an isolated approved staging trigger.",
-      "updated_at": "2026-08-13T09:56:00Z"
+      "updated_at": "2026-08-13T10:00:00Z"
     },
     {
       "id": "P0-02",
