@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T09:56:00Z",
-  "last_updated_by": "Codex Prompt 1 P0-01 staging",
+  "last_updated_at": "2026-08-13T10:46:56Z",
+  "last_updated_by": "Codex Prompt 1 P0-10 static hot-path audit",
   "purpose": "Secret-free Prompt 1 golden baseline; no production workflow behavior was changed.",
   "environment": {
     "repository_root": "/home/mojahid/dev/n8n",
@@ -553,6 +553,8 @@
     "TEST-PLAN-1.9"
   ],
   "approval_status": {
+    "prompt1_processed_through": "P0-10",
+    "next_canonical_issue": "P0-11 — Recovery objective / restore / failover proof missing",
     "production_behavior_changed": false,
     "activation_performed": false,
     "publish_performed": false,

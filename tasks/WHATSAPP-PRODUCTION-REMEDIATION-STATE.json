@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T12:18:00Z",
-  "last_updated_by": "Codex Prompt 1 P0-09",
+  "last_updated_at": "2026-08-13T10:46:56Z",
+  "last_updated_by": "Codex Prompt 1 P0-10",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -47,9 +47,9 @@
     "implemented_staging": 1,
     "tested_staging": 0,
     "ready_for_approval": 1,
-    "blocked": 7,
+    "blocked": 8,
     "in_progress": 0,
-    "pending": 11
+    "pending": 10
   },
   "issues": [
     {
@@ -1021,8 +1021,8 @@
       "priority": "P0",
       "wave": "W4/W10",
       "prompt_scope": 1,
-      "status": "PENDING",
-      "evidence_level": "HISTORICAL_RUNTIME",
+      "status": "BLOCKED_DEPENDENCY",
+      "evidence_level": "STATIC_PRESENT",
       "dependencies": [
         "P0-02",
         "P0-03",
@@ -1035,21 +1035,80 @@
       ],
       "candidate_workflows": [],
       "repo_files": [
+        "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-hot-path.mjs",
+        "tasks/evidence/P0-10-hot-path-decision.md",
         "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
       ],
       "root_cause_summary": "Customer-path Sheets logging and non-transactional Data Table state remain; bounded queue/backpressure is not proven.",
-      "research": [],
+      "research": [
+        {
+          "source": "https://developers.google.com/workspace/sheets/api/limits",
+          "accessed_at": "2026-08-13",
+          "claim": "Google Sheets documents per-minute project/user quotas, 429 behavior, exponential backoff, and request-size guidance.",
+          "authority": "official",
+          "confidence": "high",
+          "implementation_consequence": "Keep Sheets off the core pre-ack boundary and use bounded asynchronous handling for optional logging."
+        },
+        {
+          "source": "https://developers.google.com/workspace/sheets/api/troubleshoot-api-errors",
+          "accessed_at": "2026-08-13",
+          "claim": "Google recommends exponential backoff for transient errors and additional request pacing for spreadsheets.",
+          "authority": "official",
+          "confidence": "high",
+          "implementation_consequence": "Do not use unbounded retries; preserve last-known-good configuration and surface degradation."
+        },
+        {
+          "source": "https://github.com/n8n-io/n8n-docs/blob/main/docs/build/work-with-data/data-tables.md",
+          "accessed_at": "2026-08-13",
+          "claim": "Data Tables are a convenient n8n storage feature, but current workflow evidence does not prove transactional inbox/outbox semantics.",
+          "authority": "official",
+          "confidence": "high",
+          "implementation_consequence": "Reuse the P0-02/P0-03 durable primitive for transactional state instead of adding another Data Table race."
+        }
+      ],
       "implementation": {
-        "planned": [],
-        "completed": [],
+        "planned": [
+          "Map current WA-01, SUB-1, WA-04, and WA-05 Sheets/Data Table/Wait/provider topology.",
+          "Document a bounded backpressure contract that reuses the P0-02/P0-03 data plane.",
+          "Keep Sheets as a control panel and move noncritical logging off the core path in the future shared implementation."
+        ],
+        "completed": [
+          "Re-read live structures through n8n-local without writing or executing them.",
+          "Added a deterministic static hot-path audit and evidence decision record.",
+          "Proved from the baseline export that no Google Sheets node precedes WA-01 Respond 200.",
+          "Recorded the dependency blocker instead of claiming transactional backpressure is implemented."
+        ],
         "not_done": [
-          "Map actual reads/writes and design reuse of the shared durable data plane; keep Sheets as control panel."
+          "No transactional inbox/outbox/worker/queue was introduced in Prompt 1.",
+          "No load, quota-like 429, dependency outage, or recovery runtime test was run.",
+          "No active workflow or Google Sheet configuration was changed."
         ]
       },
-      "before_hashes": {},
-      "after_hashes": {},
+      "before_hashes": {
+        "live_WA-01_xMlUjN9d6G1YGAuj": "0891047333d91f0366bfc6d2a74f968fd37eebe991dfb1c6d7245a5f1e1ee28a",
+        "live_SUB-1_UauPWBGKfCHRD2SH": "7bd2b1f5c9db4188043397628ddd7604599ae060363195209494b83426456634",
+        "live_WA-04_9nj2rDvOxQkRP0IO": "ab434e6c5643fa8986324c3bba6abd21ee2e5e3ce0e2522700623023abef772e",
+        "live_WA-05_SFTYrhPr2xQKvFuf": "d8756019fb5dcbbe51331cad0a30e77c5202aa5f412b886f14503d1fb701fd87",
+        "data_tables": "wa_config_cache:B1fxIalYyWzk4zkk; wa_dedupe:SHdggh75LwZDTw49; wa_buffer:vpH3FzH3Bsw7hbv7; wa_state:xu57AN4YfBMPqKLo; wa_errors:l3Nl1jHAhkUGtrdF"
+      },
+      "after_hashes": {
+        "static_audit": "59d3231bd825b0c19acc25c01489104fbb613f850fa8639c0db2de6541567c97",
+        "evidence_record": "38cf54b3eba7a6ede13912e208701a12281eca4013cb2eee31465843b9b5eca0"
+      },
       "tests": [
+        {
+          "test_id": "P0-10-HOTPATH-STATIC-01..09",
+          "status": "CURRENT_PASS_STATIC",
+          "execution_ids": [],
+          "result": "Baseline export audit passes: WA-01 pre-ack path has no Sheets; config/dedupe and logging are post-ack; SUB-1 direct send/counter topology; WA-04 three Sheet reads/three cache upserts; WA-05 three cleanup tables."
+        },
+        {
+          "test_id": "P0-10-BACKPRESSURE-01..12",
+          "status": "CURRENT_PASS_STATIC_CONTRACT",
+          "execution_ids": [],
+          "result": "Six synthetic dependency cases have bounded retry/defer and no-silent-drop decisions; this is a contract check, not runtime proof."
+        },
         {
           "test_id": "TEST-PLAN-1.7",
           "status": "HISTORICAL_PARTIAL",
@@ -1057,23 +1116,32 @@
             "6015739"
           ],
           "result": "Historical config-sync evidence; no load/backpressure proof."
+        },
+        {
+          "test_id": "P0-10-RUNTIME-01..08",
+          "status": "BLOCKED_DEPENDENCY",
+          "execution_ids": [],
+          "result": "Load, Sheets 429/timeout, cached-config degradation, queue depth, DB outage, recovery, duplicate, and no-drop runtime tests require the P0-02/P0-03 durable data-plane primitive and approved staging infrastructure."
         }
       ],
       "execution_ids": [],
       "rollback": {
-        "documented": false,
+        "documented": true,
         "tested": false,
-        "result": ""
+        "result": "No runtime state changed; v1.1.1/live-baseline remains the rollback artifact. Runtime rollback was not invoked because P0-10 is documentation/static evidence only."
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
-      "blocked_reason": "",
+      "security_privacy_impact": "No new customer data store, retry loop, or external side effect was introduced. The static contract keeps optional logging off the critical boundary and avoids claiming a durable queue where none exists.",
+      "customer_behavior_impact": "No production behavior change; active WA-01, SUB-1, WA-04, and WA-05 were not written, activated, deactivated, or published.",
+      "commit_sha": "6a1ecdd",
+      "blocked_reason": "The current system has no verified transactional inbox/outbox/worker queue. Data Table read/write races and direct outbound sending prevent acceptance of high-volume correctness and backpressure behavior.",
       "remaining_risks": [
-        "Implementation depends on an approved transactional/queue foundation."
+        "P0-02/P0-03 must select and prove the shared transactional inbox/outbox primitive.",
+        "Cached configuration fallback during a live Sheets outage is statically specified but not runtime-proven.",
+        "Actual quota headroom, queue depth, ACK latency, duplicate count, and lost-event count remain unmeasured.",
+        "P0-08 typed error/DLQ handling must consume the same shared primitive."
       ],
-      "next_action": "Map actual reads/writes and design reuse of the shared durable data plane; keep Sheets as control panel.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Resolve the P0-02/P0-03 transactional data-plane dependency in a separately approved staging architecture; then run the P0-10 dependency-failure and synthetic burst matrix before any production promotion.",
+      "updated_at": "2026-08-13T10:46:56Z"
     },
     {
       "id": "P0-11",
@@ -1498,16 +1566,23 @@
     }
   ],
   "next_session": {
-    "start_with": "P0-01",
+    "start_with": "P0-11",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
       "tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json",
-      "real-workflows/whatsapp-ai-agent/MASTER REMEDIATION PROMPT 1 — WhatsApp Production Hardening_ Bootstrap + First 10 P0 Blockers.md",
+      "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
       "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
       "real-workflows/whatsapp-ai-agent/CHANGELOG.md"
     ],
-    "blocked_dependencies": [],
-    "notes": "W0.01 baseline is ready for local commit. Open P0-01 next. Do not edit active production first; require inactive/staging path and close or hard-refresh any stale browser editor before an n8n write."
+    "blocked_dependencies": [
+      "P0-02/P0-03 transactional inbox/outbox/worker primitive is not selected or proven.",
+      "Owner-approved business/catalog data is still required for P0-06 factual acceptance.",
+      "Owner/account-mode confirmation and atomic send veto remain required for P0-04.",
+      "Owner approval is required for real media canary and production retention settings.",
+      "P0-01 active production raw-byte HMAC migration remains unpromoted; inactive candidate only.",
+      "The pre-existing Phase-3 Debounce.amount strict validation error remains unresolved and outside Prompt 1 scope."
+    ],
+    "notes": "Prompt 1 completed through P0-10. Resolve any listed Prompt-1 live/owner approval gates before production promotion. Prompt 2 begins canonical P0-11. Do not implement P0-11 in this session."
   }
 }
