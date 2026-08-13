@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T12:00:11Z",
-  "last_updated_by": "Codex Prompt 1B isolated transactional staging proof",
+  "last_updated_at": "2026-08-13T12:10:03Z",
+  "last_updated_by": "Codex Prompt 1B final reconciliation",
   "purpose": "Secret-free Prompt 1 golden baseline; no production workflow behavior was changed.",
   "environment": {
     "repository_root": "/home/mojahid/dev/n8n",
@@ -58,6 +58,18 @@
     "remote_integration_blocker": "n8n-local credential/database reads return HTTP 403; no authorized project PostgreSQL endpoint/credential was available",
     "production_behavior_changed": false,
     "rollback": "Disposable container removed after test; no production migration performed"
+  },
+  "prompt1b_final_reconciliation": {
+    "completed_at": "2026-08-13T12:10:03Z",
+    "n8n_local_health": "PASS",
+    "workflow_inventory": "13 workflows; manifest WhatsApp IDs unchanged",
+    "unexpected_production_drift": false,
+    "safe_regression_suite": "PASS; 11/11 commands, including 34/34 staging data-plane cases",
+    "temporary_staging_containers_remaining": false,
+    "production_behavior_changed": false,
+    "activation_or_publish": false,
+    "git_push_performed": false,
+    "p0_11_started": false
   },
   "production_workflows": [
     {
