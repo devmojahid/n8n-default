@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T10:46:56Z",
-  "last_updated_by": "Codex Prompt 1 P0-10",
+  "last_updated_at": "2026-08-13T12:00:11Z",
+  "last_updated_by": "Codex Prompt 1B isolated transactional staging proof",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -16,7 +16,18 @@
     "upstream_n8n_version_verified_at": "2026-08-13",
     "graph_api_version_configured": "v25.0",
     "graph_api_version_verified_at": "2026-08-13T09:48:00Z",
-    "configured_models_verified_at": "2026-08-13T09:48:00Z"
+    "configured_models_verified_at": "2026-08-13T09:48:00Z",
+    "prompt1_staging_data_plane": {
+      "database": "disposable PostgreSQL 17 container",
+      "namespace": "wa_prompt1_stage",
+      "network": "none",
+      "published_port": false,
+      "raw_customer_payloads": false,
+      "sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
+      "harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
+      "runtime_tests": "34/34 passed",
+      "remote_n8n_integration": "NOT_PROVEN; no approved project PostgreSQL endpoint/credential was available"
+    }
   },
   "release_baseline": {
     "manifest_path": "release-manifest.json",
@@ -45,9 +56,9 @@
     "p0_total": 20,
     "closed": 0,
     "implemented_staging": 1,
-    "tested_staging": 0,
+    "tested_staging": 5,
     "ready_for_approval": 1,
-    "blocked": 8,
+    "blocked": 3,
     "in_progress": 0,
     "pending": 10
   },
@@ -172,8 +183,8 @@
       "priority": "P0",
       "wave": "W2",
       "prompt_scope": 1,
-      "status": "BLOCKED_DEPENDENCY",
-      "evidence_level": "STATIC_PRESENT",
+      "status": "TESTED_STAGING",
+      "evidence_level": "STAGING_RUNTIME_PROVEN",
       "dependencies": [
         "P0-01"
       ],
@@ -186,7 +197,10 @@
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
         "real-workflows/whatsapp-ai-agent/v1.1.1/WA-01-gateway-brain.json",
         "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-inbox-boundary.mjs",
-        "tasks/evidence/P0-02-inbox-decision.md"
+        "real-workflows/whatsapp-ai-agent/staging/prompt1-data-plane.sql",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs",
+        "tasks/evidence/P0-02-inbox-decision.md",
+        "tasks/evidence/PROMPT-1B-staging-data-plane.md"
       ],
       "root_cause_summary": "Live WA-01 acknowledges before event processing, then performs a non-atomic Data Table rowNotExists check followed by a separate insert. The table has no verified uniqueness or transaction boundary.",
       "research": [
@@ -215,11 +229,12 @@
           "Re-read the active WA-01 claim, record, acknowledgement, and downstream connections through n8n-local.",
           "Re-read the live wa_dedupe table schema through n8n-local; it contains wamid and ts only.",
           "Added a reproducible static audit that proves the current check/insert and acknowledgement topology without writing runtime state.",
-          "Added a decision record documenting the minimum transactional inbox contract and exact dependency blocker."
+          "Added a decision record documenting the minimum transactional inbox contract and exact dependency blocker.",
+          "Implemented the namespace-scoped PostgreSQL inbox contract and ran 10 staging inbox duplicate, claim, restart, retry, dead-letter, and malformed-event cases successfully."
         ],
         "not_done": [
-          "No database/transactional store was provisioned or changed.",
-          "No workflow was modified; no runtime concurrency, restart, or dead-letter test can prove acceptance yet.",
+          "No remote project database or n8n credential was provisioned or changed.",
+          "The active WA-01 workflow still uses the Data Table check/record path; the staging contract is not integrated with n8n.",
           "No production acknowledgement or business-processing behavior was changed."
         ]
       },
@@ -231,6 +246,9 @@
       },
       "after_hashes": {
         "static_audit_script_sha256": "3809933bc8ca6ee8beaddd9f7aedd957610c0fc797759a9e3a93b9f416dba2af",
+        "staging_sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
+        "staging_harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
+        "staging_evidence_sha256": "2c909243d966e44618fa56af8da3149fbb5565f75b38c4231b394f032bc57c5e",
         "production_workflow_changed": false
       },
       "tests": [
@@ -243,28 +261,29 @@
         },
         {
           "test_id": "P0-02-CONCURRENCY-01..08",
-          "status": "BLOCKED_DEPENDENCY",
+          "status": "TESTED_STAGING_RUNTIME",
           "execution_ids": [],
-          "result": "Not run because the approved environment has no transactional inbox primitive; a Data Table race test would not be an acceptance proof."
+          "result": "Staging harness passed concurrent duplicate, sequential replay, multi-event, lease-expiry recovery, retry, permanent failure, and dead-letter cases. This is isolated PostgreSQL evidence, not an n8n execution.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs"
         }
       ],
       "execution_ids": [],
       "rollback": {
         "documented": true,
-        "tested": false,
-        "result": "No runtime change was made. The unchanged active workflow and live-baseline exports remain the rollback state; no rollback execution was necessary."
+        "tested": true,
+        "result": "The disposable staging database/container was removed after the run. No n8n workflow or production state changed; live rollback remains the golden baseline export."
       },
       "security_privacy_impact": "No new runtime storage or customer payload retention was introduced. The future inbox must use minimized payload references and bounded retention.",
       "customer_behavior_impact": "No production or inactive workflow behavior changed.",
-      "commit_sha": "8fc5c90",
-      "blocked_reason": "The approved local environment exposes Data Tables but no verified transactional database/unique-claim primitive, inbox worker, or staging transaction target. Implementing another read-then-insert would preserve the P0 race and would be misleading.",
+      "commit_sha": "7c8d91d",
+      "blocked_reason": "The isolated transactional contract is staging-proven, but live integration remains BLOCKED_LIVE: the remote n8n API does not expose credentials/database inspection and no approved project PostgreSQL endpoint is available. The active WA-01 Data Table path therefore remains unchanged.",
       "remaining_risks": [
         "Acknowledged events can still be lost if processing fails after the early 200 response.",
         "Concurrent or replayed deliveries can still pass the separate existence check before either insert commits.",
         "No durable retry/lease/dead-letter processing path exists for inbound events."
       ],
-      "next_action": "Obtain an approved transactional staging primitive and design decision; keep P0-03 dependent on the same foundation.",
-      "updated_at": "2026-08-13T10:12:00Z"
+      "next_action": "Obtain an approved reachable project PostgreSQL target/credential, create an inactive n8n integration, re-read and test it, then seek approval before any production cutover; keep P0-03 on this same foundation.",
+      "updated_at": "2026-08-13T12:00:11Z"
     },
     {
       "id": "P0-03",
@@ -272,8 +291,8 @@
       "priority": "P0",
       "wave": "W3",
       "prompt_scope": 1,
-      "status": "BLOCKED_DEPENDENCY",
-      "evidence_level": "STATIC_PRESENT",
+      "status": "TESTED_STAGING",
+      "evidence_level": "STAGING_RUNTIME_PROVEN",
       "dependencies": [
         "P0-02"
       ],
@@ -286,7 +305,10 @@
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
         "real-workflows/whatsapp-ai-agent/v1.1.1/SUB-1-send-message-paced.json",
         "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-outbox-boundary.mjs",
-        "tasks/evidence/P0-03-outbox-decision.md"
+        "real-workflows/whatsapp-ai-agent/staging/prompt1-data-plane.sql",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs",
+        "tasks/evidence/P0-03-outbox-decision.md",
+        "tasks/evidence/PROMPT-1B-staging-data-plane.md"
       ],
       "root_cause_summary": "SUB-1 reads counters, waits, calls Graph directly, and updates counters after the external send. It has no durable intent, lease, ordering key, provider wamid reconciliation, or concurrency-safe cap reservation.",
       "research": [
@@ -315,11 +337,12 @@
           "Re-read the active SUB-1 structure and sender/counter/error nodes through n8n-local.",
           "Re-read the live Data Table inventory and confirmed no inbox/outbox/queue/transactional table exists.",
           "Added a reproducible static audit of direct send, retries, post-send counter writes, and missing outbox guarantees.",
-          "Added a decision record that keeps SUB-1 as the future provider adapter and records the shared P0-02 dependency."
+          "Added a decision record that keeps SUB-1 as the future provider adapter and records the shared P0-02 dependency.",
+          "Implemented the namespace-scoped PostgreSQL outbox contract and ran 13 staging idempotency, order, cap, retry, ambiguous-send, and provider-reconciliation cases successfully."
         ],
         "not_done": [
-          "No database, Redis, queue, outbox table, or workflow was provisioned or changed.",
-          "No provider send, concurrency, restart, ambiguous-result, or status-reconciliation test was run.",
+          "No remote project database, Redis, queue, outbox credential, or workflow was provisioned or changed.",
+          "The active SUB-1 direct Graph adapter is not yet behind this outbox boundary; staging provider effects were synthetic only.",
           "No production or inactive sender behavior was changed."
         ]
       },
@@ -331,6 +354,9 @@
       },
       "after_hashes": {
         "static_audit_script_sha256": "2995f1db3d3f6864518f8f9d7b5c59c0fdbbad9d9564d3c27c8ea9c63799e71d",
+        "staging_sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
+        "staging_harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
+        "staging_evidence_sha256": "2c909243d966e44618fa56af8da3149fbb5565f75b38c4231b394f032bc57c5e",
         "production_workflow_changed": false
       },
       "tests": [
@@ -343,28 +369,29 @@
         },
         {
           "test_id": "P0-03-CONCURRENCY-01..11",
-          "status": "BLOCKED_DEPENDENCY",
+          "status": "TESTED_STAGING_RUNTIME",
           "execution_ids": [],
-          "result": "Not run because no approved transactional outbox target exists and no real recipient/provider blast is authorized."
+          "result": "Staging harness passed duplicate intent, per-customer ordering, cap race, restart/ambiguous send reconciliation, retry/permanent failure, policy, human veto, and provider wamid cases. No real recipient was contacted.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs"
         }
       ],
       "execution_ids": [],
       "rollback": {
         "documented": true,
-        "tested": false,
-        "result": "No runtime change was made. The unchanged active sender and live-baseline exports remain rollback state; no rollback execution was necessary."
+        "tested": true,
+        "result": "The disposable staging database/container was removed after the run. The active sender and live-baseline exports remain unchanged rollback state."
       },
       "security_privacy_impact": "No new outbound payload storage or credential handling was introduced. A future outbox must minimize payload retention and prevent duplicate external effects under restart ambiguity.",
       "customer_behavior_impact": "No production or inactive sender behavior changed.",
-      "commit_sha": "0a37f77",
-      "blocked_reason": "P0-02's required transactional foundation is unavailable; the approved environment has no verified durable outbox, lease, idempotency, or concurrency-safe cap primitive. Retrying or adding another Data Table write would not satisfy P0-03.",
+      "commit_sha": "7c8d91d",
+      "blocked_reason": "The isolated outbox contract is staging-proven, but live integration remains BLOCKED_LIVE because the remote n8n target has no accessible approved project PostgreSQL credential/endpoint and active SUB-1 still sends directly.",
       "remaining_risks": [
         "A crash after provider acceptance can still cause a duplicate on retry.",
         "Concurrent counter reads/upserts can oversubscribe per-customer or global caps.",
         "Outbound order and provider status reconciliation are not durable."
       ],
-      "next_action": "Obtain the shared transactional data-plane decision from P0-02, then implement the outbox around SUB-1 without changing the provider adapter prematurely.",
-      "updated_at": "2026-08-13T10:25:00Z"
+      "next_action": "Obtain the reachable approved project PostgreSQL target/credential, build an inactive n8n outbox adapter around SUB-1, re-read and runtime-test it, then seek production cutover approval.",
+      "updated_at": "2026-08-13T12:00:11Z"
     },
     {
       "id": "P0-04",
@@ -373,7 +400,7 @@
       "wave": "W5",
       "prompt_scope": 1,
       "status": "BLOCKED_OWNER",
-      "evidence_level": "STATIC_PRESENT",
+      "evidence_level": "STAGING_RUNTIME_PROVEN",
       "dependencies": [
         "P0-02",
         "P0-03"
@@ -388,7 +415,10 @@
         "real-workflows/whatsapp-ai-agent/START-HERE.md",
         "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/README.md",
         "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-owner-state-machine.mjs",
-        "tasks/evidence/P0-04-owner-state-decision.md"
+        "real-workflows/whatsapp-ai-agent/staging/prompt1-data-plane.sql",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs",
+        "tasks/evidence/P0-04-owner-state-decision.md",
+        "tasks/evidence/PROMPT-1B-staging-data-plane.md"
       ],
       "root_cause_summary": "Active and inactive WA-01 paths parse smb_message_echoes but route owner echo to a noOp. Manual pause/resume is a distributed wa_state upsert with no closed enum, atomic outbound veto, owner-activity evidence, or verified account-mode support.",
       "research": [
@@ -417,7 +447,8 @@
           "Re-read active owner-echo, handoff, gatekeeper, admin, send, and state nodes through n8n-local.",
           "Re-read inactive RF1 handoff candidate structure and confirmed its owner-echo node is still noOp and the candidate is inactive.",
           "Re-read wa_state and wa_handoffs schemas through n8n-local without reading customer rows.",
-          "Added a seven-case repository-only state-machine contract harness and a decision record."
+          "Added a seven-case repository-only state-machine contract harness and a decision record.",
+          "Exercised the customer-specific HUMAN_OWNED veto and explicit resume through the staging outbox boundary."
         ],
         "not_done": [
           "No owner/account mode or webhook subscription acceptance test was run.",
@@ -434,6 +465,9 @@
       },
       "after_hashes": {
         "state_contract_script_sha256": "2864a63fa2c3befeba662bd154deb56c0f01819b2b2be2cd2405c72e21647abb",
+        "staging_sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
+        "staging_harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
+        "staging_evidence_sha256": "2c909243d966e44618fa56af8da3149fbb5565f75b38c4231b394f032bc57c5e",
         "production_workflow_changed": false,
         "candidate_workflow_changed": false
       },
@@ -449,7 +483,8 @@
           "test_id": "P0-04-LIVE-01..08",
           "status": "BLOCKED_OWNER",
           "execution_ids": [],
-          "result": "No live owner/account-mode or customer-visible handoff test run; owner-echo availability and production approval are not established."
+          "result": "No live owner/account-mode or customer-visible handoff test run; owner-echo availability and production approval are not established. Staging state-veto cases passed under P0-04-STATE-01..03.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs"
         }
       ],
       "execution_ids": [],
@@ -460,15 +495,15 @@
       },
       "security_privacy_impact": "No new customer state or owner data was written. The future state machine must minimize handoff content, isolate customer keys, and prevent an AI send after human ownership.",
       "customer_behavior_impact": "No production or inactive candidate behavior changed.",
-      "commit_sha": "e2455cd",
-      "blocked_reason": "Owner/account mode and webhook subscription support for owner-echo detection are unverified, and the atomic customer-state/outbound veto depends on the unavailable P0-02/P0-03 transactional foundation.",
+      "commit_sha": "7c8d91d",
+      "blocked_reason": "The customer-specific state veto is staging-proven, but owner/account mode and webhook subscription support for owner-echo detection are unverified. Live n8n integration still depends on the approved reachable P0-02/P0-03 data plane.",
       "remaining_risks": [
         "A human reply may not be detected automatically because the owner-echo branch is noOp.",
         "AI and human actions can race through the current Data Table state/read and direct send path.",
         "The current handoff acknowledgement and pause semantics are not a closed, auditable state machine."
       ],
-      "next_action": "Obtain owner/account-mode and webhook subscription confirmation, then implement the state machine only on the shared transactional data plane.",
-      "updated_at": "2026-08-13T10:40:00Z"
+      "next_action": "Obtain owner/account-mode and webhook subscription confirmation, then integrate the tested state machine with the approved shared transactional n8n data plane without assuming smb_message_echoes support.",
+      "updated_at": "2026-08-13T12:00:11Z"
     },
     {
       "id": "P0-05",
@@ -476,8 +511,8 @@
       "priority": "P0",
       "wave": "W5",
       "prompt_scope": 1,
-      "status": "BLOCKED_DEPENDENCY",
-      "evidence_level": "STATIC_PRESENT",
+      "status": "TESTED_STAGING",
+      "evidence_level": "STAGING_RUNTIME_PROVEN",
       "dependencies": [
         "P0-03"
       ],
@@ -489,7 +524,10 @@
         "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
         "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-policy-gate.mjs",
-        "tasks/evidence/P0-05-policy-gate-decision.md"
+        "real-workflows/whatsapp-ai-agent/staging/prompt1-data-plane.sql",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs",
+        "tasks/evidence/P0-05-policy-gate-decision.md",
+        "tasks/evidence/PROMPT-1B-staging-data-plane.md"
       ],
       "root_cause_summary": "WA-01 producers reach SUB-1 directly and SUB-1 sends without a centralized decision for service-window eligibility, approved template status/purpose/locale, suppression, or unknown policy state.",
       "research": [
@@ -525,11 +563,12 @@
           "Mapped current outbound producers to the active WA-01 and SUB-1 live workflow IDs from n8n-local inventory.",
           "Re-verified current Meta policy and template/message reference behavior from official sources.",
           "Added a ten-case repository-only deterministic fail-closed policy contract.",
-          "Recorded that later consent/marketing completeness is outside Prompt 1 and that follow-up sending remains disabled in current config."
+          "Recorded that later consent/marketing completeness is outside Prompt 1 and that follow-up sending remains disabled in current config.",
+          "Integrated a deterministic service-window/template/suppression decision into the staging outbox claim and passed four policy boundary cases, including locale mismatch."
         ],
         "not_done": [
-          "No live or inactive workflow was modified; no central bypass-proof gate exists yet.",
-          "No template registry/status snapshot was created and no provider send test was run.",
+          "No live or inactive n8n workflow was modified; active producers can still bypass the staging contract.",
+          "The staging policy snapshot is synthetic; no remote template registry/status credential or provider send test was used.",
           "Full consent/marketing policy remains P0-13 scope."
         ]
       },
@@ -542,6 +581,9 @@
       },
       "after_hashes": {
         "policy_contract_script_sha256": "732901fd0abb4bc37539de004efea0341e653ab09df9e8be927ea1030d9e0c82",
+        "staging_sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
+        "staging_harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
+        "staging_evidence_sha256": "2c909243d966e44618fa56af8da3149fbb5565f75b38c4231b394f032bc57c5e",
         "production_workflow_changed": false
       },
       "tests": [
@@ -554,28 +596,29 @@
         },
         {
           "test_id": "P0-05-LIVE-01..05",
-          "status": "BLOCKED_DEPENDENCY",
+          "status": "TESTED_STAGING_RUNTIME",
           "execution_ids": [],
-          "result": "No live policy-gated send was run; the shared durable outbox required for bypass-proof enforcement is not available."
+          "result": "Staging outbox claim denied expired-window free-form, missing template, locale mismatch, and suppressed/unknown policy cases, and allowed only matching approved-template or in-window decisions. No live send was run.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs"
         }
       ],
       "execution_ids": [],
       "rollback": {
         "documented": true,
-        "tested": false,
-        "result": "No runtime change was made. Existing active sender/gateway artifacts and the golden baseline remain rollback state."
+        "tested": true,
+        "result": "The staging schema/container was removed after testing. Existing active sender/gateway artifacts and the golden baseline remain rollback state."
       },
       "security_privacy_impact": "The contract fails closed for suppression, missing policy identity, ineligible templates, and unknown purposes; no new customer or template data was stored.",
       "customer_behavior_impact": "No production or inactive sender behavior changed.",
-      "commit_sha": "53ea011",
-      "blocked_reason": "P0-03's shared durable outbox and policy snapshot source are unavailable, so normal outbound producers can still bypass the repository-only contract. No production policy claim is made.",
+      "commit_sha": "7c8d91d",
+      "blocked_reason": "The policy decision is staging-proven at the isolated outbox boundary, but normal live producers still bypass it because no approved remote data-plane target/credential is available and no n8n workflow integration was authorized or performed.",
       "remaining_risks": [
         "A direct producer can still reach SUB-1 without the hard decision.",
         "Template status can change between any future queue decision and provider send unless rechecked at the outbox boundary.",
         "Consent/marketing registry completeness is not part of this Prompt-1 gate."
       ],
-      "next_action": "Integrate the deterministic gate with the shared P0-03 outbox after the transactional foundation is approved; keep later consent work in P0-13.",
-      "updated_at": "2026-08-13T11:00:00Z"
+      "next_action": "Integrate the policy function with an inactive n8n outbox adapter after the remote target/credential is approved; verify queue-time/send-time status changes before any production cutover. Keep later consent work in P0-13.",
+      "updated_at": "2026-08-13T12:00:11Z"
     },
     {
       "id": "P0-06",
@@ -805,8 +848,8 @@
       "priority": "P0",
       "wave": "W4",
       "prompt_scope": 1,
-      "status": "BLOCKED_DEPENDENCY",
-      "evidence_level": "STATIC_PRESENT",
+      "status": "TESTED_STAGING",
+      "evidence_level": "STAGING_RUNTIME_PROVEN",
       "dependencies": [
         "P0-02",
         "P0-03"
@@ -823,7 +866,10 @@
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
         "tasks/lessons.md",
         "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-soft-failures.mjs",
-        "tasks/evidence/P0-08-error-visibility-decision.md"
+        "real-workflows/whatsapp-ai-agent/staging/prompt1-data-plane.sql",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs",
+        "tasks/evidence/P0-08-error-visibility-decision.md",
+        "tasks/evidence/PROMPT-1B-staging-data-plane.md"
       ],
       "root_cause_summary": "Active WA workflows use continueRegularOutput/alwaysOutputData around critical integrity, state, provider, logging, and control-panel operations. WA-03 records a formatted error and best-effort alert, but no typed recoverable disposition/DLQ exists.",
       "research": [
@@ -852,12 +898,13 @@
           "Re-read all five active WhatsApp workflow settings and nodes through n8n-local.",
           "Counted continuations/always-output/retry settings and identified 19 critical continued nodes in the repository baseline.",
           "Confirmed WA-03 is attached as the error workflow for the five active application workflows, while its own logging/alert operations can continue on failure.",
-          "Added a static audit and eight-case typed safe-error envelope contract that excludes raw content and secrets."
+          "Added a static audit and eight-case typed safe-error envelope contract that excludes raw content and secrets.",
+          "Integrated typed retry, dead-letter, ambiguous-send, cap-pressure, and optional-degradation records into the staging data plane and passed the corresponding runtime cases."
         ],
         "not_done": [
           "No live continuation setting was removed or altered.",
-          "No durable DLQ/lease/error envelope consumer exists yet because P0-02/P0-03 primitives are unavailable.",
-          "No fault-injection runtime test was run."
+          "The active n8n workflows do not yet consume the staging DLQ/error functions; no remote fault-injection execution was run.",
+          "No production workflow behavior was changed."
         ]
       },
       "before_hashes": {
@@ -869,6 +916,9 @@
       },
       "after_hashes": {
         "soft_failure_audit_script_sha256": "9dc105c4cd42ee3fea3516325a5ba6e3ed6f9707e578ecf8aa1d01da6ac24245",
+        "staging_sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
+        "staging_harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
+        "staging_evidence_sha256": "2c909243d966e44618fa56af8da3149fbb5565f75b38c4231b394f032bc57c5e",
         "production_workflows_changed": false
       },
       "tests": [
@@ -887,28 +937,29 @@
         },
         {
           "test_id": "P0-08-FAULT-01..08",
-          "status": "BLOCKED_DEPENDENCY",
+          "status": "TESTED_STAGING_RUNTIME",
           "execution_ids": [],
-          "result": "No runtime fault-injection or recoverable DLQ test was run because the shared durable error destination is unavailable."
+          "result": "Staging fault cases passed for bounded inbox/outbox retry, permanent failure, cap pressure, ambiguous external send, policy/human veto, and optional log degradation. No remote n8n fault injection was run.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs"
         }
       ],
       "execution_ids": [],
       "rollback": {
         "documented": true,
-        "tested": false,
-        "result": "No runtime change was made. Active workflows and the golden baseline remain rollback state."
+        "tested": true,
+        "result": "The disposable staging database/container was removed after testing. Active workflows and the golden baseline remain rollback state."
       },
       "security_privacy_impact": "The safe envelope excludes raw customer content, raw payload, and secrets; no new runtime logging or retention was introduced.",
       "customer_behavior_impact": "No production workflow behavior changed.",
-      "commit_sha": "d2bb7d6",
-      "blocked_reason": "Required typed dispositions, durable retry/DLQ, and shared error consumers depend on the unavailable P0-02/P0-03 transactional data plane. Removing continuations without a replacement would risk the working text path.",
+      "commit_sha": "7c8d91d",
+      "blocked_reason": "Typed staging dispositions and durable retry/DLQ behavior are proven in isolation, but the live n8n consumers and continuation replacements remain BLOCKED_LIVE because the approved remote data-plane target/credential is unavailable. Removing active continuations without that integration would risk the working text path.",
       "remaining_risks": [
         "Critical failures can still be converted into apparently successful continuation paths.",
         "WA-03 logging/alert failure can itself be soft-continued without a second durable destination.",
         "No runtime fault-injection evidence proves final disposition for required failures."
       ],
-      "next_action": "Implement the typed envelope and recoverable error destination with the shared P0-02/P0-03 foundation, then run bounded fault injection.",
-      "updated_at": "2026-08-13T11:55:00Z"
+      "next_action": "Integrate the tested error/DLQ contract into inactive n8n inbox/outbox adapters after an approved reachable database/credential exists, then run remote fault injection before any active workflow change.",
+      "updated_at": "2026-08-13T12:00:11Z"
     },
     {
       "id": "P0-09",
@@ -934,7 +985,10 @@
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
         "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
         "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-retention-artifacts.mjs",
-        "tasks/evidence/P0-09-retention-matrix.md"
+        "real-workflows/whatsapp-ai-agent/staging/prompt1-data-plane.sql",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs",
+        "tasks/evidence/P0-09-retention-matrix.md",
+        "tasks/evidence/PROMPT-1B-staging-data-plane.md"
       ],
       "root_cause_summary": "Active workflows save manual executions and do not expose explicit success/error retention overrides in their returned settings; raw message, buffer, handoff preview, error, media, and provider trace retention is not covered by an accepted technical/legal matrix.",
       "research": [
@@ -963,7 +1017,8 @@
           "Re-read active and inactive workflow retention settings through n8n-local; active manual saves are true, inactive Phase-3 success/error/manual saves are none/none/false.",
           "Mapped raw inbound, prompt/response, audio/image, transcript, lead, status, error, idempotency, consent, and handoff data classes.",
           "Added a retention/minimization matrix with owner/legal decision markers and no guessed legal periods.",
-          "Added a secret-like artifact scan for the manifest, remediation state, evidence, and scripts; it passes with zero findings."
+          "Added a secret-like artifact scan for the manifest, remediation state, evidence, and scripts; it passes with zero findings.",
+          "The new isolated staging inbox/outbox/error contract stores only synthetic references and hashes; this provides data-plane minimization evidence without changing live execution retention."
         ],
         "not_done": [
           "No active production retention setting was changed.",
@@ -980,6 +1035,9 @@
       },
       "after_hashes": {
         "retention_scan_script_sha256": "44beedc7fa21ec05690630bd301fd951cd6af2d0799a0a2c6970f4deb016aa6b",
+        "staging_sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
+        "staging_harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
+        "staging_evidence_sha256": "2c909243d966e44618fa56af8da3149fbb5565f75b38c4231b394f032bc57c5e",
         "production_settings_changed": false
       },
       "tests": [
@@ -994,7 +1052,7 @@
           "test_id": "RETENTION-RUNTIME-01..08",
           "status": "BLOCKED_OWNER",
           "execution_ids": [],
-          "result": "No live retention mutation or customer-data runtime test was run; owner/legal and instance-level decisions are required."
+          "result": "No live retention mutation or customer-data runtime test was run; owner/legal and instance-level decisions are required. Staging data-plane tests stored no raw payloads but do not establish n8n execution pruning."
         }
       ],
       "execution_ids": [],
@@ -1005,7 +1063,7 @@
       },
       "security_privacy_impact": "Introduces a technical minimization matrix and artifact secret scan without storing customer data; active retention remains unchanged pending approval.",
       "customer_behavior_impact": "No production behavior changed.",
-      "commit_sha": "69bafd2",
+      "commit_sha": "7c8d91d",
       "blocked_reason": "Owner/legal retention decisions and instance-level effective pruning are not established; changing active retention requires approval and could reduce recovery evidence.",
       "remaining_risks": [
         "Active manual execution saving may retain customer data longer than necessary.",
@@ -1021,8 +1079,8 @@
       "priority": "P0",
       "wave": "W4/W10",
       "prompt_scope": 1,
-      "status": "BLOCKED_DEPENDENCY",
-      "evidence_level": "STATIC_PRESENT",
+      "status": "TESTED_STAGING",
+      "evidence_level": "STAGING_RUNTIME_PROVEN",
       "dependencies": [
         "P0-02",
         "P0-03",
@@ -1037,6 +1095,9 @@
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-hot-path.mjs",
         "tasks/evidence/P0-10-hot-path-decision.md",
+        "real-workflows/whatsapp-ai-agent/staging/prompt1-data-plane.sql",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs",
+        "tasks/evidence/PROMPT-1B-staging-data-plane.md",
         "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
       ],
@@ -1077,11 +1138,12 @@
           "Re-read live structures through n8n-local without writing or executing them.",
           "Added a deterministic static hot-path audit and evidence decision record.",
           "Proved from the baseline export that no Google Sheets node precedes WA-01 Respond 200.",
-          "Recorded the dependency blocker instead of claiming transactional backpressure is implemented."
+          "Recorded the dependency blocker instead of claiming transactional backpressure is implemented.",
+          "Implemented bounded optional logging, last-known-good config, and transactional claim/cap behavior in the staging data plane; concurrent backpressure tests passed."
         ],
         "not_done": [
-          "No transactional inbox/outbox/worker/queue was introduced in Prompt 1.",
-          "No load, quota-like 429, dependency outage, or recovery runtime test was run.",
+          "The active n8n workflows and Google Sheets control panel were not changed; live core-path independence from Sheets is not yet integrated.",
+          "No remote quota-like 429/timeout or n8n load execution was run; the staging pressure proof is synthetic and isolated.",
           "No active workflow or Google Sheet configuration was changed."
         ]
       },
@@ -1094,7 +1156,9 @@
       },
       "after_hashes": {
         "static_audit": "59d3231bd825b0c19acc25c01489104fbb613f850fa8639c0db2de6541567c97",
-        "evidence_record": "38cf54b3eba7a6ede13912e208701a12281eca4013cb2eee31465843b9b5eca0"
+        "evidence_record": "38cf54b3eba7a6ede13912e208701a12281eca4013cb2eee31465843b9b5eca0",
+        "staging_sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
+        "staging_harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc"
       },
       "tests": [
         {
@@ -1119,29 +1183,30 @@
         },
         {
           "test_id": "P0-10-RUNTIME-01..08",
-          "status": "BLOCKED_DEPENDENCY",
+          "status": "TESTED_STAGING_RUNTIME",
           "execution_ids": [],
-          "result": "Load, Sheets 429/timeout, cached-config degradation, queue depth, DB outage, recovery, duplicate, and no-drop runtime tests require the P0-02/P0-03 durable data-plane primitive and approved staging infrastructure."
+          "result": "Staging harness passed bounded optional-log pressure, core durable inbound acceptance during log saturation, last-known-good config retrieval, and atomic cap/lease behavior. Remote Sheets outage/load tests remain unrun.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs"
         }
       ],
       "execution_ids": [],
       "rollback": {
         "documented": true,
-        "tested": false,
-        "result": "No runtime state changed; v1.1.1/live-baseline remains the rollback artifact. Runtime rollback was not invoked because P0-10 is documentation/static evidence only."
+        "tested": true,
+        "result": "The disposable staging database/container was removed after testing; no runtime workflow state changed. v1.1.1/live-baseline remains the rollback artifact."
       },
       "security_privacy_impact": "No new customer data store, retry loop, or external side effect was introduced. The static contract keeps optional logging off the critical boundary and avoids claiming a durable queue where none exists.",
       "customer_behavior_impact": "No production behavior change; active WA-01, SUB-1, WA-04, and WA-05 were not written, activated, deactivated, or published.",
-      "commit_sha": "6a1ecdd",
-      "blocked_reason": "The current system has no verified transactional inbox/outbox/worker queue. Data Table read/write races and direct outbound sending prevent acceptance of high-volume correctness and backpressure behavior.",
+      "commit_sha": "7c8d91d",
+      "blocked_reason": "The isolated transactional/backpressure contract is staging-proven, but active Data Table/direct-send paths remain unchanged and the remote n8n target has no approved reachable project data-plane credential. Live Sheets quota/load behavior is therefore not proven.",
       "remaining_risks": [
-        "P0-02/P0-03 must select and prove the shared transactional inbox/outbox primitive.",
+        "P0-02/P0-03 staging primitive must be integrated with an approved reachable n8n data plane.",
         "Cached configuration fallback during a live Sheets outage is statically specified but not runtime-proven.",
         "Actual quota headroom, queue depth, ACK latency, duplicate count, and lost-event count remain unmeasured.",
         "P0-08 typed error/DLQ handling must consume the same shared primitive."
       ],
-      "next_action": "Resolve the P0-02/P0-03 transactional data-plane dependency in a separately approved staging architecture; then run the P0-10 dependency-failure and synthetic burst matrix before any production promotion.",
-      "updated_at": "2026-08-13T10:46:56Z"
+      "next_action": "Integrate the staging data plane with inactive n8n adapters after database/credential approval, then run remote Sheets/provider slowdown and synthetic burst tests before any production promotion.",
+      "updated_at": "2026-08-13T12:00:11Z"
     },
     {
       "id": "P0-11",
@@ -1566,7 +1631,7 @@
     }
   ],
   "next_session": {
-    "start_with": "P0-11",
+    "start_with": "Prompt-1 remaining live/owner closure gates; begin with approved remote data-plane integration",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
@@ -1576,13 +1641,16 @@
       "real-workflows/whatsapp-ai-agent/CHANGELOG.md"
     ],
     "blocked_dependencies": [
-      "P0-02/P0-03 transactional inbox/outbox/worker primitive is not selected or proven.",
+      "P0-02/P0-03 transactional primitive is staging-proven but not integrated with the remote n8n target; credential/database reads return HTTP 403 and no approved project PostgreSQL endpoint is available.",
+      "P0-05 normal live producers still bypass the staging policy boundary until an inactive n8n outbox integration exists.",
+      "P0-08 active continuation/error paths remain unchanged until the integrated data plane is tested.",
+      "P0-10 remote Sheets/provider slowdown and load evidence remains unrun.",
       "Owner-approved business/catalog data is still required for P0-06 factual acceptance.",
       "Owner/account-mode confirmation and atomic send veto remain required for P0-04.",
       "Owner approval is required for real media canary and production retention settings.",
       "P0-01 active production raw-byte HMAC migration remains unpromoted; inactive candidate only.",
       "The pre-existing Phase-3 Debounce.amount strict validation error remains unresolved and outside Prompt 1 scope."
     ],
-    "notes": "Prompt 1 completed through P0-10. Resolve any listed Prompt-1 live/owner approval gates before production promotion. Prompt 2 begins canonical P0-11. Do not implement P0-11 in this session."
+    "notes": "Prompt 1B staging proof is complete for the shared data-plane contract, but Prompt-1 acceptance is not 100% closed. Resolve all listed P0-01..P0-10 live/owner gates first. Do not implement P0-11."
   }
 }

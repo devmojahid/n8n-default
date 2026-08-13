@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T10:46:56Z",
-  "last_updated_by": "Codex Prompt 1 P0-10 static hot-path audit",
+  "last_updated_at": "2026-08-13T12:00:11Z",
+  "last_updated_by": "Codex Prompt 1B isolated transactional staging proof",
   "purpose": "Secret-free Prompt 1 golden baseline; no production workflow behavior was changed.",
   "environment": {
     "repository_root": "/home/mojahid/dev/n8n",
@@ -37,6 +37,27 @@
       "phase3_gemini_vision": "gemini-3.6-flash"
     },
     "model_support_status": "Account/provider support for configured custom-looking IDs was not independently API-verified; do not change model IDs from this manifest."
+  },
+  "prompt1_staging_data_plane": {
+    "status": "STAGING_RUNTIME_PROVEN_NOT_LIVE_INTEGRATED",
+    "sql_path": "real-workflows/whatsapp-ai-agent/staging/prompt1-data-plane.sql",
+    "sql_sha256": "71e85c3e6ee1210a5c96a7823d2bafdc2ae0567d3bba156e4b6bc6a00480ebe4",
+    "harness_path": "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-plane.mjs",
+    "harness_sha256": "fa4185a4d386f8d37630a4a7294ef4fe2d6350426a801ba1f07e6b0c23a6f8fc",
+    "implementation_commit_sha": "7c8d91d",
+    "evidence_path": "tasks/evidence/PROMPT-1B-staging-data-plane.md",
+    "evidence_sha256": "2c909243d966e44618fa56af8da3149fbb5565f75b38c4231b394f032bc57c5e",
+    "namespace": "wa_prompt1_stage",
+    "database_image": "postgres:17-alpine",
+    "network": "none",
+    "published_port": false,
+    "synthetic_runtime_tests": 34,
+    "synthetic_runtime_passed": 34,
+    "n8n_execution_ids": [],
+    "remote_integration": "NOT_PROVEN",
+    "remote_integration_blocker": "n8n-local credential/database reads return HTTP 403; no authorized project PostgreSQL endpoint/credential was available",
+    "production_behavior_changed": false,
+    "rollback": "Disposable container removed after test; no production migration performed"
   },
   "production_workflows": [
     {
@@ -537,10 +558,11 @@
   },
   "drift_check": {
     "status": "NO_UNEXPECTED_VERSION_DRIFT_OBSERVED",
-    "basis": "All five production workflow published and draft version IDs, names, node counts, connection counts, settings, and relevant nodes re-read from n8n-local match the 2026-07-31 baseline metadata.",
+    "basis": "All five production workflow published and draft version IDs, names, node counts, connection counts, settings, and relevant nodes re-read from n8n-local match the 2026-07-31 baseline metadata; health/list/credential/database checks were re-run during Prompt 1B.",
     "limitations": [
       "Exact live body SHA-256 was not recomputed from MCP payloads.",
       "Config values not required for baseline comparison were not exported.",
+      "Credential reads and built-in database audit were rejected with HTTP 403.",
       "No production workflow was written, activated, deactivated, published, or executed."
     ]
   },
@@ -552,9 +574,36 @@
     "TEST-PLAN-1.7",
     "TEST-PLAN-1.9"
   ],
+  "prompt1b_staging_test_ids": [
+    "DP-SCHEMA-01",
+    "P0-02-INBOX-SEQ-01",
+    "P0-02-INBOX-CONC-01",
+    "P0-02-INBOX-RESTART-01..02",
+    "P0-02-INBOX-RETRY-DLQ-01",
+    "P0-03-OUTBOX-CONC-01",
+    "P0-03-ORDER-01..04",
+    "P0-03-AMBIG-01..03",
+    "P0-03-CAP-01",
+    "P0-04-STATE-01..03",
+    "P0-05-POLICY-01..04",
+    "P0-08-ERROR-01..02",
+    "P0-10-BACKPRESSURE-01..02",
+    "P0-10-CONFIG-01",
+    "DP-EVIDENCE-01"
+  ],
   "approval_status": {
     "prompt1_processed_through": "P0-10",
     "next_canonical_issue": "P0-11 — Recovery objective / restore / failover proof missing",
+    "prompt1b_staging_data_plane_proven": true,
+    "prompt1_acceptance_closed": false,
+    "prompt1_remaining_gates": [
+      "P0-01 isolated n8n raw-byte candidate runtime proof",
+      "P0-02/P0-03/P0-05/P0-08/P0-10 remote n8n data-plane integration and runtime proof",
+      "P0-04 owner account-mode/subscription confirmation",
+      "P0-06 owner-approved business/catalog/policy data",
+      "P0-07 approved real WhatsApp media canary",
+      "P0-09 owner/legal retention and effective n8n pruning proof"
+    ],
     "production_behavior_changed": false,
     "activation_performed": false,
     "publish_performed": false,
