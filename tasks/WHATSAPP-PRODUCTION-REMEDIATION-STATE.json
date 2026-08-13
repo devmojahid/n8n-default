@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T22:41:17Z",
-  "last_updated_by": "Codex Prompt 1K-P2 live product-source promotion",
+  "last_updated_at": "2026-08-13T22:51:29Z",
+  "last_updated_by": "Codex Prompt 1K-P2 final read-only live parity",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -553,6 +553,25 @@
         {"id": "P001", "name": "Sample T-Shirt (Red)", "price": 450, "currency": "BDT", "stock": 25, "active": true},
         {"id": "P002", "name": "Sample T-Shirt (Black)", "price": 450, "currency": "BDT", "stock": 10, "active": false}
       ]
+    },
+    "final_read_only_parity": {
+      "checked_at": "2026-08-13T22:51:29Z",
+      "wa01_active": true,
+      "wa01_active_version_id": "8b585104-c136-401b-9cce-c1555202d3c0",
+      "wa04_active": true,
+      "wa04_active_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30",
+      "latest_successful_wa04_execution_id": "6569552",
+      "latest_successful_wa04_execution_stopped_at": "2026-08-13T22:51:29.836Z",
+      "cache_table_id": "B1fxIalYyWzk4zkk",
+      "cache_key": "__products",
+      "cache_snapshot_synced_at": "2026-08-14T04:51:29.819+06:00",
+      "cache_products": [
+        {"id": "P001", "name": "Sample T-Shirt (Red)", "price": 450, "currency": "BDT", "stock": 25, "active": true},
+        {"id": "P002", "name": "Sample T-Shirt (Black)", "price": 450, "currency": "BDT", "stock": 10, "active": false}
+      ],
+      "bot_name_cache": "Mira",
+      "media_workflows_active": false,
+      "unexpected_drift": false
     },
     "validation": {
       "wa04": "PASS; 0 errors, 2 pre-existing warnings",

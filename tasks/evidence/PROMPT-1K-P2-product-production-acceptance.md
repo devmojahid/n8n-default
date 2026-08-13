@@ -160,3 +160,17 @@ ID, and final Meta status. Do not use a synthetic replay for this gate.
 No Git push was performed. P0-11 and Prompt 2 were not started.
 
 Local repository commit: `e4cbfd53fdc598f629baf3855323ebe12dcb515b` (no push).
+
+## Final read-only live parity
+
+After the bounded commits, `n8n-local` re-read both active workflows and the
+existing `wa_config_cache` table. WA-01 remained active at published version
+`8b585104-c136-401b-9cce-c1555202d3c0`; WA-04 remained active at published
+version `d444b20b-304c-49b1-bc54-6183f7a7ea30`. Successful WA-04 execution
+`6569552` stopped at `2026-08-13T22:51:29.836Z`, and the fresh `__products`
+snapshot remained sourced from `Google Sheets:Products` with P001 active at
+450 BDT/stock 25 and P002 inactive. `botName` remained restored to `Mira`.
+All media workflows remained inactive and no unexpected drift was observed.
+
+The follow-up documentation commit is recorded in the repository history
+alongside the promotion commit.
