@@ -305,6 +305,7 @@
   },
   "prompt1i_final_current_text_pilot_verification": {
     "captured_at": "2026-08-13T20:19:09Z",
+    "commit_sha": "aa67bf4",
     "evidence_path": "tasks/evidence/PROMPT-1I-final-current-text-pilot.md",
     "target_instance": "https://vibeacademy.cloud",
     "manifest_parity": "PASS",

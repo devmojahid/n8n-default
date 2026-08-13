@@ -5,6 +5,8 @@ route. This record is the Prompt-1I continuation of Prompt 1H. It does not
 start P0-11, create Prompt 2, reopen the deferred transactional architecture,
 or activate media.
 
+Repository evidence commit: `aa67bf4`.
+
 ## Scope and live baseline
 
 - Release scope: `SUPERVISED_SMALL_BUSINESS_TEXT_PILOT`.
