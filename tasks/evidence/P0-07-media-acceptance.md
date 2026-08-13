@@ -4,7 +4,7 @@ Status: `READY_FOR_APPROVAL`
 
 Evidence classification: `STATIC_PRESENT`
 
-Captured: 2026-08-13
+Captured: 2026-08-13 (Prompt 1D continuation)
 
 ## Current candidate inventory
 
@@ -13,13 +13,14 @@ were re-read without activation:
 
 | Role | Workflow ID | Active | Nodes | Current draft evidence |
 | --- | --- | ---: | ---: | --- |
-| Phase-3 WA-01 media gateway | `c4ln9FOjjUP30MsP` | no | 90 | `0b37f8d2-7f3a-4705-ada7-5f7c7513c691` |
+| Phase-3 WA-01 media gateway | `c4ln9FOjjUP30MsP` | no | 90 | `2b233383-3dc8-4f65-a4e5-4b0d7b6e1bc5` |
 | SUB-2 media understanding | `6Ge4MJ3DgB9xKEYo` | no | 65 | `d0fcdb01-92a2-4902-984c-15fb94345d1d` |
 | Provider harness | `GRGbbZQ8BNJbZqgt` | no | 16 | `ced3a2ec-30a1-425a-a316-0e5f0bd1e794` |
 | Config/products candidate | `zmfxTteR1sTrjvvX` | no | 14 | `4032bcee-35c5-4865-8593-ac4fc2926ea8` |
 
-No workflow was activated, published, deleted, or otherwise changed for this
-issue.
+Only the inactive Phase-3 gateway draft was changed for this issue: its
+staging `⏳ Debounce.amount` is now numeric `8` so strict validation can run.
+It was not activated or published. Production workflows were not changed.
 
 ## Safeguards re-read
 
@@ -44,9 +45,9 @@ offline behavior without provider/customer side effects.
 Current n8n-local strict validation:
 
 - SUB-2: 0 errors, 36 warnings, 0 invalid connections;
-- Phase-3 WA-01: 1 pre-existing error on `⏳ Debounce` (`amount` is a string,
-  expected number), 30 warnings, 0 invalid connections. This baseline issue
-  was not changed under P0-07.
+- Phase-3 WA-01: 0 errors, 30 warnings, 0 invalid connections after the
+  inactive-candidate-only numeric debounce correction. The value `8` is a
+  staging-safe validation value, not an approved production debounce policy.
 
 Historical isolated provider-harness execution IDs remain historical evidence
 only: `6022030`, `6022033`, `6022041`, `6022043`, `6022021`, `6022360`,
@@ -70,6 +71,8 @@ does not claim `CLOSED`, `PRODUCTION_RUNTIME_PROVEN`, or media production.
 
 ## Rollback
 
-No runtime change was made. All candidates remain inactive. The golden baseline
-under `real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/`
-remains the rollback reference for the active text system.
+The inactive candidate correction is reversible by restoring its pre-change
+draft/export (`a4003cc7...` / `0b37f8d2...`) or discarding the candidate. All
+media candidates remain inactive. The golden baseline under
+`real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/` remains
+the rollback reference for the active text system.

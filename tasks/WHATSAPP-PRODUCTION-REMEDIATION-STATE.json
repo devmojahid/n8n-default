@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T12:33:25Z",
-  "last_updated_by": "Codex Prompt 1C live-gate reconciliation",
+  "last_updated_at": "2026-08-13T14:10:15Z",
+  "last_updated_by": "Codex Prompt 1D live-closure evidence",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -85,6 +85,38 @@
     "p0_11_started": false,
     "closure": "Prompt 1 remains NOT 100% COMPLETE; remote data-plane, owner, retention, isolated n8n HMAC, and real media acceptance gates remain open"
   },
+  "prompt1d_live_closure": {
+    "captured_at": "2026-08-13T14:10:15Z",
+    "evidence_path": "tasks/evidence/PROMPT-1D-live-closure.md",
+    "evidence_sha256": "45f08e14b8a790f531c70aa8b717649af33a34b6555dc1a228ce7256f2695546",
+    "n8n_local_health": "PASS",
+    "target_instance": "https://vibeacademy.cloud",
+    "manifest_parity_before_write": "PASS",
+    "unexpected_production_drift": false,
+    "approved_project_postgresql_target": false,
+    "required_action_marker": "PROMPT1_ACTION_REQUIRED_POSTGRES",
+    "p0_01_isolated_runtime": {
+      "probe_workflow_id": "PKOZSMwI261FMAlj",
+      "gate_workflow_id": "Up6ArQI8ZdUPB2UO",
+      "cases_passed": "11/11",
+      "execution_ids": [],
+      "final_active_state": false
+    },
+    "p0_07_candidate_validation": {
+      "workflow_id": "c4ln9FOjjUP30MsP",
+      "draft_version_id": "2b233383-3dc8-4f65-a4e5-4b0d7b6e1bc5",
+      "strict_errors": 0,
+      "strict_warnings": 30,
+      "candidate_only_debounce_amount": 8
+    },
+    "production_behavior_changed": false,
+    "production_activation_or_publish": false,
+    "credential_mutation": false,
+    "webhook_or_meta_change": false,
+    "real_customer_message_sent": false,
+    "p0_11_started": false,
+    "closure": "Prompt 1 remains NOT 100% COMPLETE; P0-01 isolated staging proof is ready for approval, while the remote transactional data plane and owner/live/media/retention gates remain open."
+  },
   "bootstrap": {
     "id": "W0.01 / P0-18 FOUNDATION",
     "status": "COMPLETED_STATIC_BASELINE",
@@ -97,9 +129,9 @@
   "summary": {
     "p0_total": 20,
     "closed": 0,
-    "implemented_staging": 1,
+    "implemented_staging": 0,
     "tested_staging": 5,
-    "ready_for_approval": 1,
+    "ready_for_approval": 2,
     "blocked": 3,
     "in_progress": 0,
     "pending": 10
@@ -111,23 +143,28 @@
       "priority": "P0",
       "wave": "W1/W2",
       "prompt_scope": 1,
-      "status": "IMPLEMENTED_STAGING",
-      "evidence_level": "STATIC_PRESENT",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "STAGING_RUNTIME_PROVEN",
       "dependencies": [],
       "live_workflows": [
         "xMlUjN9d6G1YGAuj",
         "c4ln9FOjjUP30MsP"
       ],
       "candidate_workflows": [
-        "c4ln9FOjjUP30MsP"
+        "c4ln9FOjjUP30MsP",
+        "PKOZSMwI261FMAlj",
+        "Up6ArQI8ZdUPB2UO"
       ],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
         "tasks/lessons-2026-07-25-signature-gate-incident.md",
         "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-auth-fixtures.mjs",
-        "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/WA-01-gateway-brain-media-p0-01-raw-hmac.json"
+        "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/WA-01-gateway-brain-media-p0-01-raw-hmac.json",
+        "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-probe.json",
+        "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-gate.json",
+        "tasks/evidence/PROMPT-1D-live-closure.md"
       ],
-      "root_cause_summary": "Current published path uses Raw→Text before Crypto HMAC; only historical ASCII signature proof exists. Canonical Unicode/mutation/retry corpus is absent.",
+      "root_cause_summary": "The published production path remains unchanged and still requires a future raw-byte migration. The inactive Phase-3 candidate already consumes Webhook binary data directly for HMAC, but Prompt 1D lacked isolated n8n runtime proof for Unicode, mutation, missing, and wrong-signature cases.",
       "research": [
         {
           "source": "https://github.com/fbsamples/whatsapp-api-examples/blob/main/signature-validation-with-webhooks-payloads/app.py",
@@ -154,12 +191,14 @@
           "Updated inactive candidate c4ln9FOjjUP30MsP only: Webhook POST output now feeds Crypto HMAC directly; Raw→Text remains a parallel parser.",
           "Configured Crypto v2 with binaryData=true, binaryPropertyName=data, type=SHA256, encoding=hex, and removed the text value input.",
           "Added 12 synthetic fixture IDs and a constant-time comparison test harness.",
-          "Exported the post-change inactive draft to the versioned P0-01 artifact."
+          "Exported the post-change inactive draft to the versioned P0-01 artifact.",
+          "Created inactive no-provider HMAC probe PKOZSMwI261FMAlj and isolated authentication gate Up6ArQI8ZdUPB2UO using the existing credential reference without changing credentials.",
+          "Temporarily activated only the isolated test workflows, ran 11 synthetic HTTP raw-byte cases, and returned both workflows to inactive state."
         ],
         "not_done": [
-          "No n8n runtime fixture invocation was run because this candidate still contains external provider/send paths.",
           "The active production workflow xMlUjN9d6G1YGAuj was not changed.",
-          "Production GET/POST acceptance and Meta retry behavior remain unverified."
+          "Production GET/POST acceptance, Meta retry behavior, and production promotion remain unverified/approval-gated.",
+          "No n8n execution IDs were retained because both isolated workflows were configured with execution data saving disabled; direct HTTP request results are recorded without fabricated execution IDs."
         ]
       },
       "before_hashes": {
@@ -171,12 +210,16 @@
       },
       "after_hashes": {
         "candidate_workflow_id": "c4ln9FOjjUP30MsP",
-        "candidate_draft_version_id": "0b37f8d2-7f3a-4705-ada7-5f7c7513c691",
-        "candidate_export_sha256": "a4003cc742090d8b2fb58421acba2b5050c24ec66f0034fccd704a6bebdbff22",
+        "candidate_draft_version_id": "2b233383-3dc8-4f65-a4e5-4b0d7b6e1bc5",
+        "candidate_export_sha256": "ee2ef49900521acedb399ceb8ebaf5415ecaa7dd746f66aab38a734f1a5b4783",
         "candidate_node_count": 90,
         "candidate_connection_count": 69,
         "hmac_binary_data": true,
-        "hmac_binary_property_name": "data"
+        "hmac_binary_property_name": "data",
+        "isolated_probe_workflow_id": "PKOZSMwI261FMAlj",
+        "isolated_probe_export_sha256": "8932a664629dc267f4a185d74365b2d81774a307d1890aab11397b9369a38476",
+        "isolated_gate_workflow_id": "Up6ArQI8ZdUPB2UO",
+        "isolated_gate_export_sha256": "cff783150479e407fc3510c57dd88e47b3c014d570337f1116ee234249cf59d2"
       },
       "tests": [
         {
@@ -196,28 +239,35 @@
         },
         {
           "test_id": "N8N-VALIDATE-c4ln9FOjjUP30MsP",
-          "status": "BLOCKED_BASELINE",
+          "status": "CURRENT_PASS_WITH_WARNINGS",
           "execution_ids": [],
-          "result": "Strict validator found zero invalid connections but one pre-existing error on Debounce: property amount must be a number, got string; 30 warnings. This unrelated baseline error was not changed."
+          "result": "Strict validator found zero errors, zero invalid connections, and 30 warnings after the inactive candidate Debounce amount was set to numeric 8."
+        },
+        {
+          "test_id": "P1D-N8N-HMAC-GATE-01..11",
+          "status": "CURRENT_PASS_STAGING_RUNTIME",
+          "execution_ids": [],
+          "result": "11/11 direct synthetic HTTP cases passed in the isolated n8n gate: eight valid raw-byte fixtures returned 200, missing signature returned 401, wrong signature returned 401, and one-byte mutation returned 401. No provider/customer side effect path existed.",
+          "request_evidence": "P1D-HMAC-20260813-01..11"
         }
       ],
       "execution_ids": [],
       "rollback": {
         "documented": true,
         "tested": false,
-        "result": "Rollback is documented: restore the pre-change inactive artifact/hash d1268c96... or discard the inactive candidate; production v1.1.1 remains unchanged. No rollback was executed."
+        "result": "Rollback is documented: restore the pre-Prompt-1D inactive artifact/hash a4003cc7... or discard the inactive candidate; production v1.1.1 remains unchanged. The two isolated test workflows were independently deactivated after testing; production rollback was not exercised."
       },
       "security_privacy_impact": "Improves candidate authenticity by preventing lossy text conversion before HMAC; synthetic fixtures contain no customer data or secrets.",
       "customer_behavior_impact": "No production behavior change; only inactive candidate c4ln9FOjjUP30MsP was edited.",
-      "commit_sha": "74c2769",
-      "blocked_reason": "Staging n8n runtime/Meta delivery proof was not run because the inactive candidate still has external send/provider paths and no isolated test endpoint was approved.",
+      "commit_sha": "",
+      "blocked_reason": "Isolated staging authentication proof is complete. Production promotion, live Meta retry acceptance, and any active workflow change remain approval-gated.",
       "remaining_risks": [
         "Active production xMlUjN9d6G1YGAuj still uses Raw→Text before HMAC.",
         "Crypto node failure still has continueRegularOutput on the inactive candidate; P0-08 owns failure classification.",
-        "The candidate has an unrelated pre-existing validator error on Debounce."
+        "The isolated test proof used the existing credential reference but did not prove current Meta delivery/retry behavior."
       ],
-      "next_action": "Commit bounded P0-01 artifacts locally; retain production unchanged. Revisit runtime proof only with an isolated approved staging trigger.",
-      "updated_at": "2026-08-13T10:00:00Z"
+      "next_action": "Keep production unchanged; obtain explicit approval only if promoting the raw-byte candidate and run live Meta acceptance separately.",
+      "updated_at": "2026-08-13T14:10:15Z"
     },
     {
       "id": "P0-02",
@@ -810,13 +860,14 @@
         "planned": [
           "Keep all Phase-3 workflows inactive until explicit canary approval.",
           "Run approved real WhatsApp modality tests and inspect customer-visible results, provider status, privacy cleanup, and text regression.",
-          "Resolve or explicitly accept the unrelated gateway Debounce validation error before any activation decision."
+          "Keep the gateway candidate validation-clean for staging while preserving the production workflow unchanged."
         ],
         "completed": [
           "Re-read current inactive media gateway, SUB-2, provider harness, and products/config candidate through n8n-local.",
           "Confirmed media safeguards and candidate IDs/version metadata without exposing credentials or payloads.",
           "Ran current offline Phase-3 suite: 62/62 passed.",
-          "Ran strict n8n-local validation: SUB-2 0 errors/36 warnings; gateway 1 pre-existing Debounce error/30 warnings; zero invalid connections.",
+          "Ran strict n8n-local validation: SUB-2 0 errors/36 warnings; gateway 0 errors/30 warnings after setting inactive-candidate Debounce.amount to numeric 8; zero invalid connections.",
+          "Updated only inactive candidate c4ln9FOjjUP30MsP; production WA-01 and active SUB-1 were not changed.",
           "Recorded the real WhatsApp media acceptance matrix and approval boundary."
         ],
         "not_done": [
@@ -835,7 +886,11 @@
       },
       "after_hashes": {
         "acceptance_record_sha256": "c129654647297948242af17a80b57c5b25993fe621833900db572d9f76dfd976",
-        "candidate_workflows_changed": false,
+        "candidate_workflows_changed": true,
+        "gateway_workflow_id": "c4ln9FOjjUP30MsP",
+        "gateway_draft_version_id": "2b233383-3dc8-4f65-a4e5-4b0d7b6e1bc5",
+        "gateway_export_sha256": "ee2ef49900521acedb399ceb8ebaf5415ecaa7dd746f66aab38a734f1a5b4783",
+        "gateway_debounce_amount_seconds": 8,
         "production_workflow_changed": false
       },
       "tests": [
@@ -854,9 +909,9 @@
         },
         {
           "test_id": "N8N-VALIDATE-PHASE3-WA01",
-          "status": "BLOCKED_BASELINE",
+          "status": "CURRENT_PASS_WITH_WARNINGS",
           "execution_ids": [],
-          "result": "Strict validation: one pre-existing Debounce.amount type error, 30 warnings, 0 invalid connections; not changed in P0-07."
+          "result": "Strict validation: 0 errors, 30 warnings, 0 invalid connections after inactive candidate Debounce.amount was set to numeric 8. This is candidate-only staging evidence; no production activation occurred."
         },
         {
           "test_id": "P0-07-REAL-MEDIA-01..07",
@@ -873,16 +928,15 @@
       },
       "security_privacy_impact": "Candidate retains explicit MIME/size/codec checks, provider allowlists, bounded fallback, binary reattachment, and normalized failures; real retention/cleanup proof remains outstanding.",
       "customer_behavior_impact": "No production or candidate activation; current text production behavior is unchanged.",
-      "commit_sha": "39cffed",
-      "blocked_reason": "Ready for explicit owner approval/canary only; real WhatsApp modality tests and customer-visible evidence are unavailable. The gateway also retains an unrelated pre-existing Debounce validation error.",
+      "commit_sha": "",
+      "blocked_reason": "Ready for explicit owner approval/canary only; real WhatsApp modality tests and customer-visible evidence are unavailable. The inactive gateway candidate is now validation-clean, but its fixed 8-second debounce is a staging-safe value and not a production configuration decision.",
       "remaining_risks": [
         "Provider/model compatibility is not independently current-account verified.",
         "Real voice/image and Bangla voice customer-visible acceptance is unproven.",
-        "The gateway candidate's unrelated Debounce validation error remains.",
         "Privacy/execution retention cleanup needs a real candidate inspection."
       ],
-      "next_action": "Obtain explicit media-canary approval, resolve the gateway baseline validation error, then run the modality-specific acceptance matrix without activating production by default.",
-      "updated_at": "2026-08-13T11:35:00Z"
+      "next_action": "Obtain explicit media-canary approval only after the shared text data plane and owner data gates are resolved; keep all media workflows inactive.",
+      "updated_at": "2026-08-13T14:10:15Z"
     },
     {
       "id": "P0-08",
@@ -1673,12 +1727,15 @@
     }
   ],
   "next_session": {
-    "start_with": "Provide the approved staging PostgreSQL/network/credential/rollback inputs, then resume Prompt-1 inactive integration; do not start P0-11",
+    "start_with": "PROMPT1_ACTION_REQUIRED_POSTGRES: provide the approved dedicated staging PostgreSQL/network/credential/rollback inputs, then resume Prompt-1 inactive integration; do not start P0-11",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
       "tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json",
       "tasks/evidence/PROMPT-1C-live-gate-reconciliation.md",
+      "tasks/evidence/PROMPT-1D-live-closure.md",
+      "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-probe.json",
+      "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-gate.json",
       "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
       "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
       "real-workflows/whatsapp-ai-agent/CHANGELOG.md"
@@ -1691,9 +1748,9 @@
       "Owner-approved business/catalog data is still required for P0-06 factual acceptance.",
       "Owner/account-mode confirmation and atomic send veto remain required for P0-04.",
       "Owner approval is required for real media canary and production retention settings.",
-      "P0-01 active production raw-byte HMAC migration remains unpromoted; inactive candidate only.",
-      "The pre-existing Phase-3 Debounce.amount strict validation error remains unresolved and outside Prompt 1 scope."
+      "P0-01 active production raw-byte HMAC migration remains unpromoted; isolated staging gate is proven and candidate remains inactive.",
+      "The remote n8n credential/database route still returns HTTP 403 and no approved project PostgreSQL target is available."
     ],
-    "notes": "Prompt 1B staging proof remains valid. Prompt 1C re-confirmed no approved remote PostgreSQL target or credential is available; Prompt-1 acceptance is not 100% closed. Resolve all listed P0-01..P0-10 live/owner gates first. Do not implement P0-11."
+    "notes": "Prompt 1B staging proof remains valid. Prompt 1D added isolated n8n raw-byte HMAC runtime evidence and fixed the inactive Phase-3 candidate validation error without touching production. Prompt-1 acceptance is not 100% closed because remote data-plane, owner, business-data, retention, media, and production-approval gates remain open. Do not implement P0-11."
   }
 }

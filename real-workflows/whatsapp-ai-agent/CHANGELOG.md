@@ -1,5 +1,28 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1D — 2026-08-13 · Isolated HMAC runtime and inactive candidate validation (not cut over)
+
+- Re-verified the approved local `n8n-local` route, target identity, manifest
+  parity, active production IDs, inactive candidates, and draft/published
+  pointers. No unexpected production drift was found.
+- Added two inactive, no-provider HMAC test workflows using the existing
+  logical credential reference only: a raw-byte probe and a signature gate.
+  Synthetic HTTP evidence passed **11/11**: eight valid Unicode/byte fixtures
+  returned 200; missing, wrong, and one-byte-mutated signatures returned 401.
+  Both test workflows were immediately returned to inactive state and no n8n
+  execution IDs were fabricated.
+- Corrected the strict validation error on inactive Phase-3 gateway candidate
+  `c4ln9FOjjUP30MsP` by setting its staging `Debounce.amount` to numeric `8`.
+  The candidate now validates with 0 errors, 30 warnings, and 0 invalid
+  connections. This is not a production debounce policy decision.
+- Confirmed that no dedicated approved project PostgreSQL staging target is
+  available. The exact `PROMPT1_ACTION_REQUIRED_POSTGRES` contract is recorded
+  in `tasks/evidence/PROMPT-1D-live-closure.md`; Prompt-1 data-plane gates
+  remain staging-only.
+- No active workflow, production webhook, credential, Meta setting, customer
+  message, or production behavior changed. Prompt 1 remains open and P0-11 was
+  not started.
+
 ## Prompt 1C — 2026-08-13 · Live/owner gate reconciliation (not cut over)
 
 - Re-read the approved local `n8n-local` health, workflow inventory, active and

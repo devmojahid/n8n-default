@@ -18,8 +18,9 @@ ledger.
 
 ## Remaining closure gates
 
-- [ ] P0-01: run the raw-byte HMAC candidate in an approved isolated n8n
-  trigger, including GET/POST negative and no-side-effect checks.
+- [x] P0-01 staging gate: isolated no-provider n8n raw-byte HMAC probe/gate
+  passed 11/11 synthetic HTTP cases and returned inactive. Production GET/POST
+  promotion and live Meta retry acceptance remain approval-gated.
 - [ ] P0-02: obtain an approved reachable project PostgreSQL target/credential;
   integrate the staging inbox with an inactive n8n gateway and prove saved
   state, then seek approval before cutover.
@@ -76,3 +77,21 @@ ledger.
 - Continuation: provide the exact approved staging PostgreSQL/network/
   credential/rollback inputs listed in
   `tasks/evidence/PROMPT-1C-live-gate-reconciliation.md`; do not start P0-11.
+
+## Prompt 1D live-closure checkpoint — 2026-08-13
+
+- `PROMPT1_ACTION_REQUIRED_POSTGRES`: no dedicated approved WhatsApp staging
+  PostgreSQL target or scoped credential is available. The required host,
+  port, database, schema, SSL, network allowlist, least-privilege grants,
+  n8n credential fields, and rollback/removal steps are recorded in
+  `tasks/evidence/PROMPT-1D-live-closure.md`.
+- P0-01: **READY_FOR_APPROVAL** / `STAGING_RUNTIME_PROVEN`. Test-only
+  workflows `PKOZSMwI261FMAlj` and `Up6ArQI8ZdUPB2UO` were briefly enabled for
+  synthetic HTTP testing and are now inactive. No execution IDs were retained
+  because execution-data saving was disabled.
+- P0-07: inactive Phase-3 gateway `c4ln9FOjjUP30MsP` now has 0 strict
+  validation errors after the staging-only numeric debounce correction. The
+  62/62 offline evidence remains valid; real media canary remains owner-gated.
+- P0-02/P0-03/P0-05/P0-08/P0-10 remain blocked on the approved remote data
+  plane. P0-04, P0-06, and P0-09 remain owner/live gated.
+- Prompt 1 is **NOT 100% COMPLETE**. Do not start P0-11.

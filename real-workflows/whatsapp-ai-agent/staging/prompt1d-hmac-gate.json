@@ -1,0 +1,212 @@
+{
+  "id": "Up6ArQI8ZdUPB2UO",
+  "name": "TEST-P1D · Raw-byte HMAC gate (INACTIVE)",
+  "active": false,
+  "updatedAt": "2026-08-13T14:08:01.412Z",
+  "versionId": "d38b62b0-4288-4227-8d99-0be0a6a26e41",
+  "activeVersionId": null,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "p1d-raw-byte-hmac-gate-20260813",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "p1d-gate-webhook-0001",
+      "name": "P1D Gate Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "6d4639a9-667f-4e27-9eb3-16685e4eed03"
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "dataPropertyName": "hmacHex",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "type": "SHA256",
+        "encoding": "hex"
+      },
+      "id": "p1d-gate-crypto-0002",
+      "name": "P1D Gate HMAC",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "credentials": {
+        "crypto": {
+          "id": "jnKP6PWu3U9WFcVF",
+          "name": "WhatsApp App Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "p1d-gate-match",
+                    "leftValue": "={{ ($json.hmacHex || '') !== '' && ('sha256=' + $json.hmacHex) === ($('P1D Gate Webhook').item.json.headers['x-hub-signature-256'] || '') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "verified"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "p1d-gate-missing",
+                    "leftValue": "={{ ($('P1D Gate Webhook').item.json.headers['x-hub-signature-256'] || '') === '' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "missing"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "p1d-gate-switch-0003",
+      "name": "P1D Signature Gate",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "AUTHENTICATED",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "p1d-gate-ok-0004",
+      "name": "P1D Authenticated Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1080,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "UNAUTHENTICATED",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "p1d-gate-deny-0005",
+      "name": "P1D Rejected Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1080,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "P1D Gate Webhook": {
+      "main": [
+        [
+          {
+            "node": "P1D Gate HMAC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1D Gate HMAC": {
+      "main": [
+        [
+          {
+            "node": "P1D Signature Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1D Signature Gate": {
+      "main": [
+        [
+          {
+            "node": "P1D Authenticated Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1D Rejected Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "P1D Rejected Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  }
+}

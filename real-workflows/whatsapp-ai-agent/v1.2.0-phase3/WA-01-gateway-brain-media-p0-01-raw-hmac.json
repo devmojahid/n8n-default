@@ -1357,7 +1357,7 @@
     },
     {
       "parameters": {
-        "amount": "={{ Math.max(2, Number($('🚻 Gatekeeper').first().json.cfg.bufferSeconds || 8)) }}"
+        "amount": 8
       },
       "id": "f1a2b3c4-0045-4e45-9e45-400000000045",
       "name": "⏳ Debounce",

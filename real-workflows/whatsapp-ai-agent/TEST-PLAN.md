@@ -69,6 +69,28 @@ No n8n execution ID was created by this checkpoint. No production workflow,
 credential, Data Table, webhook, Meta setting, or customer recipient was
 changed. See `tasks/evidence/PROMPT-1C-live-gate-reconciliation.md`.
 
+## Prompt 1D — isolated HMAC runtime and candidate validation (2026-08-13)
+
+This checkpoint supersedes only the Prompt-1C status of the isolated HMAC
+gate. Prompt-1C remains preserved as historical evidence. The production
+workflow set and published versions remain unchanged.
+
+| Test | Result | Evidence |
+|---|---|---|
+| P0-01 raw-byte HMAC gate | ✅ `11/11` synthetic HTTP cases | `P1D-HMAC-20260813-01..11`; 8 valid Unicode/byte fixtures returned 200; missing, wrong, and one-byte mutation returned 401 |
+| P0-01 isolated workflow state | ✅ inactive after test | Probe `PKOZSMwI261FMAlj`; gate `Up6ArQI8ZdUPB2UO`; no provider/customer side-effect nodes |
+| P0-01 execution retention | ✅ no retained IDs | Both test workflows had success/error execution saving disabled; no execution IDs were fabricated |
+| P0-07 Phase-3 gateway strict validation | ✅ `0` errors, `30` warnings | Inactive `c4ln9FOjjUP30MsP`, draft `2b233383-3dc8-4f65-a4e5-4b0d7b6e1bc5`; `Debounce.amount=8` staging-only correction |
+| P0-07 real media canary | `BLOCKED_OWNER` | No real voice/image/customer-visible media test was authorized or run; existing 62/62 offline evidence remains valid |
+| P0-02/P0-03/P0-05/P0-08/P0-10 remote integration | `BLOCKED_LIVE` | No dedicated approved project PostgreSQL endpoint/credential; Prompt-1B 34/34 remains staging-only |
+
+`PROMPT1_ACTION_REQUIRED_POSTGRES` is recorded in
+`tasks/evidence/PROMPT-1D-live-closure.md` with the required host, port,
+database, schema, SSL, network, least-privilege, n8n credential, and rollback
+contract. Do not use another project's database or n8n internal tables.
+
+Prompt 1 remains **NOT 100% COMPLETE**. Do not start P0-11.
+
 ## Phase 1 — Gateway foundation
 
 | # | Test | How | Pass looks like |

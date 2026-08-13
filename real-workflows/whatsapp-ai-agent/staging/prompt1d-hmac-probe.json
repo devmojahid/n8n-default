@@ -1,0 +1,101 @@
+{
+  "id": "PKOZSMwI261FMAlj",
+  "name": "TEST-P1D · Raw-byte HMAC probe (INACTIVE)",
+  "active": false,
+  "updatedAt": "2026-08-13T14:06:27.755Z",
+  "versionId": "36086f3c-5d95-4af0-8711-64e0d3d47c7e",
+  "activeVersionId": null,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "p1d-raw-byte-hmac-probe-20260813",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "p1d-hmac-webhook-0001",
+      "name": "P1D HMAC Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "39a73561-c6bd-4b23-a88c-ef24e36efe49"
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "dataPropertyName": "hmacHex",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "type": "SHA256",
+        "encoding": "hex"
+      },
+      "id": "p1d-hmac-crypto-0002",
+      "name": "P1D HMAC Crypto",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "credentials": {
+        "crypto": {
+          "id": "jnKP6PWu3U9WFcVF",
+          "name": "WhatsApp App Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.hmacHex }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "p1d-hmac-response-0003",
+      "name": "P1D HMAC Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        800,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "P1D HMAC Webhook": {
+      "main": [
+        [
+          {
+            "node": "P1D HMAC Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1D HMAC Crypto": {
+      "main": [
+        [
+          {
+            "node": "P1D HMAC Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  }
+}
