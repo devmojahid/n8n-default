@@ -198,6 +198,7 @@
   },
   "prompt1g_live_reconciliation": {
     "captured_at": "2026-08-13T17:49:42Z",
+    "commit_sha": "9d905eb",
     "evidence_path": "tasks/evidence/PROMPT-1G-current-pilot-live-acceptance.md",
     "n8n_local_health": "PASS",
     "target_instance": "https://vibeacademy.cloud",
