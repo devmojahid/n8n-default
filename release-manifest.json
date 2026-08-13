@@ -183,7 +183,7 @@
   },
   "prompt1g_current_pilot_live_acceptance": {
     "captured_at": "2026-08-13T18:43:17Z",
-    "commit_sha": "9d905eb",
+    "commit_sha": "7c6f5a9",
     "evidence_path": "tasks/evidence/PROMPT-1G-current-text-pilot-acceptance.md",
     "prior_evidence_path": "tasks/evidence/PROMPT-1G-current-pilot-live-acceptance.md",
     "contract_artifact": "real-workflows/whatsapp-ai-agent/staging/prompt1g-active-text-contract.json",
