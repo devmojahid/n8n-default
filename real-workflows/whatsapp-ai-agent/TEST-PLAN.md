@@ -1,4 +1,4 @@
-# Test & Verification Plan — updated 2026-08-01
+# Test & Verification Plan — updated 2026-08-13
 
 > Rule (from hard experience): `validate_workflow` passing and a green execution prove
 > NOTHING about correctness — most nodes deliberately continue on error so customers
@@ -19,7 +19,7 @@
 | 1.4 End-to-end reply | 2026-08-01 | ✅ PASS — customer screenshot + inbound execution `6038991`; SUB-1 send execution `6038998`; sent/read/delivered callbacks `6039002`/`6039003`/`6039006` |
 | 1.5 Dedupe drop | 2026-08-13 | ✅ PASS for supervised replay `6558658`/`6558670`; current Data Table race remains a future-risk limitation |
 | 1.6 botOn master switch | 2026-08-13 | ✅ PASS for owner-admin `#off` → ordinary-message skip → `#on` restore (`6559265`/`6559273`/`6559281`) |
-| 1.7 Config sync loop | 2026-08-13 | 🟠 READY_FOR_OWNER_TEST — latest WA-04 runs `6562004`/`6561971`/`6561939` report the Google Sheets credential refresh failure; no fresh Sheet value-change sync is proven |
+| 1.7 Config sync loop | 2026-08-13 | 🟠 READY_FOR_OWNER_TEST — WA-04 now reads/builds/upserts successfully (`6563575`), but no temporary botName → reply → restore sequence is evidenced |
 | 1.8 Error handler fires | 2026-08-13 | ✅ PASS — isolated fault harness reached WA-03 execution `6560013`, wrote `wa_errors`, and completed the configured alert path; harness returned inactive |
 | 1.9 Maintenance manual run | 2026-07-31 | ✅ PASS (execution `6016218`) |
 | 2.1 Quick reply | 2026-08-01 | ✅ PASS — execution `6038991`: verified signature, `quick_hit=true`, no Agent node, one customer-visible greeting; SUB-1 returned `ok=true` (`6038998`) |
@@ -196,6 +196,34 @@ good snapshot; a green WA-04 execution is not counted as a successful sync.
 See `tasks/evidence/PROMPT-1G-current-text-pilot-acceptance.md` for the full
 final disposition and exact owner action. The current text pilot remains
 `NOT_YET_ACCEPTED`; the deferred transactional architecture is not reopened.
+
+## Prompt 1H — final Sheet and business-grounding reconciliation (2026-08-13)
+
+WA-04 credential recovery is now proven by runtime. Execution `6563575` read
+54 Config rows, built 55 rows, upserted 55 rows, and completed the Quick_Replies
+and Knowledge syncs without a credential error. Recent successful runs are
+`6563445`, `6563472`, `6563506`, `6563545`, and `6563575`.
+
+The cache is fresh, with `botName=Mira`, a non-placeholder business name and
+description, timezone, and three general/delivery/payment knowledge rows.
+However, the inspected execution history contains no temporary botName value
+and no customer-visible reply proving the temporary value was used. Test 1.7
+therefore remains `READY_FOR_OWNER_TEST`; the required reversible sequence is
+recorded in `tasks/evidence/PROMPT-1H-sheet-business-final.md`.
+
+P0-06 remains `BLOCKED_OWNER`. The current source still lacks or does not
+prove the product/service catalog and stable IDs, prices/currency,
+stock/freshness, delivery fees/areas/timing, returns/refunds, warranty,
+service area, and human handoff/escalation rule. English/Bangla factual tests
+were not run against an incomplete approved source. No business fact was
+invented.
+
+The active WA-01 debounce validator issue remains classified as
+`ACCEPTED_KNOWN_VALIDATOR_LIMITATION_FOR_CURRENT_PILOT`; burst and mid-merge
+runtime evidence remains valid and no debounce behavior was changed.
+
+See `tasks/evidence/PROMPT-1H-sheet-business-final.md` for the final current
+disposition. The current text pilot remains `NOT_YET_ACCEPTED`.
 
 ## Phase 1 — Gateway foundation
 

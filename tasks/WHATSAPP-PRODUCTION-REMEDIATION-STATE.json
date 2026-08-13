@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T18:43:17Z",
-  "last_updated_by": "Codex Prompt 1G final current text-pilot acceptance reconciliation",
+  "last_updated_at": "2026-08-13T19:32:56Z",
+  "last_updated_by": "Codex Prompt 1H Sheet and business-grounding closure reconciliation",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -241,19 +241,66 @@
     "final_acceptance": "NOT_YET_ACCEPTED",
     "wa04_live_sync_check": {
       "workflow_id": "9nj2rDvOxQkRP0IO",
-      "latest_execution_ids": ["6562004", "6561971", "6561939", "6561912", "6561885"],
-      "overall_execution_status": "SUCCESS_WITH_CONTINUED_ERROR_OUTPUT",
-      "read_config_result": "Google Sheets credential refresh failure; no usable config rows",
-      "upsert_result": "NOT_EXECUTED",
+      "latest_execution_ids": ["6563445", "6563472", "6563506", "6563545", "6563575"],
+      "overall_execution_status": "SUCCESS_WITH_REAL_READ_BUILD_UPSERT",
+      "read_config_result": "54 Config rows read without credential error",
+      "upsert_result": "55 Config rows upserted",
       "cache_table_id": "B1fxIalYyWzk4zkk",
-      "cache_business_info_state": "EXPLICIT_UNCONFIGURED_PLACEHOLDER",
+      "cache_business_info_state": "NON_PLACEHOLDER_BUT_SOURCE_INCOMPLETE",
+      "cache_fresh": true,
+      "quick_replies_sync": "PASS",
+      "knowledge_sync": "PASS; 3 rows",
       "sheet_value_change_gate": "READY_FOR_OWNER_TEST",
       "credential_changed": false
     },
     "business_data_gate": "BLOCKED_OWNER",
+    "p0_06_missing_fields": [
+      "products/services catalog with stable IDs",
+      "prices and currency",
+      "stock and freshness rule",
+      "delivery fees, areas, and timing",
+      "returns/refunds policy",
+      "warranty/guarantee policy",
+      "service area",
+      "human handoff/escalation rule and contact path"
+    ],
+    "english_bangla_factual_tests": "NOT_RUN_SOURCE_INCOMPLETE",
+    "debounce_validator_classification": "ACCEPTED_KNOWN_VALIDATOR_LIMITATION_FOR_CURRENT_PILOT",
     "manual_admin_fallback": "ACCEPTED_FOR_PILOT",
     "media_production_acceptance": "DEFERRED_FEATURE_OWNER_DECISION",
     "preexisting_worktree_change_preserved": ".codex/config.toml whitespace-only change excluded from remediation commit"
+  },
+  "prompt1h_current_text_pilot_live_acceptance": {
+    "captured_at": "2026-08-13T19:32:56Z",
+    "evidence_path": "tasks/evidence/PROMPT-1H-sheet-business-final.md",
+    "target_instance": "https://vibeacademy.cloud",
+    "manifest_parity": "PASS",
+    "unexpected_production_drift": false,
+    "google_sheets_runtime_status": "RECOVERED_AND_PROVEN",
+    "wa04_workflow_id": "9nj2rDvOxQkRP0IO",
+    "wa04_success_execution_ids": ["6563445", "6563472", "6563506", "6563545", "6563575"],
+    "wa04_latest_result": {
+      "read_config_rows": 54,
+      "built_config_rows": 55,
+      "upserted_config_rows": 55,
+      "quick_replies_sync": "PASS",
+      "knowledge_sync": "PASS; 3 rows",
+      "credential_error": false
+    },
+    "config_cache_table_id": "B1fxIalYyWzk4zkk",
+    "config_cache_fresh": true,
+    "config_cache_bot_name": "Mira",
+    "config_cache_business_info_placeholder": false,
+    "knowledge_row_count": 3,
+    "test_1_7": "READY_FOR_OWNER_TEST",
+    "test_1_7_temporary_value_evidence": false,
+    "p0_06": "BLOCKED_OWNER",
+    "english_bangla_factual_tests": "NOT_RUN_SOURCE_INCOMPLETE",
+    "debounce_validator_classification": "ACCEPTED_KNOWN_VALIDATOR_LIMITATION_FOR_CURRENT_PILOT",
+    "media_active": false,
+    "postgresql_redis_queue_created": false,
+    "p0_11_started": false,
+    "push_performed": false
   },
   "bootstrap": {
     "id": "W0.01 / P0-18 FOUNDATION",
@@ -378,6 +425,13 @@
         "active_contract_artifact_sha256": "d772075aa59fc0401e356a737a2bbb95dc80d83cfe282bd2c17603270bd8361b"
       },
       "tests": [
+        {
+          "test_id": "P1H-P0-06-SOURCE-SYNC-01",
+          "status": "CURRENT_PASS_PARTIAL_SOURCE",
+          "execution_ids": ["6563575"],
+          "result": "WA-04 read 54 Config rows, built 55 rows, upserted 55 rows, and completed Knowledge sync. The cache has non-placeholder identity/description and three knowledge rows, but mandatory catalog/policy fields remain incomplete.",
+          "command": "n8n-local filtered execution inspection"
+        },
         {
           "test_id": "TEST-PLAN-1.2",
           "status": "HISTORICAL_PASS",
@@ -911,7 +965,7 @@
       "status": "BLOCKED_OWNER",
       "evidence_level": "PRODUCTION_RUNTIME_PROVEN",
       "release_scope_disposition": "BLOCKED_OWNER_DATA_REQUIRED",
-      "pilot_scope_note": "The fail-safe grounding contract passes 8/8, but the current cache is incomplete and not owner-approved. No factual business acceptance or invention-free live answer claim is made.",
+      "pilot_scope_note": "The fail-safe grounding contract passes 8/8 and the refreshed cache now contains non-placeholder identity/description and three knowledge rows, but the approved catalog and policy source remains incomplete. No factual business acceptance claim is made.",
       "required_owner_data": [
         "business identity and approved description",
         "products/services with stable IDs",
@@ -937,7 +991,7 @@
         "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-grounding-guard.mjs",
         "tasks/evidence/P0-06-grounding-decision.md"
       ],
-      "root_cause_summary": "The active prompt contains a blank/NOT CONFIGURED instruction, but business readiness and knowledge conflicts are not deterministic gates. Real catalog and policy data are not owner-accepted, and the Phase-3 products candidate is inactive.",
+      "root_cause_summary": "The refreshed Sheet/cache has non-placeholder business identity and limited knowledge, but no complete owner-approved catalog/policy snapshot with product IDs, prices, stock, delivery, returns, warranty, service area, and handoff rules. The Phase-3 products candidate remains inactive.",
       "research": [
         {
           "source": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
@@ -967,7 +1021,7 @@
           "Ran the active missing-business-data price-question path and confirmed the response used the safe unavailable-information behavior without inventing a price."
         ],
         "not_done": [
-          "No live or inactive workflow was modified and no real business data was loaded.",
+          "Verified owner-supplied non-placeholder business identity/description and three synced knowledge rows through WA-04; the source remains incomplete for factual acceptance.",
           "No customer-accepted answer proof was run.",
           "Owner data, catalog/product validation, and snapshot freshness remain unaccepted."
         ]
@@ -1013,14 +1067,14 @@
       "security_privacy_impact": "The contract separates untrusted instructions from trusted business data and fails closed before an ungrounded fact can become an outbound intent; no new business/customer data was stored.",
       "customer_behavior_impact": "No production or inactive AI behavior changed.",
       "commit_sha": "48cd847",
-      "blocked_reason": "Owner-approved business/catalog/policy data and customer-accepted factual-answer evidence are unavailable. The repository contract can be proven, but it cannot manufacture the missing business source.",
+      "blocked_reason": "The refreshed cache has partial owner data, but required catalog/policy fields and customer-accepted factual-answer evidence remain unavailable. The repository contract cannot manufacture missing product, price, stock, delivery, return, warranty, service-area, or handoff facts.",
       "remaining_risks": [
         "Prompt-level grounding remains the only current live guard; no deterministic gate is integrated into the send boundary.",
         "Business facts can be stale or contradictory until a versioned readiness snapshot exists.",
         "The inactive products candidate is not a production-accepted catalog source."
       ],
       "next_action": "Provide and approve the required business/catalog/policy fields, then validate the cached snapshot and run controlled English/Bangla factual tests. Keep the AI text path unchanged until that evidence exists.",
-      "updated_at": "2026-08-13T17:15:28Z"
+      "updated_at": "2026-08-13T19:32:56Z"
     },
     {
       "id": "P0-07",
@@ -1964,7 +2018,7 @@
     }
   ],
   "next_session": {
-    "start_with": "Reconnect the existing Google Sheets credential, then complete the reversible TEST-PLAN 1.7 value-change sync; do not start P0-11 or Prompt 2",
+    "start_with": "Complete the reversible TEST-PLAN 1.7 temporary botName → reply → restore sequence and supply the remaining P0-06 business fields; do not start P0-11 or Prompt 2",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
@@ -1974,6 +2028,7 @@
       "tasks/evidence/PROMPT-1F-current-pilot-scope-final.md",
       "tasks/evidence/PROMPT-1G-current-pilot-live-acceptance.md",
       "tasks/evidence/PROMPT-1G-current-text-pilot-acceptance.md",
+      "tasks/evidence/PROMPT-1H-sheet-business-final.md",
       "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-probe.json",
       "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-gate.json",
       "real-workflows/whatsapp-ai-agent/staging/prompt1g-active-text-contract.json",
@@ -1984,10 +2039,10 @@
     "blocked_dependencies": [
       "P0-01 real Meta retry/redelivery evidence remains unproven; the owner-approved active raw-byte boundary and authorized test-number evidence passed.",
       "P0-04 automatic owner-echo/account-mode capability is unverified; use the documented manual/admin fallback for the pilot.",
-      "P0-06 owner-approved business/catalog/policy data is still required for factual acceptance.",
+      "P0-06 products/services with stable IDs, prices/currency, stock/freshness, delivery fees/areas/timing, returns/refunds, warranty, service area, and handoff/escalation data remain missing or unproven.",
       "P0-09 effective instance pruning and owner/legal retention decisions remain unverified; the owner accepted the technical pilot limitation and no live setting was changed.",
-      "1.7 new Sheet value-change sync remains READY_FOR_OWNER_TEST because WA-04's existing Google Sheets credential requires reconnection; no credential change was made.",
-      "The active WA-01 strict validator retains the pre-existing dynamic Debounce.amount type error.",
+      "1.7 temporary botName value-change → runtime reply → restore sequence remains READY_FOR_OWNER_TEST even though WA-04 read/build/upsert now passes.",
+      "The active WA-01 strict validator retains a pre-existing dynamic Debounce.amount issue classified as ACCEPTED_KNOWN_VALIDATOR_LIMITATION_FOR_CURRENT_PILOT.",
       "P0-07 real media canary remains an owner decision; all Phase-3 workflows stay inactive."
     ],
     "deferred_future_accepted_risks": [

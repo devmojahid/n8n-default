@@ -1,5 +1,27 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1H — 2026-08-13 · Sheet recovery and business-grounding closure
+
+- Verified through `n8n-local` that the existing Google Sheets credential is
+  operational again. WA-04 execution `6563575` read 54 Config rows, built 55
+  rows, upserted 55 rows, and completed Quick_Replies and Knowledge syncs with
+  no credential-refresh error.
+- Confirmed fresh `wa_config_cache` state: `botName=Mira`, non-placeholder
+  business name/description, timezone, and three general/delivery/payment
+  knowledge rows. The required reversible temporary-botName → reply → restore
+  sequence was not present in the inspected execution history, so TEST-PLAN
+  1.7 remains `READY_FOR_OWNER_TEST`.
+- P0-06 remains `BLOCKED_OWNER`: product/service IDs, prices/currency,
+  stock/freshness, delivery fee/area/timing, returns/refunds, warranty,
+  service area, and handoff/escalation data remain missing or unproven. No
+  business facts were invented and English/Bangla factual tests were not run
+  against the incomplete source.
+- Reclassified the existing dynamic `Debounce.amount` validator error as
+  `ACCEPTED_KNOWN_VALIDATOR_LIMITATION_FOR_CURRENT_PILOT`; no buffer behavior
+  was changed. PostgreSQL, Redis, queue mode, media, deferred P0 work, and Git
+  push remain untouched.
+- Current result: **CURRENT TEXT PILOT SCOPE = NOT YET ACCEPTED**.
+
 ## Prompt 1G final reconciliation — 2026-08-13 · Current text pilot remains open
 
 - Re-read the approved local `n8n-local` target, active/inactive workflow IDs,
