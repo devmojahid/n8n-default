@@ -1,5 +1,22 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1C — 2026-08-13 · Live/owner gate reconciliation (not cut over)
+
+- Re-read the approved local `n8n-local` health, workflow inventory, active and
+  inactive workflow metadata, Data Table schemas, and manifest. All tracked
+  workflow IDs, active states, node counts, timestamps, and version pointers
+  matched; no unexpected drift was observed.
+- Confirmed that credential/database reads remain restricted by the target API
+  with HTTP 403 and that no approved project PostgreSQL endpoint is available.
+  Unrelated local PostgreSQL containers were not used.
+- Re-ran the safe Prompt-1 proof set: 34/34 transactional staging cases,
+  12/12 HMAC fixtures, 7/7 owner-state contract cases, 10/10 policy cases,
+  8/8 grounding cases, 62/62 media offline cases, and the secret/PII artifact
+  scan.
+- Recorded Prompt 1C as a live/owner gate checkpoint. No workflow, credential,
+  Data Table, webhook, Meta setting, customer message, or production behavior
+  changed. Prompt 1 remains open and P0-11 was not started.
+
 ## Prompt 1B — 2026-08-13 · Isolated transactional staging proof (not cut over)
 
 - Added a namespace-scoped PostgreSQL staging contract for the shared Prompt-1

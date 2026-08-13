@@ -59,3 +59,20 @@ ledger.
    approval. Local commits must remain bounded and reversible.
 6. A green validation or synthetic execution is not production acceptance;
    record the exact evidence layer in the canonical state file.
+
+## Prompt 1C live-gate recheck — 2026-08-13
+
+- Manifest parity: **PASS**. All ten manifest-tracked WhatsApp workflow IDs,
+  active states, node counts, timestamps, and draft/published pointers matched
+  the current `n8n-local` reads.
+- Remote data plane: **BLOCKED_LIVE**. Credential reads remain HTTP 403 and
+  no approved project PostgreSQL endpoint exists. The visible PostgreSQL
+  containers belong to unrelated projects and were not used.
+- Safe evidence re-run: **PASS** for 34/34 transactional staging cases,
+  12/12 HMAC fixtures, 7/7 owner contract cases, 10/10 policy cases, 8/8
+  grounding cases, 62/62 media offline cases, and the artifact scan.
+- Production behavior: **unchanged**. No credential, workflow, table,
+  webhook, Meta setting, customer message, or production database changed.
+- Continuation: provide the exact approved staging PostgreSQL/network/
+  credential/rollback inputs listed in
+  `tasks/evidence/PROMPT-1C-live-gate-reconciliation.md`; do not start P0-11.

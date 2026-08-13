@@ -48,6 +48,27 @@ Run command: `node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-data-pl
 The full run passed **34/34** synthetic cases. Remote n8n integration, live
 Sheets/provider outage behavior, and production cutover remain separate gates.
 
+## Prompt 1C — live/owner gate reconciliation (2026-08-13)
+
+This is a read-only current-session checkpoint. The manifest matched the
+current `n8n-local` workflow metadata with no unexpected drift. The approved
+MCP still returned HTTP 403 for credential reads, and no approved project
+PostgreSQL target was available, so no inactive n8n data-plane integration was
+performed.
+
+| Gate | Current result | Evidence layer |
+|---|---|---|
+| Remote PostgreSQL/inbox/outbox integration | `BLOCKED_LIVE` | No approved endpoint/credential; Prompt-1B 34/34 remains staging-only |
+| P0-01 isolated n8n HMAC runtime | `BLOCKED_LIVE` | 12/12 fixture contract; no isolated safe trigger |
+| P0-04 owner echo/account mode | `BLOCKED_OWNER` | 7/7 contract; account/subscription unverified |
+| P0-06 factual business acceptance | `BLOCKED_OWNER` | 8/8 guard contract; owner-approved source data not established |
+| P0-07 real media canary | `READY_FOR_APPROVAL` | 62/62 offline; real WhatsApp modalities not run |
+| P0-09 effective pruning/legal retention | `BLOCKED_OWNER` | artifact scan clean; instance defaults and owner/legal periods unknown |
+
+No n8n execution ID was created by this checkpoint. No production workflow,
+credential, Data Table, webhook, Meta setting, or customer recipient was
+changed. See `tasks/evidence/PROMPT-1C-live-gate-reconciliation.md`.
+
 ## Phase 1 — Gateway foundation
 
 | # | Test | How | Pass looks like |

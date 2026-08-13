@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T12:10:03Z",
-  "last_updated_by": "Codex Prompt 1B final reconciliation",
+  "last_updated_at": "2026-08-13T12:33:25Z",
+  "last_updated_by": "Codex Prompt 1C live-gate reconciliation",
   "purpose": "Secret-free Prompt 1 golden baseline; no production workflow behavior was changed.",
   "environment": {
     "repository_root": "/home/mojahid/dev/n8n",
@@ -70,6 +70,36 @@
     "activation_or_publish": false,
     "git_push_performed": false,
     "p0_11_started": false
+  },
+  "prompt1c_live_gate_reconciliation": {
+    "captured_at": "2026-08-13T12:33:25Z",
+    "evidence_path": "tasks/evidence/PROMPT-1C-live-gate-reconciliation.md",
+    "evidence_sha256": "1e6910c9447f8cf33eae4a9372904341b066ff5cdef046ee74835655ce0e3b36",
+    "n8n_local_health": "PASS",
+    "target_instance": "https://vibeacademy.cloud",
+    "workflow_manifest_parity": "PASS; all ten tracked WhatsApp workflow IDs, states, timestamps, node counts, and draft/published pointers match",
+    "unexpected_production_drift": false,
+    "credential_read_result": "NOT_SUPPORTED / HTTP 403; no credential value exposed",
+    "database_audit_result": "Built-in database audit HTTP 403; custom retention scan only",
+    "approved_project_postgresql_target": false,
+    "unrelated_local_databases_used": false,
+    "safe_proof_suite": {
+      "transactional_staging": "34/34",
+      "hmac_fixtures": "12/12",
+      "owner_state_contract": "7/7",
+      "policy_contract": "10/10",
+      "grounding_contract": "8/8",
+      "media_offline": "62/62",
+      "retention_artifact_secret_findings": 0
+    },
+    "n8n_execution_ids": [],
+    "production_behavior_changed": false,
+    "workflow_mutation": false,
+    "credential_mutation": false,
+    "webhook_or_meta_change": false,
+    "real_customer_message_sent": false,
+    "p0_11_started": false,
+    "closure": "Prompt 1 remains NOT 100% COMPLETE; remote data-plane, owner, retention, isolated n8n HMAC, and real media acceptance gates remain open"
   },
   "production_workflows": [
     {
