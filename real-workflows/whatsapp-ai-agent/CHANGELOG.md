@@ -1,5 +1,28 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1G final reconciliation — 2026-08-13 · Current text pilot remains open
+
+- Re-read the approved local `n8n-local` target, active/inactive workflow IDs,
+  WA-01 version, rollback references, and manifest parity. No unexpected
+  workflow drift was found. A pre-existing whitespace-only change in
+  `.codex/config.toml` was preserved and excluded from this remediation work.
+- Verified that WA-04 scheduled executions `6562004`, `6561971`, `6561939`,
+  `6561912`, and `6561885` are technically green but contain the existing
+  Google Sheets credential refresh failure. Its error-continuation behavior
+  prevents a fresh Sheet → cache upsert, so TEST-PLAN row 1.7 is
+  `READY_FOR_OWNER_TEST`, not PASS.
+- Re-read the live `wa_config_cache`: the `businessInfo` row remains the
+  explicit unconfigured placeholder. P0-06 therefore remains `BLOCKED_OWNER`;
+  no business fact was invented. The exact required owner fields are recorded
+  in `tasks/evidence/PROMPT-1G-current-text-pilot-acceptance.md`.
+- Preserved prior authorized PASS evidence for HMAC, dedupe, botOn/admin,
+  error handling, burst/merge, AI/memory, structured output, opt-out/in,
+  Bangla, spam, global cap, and SUB-1 failure. No new workflow, credential,
+  Sheet, Data Table, webhook, media, PostgreSQL, Redis, queue-mode, P0-11, or
+  Prompt-2 change was made in this reconciliation.
+- Final classification remains **CURRENT TEXT PILOT SCOPE = NOT YET ACCEPTED**;
+  **FULL PRODUCTION HARDENING = NOT COMPLETE / DEFERRED**. No Git push.
+
 ## Prompt 1G continuation — 2026-08-13 · Current-pilot test gates
 
 - Completed the owner-authorized isolated error-handler test without breaking

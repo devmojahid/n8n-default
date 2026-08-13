@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T17:49:42Z",
-  "last_updated_by": "Codex Prompt 1G owner-approved live text-pilot acceptance continuation",
+  "last_updated_at": "2026-08-13T18:43:17Z",
+  "last_updated_by": "Codex Prompt 1G final current text-pilot acceptance reconciliation",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -197,9 +197,10 @@
     "current_text_pilot_scope": "NOT_YET_ACCEPTED"
   },
   "prompt1g_live_reconciliation": {
-    "captured_at": "2026-08-13T17:49:42Z",
+    "captured_at": "2026-08-13T18:43:17Z",
     "commit_sha": "9d905eb",
-    "evidence_path": "tasks/evidence/PROMPT-1G-current-pilot-live-acceptance.md",
+    "evidence_path": "tasks/evidence/PROMPT-1G-current-text-pilot-acceptance.md",
+    "prior_evidence_path": "tasks/evidence/PROMPT-1G-current-pilot-live-acceptance.md",
     "n8n_local_health": "PASS",
     "target_instance": "https://vibeacademy.cloud",
     "manifest_parity_before_write": "PASS",
@@ -236,7 +237,23 @@
     "p0_11_started": false,
     "git_push_performed": false,
     "current_text_pilot_scope": "NOT_YET_ACCEPTED",
-    "full_production_hardening": "NOT_COMPLETE_DEFERRED"
+    "full_production_hardening": "NOT_COMPLETE_DEFERRED",
+    "final_acceptance": "NOT_YET_ACCEPTED",
+    "wa04_live_sync_check": {
+      "workflow_id": "9nj2rDvOxQkRP0IO",
+      "latest_execution_ids": ["6562004", "6561971", "6561939", "6561912", "6561885"],
+      "overall_execution_status": "SUCCESS_WITH_CONTINUED_ERROR_OUTPUT",
+      "read_config_result": "Google Sheets credential refresh failure; no usable config rows",
+      "upsert_result": "NOT_EXECUTED",
+      "cache_table_id": "B1fxIalYyWzk4zkk",
+      "cache_business_info_state": "EXPLICIT_UNCONFIGURED_PLACEHOLDER",
+      "sheet_value_change_gate": "READY_FOR_OWNER_TEST",
+      "credential_changed": false
+    },
+    "business_data_gate": "BLOCKED_OWNER",
+    "manual_admin_fallback": "ACCEPTED_FOR_PILOT",
+    "media_production_acceptance": "DEFERRED_FEATURE_OWNER_DECISION",
+    "preexisting_worktree_change_preserved": ".codex/config.toml whitespace-only change excluded from remediation commit"
   },
   "bootstrap": {
     "id": "W0.01 / P0-18 FOUNDATION",
@@ -1947,7 +1964,7 @@
     }
   ],
   "next_session": {
-    "start_with": "Reconcile the remaining Prompt-1 current-pilot gates from PROMPT-1G evidence; do not start P0-11 or Prompt 2",
+    "start_with": "Reconnect the existing Google Sheets credential, then complete the reversible TEST-PLAN 1.7 value-change sync; do not start P0-11 or Prompt 2",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
@@ -1956,6 +1973,7 @@
       "tasks/evidence/PROMPT-1D-live-closure.md",
       "tasks/evidence/PROMPT-1F-current-pilot-scope-final.md",
       "tasks/evidence/PROMPT-1G-current-pilot-live-acceptance.md",
+      "tasks/evidence/PROMPT-1G-current-text-pilot-acceptance.md",
       "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-probe.json",
       "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-gate.json",
       "real-workflows/whatsapp-ai-agent/staging/prompt1g-active-text-contract.json",
@@ -1968,7 +1986,7 @@
       "P0-04 automatic owner-echo/account-mode capability is unverified; use the documented manual/admin fallback for the pilot.",
       "P0-06 owner-approved business/catalog/policy data is still required for factual acceptance.",
       "P0-09 effective instance pruning and owner/legal retention decisions remain unverified; the owner accepted the technical pilot limitation and no live setting was changed.",
-      "1.7 new Sheet value-change sync remains READY_FOR_OWNER_TEST because the connected Drive/Sheets test route was unavailable in this session.",
+      "1.7 new Sheet value-change sync remains READY_FOR_OWNER_TEST because WA-04's existing Google Sheets credential requires reconnection; no credential change was made.",
       "The active WA-01 strict validator retains the pre-existing dynamic Debounce.amount type error.",
       "P0-07 real media canary remains an owner decision; all Phase-3 workflows stay inactive."
     ],

@@ -19,7 +19,7 @@
 | 1.4 End-to-end reply | 2026-08-01 | ✅ PASS — customer screenshot + inbound execution `6038991`; SUB-1 send execution `6038998`; sent/read/delivered callbacks `6039002`/`6039003`/`6039006` |
 | 1.5 Dedupe drop | 2026-08-13 | ✅ PASS for supervised replay `6558658`/`6558670`; current Data Table race remains a future-risk limitation |
 | 1.6 botOn master switch | 2026-08-13 | ✅ PASS for owner-admin `#off` → ordinary-message skip → `#on` restore (`6559265`/`6559273`/`6559281`) |
-| 1.7 Config sync loop | 2026-08-13 | 🟡 PARTIAL — historical Sheet → cache `6015739` plus current cache → reply `6558417`; new Sheet value-change sync not rerun |
+| 1.7 Config sync loop | 2026-08-13 | 🟠 READY_FOR_OWNER_TEST — latest WA-04 runs `6562004`/`6561971`/`6561939` report the Google Sheets credential refresh failure; no fresh Sheet value-change sync is proven |
 | 1.8 Error handler fires | 2026-08-13 | ✅ PASS — isolated fault harness reached WA-03 execution `6560013`, wrote `wa_errors`, and completed the configured alert path; harness returned inactive |
 | 1.9 Maintenance manual run | 2026-07-31 | ✅ PASS (execution `6016218`) |
 | 2.1 Quick reply | 2026-08-01 | ✅ PASS — execution `6038991`: verified signature, `quick_hit=true`, no Agent node, one customer-visible greeting; SUB-1 returned `ok=true` (`6038998`) |
@@ -172,6 +172,30 @@ separate numeric validation correction remains recorded in Prompt-1D evidence.
 Prompt 1G does not close the future PostgreSQL-dependent guarantees, factual
 business-data acceptance, media acceptance, effective instance-wide pruning,
 or the remaining Sheet value-change row above.
+
+## Prompt 1G final current-pilot acceptance reconciliation (2026-08-13)
+
+The final read-only check used only `n8n-local` and did not modify a workflow,
+credential, Sheet, Data Table, webhook, or customer recipient. WA-04
+(`9nj2rDvOxQkRP0IO`) remains active and scheduled, but the latest runs
+`6562004`, `6561971`, `6561939`, `6561912`, and `6561885` show the existing
+Google Sheets credential refresh failure in `📖 Read Config Tab`. Because that
+node uses `continueRegularOutput`/`alwaysOutputData`, the overall executions
+are technically green while `🧰 Build Config Rows` receives no usable rows and
+`💾 Upsert Config` does not run. The cache therefore remains the last known
+good snapshot; a green WA-04 execution is not counted as a successful sync.
+
+| Current gate | Result | Required next evidence |
+|---|---|---|
+| Sheet → cache → runtime reply (1.7) | `READY_FOR_OWNER_TEST` | Reconnect the existing Google Sheets credential, change one harmless Config value, wait for a successful upsert, send one authorized test-number message, then restore the value and confirm a second successful sync. |
+| P0-06 factual grounding | `BLOCKED_OWNER` | Approved business/catalog/policy data must be present in the synced cache; then run the controlled English/Bangla/no-invention checks. |
+| P0-04 manual/admin control | `PASS_FOR_PILOT` | Continue using the documented `#pause/#resume/#status/#off/#on` fallback; automatic owner echo is not claimed. |
+| P0-09 technical minimization | `ACCEPTED_WITH_LIMITATION` | Keep minimization controls; instance pruning and legal retention remain future governance work. |
+| P0-07 media | `DEFERRED_FEATURE_OWNER_DECISION` | Keep all Phase-3 workflows inactive. |
+
+See `tasks/evidence/PROMPT-1G-current-text-pilot-acceptance.md` for the full
+final disposition and exact owner action. The current text pilot remains
+`NOT_YET_ACCEPTED`; the deferred transactional architecture is not reopened.
 
 ## Phase 1 — Gateway foundation
 
