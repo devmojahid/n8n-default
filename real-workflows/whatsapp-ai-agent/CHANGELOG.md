@@ -1,5 +1,23 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1K-P2 — 2026-08-14 · Minimum product-source production promotion
+
+- Applied the owner-approved product-only promotion through `n8n-local`.
+- WA-04 `9nj2rDvOxQkRP0IO` now reads the existing `Products` tab, normalizes
+  rows, and upserts the versioned `__products` snapshot into the existing
+  `wa_config_cache` table. Live execution `6569166` succeeded.
+- WA-01 `xMlUjN9d6G1YGAuj` now consumes `__products` in the three existing
+  Code-node bodies only. Products owns product facts; Config/Knowledge retain
+  general business policy.
+- Live cache proof contains P001 at `450 BDT`, stock `25`, active, and P002 at
+  `450 BDT`, stock `10`, inactive. No new table, credential, webhook, media,
+  PostgreSQL, Redis, or queue-mode change was made.
+- Both workflows re-read as active and runtime-valid after publication. The
+  required post-promotion real WhatsApp product matrix was not run because no
+  new authorized inbound arrived during the observation window; therefore the
+  product-source gate remains `NOT_YET_ACCEPTED`.
+- Git push: **NO**. P0-11 and Prompt 2 were not started.
+
 ## Prompt 1K-P — 2026-08-14 · Product-source integration diagnosis and inactive fix
 
 - Re-verified the target through `n8n-local`; active WA-01

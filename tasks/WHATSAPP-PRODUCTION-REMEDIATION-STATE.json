@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T22:12:30Z",
-  "last_updated_by": "Codex Prompt 1K-P product-source fix",
+  "last_updated_at": "2026-08-13T22:41:17Z",
+  "last_updated_by": "Codex Prompt 1K-P2 live product-source promotion",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -503,6 +503,85 @@
     "prompt2_started": false,
     "git_push_performed": false
   },
+  "prompt1k_p2_product_production_acceptance": {
+    "captured_at": "2026-08-13T22:41:17Z",
+    "evidence_path": "tasks/evidence/PROMPT-1K-P2-product-production-acceptance.md",
+    "target_instance": "https://vibeacademy.cloud",
+    "management_route": "n8n-local",
+    "owner_approval": "APPROVED_MINIMUM_PRODUCT_ONLY_PROMOTION",
+    "manifest_parity_before_write": "PASS",
+    "unexpected_production_drift": false,
+    "before": {
+      "wa01_workflow_id": "xMlUjN9d6G1YGAuj",
+      "wa01_published_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+      "wa01_version_history_snapshot_id": 503,
+      "wa01_version_history_snapshot_sha256": "112b430e39a13cc4b539fecb1a7fe5dcbbb6264257177863fb713b97ae7a9429",
+      "wa04_workflow_id": "9nj2rDvOxQkRP0IO",
+      "wa04_published_version_id": "b4a96a2d-7723-43b1-b584-a3855234f0b3",
+      "wa04_baseline_export_sha256": "ab434e6c5643fa8986324c3bba6abd21ee2e5e3ce0e2522700623023abef772e",
+      "note": "WA-04 version-history list returned zero entries; the readable golden baseline export is the rollback hash/reference."
+    },
+    "after": {
+      "wa01_published_version_id": "8b585104-c136-401b-9cce-c1555202d3c0",
+      "wa01_draft_version_id": "8b585104-c136-401b-9cce-c1555202d3c0",
+      "wa01_node_count": 62,
+      "wa01_connection_source_count": 43,
+      "wa01_live_mcp_snapshot_sha256": "5abdad6ea166e0e55aedb8913abf598a5504ce3517ecbcc48bdc0982069cc472",
+      "wa04_published_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30",
+      "wa04_draft_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30",
+      "wa04_node_count": 14,
+      "wa04_connection_source_count": 12,
+      "wa04_live_mcp_snapshot_sha256": "8f03109e1bde082c6763ae7e57b6ddce8ae7121fa81c12b52feb0b0761d5e79e"
+    },
+    "changed_scope": {
+      "wa04": "Three product nodes and three main connections only; existing Products sheet, credential reference, and wa_config_cache table reused.",
+      "wa01": "Three existing Code-node jsCode bodies only; no nodes, connections, credentials, webhook, or media paths changed."
+    },
+    "wa04_live_sync": {
+      "execution_id": "6569166",
+      "status": "success",
+      "read_rows": 2,
+      "normalized_snapshot_count": 1,
+      "upserted_rows": 1,
+      "cache_table_id": "B1fxIalYyWzk4zkk",
+      "cache_key": "__products",
+      "snapshot_schema": "wa_products",
+      "snapshot_version": 1,
+      "snapshot_source": "Google Sheets:Products",
+      "snapshot_synced_at": "2026-08-14T04:38:29.588+06:00",
+      "products": [
+        {"id": "P001", "name": "Sample T-Shirt (Red)", "price": 450, "currency": "BDT", "stock": 25, "active": true},
+        {"id": "P002", "name": "Sample T-Shirt (Black)", "price": 450, "currency": "BDT", "stock": 10, "active": false}
+      ]
+    },
+    "validation": {
+      "wa04": "PASS; 0 errors, 2 pre-existing warnings",
+      "wa01": "PASS; 0 errors, 0 warnings",
+      "offline_product_contract": "9/9",
+      "safe_regression_suite": "PASS; HMAC 12/12, data-plane 34/34, owner 7/7, policy 10/10, grounding 8/8, Phase-3 offline 62/62"
+    },
+    "real_meta_acceptance": {
+      "status": "NOT_RUN_POST_PROMOTION",
+      "historical_pre_promotion_inbound_execution_id": "6567518",
+      "post_promotion_observation_seconds": 15,
+      "post_promotion_inbound_execution_ids": [],
+      "product_matrix_execution_ids": [],
+      "final_meta_statuses": [],
+      "reason": "No new authorized inbound arrived after publication; pre-promotion evidence is not reused for customer-visible product acceptance."
+    },
+    "rollback": {
+      "invoked": false,
+      "baseline_available": true,
+      "tested": false,
+      "result": "Not invoked because validation and cache synchronization passed; WA-01 version-history snapshot 503 and the WA-04 golden baseline export remain rollback references."
+    },
+    "media_active": false,
+    "postgresql_redis_queue_created": false,
+    "p0_11_started": false,
+    "prompt2_started": false,
+    "git_push_performed": false,
+    "current_product_source_status": "NOT_YET_ACCEPTED_REAL_CUSTOMER_MATRIX_PENDING"
+  },
   "bootstrap": {
     "id": "W0.01 / P0-18 FOUNDATION",
     "status": "COMPLETED_STATIC_BASELINE",
@@ -524,7 +603,8 @@
     "deferred_future_accepted_risk": 5,
     "current_pilot_scope_status": "NOT_YET_ACCEPTED",
     "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
-    "prompt1k_product_source_status": "INACTIVE_CANDIDATE_VALIDATED_READY_FOR_PRODUCTION_APPROVAL"
+    "prompt1k_product_source_status": "LIVE_PROMOTION_APPLIED_REAL_ACCEPTANCE_PENDING",
+    "prompt1k_p2_product_source_status": "NOT_YET_ACCEPTED_REAL_CUSTOMER_MATRIX_PENDING"
   },
   "issues": [
     {
@@ -1199,7 +1279,9 @@
       ],
       "root_cause_summary": "The current Sheet/cache has the required owner-approved business/catalog/policy sections and the current delivery Knowledge row agrees with the business snapshot, but the opening-hours values conflict: businessInfo says Saturday–Thursday 10:00 AM–8:00 PM and Friday 3:00 PM–8:00 PM while __knowledge says every day 10:00 AM–10:00 PM. The real Meta service-window path also has only one supporting identity case, not the required seven factual cases. The Phase-3 products candidate remains inactive.",
       "prompt1k_product_source_root_cause": "Active WA-04 reads Config, Quick_Replies, and Knowledge but not Products, so wa_config_cache has no __products row. Active WA-01 does not parse or use product data. P001 was visible only in the Products tab and inactive Phase 3 logic.",
-      "prompt1k_product_source_disposition": "INACTIVE_CANDIDATE_VALIDATED; READY_FOR_PRODUCTION_APPROVAL; CURRENT_ACTIVE_PRODUCT_SOURCE_NOT_ACCEPTED",
+      "prompt1k_product_source_disposition": "LIVE_PROMOTION_APPLIED; REAL_CUSTOMER_MATRIX_PENDING; CURRENT_PRODUCT_SOURCE_NOT_YET_ACCEPTED",
+      "prompt1k_p2_live_workflows": ["9nj2rDvOxQkRP0IO", "xMlUjN9d6G1YGAuj"],
+      "prompt1k_p2_evidence_path": "tasks/evidence/PROMPT-1K-P2-product-production-acceptance.md",
       "research": [
         {
           "source": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
@@ -1229,13 +1311,14 @@
           "Ran the active missing-business-data price-question path and confirmed the response used the safe unavailable-information behavior without inventing a price.",
           "Verified the owner-provided current cache snapshot: 10 catalog entries with stable IDs/prices and the required stock, delivery, hours, return, warranty, payment, service-area, and handoff sections.",
           "Ran signed synthetic English, Bangla, product/price, unknown, conflicting-policy, delivery-conflict, and prompt-injection checks through active WA-01; internal grounding assertions remained safe.",
-          "Traced the live Products source defect and validated inactive WA-04/WA-01 text-product integration with the existing cache-table pattern; Products authority, active filtering, source normalization, and fail-closed malformed/duplicate handling are recorded in Prompt 1K-P."
+          "Traced the live Products source defect and validated inactive WA-04/WA-01 text-product integration with the existing cache-table pattern; Products authority, active filtering, source normalization, and fail-closed malformed/duplicate handling are recorded in Prompt 1K-P.",
+          "Applied the owner-approved minimum product-only promotion to active WA-04/WA-01; WA-04 execution 6569166 successfully populated the live __products cache with P001 active and P002 inactive."
         ],
         "not_done": [
           "Reconcile the owner-approved opening-hours value between businessInfo and __knowledge, then run WA-04 successfully.",
           "Run the seven required factual checks inside a real authorized service-window conversation and record final provider delivery evidence; only one supporting identity reply has been observed so far.",
           "The current prompt-level grounding guard remains the live control; a deterministic send-boundary gate is deferred with the future architecture.",
-          "Promote the inactive Products source path only after explicit production approval, then run the authorized real product matrix."
+          "Run the authorized PRODUCT-A through PRODUCT-F matrix after the product-only promotion and capture the final Meta statuses."
         ]
       },
       "before_hashes": {
@@ -1293,9 +1376,23 @@
           "execution_ids": [],
           "result": "The required English-hours, Bangla-identity, product/price, unknown-product, delivery, conflicting/unsupported-claim, and prompt-injection cases were not run after source reconciliation. The English-hours case is additionally blocked by the current source conflict. Prior synthetic results are not upgraded.",
           "command": "Owner-authorized real WhatsApp service-window test required"
+        },
+        {
+          "test_id": "P1K-P2-LIVE-PRODUCT-SOURCE-01",
+          "status": "CURRENT_PASS_LIVE_CACHE",
+          "execution_ids": ["6569166"],
+          "result": "Post-promotion WA-04 read 2 Products rows, normalized one versioned __products snapshot, and upserted the existing cache. P001 is active at 450 BDT/stock 25; P002 is inactive.",
+          "command": "n8n-local filtered WA-04 execution and Data Table inspection"
+        },
+        {
+          "test_id": "P1K-P2-REAL-PRODUCT-MATRIX-A..F",
+          "status": "READY_FOR_OWNER_TEST",
+          "execution_ids": [],
+          "result": "No authorized post-promotion inbound arrived during the observation window. No product customer-visible result or final Meta status was fabricated.",
+          "command": "Owner-authorized real WhatsApp test-number messages required"
         }
       ],
-      "execution_ids": ["6558774", "6564430", "6564490", "6564531", "6564571", "6564619", "6564652", "6564699", "6565615", "6565619", "6565625", "6565626", "6565627", "6565628", "6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137", "6566389"],
+      "execution_ids": ["6558774", "6564430", "6564490", "6564531", "6564571", "6564619", "6564652", "6564699", "6565615", "6565619", "6565625", "6565626", "6565627", "6565628", "6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137", "6566389", "6569166"],
       "rollback": {
         "documented": true,
         "tested": false,
@@ -1303,16 +1400,18 @@
       },
       "security_privacy_impact": "The contract separates untrusted instructions from trusted business data and fails closed before an ungrounded fact can become an outbound intent. No raw test payload, phone number, secret, or provider payload was copied into repository/state evidence; the authorized synthetic executions remain subject to the current instance retention policy.",
       "customer_behavior_impact": "No workflow logic changed. One authorized real Meta inbound identity interaction reached the active text path, used Mira-Test, and produced a SUB-1 reply with sent/delivered/read callbacks. The required factual matrix remains unproven; prior synthetic 131047 results are not upgraded.",
+      "prompt1k_p2_customer_behavior_impact": "The approved Products source is now live in WA-04/WA-01, but no post-promotion customer-visible product response has been observed. The earlier real identity execution predates this change.",
       "commit_sha": "48cd847",
-      "blocked_reason": "Delivery values are reconciled, but current opening-hours values conflict between businessInfo and __knowledge. One real authorized identity reply was delivered/read, but the required seven-case real service-window factual matrix has not been run. Prior synthetic 131047 results are not upgraded to current live evidence.",
+      "prompt1k_p2_commit_sha": "PENDING_PROMPT1K_P2_LOCAL_COMMIT",
+      "blocked_reason": "The product-only promotion and live __products cache proof pass, but PRODUCT-A through PRODUCT-F still require an authorized post-promotion inbound conversation with WA-01, SUB-1, provider message IDs, and final Meta statuses. Opening-hours source reconciliation remains a separate P0-06 factual gate.",
       "remaining_risks": [
         "Prompt-level grounding remains the only current live guard; no deterministic gate is integrated into the send boundary.",
         "Opening-hours source conflict can produce an inconsistent factual answer until the owner reconciles the approved value and syncs WA-04.",
         "Only one supporting identity case has been observed; product, policy, unknown-fact, conflict, and injection customer-visible results remain unproven.",
-        "The inactive products candidate is not a production-accepted catalog source."
+        "The live Products source is implemented but not customer-visible accepted until the post-promotion matrix passes."
       ],
-      "next_action": "Keep the AI text path unchanged. Reconcile opening hours in the owner source and Knowledge, run WA-04, restore botName to Mira and verify cache, then run the seven required factual checks from the authorized test number while its service window is open.",
-      "updated_at": "2026-08-13T21:05:27Z"
+      "next_action": "Run PRODUCT-A through PRODUCT-F from the authorized test number after this promotion; record WA-01, SUB-1, provider message IDs, and final Meta status for every case. Do not start P0-11.",
+      "updated_at": "2026-08-13T22:41:17Z"
     },
     {
       "id": "P0-07",
@@ -2256,7 +2355,7 @@
     }
   ],
   "next_session": {
-    "start_with": "Obtain explicit approval for the minimal Products-tab promotion, then update only the approved WA-04/WA-01 paths, run the authorized real product matrix, and do not start P0-11 or Prompt 2",
+    "start_with": "Run the authorized post-promotion PRODUCT-A through PRODUCT-F matrix against the active text path, correlate final Meta statuses, and do not start P0-11 or Prompt 2",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
@@ -2287,7 +2386,7 @@
       "1.7 temporary Mira-Test was consumed by real WA-01 and delivered/read, but the source/cache still contain Mira-Test and restoration to Mira is not evidenced.",
       "The active WA-01 strict validator retains a pre-existing dynamic Debounce.amount issue classified as ACCEPTED_KNOWN_VALIDATOR_LIMITATION_FOR_CURRENT_PILOT.",
       "P0-07 real media canary remains an owner decision; all Phase-3 workflows stay inactive.",
-      "Prompt 1K-P active Products-source promotion is awaiting explicit approval; the current live cache still has no __products row."
+      "Prompt 1K-P2 product-only promotion is live and the __products cache is proven; the post-promotion authorized real product matrix and final Meta statuses remain unrecorded."
     ],
     "deferred_future_accepted_risks": [
       "P0-02 atomic inbox claim is not provided by current Data Tables.",

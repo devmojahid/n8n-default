@@ -408,3 +408,23 @@ None of these rows may be marked PASS without a live execution ID and customer-v
 Before each phase is declared done: re-run ALL previous phases' tests that share touched
 nodes. Minimum regression set after any WA-01 change: **1.4, 2.1, 2.2, 2.8**.
 After any SUB-1 change: 1.4 + 2.11. After any WA-04 change: 1.6, 1.7, 1.10.
+
+## Prompt 1K-P2 — live product-source promotion checkpoint (2026-08-14)
+
+The owner-approved minimum product-only change was published to the active
+text workflows. This section is an additive current result; historical rows
+above are not rewritten.
+
+| Surface | Current result | Evidence |
+|---|---|---|
+| WA-04 Products read/normalize/upsert | ✅ PASS | Active `9nj2rDvOxQkRP0IO`; execution `6569166`; 2 source rows, one normalized `__products` snapshot, one successful upsert |
+| Live `__products` cache | ✅ PASS | Data Table `B1fxIalYyWzk4zkk`; P001 active at 450 BDT/stock 25; P002 inactive |
+| WA-01 product consumption structure | ✅ PASS | Active `xMlUjN9d6G1YGAuj`; three existing Code-node bodies changed; runtime validation 0 errors |
+| Product contract | ✅ PASS | `test-prompt1k-product-source.mjs`: 9/9 |
+| PRODUCT-A..F real WhatsApp matrix | 🟠 NOT RUN POST-PROMOTION | No new authorized inbound execution arrived during the observation window; no provider status was fabricated |
+| Current product-source acceptance | 🟠 NOT YET ACCEPTED | Customer-visible product facts and final Meta delivery statuses remain required |
+
+The real inbound execution available for historical context (`6567518`)
+predates this promotion and is not sufficient for PRODUCT-A..F acceptance.
+The exact remaining manual test is documented in
+`tasks/evidence/PROMPT-1K-P2-product-production-acceptance.md`.
