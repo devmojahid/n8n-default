@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T14:10:15Z",
-  "last_updated_by": "Codex Prompt 1D live-closure evidence",
+  "last_updated_at": "2026-08-13T14:20:12Z",
+  "last_updated_by": "Codex Prompt 1D commit reconciliation",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -88,7 +88,7 @@
   "prompt1d_live_closure": {
     "captured_at": "2026-08-13T14:10:15Z",
     "evidence_path": "tasks/evidence/PROMPT-1D-live-closure.md",
-    "evidence_sha256": "45f08e14b8a790f531c70aa8b717649af33a34b6555dc1a228ce7256f2695546",
+    "evidence_sha256": "348cb6f113153b464bce1541fa3a3457921f93597f3ad9f69309a1ceb4110747",
     "n8n_local_health": "PASS",
     "target_instance": "https://vibeacademy.cloud",
     "manifest_parity_before_write": "PASS",
@@ -259,7 +259,7 @@
       },
       "security_privacy_impact": "Improves candidate authenticity by preventing lossy text conversion before HMAC; synthetic fixtures contain no customer data or secrets.",
       "customer_behavior_impact": "No production behavior change; only inactive candidate c4ln9FOjjUP30MsP was edited.",
-      "commit_sha": "",
+      "commit_sha": "0733d4d",
       "blocked_reason": "Isolated staging authentication proof is complete. Production promotion, live Meta retry acceptance, and any active workflow change remain approval-gated.",
       "remaining_risks": [
         "Active production xMlUjN9d6G1YGAuj still uses Raw→Text before HMAC.",
@@ -267,7 +267,7 @@
         "The isolated test proof used the existing credential reference but did not prove current Meta delivery/retry behavior."
       ],
       "next_action": "Keep production unchanged; obtain explicit approval only if promoting the raw-byte candidate and run live Meta acceptance separately.",
-      "updated_at": "2026-08-13T14:10:15Z"
+      "updated_at": "2026-08-13T14:20:12Z"
     },
     {
       "id": "P0-02",
@@ -928,7 +928,7 @@
       },
       "security_privacy_impact": "Candidate retains explicit MIME/size/codec checks, provider allowlists, bounded fallback, binary reattachment, and normalized failures; real retention/cleanup proof remains outstanding.",
       "customer_behavior_impact": "No production or candidate activation; current text production behavior is unchanged.",
-      "commit_sha": "",
+      "commit_sha": "0733d4d",
       "blocked_reason": "Ready for explicit owner approval/canary only; real WhatsApp modality tests and customer-visible evidence are unavailable. The inactive gateway candidate is now validation-clean, but its fixed 8-second debounce is a staging-safe value and not a production configuration decision.",
       "remaining_risks": [
         "Provider/model compatibility is not independently current-account verified.",
@@ -936,7 +936,7 @@
         "Privacy/execution retention cleanup needs a real candidate inspection."
       ],
       "next_action": "Obtain explicit media-canary approval only after the shared text data plane and owner data gates are resolved; keep all media workflows inactive.",
-      "updated_at": "2026-08-13T14:10:15Z"
+      "updated_at": "2026-08-13T14:20:12Z"
     },
     {
       "id": "P0-08",

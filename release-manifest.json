@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T14:10:15Z",
-  "last_updated_by": "Codex Prompt 1D live-closure evidence",
+  "last_updated_at": "2026-08-13T14:20:12Z",
+  "last_updated_by": "Codex Prompt 1D commit reconciliation",
   "purpose": "Secret-free Prompt 1 golden baseline; no production workflow behavior was changed.",
   "environment": {
     "repository_root": "/home/mojahid/dev/n8n",
@@ -104,7 +104,7 @@
   "prompt1d_live_closure": {
     "captured_at": "2026-08-13T14:10:15Z",
     "evidence_path": "tasks/evidence/PROMPT-1D-live-closure.md",
-    "evidence_sha256": "45f08e14b8a790f531c70aa8b717649af33a34b6555dc1a228ce7256f2695546",
+    "evidence_sha256": "348cb6f113153b464bce1541fa3a3457921f93597f3ad9f69309a1ceb4110747",
     "n8n_local_health": "PASS",
     "target_instance": "https://vibeacademy.cloud",
     "workflow_manifest_parity_before_write": "PASS; all manifest-tracked workflow IDs, states, timestamps, node counts, connection-key counts, and draft/published pointers matched",
