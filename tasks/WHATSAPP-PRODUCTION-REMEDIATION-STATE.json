@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T10:12:00Z",
-  "last_updated_by": "Codex Prompt 1 P0-02",
+  "last_updated_at": "2026-08-13T10:25:00Z",
+  "last_updated_by": "Codex Prompt 1 P0-03",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -47,9 +47,9 @@
     "implemented_staging": 1,
     "tested_staging": 0,
     "ready_for_approval": 0,
-    "blocked": 1,
+    "blocked": 2,
     "in_progress": 0,
-    "pending": 18
+    "pending": 17
   },
   "issues": [
     {
@@ -272,8 +272,8 @@
       "priority": "P0",
       "wave": "W3",
       "prompt_scope": 1,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "BLOCKED_DEPENDENCY",
+      "evidence_level": "STATIC_PRESENT",
       "dependencies": [
         "P0-02"
       ],
@@ -283,35 +283,88 @@
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
-        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
+        "real-workflows/whatsapp-ai-agent/v1.1.1/SUB-1-send-message-paced.json",
+        "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-outbox-boundary.mjs",
+        "tasks/evidence/P0-03-outbox-decision.md"
       ],
-      "root_cause_summary": "SUB-1 is a sender adapter but has no durable intent, lease, ordering, or ambiguous-send reconciliation.",
-      "research": [],
+      "root_cause_summary": "SUB-1 reads counters, waits, calls Graph directly, and updates counters after the external send. It has no durable intent, lease, ordering key, provider wamid reconciliation, or concurrency-safe cap reservation.",
+      "research": [
+        {
+          "source": "https://github.com/n8n-io/n8n-docs/blob/main/docs/build/work-with-data/data-tables.md",
+          "accessed_at": "2026-08-13",
+          "authority": "Official n8n documentation",
+          "claim": "Data Table row operations do not establish the transaction/lease/unique-claim contract required for an outbound outbox.",
+          "implementation_consequence": "Reuse an approved transactional foundation from P0-02 instead of making wa_state a simulated outbox."
+        },
+        {
+          "source": "https://www.postman.com/meta/whatsapp-business-platform/folder/ypn8q0n/webhook-subscriptions",
+          "accessed_at": "2026-08-13",
+          "authority": "Meta-maintained official reference",
+          "claim": "WhatsApp webhook status events are a separate reconciliation surface for outbound message state.",
+          "implementation_consequence": "A future outbox must retain the provider message identifier and reconcile delivery status rather than treating the initial POST as the final state."
+        }
+      ],
       "implementation": {
-        "planned": [],
-        "completed": [],
+        "planned": [
+          "Reuse the P0-02 transactional foundation for one durable outbound intent/outbox boundary.",
+          "Add deterministic idempotency, lease/attempt, ordering, policy-before-send, provider wamid, status reconciliation, and bounded retry state.",
+          "Test duplicate intents, concurrent customers, order, cap race, restart before/after send, 429, timeout, 5xx, permanent 4xx, and status reconciliation."
+        ],
+        "completed": [
+          "Re-read the active SUB-1 structure and sender/counter/error nodes through n8n-local.",
+          "Re-read the live Data Table inventory and confirmed no inbox/outbox/queue/transactional table exists.",
+          "Added a reproducible static audit of direct send, retries, post-send counter writes, and missing outbox guarantees.",
+          "Added a decision record that keeps SUB-1 as the future provider adapter and records the shared P0-02 dependency."
+        ],
         "not_done": [
-          "Reuse the P0-02 transactional foundation; keep SUB-1 as adapter."
+          "No database, Redis, queue, outbox table, or workflow was provisioned or changed.",
+          "No provider send, concurrency, restart, ambiguous-result, or status-reconciliation test was run.",
+          "No production or inactive sender behavior was changed."
         ]
       },
-      "before_hashes": {},
-      "after_hashes": {},
-      "tests": [],
+      "before_hashes": {
+        "live_workflow_id": "UauPWBGKfCHRD2SH",
+        "live_published_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc",
+        "wa_state_table_id": "xu57AN4YfBMPqKLo",
+        "wa_errors_table_id": "l3Nl1jHAhkUGtrdF"
+      },
+      "after_hashes": {
+        "static_audit_script_sha256": "2995f1db3d3f6864518f8f9d7b5c59c0fdbbad9d9564d3c27c8ea9c63799e71d",
+        "production_workflow_changed": false
+      },
+      "tests": [
+        {
+          "test_id": "OUTBOX-STATIC-01..09",
+          "status": "CURRENT_PASS_STATIC",
+          "execution_ids": [],
+          "result": "Static audit passed all nine checks and records the direct Graph POST, bounded local retry, separate post-send counter writes, and missing durable intent/lease/idempotency guarantees.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-outbox-boundary.mjs"
+        },
+        {
+          "test_id": "P0-03-CONCURRENCY-01..11",
+          "status": "BLOCKED_DEPENDENCY",
+          "execution_ids": [],
+          "result": "Not run because no approved transactional outbox target exists and no real recipient/provider blast is authorized."
+        }
+      ],
       "execution_ids": [],
       "rollback": {
-        "documented": false,
+        "documented": true,
         "tested": false,
-        "result": ""
+        "result": "No runtime change was made. The unchanged active sender and live-baseline exports remain rollback state; no rollback execution was necessary."
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
-      "blocked_reason": "",
+      "security_privacy_impact": "No new outbound payload storage or credential handling was introduced. A future outbox must minimize payload retention and prevent duplicate external effects under restart ambiguity.",
+      "customer_behavior_impact": "No production or inactive sender behavior changed.",
+      "commit_sha": "0a37f77",
+      "blocked_reason": "P0-02's required transactional foundation is unavailable; the approved environment has no verified durable outbox, lease, idempotency, or concurrency-safe cap primitive. Retrying or adding another Data Table write would not satisfy P0-03.",
       "remaining_risks": [
-        "No approved outbox store or safe ambiguity strategy is available."
+        "A crash after provider acceptance can still cause a duplicate on retry.",
+        "Concurrent counter reads/upserts can oversubscribe per-customer or global caps.",
+        "Outbound order and provider status reconciliation are not durable."
       ],
-      "next_action": "Reuse the P0-02 transactional foundation; keep SUB-1 as adapter.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Obtain the shared transactional data-plane decision from P0-02, then implement the outbox around SUB-1 without changing the provider adapter prematurely.",
+      "updated_at": "2026-08-13T10:25:00Z"
     },
     {
       "id": "P0-04",
