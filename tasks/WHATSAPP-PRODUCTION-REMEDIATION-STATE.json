@@ -272,6 +272,7 @@
   },
   "prompt1h_current_text_pilot_live_acceptance": {
     "captured_at": "2026-08-13T19:32:56Z",
+    "commit_sha": "8d37d86",
     "evidence_path": "tasks/evidence/PROMPT-1H-sheet-business-final.md",
     "target_instance": "https://vibeacademy.cloud",
     "manifest_parity": "PASS",
