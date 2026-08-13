@@ -265,16 +265,22 @@ current text pilot remains `NOT_YET_ACCEPTED`.
 
 ## Prompt 1J — true final current-text-pilot gate verification (2026-08-14)
 
-The latest inspected successful WA-04 execution `6566137` (started at
-`2026-08-13T20:57:26Z`) read 54 Config rows, built 55 rows, upserted 55 rows,
+The latest inspected successful WA-04 execution `6566389` (started at
+`2026-08-13T21:05:26Z`) read 54 Config rows, built 55 rows, upserted 55 rows,
 and completed the three-row Knowledge sync. The current cache was observed at
-`2026-08-14T02:58:26.992+06:00`. The stale
+`2026-08-14T03:05:27.018+06:00`. The stale
 delivery Knowledge answer from the earlier history is no longer present in the
 current cache: `businessInfo` and `__knowledge` agree on `70 BDT` inside Dhaka,
 `130 BDT` outside Dhaka, and the current timing rules.
 
+This confirms the delivery policy only. A separate current source conflict
+remains for opening hours: `businessInfo` says Saturday–Thursday 10:00 AM–8:00
+PM and Friday 3:00 PM–8:00 PM, while the current `__knowledge` row says every
+day 10:00 AM–10:00 PM. P0-06 cannot accept factual answers until the owner
+reconciles this pair.
+
 TEST 1.7 now has real temporary-value consumption evidence. WA-04 executions
-`6565603` through `6565876`, plus the latest `6566137`, read/build/upserted
+`6565603` through `6565876`, plus `6566137` and the latest `6566389`, read/build/upserted
 `Mira-Test`; real Meta-shaped
 WA-01 execution `6565615` consumed that value, and SUB-1 `6565619` returned
 `ok=true`. Meta callbacks `6565625`–`6565628` reached `sent`, `delivered`, and
@@ -287,8 +293,9 @@ The one real identity reply proves the authorized service-window path, but the
 full P0-06 real matrix (English hours, Bangla identity, product/price, unknown,
 delivery, conflict, and prompt-injection) has not been run after reconciliation.
 The prior synthetic cases remain internal evidence only. P0-06 remains
-`BLOCKED_OWNER` until the botName restore and all seven real factual cases are
-recorded with final provider statuses.
+`BLOCKED_OWNER_SOURCE_CONFLICT` until the opening-hours source is reconciled,
+the botName is restored, and all seven real factual cases are recorded with
+final provider statuses.
 
 See `tasks/evidence/PROMPT-1J-true-final-current-text-pilot.md`. No workflow,
 credential, webhook, media, PostgreSQL, Redis, queue-mode, P0-11, or Prompt-2

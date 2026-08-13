@@ -2,7 +2,7 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T20:58:26Z",
+  "last_updated_at": "2026-08-13T21:05:27Z",
   "last_updated_by": "Codex Prompt 1J true final current-text-pilot gate verification",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
@@ -331,7 +331,7 @@
     ]
   },
   "prompt1j_true_final_current_text_pilot": {
-    "captured_at": "2026-08-13T20:58:26Z",
+    "captured_at": "2026-08-13T21:05:27Z",
     "commit_sha": "cfa271a",
     "evidence_path": "tasks/evidence/PROMPT-1J-true-final-current-text-pilot.md",
     "target_instance": "https://vibeacademy.cloud",
@@ -340,7 +340,7 @@
     "active_wa01_workflow_id": "xMlUjN9d6G1YGAuj",
     "active_wa01_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
     "active_wa04_workflow_id": "9nj2rDvOxQkRP0IO",
-    "wa04_latest_execution_id": "6566137",
+    "wa04_latest_execution_id": "6566389",
     "wa04_latest_result": {
       "read_config_rows": 54,
       "built_config_rows": 55,
@@ -349,14 +349,17 @@
       "credential_error": false
     },
     "config_cache_table_id": "B1fxIalYyWzk4zkk",
-    "config_cache_synced_at": "2026-08-14T02:58:26.992+06:00",
+    "config_cache_synced_at": "2026-08-14T03:05:27.018+06:00",
     "config_cache_bot_name": "Mira-Test",
     "original_bot_name": "Mira",
-    "delivery_source_reconciliation": "PASS_CURRENT_SNAPSHOT; businessInfo and __knowledge agree on 70/130 BDT delivery policy and current timing rules",
+    "delivery_source_reconciliation": "PASS_DELIVERY_POLICY_ONLY; businessInfo and __knowledge agree on 70/130 BDT delivery policy and current timing rules",
+    "other_current_source_conflicts": [
+      "Opening hours: businessInfo says Saturday–Thursday 10:00 AM–8:00 PM and Friday 3:00 PM–8:00 PM; __knowledge says every day 10:00 AM–10:00 PM"
+    ],
     "test_1_7": {
       "status": "READY_FOR_OWNER_TEST",
       "temporary_value": "Mira-Test",
-      "temporary_wa04_execution_ids": ["6565603", "6565641", "6565675", "6565702", "6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137"],
+      "temporary_wa04_execution_ids": ["6565603", "6565641", "6565675", "6565702", "6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137", "6566389"],
       "real_inbound_execution_id": "6565615",
       "real_sub1_execution_id": "6565619",
       "provider_callback_execution_ids": ["6565625", "6565626", "6565627", "6565628"],
@@ -379,9 +382,10 @@
       "error_131047": false
     },
     "p0_06": {
-      "status": "BLOCKED_OWNER",
+      "status": "BLOCKED_OWNER_SOURCE_CONFLICT",
       "source_completeness": "PRESENT",
       "delivery_conflict": "RESOLVED_CURRENT_SNAPSHOT",
+      "opening_hours_conflict": "PRESENT",
       "real_supporting_identity_case": "PROVEN_DELIVERED_READ",
       "required_real_matrix_cases_completed": 0,
       "required_real_matrix_cases": 7,
@@ -1050,7 +1054,7 @@
       "P0-01 real Meta retry/redelivery acceptance remains unproven even though the owner-approved active raw-byte boundary and authorized test-number evidence passed",
       "P0-02/P0-03/P0-05/P0-08/P0-10 transactional/high-concurrency guarantees are intentionally deferred for the current supervised pilot; existing isolated staging evidence is future-only",
       "P0-04 automatic owner-echo/account-mode confirmation remains unproven; manual/admin fallback is accepted for the pilot",
-      "P0-06 current businessInfo and __knowledge now agree on the approved 70/130 BDT delivery policy; the required seven-case real service-window factual matrix remains unrun, so customer-visible acceptance is unproven",
+      "P0-06 delivery values now agree on the approved 70/130 BDT policy, but current opening-hours values conflict between businessInfo and __knowledge and the required seven-case real service-window factual matrix remains unrun",
       "P0-07 approved real WhatsApp media canary",
       "P0-09 effective n8n pruning/legal retention remains a known limitation accepted for the pilot",
       "1.7 temporary Mira-Test value was consumed by real WA-01 and delivered/read, but restoration to Mira is not evidenced and the current cache still contains Mira-Test",

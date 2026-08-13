@@ -3,7 +3,7 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T20:58:26Z",
+  "last_updated_at": "2026-08-13T21:05:27Z",
   "last_updated_by": "Codex Prompt 1J true final current-text-pilot gate verification",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
@@ -373,7 +373,7 @@
     ]
   },
   "prompt1j_true_final_current_text_pilot": {
-    "captured_at": "2026-08-13T20:58:26Z",
+    "captured_at": "2026-08-13T21:05:27Z",
     "commit_sha": "cfa271a",
     "evidence_path": "tasks/evidence/PROMPT-1J-true-final-current-text-pilot.md",
     "target_instance": "https://vibeacademy.cloud",
@@ -382,7 +382,7 @@
     "active_wa01_workflow_id": "xMlUjN9d6G1YGAuj",
     "active_wa01_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
     "active_wa04_workflow_id": "9nj2rDvOxQkRP0IO",
-    "wa04_latest_execution_id": "6566137",
+    "wa04_latest_execution_id": "6566389",
     "wa04_latest_result": {
       "read_config_rows": 54,
       "built_config_rows": 55,
@@ -391,14 +391,17 @@
       "credential_error": false
     },
     "config_cache_table_id": "B1fxIalYyWzk4zkk",
-    "config_cache_synced_at": "2026-08-14T02:58:26.992+06:00",
+    "config_cache_synced_at": "2026-08-14T03:05:27.018+06:00",
     "config_cache_bot_name": "Mira-Test",
     "original_bot_name": "Mira",
-    "delivery_source_reconciliation": "PASS_CURRENT_SNAPSHOT; businessInfo and __knowledge agree on 70/130 BDT delivery policy and current timing rules",
+    "delivery_source_reconciliation": "PASS_DELIVERY_POLICY_ONLY; businessInfo and __knowledge agree on 70/130 BDT delivery policy and current timing rules",
+    "other_current_source_conflicts": [
+      "Opening hours: businessInfo says Saturday–Thursday 10:00 AM–8:00 PM and Friday 3:00 PM–8:00 PM; __knowledge says every day 10:00 AM–10:00 PM"
+    ],
     "test_1_7": {
       "status": "READY_FOR_OWNER_TEST",
       "temporary_value": "Mira-Test",
-      "temporary_wa04_execution_ids": ["6565603", "6565641", "6565675", "6565702", "6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137"],
+      "temporary_wa04_execution_ids": ["6565603", "6565641", "6565675", "6565702", "6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137", "6566389"],
       "real_inbound_execution_id": "6565615",
       "real_sub1_execution_id": "6565619",
       "provider_callback_execution_ids": ["6565625", "6565626", "6565627", "6565628"],
@@ -421,9 +424,10 @@
       "error_131047": false
     },
     "p0_06": {
-      "status": "BLOCKED_OWNER",
+      "status": "BLOCKED_OWNER_SOURCE_CONFLICT",
       "source_completeness": "PRESENT",
       "delivery_conflict": "RESOLVED_CURRENT_SNAPSHOT",
+      "opening_hours_conflict": "PRESENT",
       "real_supporting_identity_case": "PROVEN_DELIVERED_READ",
       "required_real_matrix_cases_completed": 0,
       "required_real_matrix_cases": 7,
@@ -1106,7 +1110,7 @@
       "status": "BLOCKED_OWNER",
       "evidence_level": "PRODUCTION_RUNTIME_PROVEN",
       "release_scope_disposition": "BLOCKED_OWNER_RUNTIME_ACCEPTANCE",
-      "pilot_scope_note": "The current cache contains the owner-provided catalog and policy snapshot, and the current businessInfo and __knowledge delivery values agree. One real authorized inbound identity reply was delivered/read, but the required seven-case factual service-window matrix has not been run; customer-visible factual acceptance is not claimed.",
+      "pilot_scope_note": "The current cache contains the owner-provided catalog and policy snapshot, and the current businessInfo and __knowledge delivery values agree. A separate opening-hours conflict remains between those sources. One real authorized inbound identity reply was delivered/read, but the required seven-case factual service-window matrix has not been run; customer-visible factual acceptance is not claimed.",
       "required_owner_data": [
         "business identity and approved description",
         "products/services with stable IDs",
@@ -1132,7 +1136,7 @@
         "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-grounding-guard.mjs",
         "tasks/evidence/P0-06-grounding-decision.md"
       ],
-      "root_cause_summary": "The current Sheet/cache has the required owner-approved business/catalog/policy sections and the current delivery Knowledge row agrees with the business snapshot. The remaining acceptance gap is evidence: the real Meta service-window path has only one supporting identity case, not the required seven factual cases. The Phase-3 products candidate remains inactive.",
+      "root_cause_summary": "The current Sheet/cache has the required owner-approved business/catalog/policy sections and the current delivery Knowledge row agrees with the business snapshot, but the opening-hours values conflict: businessInfo says Saturday–Thursday 10:00 AM–8:00 PM and Friday 3:00 PM–8:00 PM while __knowledge says every day 10:00 AM–10:00 PM. The real Meta service-window path also has only one supporting identity case, not the required seven factual cases. The Phase-3 products candidate remains inactive.",
       "research": [
         {
           "source": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
@@ -1164,6 +1168,7 @@
           "Ran signed synthetic English, Bangla, product/price, unknown, conflicting-policy, delivery-conflict, and prompt-injection checks through active WA-01; internal grounding assertions remained safe."
         ],
         "not_done": [
+          "Reconcile the owner-approved opening-hours value between businessInfo and __knowledge, then run WA-04 successfully.",
           "Run the seven required factual checks inside a real authorized service-window conversation and record final provider delivery evidence; only one supporting identity reply has been observed so far.",
           "The current prompt-level grounding guard remains the live control; a deterministic send-boundary gate is deferred with the future architecture."
         ]
@@ -1202,7 +1207,7 @@
         {
           "test_id": "P1J-SOURCE-RECONCILIATION-01",
           "status": "CURRENT_PASS_SOURCE_RECONCILED",
-          "execution_ids": ["6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137"],
+          "execution_ids": ["6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137", "6566389"],
           "result": "Fresh WA-04 runs read/build/upserted the current source; businessInfo and __knowledge agree on 70 BDT inside Dhaka, 130 BDT outside Dhaka, and the current timing rules. The stale historical row is not present in the current cache.",
           "command": "n8n-local filtered WA-04 execution and Data Table inspection"
         },
@@ -1217,27 +1222,28 @@
           "test_id": "P1J-P0-06-REAL-MATRIX-A..G",
           "status": "READY_FOR_OWNER_TEST",
           "execution_ids": [],
-          "result": "The required English-hours, Bangla-identity, product/price, unknown-product, delivery, conflicting/unsupported-claim, and prompt-injection cases were not run after source reconciliation. Prior synthetic results are not upgraded.",
+          "result": "The required English-hours, Bangla-identity, product/price, unknown-product, delivery, conflicting/unsupported-claim, and prompt-injection cases were not run after source reconciliation. The English-hours case is additionally blocked by the current source conflict. Prior synthetic results are not upgraded.",
           "command": "Owner-authorized real WhatsApp service-window test required"
         }
       ],
-      "execution_ids": ["6558774", "6564430", "6564490", "6564531", "6564571", "6564619", "6564652", "6564699", "6565615", "6565619", "6565625", "6565626", "6565627", "6565628", "6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137"],
+      "execution_ids": ["6558774", "6564430", "6564490", "6564531", "6564571", "6564619", "6564652", "6564699", "6565615", "6565619", "6565625", "6565626", "6565627", "6565628", "6565729", "6565756", "6565789", "6565822", "6565849", "6565876", "6566137", "6566389"],
       "rollback": {
         "documented": true,
         "tested": false,
         "result": "No runtime change was made. Active and candidate workflows remain unchanged; the golden baseline is still the rollback reference."
       },
       "security_privacy_impact": "The contract separates untrusted instructions from trusted business data and fails closed before an ungrounded fact can become an outbound intent. No raw test payload, phone number, secret, or provider payload was copied into repository/state evidence; the authorized synthetic executions remain subject to the current instance retention policy.",
-      "customer_behavior_impact": "No workflow logic changed. Authorized synthetic test-number requests reached the active text path; final provider callbacks failed 131047, so no customer-visible delivery was claimed.",
+      "customer_behavior_impact": "No workflow logic changed. One authorized real Meta inbound identity interaction reached the active text path, used Mira-Test, and produced a SUB-1 reply with sent/delivered/read callbacks. The required factual matrix remains unproven; prior synthetic 131047 results are not upgraded.",
       "commit_sha": "48cd847",
-      "blocked_reason": "The current source conflict is resolved and one real authorized identity reply was delivered/read, but the required seven-case real service-window factual matrix has not been run. Prior synthetic 131047 results are not upgraded to current live evidence.",
+      "blocked_reason": "Delivery values are reconciled, but current opening-hours values conflict between businessInfo and __knowledge. One real authorized identity reply was delivered/read, but the required seven-case real service-window factual matrix has not been run. Prior synthetic 131047 results are not upgraded to current live evidence.",
       "remaining_risks": [
         "Prompt-level grounding remains the only current live guard; no deterministic gate is integrated into the send boundary.",
+        "Opening-hours source conflict can produce an inconsistent factual answer until the owner reconciles the approved value and syncs WA-04.",
         "Only one supporting identity case has been observed; product, policy, unknown-fact, conflict, and injection customer-visible results remain unproven.",
         "The inactive products candidate is not a production-accepted catalog source."
       ],
-      "next_action": "Keep the AI text path unchanged. Run the seven required factual checks from the authorized test number while its service window is open, then record each inbound, WA-01, SUB-1, and final Meta status result.",
-      "updated_at": "2026-08-13T20:58:26Z"
+      "next_action": "Keep the AI text path unchanged. Reconcile opening hours in the owner source and Knowledge, run WA-04, restore botName to Mira and verify cache, then run the seven required factual checks from the authorized test number while its service window is open.",
+      "updated_at": "2026-08-13T21:05:27Z"
     },
     {
       "id": "P0-07",
@@ -2202,7 +2208,7 @@
     "blocked_dependencies": [
       "P0-01 real Meta retry/redelivery evidence remains unproven; the owner-approved active raw-byte boundary and authorized test-number evidence passed.",
       "P0-04 automatic owner-echo/account-mode capability is unverified; use the documented manual/admin fallback for the pilot.",
-      "P0-06 current businessInfo and __knowledge agree on the approved delivery policy, and one real identity reply was delivered/read; the seven-case factual matrix remains unrun.",
+      "P0-06 delivery values agree on the approved policy, but current opening-hours values conflict between businessInfo and __knowledge; one real identity reply was delivered/read and the seven-case factual matrix remains unrun.",
       "P0-09 effective instance pruning and owner/legal retention decisions remain unverified; the owner accepted the technical pilot limitation and no live setting was changed.",
       "1.7 temporary Mira-Test was consumed by real WA-01 and delivered/read, but the source/cache still contain Mira-Test and restoration to Mira is not evidenced.",
       "The active WA-01 strict validator retains a pre-existing dynamic Debounce.amount issue classified as ACCEPTED_KNOWN_VALIDATOR_LIMITATION_FOR_CURRENT_PILOT.",
