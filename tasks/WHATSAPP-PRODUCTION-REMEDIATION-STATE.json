@@ -44,10 +44,12 @@
   "summary": {
     "p0_total": 20,
     "closed": 0,
+    "implemented_staging": 1,
+    "tested_staging": 0,
     "ready_for_approval": 0,
     "blocked": 0,
     "in_progress": 0,
-    "pending": 20
+    "pending": 19
   },
   "issues": [
     {
@@ -56,29 +58,73 @@
       "priority": "P0",
       "wave": "W1/W2",
       "prompt_scope": 1,
-      "status": "PENDING",
-      "evidence_level": "HISTORICAL_RUNTIME",
+      "status": "IMPLEMENTED_STAGING",
+      "evidence_level": "STATIC_PRESENT",
       "dependencies": [],
       "live_workflows": [
         "xMlUjN9d6G1YGAuj",
         "c4ln9FOjjUP30MsP"
       ],
-      "candidate_workflows": [],
+      "candidate_workflows": [
+        "c4ln9FOjjUP30MsP"
+      ],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
-        "tasks/lessons-2026-07-25-signature-gate-incident.md"
+        "tasks/lessons-2026-07-25-signature-gate-incident.md",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-auth-fixtures.mjs",
+        "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/WA-01-gateway-brain-media-p0-01-raw-hmac.json"
       ],
       "root_cause_summary": "Current published path uses Raw→Text before Crypto HMAC; only historical ASCII signature proof exists. Canonical Unicode/mutation/retry corpus is absent.",
-      "research": [],
+      "research": [
+        {
+          "source": "https://github.com/fbsamples/whatsapp-api-examples/blob/main/signature-validation-with-webhooks-payloads/app.py",
+          "accessed_at": "2026-08-13",
+          "authority": "Meta-maintained example",
+          "claim": "Verify the request bytes with HMAC-SHA256 before JSON parsing and use the sha256= signature prefix.",
+          "implementation_consequence": "HMAC must consume the Webhook binary property directly; Raw→Text is a separate parse branch."
+        },
+        {
+          "source": "https://github.com/n8n-io/n8n-docs/blob/main/docs/integrations/builtin/core-nodes/n8n-nodes-base.webhook/README.md",
+          "accessed_at": "2026-08-13",
+          "authority": "Official n8n documentation",
+          "claim": "Webhook Raw Body preserves raw request data and the current Crypto schema supports binaryData and binaryPropertyName.",
+          "implementation_consequence": "The inactive candidate uses Crypto v2 binaryData=true, binaryPropertyName=data, SHA256, and hex."
+        }
+      ],
       "implementation": {
-        "planned": [],
-        "completed": [],
+        "planned": [
+          "Preserve GET verification and keep the text parser on a parallel branch.",
+          "Move candidate HMAC input to the exact Webhook binary data before any decode.",
+          "Add deterministic Unicode, byte-mutation, signature, retry, and side-effect fixtures."
+        ],
+        "completed": [
+          "Updated inactive candidate c4ln9FOjjUP30MsP only: Webhook POST output now feeds Crypto HMAC directly; Raw→Text remains a parallel parser.",
+          "Configured Crypto v2 with binaryData=true, binaryPropertyName=data, type=SHA256, encoding=hex, and removed the text value input.",
+          "Added 12 synthetic fixture IDs and a constant-time comparison test harness.",
+          "Exported the post-change inactive draft to the versioned P0-01 artifact."
+        ],
         "not_done": [
-          "Open after bootstrap; use exact-byte staging candidate and deterministic fixtures."
+          "No n8n runtime fixture invocation was run because this candidate still contains external provider/send paths.",
+          "The active production workflow xMlUjN9d6G1YGAuj was not changed.",
+          "Production GET/POST acceptance and Meta retry behavior remain unverified."
         ]
       },
-      "before_hashes": {},
-      "after_hashes": {},
+      "before_hashes": {
+        "candidate_workflow_id": "c4ln9FOjjUP30MsP",
+        "candidate_draft_version_id": "1599098f-7abd-464e-a8b5-da5514b7e670",
+        "candidate_repo_export_sha256": "d1268c96f8eb5e09cc003577397c2baf3d2d4f3bd3a03f4c9b924af0a9a564ea",
+        "candidate_node_count": 90,
+        "candidate_connection_count": 70
+      },
+      "after_hashes": {
+        "candidate_workflow_id": "c4ln9FOjjUP30MsP",
+        "candidate_draft_version_id": "0b37f8d2-7f3a-4705-ada7-5f7c7513c691",
+        "candidate_export_sha256": "a4003cc742090d8b2fb58421acba2b5050c24ec66f0034fccd704a6bebdbff22",
+        "candidate_node_count": 90,
+        "candidate_connection_count": 69,
+        "hmac_binary_data": true,
+        "hmac_binary_property_name": "data"
+      },
       "tests": [
         {
           "test_id": "TEST-PLAN-1.2",
@@ -87,23 +133,38 @@
             "5755923"
           ],
           "result": "Historical ASCII signature proof only; not Prompt-1 acceptance."
+        },
+        {
+          "test_id": "P1-AUTH-01..12",
+          "status": "CURRENT_PASS_OFFLINE",
+          "execution_ids": [],
+          "result": "12/12 synthetic fixture cases pass: ASCII, Bangla, emoji, mixed Unicode, escaped Unicode, whitespace, CRLF, multi-entry, missing, wrong, mutation, and exact retry; unauthenticated side-effect count remained zero.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-auth-fixtures.mjs"
+        },
+        {
+          "test_id": "N8N-VALIDATE-c4ln9FOjjUP30MsP",
+          "status": "BLOCKED_BASELINE",
+          "execution_ids": [],
+          "result": "Strict validator found zero invalid connections but one pre-existing error on Debounce: property amount must be a number, got string; 30 warnings. This unrelated baseline error was not changed."
         }
       ],
       "execution_ids": [],
       "rollback": {
-        "documented": false,
+        "documented": true,
         "tested": false,
-        "result": ""
+        "result": "Rollback is documented: restore the pre-change inactive artifact/hash d1268c96... or discard the inactive candidate; production v1.1.1 remains unchanged. No rollback was executed."
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
-      "blocked_reason": "",
+      "security_privacy_impact": "Improves candidate authenticity by preventing lossy text conversion before HMAC; synthetic fixtures contain no customer data or secrets.",
+      "customer_behavior_impact": "No production behavior change; only inactive candidate c4ln9FOjjUP30MsP was edited.",
+      "commit_sha": "PENDING_LOCAL_COMMIT",
+      "blocked_reason": "Staging n8n runtime/Meta delivery proof was not run because the inactive candidate still has external send/provider paths and no isolated test endpoint was approved.",
       "remaining_risks": [
-        "P0-01 acceptance is not proven."
+        "Active production xMlUjN9d6G1YGAuj still uses Raw→Text before HMAC.",
+        "Crypto node failure still has continueRegularOutput on the inactive candidate; P0-08 owns failure classification.",
+        "The candidate has an unrelated pre-existing validator error on Debounce."
       ],
-      "next_action": "Open after bootstrap; use exact-byte staging candidate and deterministic fixtures.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Commit bounded P0-01 artifacts locally; retain production unchanged. Revisit runtime proof only with an isolated approved staging trigger.",
+      "updated_at": "2026-08-13T09:56:00Z"
     },
     {
       "id": "P0-02",
