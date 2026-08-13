@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_by": "Codex Prompt 1 W0.01",
+  "last_updated_at": "2026-08-13T10:12:00Z",
+  "last_updated_by": "Codex Prompt 1 P0-02",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -36,7 +36,7 @@
     "id": "W0.01 / P0-18 FOUNDATION",
     "status": "COMPLETED_STATIC_BASELINE",
     "production_behavior_changed": false,
-    "local_commit_pending": true,
+    "local_commit_pending": false,
     "live_version_ids_reconciled": true,
     "live_body_sha256_recomputed": false,
     "limitation": "Current activeVersionId/versionId, node counts, connection counts, settings, workflow names, and relevant node configurations were re-read through n8n-local. Existing v1.1.1/live-baseline exports are the rollback artifacts; exact live body hashes were not recomputed from MCP payloads."
@@ -47,9 +47,9 @@
     "implemented_staging": 1,
     "tested_staging": 0,
     "ready_for_approval": 0,
-    "blocked": 0,
+    "blocked": 1,
     "in_progress": 0,
-    "pending": 19
+    "pending": 18
   },
   "issues": [
     {
@@ -172,8 +172,8 @@
       "priority": "P0",
       "wave": "W2",
       "prompt_scope": 1,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "BLOCKED_DEPENDENCY",
+      "evidence_level": "STATIC_PRESENT",
       "dependencies": [
         "P0-01"
       ],
@@ -183,35 +183,88 @@
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
-        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
+        "real-workflows/whatsapp-ai-agent/v1.1.1/WA-01-gateway-brain.json",
+        "real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-inbox-boundary.mjs",
+        "tasks/evidence/P0-02-inbox-decision.md"
       ],
-      "root_cause_summary": "wa_dedupe uses a separate existence check and insert; the acknowledged-before-claim crash window remains.",
-      "research": [],
+      "root_cause_summary": "Live WA-01 acknowledges before event processing, then performs a non-atomic Data Table rowNotExists check followed by a separate insert. The table has no verified uniqueness or transaction boundary.",
+      "research": [
+        {
+          "source": "https://github.com/n8n-io/n8n-docs/blob/main/docs/build/work-with-data/data-tables.md",
+          "accessed_at": "2026-08-13",
+          "authority": "Official n8n documentation",
+          "claim": "Data Tables provide row operations and table schemas; the available contract does not establish an atomic unique claim for concurrent webhook deliveries.",
+          "implementation_consequence": "Do not represent a separate Data Table existence check and insert as an inbox transaction."
+        },
+        {
+          "source": "https://www.postman.com/meta/whatsapp-business-platform/folder/vzaxn16/webhook-payload-reference",
+          "accessed_at": "2026-08-13",
+          "authority": "Meta-maintained official reference",
+          "claim": "Webhook deliveries contain stable message identifiers and may contain multiple events, so redelivery and per-event claiming must be handled explicitly.",
+          "implementation_consequence": "The future inbox key must be scoped to the business/phone dimension and unique per event."
+        }
+      ],
       "implementation": {
-        "planned": [],
-        "completed": [],
+        "planned": [
+          "Provision or approve a reversible transactional staging primitive before changing the live acknowledgement/processing boundary.",
+          "Implement an inbox claim with an enforced unique event key, lease/attempt metadata, retry and recoverable dead-letter states.",
+          "Test concurrent duplicate, sequential duplicate, multi-event, restart, retryable failure, permanent failure, and recovery paths."
+        ],
+        "completed": [
+          "Re-read the active WA-01 claim, record, acknowledgement, and downstream connections through n8n-local.",
+          "Re-read the live wa_dedupe table schema through n8n-local; it contains wamid and ts only.",
+          "Added a reproducible static audit that proves the current check/insert and acknowledgement topology without writing runtime state.",
+          "Added a decision record documenting the minimum transactional inbox contract and exact dependency blocker."
+        ],
         "not_done": [
-          "Choose/provision an approved transactional staging primitive, then implement inbox claim."
+          "No database/transactional store was provisioned or changed.",
+          "No workflow was modified; no runtime concurrency, restart, or dead-letter test can prove acceptance yet.",
+          "No production acknowledgement or business-processing behavior was changed."
         ]
       },
-      "before_hashes": {},
-      "after_hashes": {},
-      "tests": [],
+      "before_hashes": {
+        "live_workflow_id": "xMlUjN9d6G1YGAuj",
+        "live_published_version_id": "58ef4891-f791-4d21-a226-c88e8ffb5f5b",
+        "dedupe_table_id": "SHdggh75LwZDTw49",
+        "dedupe_schema": "wamid:string, ts:date"
+      },
+      "after_hashes": {
+        "static_audit_script_sha256": "3809933bc8ca6ee8beaddd9f7aedd957610c0fc797759a9e3a93b9f416dba2af",
+        "production_workflow_changed": false
+      },
+      "tests": [
+        {
+          "test_id": "INBOX-STATIC-01..07",
+          "status": "CURRENT_PASS_STATIC",
+          "execution_ids": [],
+          "result": "Static audit passed all seven checks: separate rowNotExists/record operations, shared wa_dedupe table, processing fan-out, and acknowledgement before claim.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/audit-prompt1-inbox-boundary.mjs"
+        },
+        {
+          "test_id": "P0-02-CONCURRENCY-01..08",
+          "status": "BLOCKED_DEPENDENCY",
+          "execution_ids": [],
+          "result": "Not run because the approved environment has no transactional inbox primitive; a Data Table race test would not be an acceptance proof."
+        }
+      ],
       "execution_ids": [],
       "rollback": {
-        "documented": false,
+        "documented": true,
         "tested": false,
-        "result": ""
+        "result": "No runtime change was made. The unchanged active workflow and live-baseline exports remain the rollback state; no rollback execution was necessary."
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
-      "blocked_reason": "",
+      "security_privacy_impact": "No new runtime storage or customer payload retention was introduced. The future inbox must use minimized payload references and bounded retention.",
+      "customer_behavior_impact": "No production or inactive workflow behavior changed.",
+      "commit_sha": "8fc5c90",
+      "blocked_reason": "The approved local environment exposes Data Tables but no verified transactional database/unique-claim primitive, inbox worker, or staging transaction target. Implementing another read-then-insert would preserve the P0 race and would be misleading.",
       "remaining_risks": [
-        "No transactional unique-claim primitive is currently available."
+        "Acknowledged events can still be lost if processing fails after the early 200 response.",
+        "Concurrent or replayed deliveries can still pass the separate existence check before either insert commits.",
+        "No durable retry/lease/dead-letter processing path exists for inbound events."
       ],
-      "next_action": "Choose/provision an approved transactional staging primitive, then implement inbox claim.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Obtain an approved transactional staging primitive and design decision; keep P0-03 dependent on the same foundation.",
+      "updated_at": "2026-08-13T10:12:00Z"
     },
     {
       "id": "P0-03",
