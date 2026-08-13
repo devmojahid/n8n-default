@@ -1402,7 +1402,7 @@
       "customer_behavior_impact": "No workflow logic changed. One authorized real Meta inbound identity interaction reached the active text path, used Mira-Test, and produced a SUB-1 reply with sent/delivered/read callbacks. The required factual matrix remains unproven; prior synthetic 131047 results are not upgraded.",
       "prompt1k_p2_customer_behavior_impact": "The approved Products source is now live in WA-04/WA-01, but no post-promotion customer-visible product response has been observed. The earlier real identity execution predates this change.",
       "commit_sha": "48cd847",
-      "prompt1k_p2_commit_sha": "PENDING_PROMPT1K_P2_LOCAL_COMMIT",
+      "prompt1k_p2_commit_sha": "e4cbfd53fdc598f629baf3855323ebe12dcb515b",
       "blocked_reason": "The product-only promotion and live __products cache proof pass, but PRODUCT-A through PRODUCT-F still require an authorized post-promotion inbound conversation with WA-01, SUB-1, provider message IDs, and final Meta statuses. Opening-hours source reconciliation remains a separate P0-06 factual gate.",
       "remaining_risks": [
         "Prompt-level grounding remains the only current live guard; no deterministic gate is integrated into the send boundary.",

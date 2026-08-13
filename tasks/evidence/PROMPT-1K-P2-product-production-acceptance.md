@@ -159,5 +159,4 @@ ID, and final Meta status. Do not use a synthetic replay for this gate.
 
 No Git push was performed. P0-11 and Prompt 2 were not started.
 
-Local repository commit: `PENDING_PROMPT1K_P2_LOCAL_COMMIT` (to be replaced
-after the bounded evidence commit; no push).
+Local repository commit: `e4cbfd53fdc598f629baf3855323ebe12dcb515b` (no push).
