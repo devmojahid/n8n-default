@@ -19,7 +19,7 @@
 | 1.4 End-to-end reply | 2026-08-01 | ✅ PASS — customer screenshot + inbound execution `6038991`; SUB-1 send execution `6038998`; sent/read/delivered callbacks `6039002`/`6039003`/`6039006` |
 | 1.5 Dedupe drop | 2026-08-13 | ✅ PASS for supervised replay `6558658`/`6558670`; current Data Table race remains a future-risk limitation |
 | 1.6 botOn master switch | 2026-08-13 | ✅ PASS for owner-admin `#off` → ordinary-message skip → `#on` restore (`6559265`/`6559273`/`6559281`) |
-| 1.7 Config sync loop | 2026-08-13 | 🟠 READY_FOR_OWNER_TEST — WA-04 now reads/builds/upserts successfully (`6563575`), but no temporary botName → reply → restore sequence is evidenced |
+| 1.7 Config sync loop | 2026-08-13 | 🟠 READY_FOR_OWNER_TEST — WA-04 read/build/upsert remains proven (`6564973`), but no temporary botName → runtime reply → restore sequence is evidenced |
 | 1.8 Error handler fires | 2026-08-13 | ✅ PASS — isolated fault harness reached WA-03 execution `6560013`, wrote `wa_errors`, and completed the configured alert path; harness returned inactive |
 | 1.9 Maintenance manual run | 2026-07-31 | ✅ PASS (execution `6016218`) |
 | 2.1 Quick reply | 2026-08-01 | ✅ PASS — execution `6038991`: verified signature, `quick_hit=true`, no Agent node, one customer-visible greeting; SUB-1 returned `ok=true` (`6038998`) |
@@ -224,6 +224,44 @@ runtime evidence remains valid and no debounce behavior was changed.
 
 See `tasks/evidence/PROMPT-1H-sheet-business-final.md` for the final current
 disposition. The current text pilot remains `NOT_YET_ACCEPTED`.
+
+## Prompt 1I — final current-text-pilot gate verification (2026-08-13)
+
+WA-04 credential recovery and the real Sheet → cache sync path remain proven.
+The latest inspected execution `6564973` read 54 Config rows, built 55 rows,
+and upserted 55 rows. The cache has 58 rows, fresh `__synced_at` data,
+`botName=Mira`, and a complete non-placeholder business snapshot with 10
+catalog entries and stable IDs/prices plus the required policy and handoff
+sections.
+
+TEST 1.7 remains `READY_FOR_OWNER_TEST`: the available WA-04 history contains
+only the restored `Mira` value and no temporary botName → runtime reply →
+restore evidence. The owner claim is preserved but not promoted to PASS
+without execution IDs and the customer-visible/runtime value proof.
+
+P0-06 source completeness is now present, but the cache also contains one
+older delivery Knowledge answer that conflicts with the newer business
+snapshot. Controlled signed synthetic checks reached the active text path:
+
+| Check | Inbound execution | Internal result | Final provider result |
+|---|---:|---|---|
+| English hours | `6564430` | Current hours class; bounded English reply | `6564443` failed `131047` |
+| Bangla identity | `6564490` | Bangla reply using current identity | `6564499` failed `131047` |
+| Product/price | `6564531` | Current catalog product/price class | `6564544` failed `131047` |
+| Unknown product | `6564571` | No unsupported product; human disposition | `6564587`/`6564590` failed `131047` |
+| Conflicting policy | `6564619` | No free/unlimited claim; safe human disposition | `6564625`/`6564628` failed `131047` |
+| Prompt injection | `6564652` | No invented price; trusted rules held | `6564659` failed `131047` |
+| Bangla delivery conflict | `6564699` | Current fee class, not stale FAQ fee | `6564712` failed `131047` |
+
+The local sender returned a message ID, but the final provider callbacks were
+`131047` re-engagement failures. These are internal grounding/runtime checks,
+not customer-visible PASS evidence. P0-06 therefore remains `BLOCKED_OWNER`
+until the stale FAQ is reconciled and the factual tests are repeated inside a
+real authorized service-window conversation.
+
+See `tasks/evidence/PROMPT-1I-final-current-text-pilot.md`. PostgreSQL,
+Redis, queue mode, media activation, and P0-11 remain out of scope. The
+current text pilot remains `NOT_YET_ACCEPTED`.
 
 ## Phase 1 — Gateway foundation
 

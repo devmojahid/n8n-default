@@ -1,5 +1,27 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1I — 2026-08-13 · Final current-text-pilot gate verification
+
+- Re-verified the approved `n8n-local` target, active WA-01/WA-04 IDs, inactive
+  media candidates, rollback references, and manifest parity. The active text
+  workflow version and production logic were unchanged.
+- Confirmed the recovered Google Sheets path remains healthy. Latest WA-04
+  execution `6564973` read 54 rows, built 55 rows, and upserted 55 rows; the
+  cache contains the owner-provided non-placeholder business snapshot.
+- TEST 1.7 remains `READY_FOR_OWNER_TEST`: current evidence still has no
+  temporary botName value consumed by a runtime reply and no restore-chain
+  execution proof.
+- Ran owner-authorized signed synthetic grounding checks for English, Bangla,
+  product/price, unknown, conflicting-policy, and prompt-injection cases.
+  Internal workflow assertions were safe, but all corresponding final Meta
+  callbacks were `131047` re-engagement failures, so no customer-visible PASS
+  was claimed.
+- Recorded that one cached Knowledge delivery row conflicts with the newer
+  business snapshot. P0-06 remains open until the owner reconciles that row
+  and the factual checks run in a real authorized service-window conversation.
+- Kept PostgreSQL, Redis, queue mode, media, P0-11, and Prompt 2 out of scope.
+  The isolated HMAC probe was returned inactive. Git push: **NO**.
+
 ## Prompt 1H — 2026-08-13 · Sheet recovery and business-grounding closure
 
 - Verified through `n8n-local` that the existing Google Sheets credential is
