@@ -506,6 +506,7 @@
   "prompt1k_p2_product_production_acceptance": {
     "captured_at": "2026-08-13T22:41:17Z",
     "evidence_path": "tasks/evidence/PROMPT-1K-P2-product-production-acceptance.md",
+    "local_commit_sha": "e4cbfd53fdc598f629baf3855323ebe12dcb515b",
     "target_instance": "https://vibeacademy.cloud",
     "management_route": "n8n-local",
     "owner_approval": "APPROVED_MINIMUM_PRODUCT_ONLY_PROMOTION",
