@@ -301,6 +301,41 @@ See `tasks/evidence/PROMPT-1J-true-final-current-text-pilot.md`. No workflow,
 credential, webhook, media, PostgreSQL, Redis, queue-mode, P0-11, or Prompt-2
 change occurred.
 
+## Prompt 1K-P — product-source integration diagnosis and inactive fix (2026-08-14)
+
+The live cache inspection found 58 rows and no `__products` row. Active WA-04
+reads only Config, Quick_Replies, and Knowledge; active WA-01 ignores
+`__products` and builds its prompt from businessInfo/Knowledge. The Products
+tab was therefore not connected to the active text grounding path. The
+Products tab is now the declared authority for product facts, while Config and
+Knowledge retain general business-policy authority.
+
+The inactive staging read `TEST-P1K · Products Source Contract (INACTIVE)`
+(`6P4XzmzQNgRkcE9H`) returned a fresh normalized snapshot with active P001
+(`Sample T-Shirt (Red)`, `450 BDT`, stock `25`) and inactive P002. It did not
+write the cache or call Meta/AI and was returned inactive after the test.
+
+The inactive Products Sync candidate `zmfxTteR1sTrjvvX` now normalizes the
+existing Products schema, fails closed on malformed/duplicate active rows,
+retains the last good snapshot on failed/empty reads, and does not require
+media URLs for text acceptance. The inactive text-compatible WA-01 candidate
+`RF1x7PyBvOOYTB6Z` parses the versioned snapshot, declares Products precedence,
+matches exact IDs/names, and deterministically protects matched price/stock
+answers after the AI node.
+
+Contract command and result:
+
+```text
+node real-workflows/whatsapp-ai-agent/scripts/test-prompt1k-product-source.mjs
+9 tests passed
+```
+
+PRODUCT-01 through PRODUCT-07 plus valid/inactive normalization and malformed
+duplicate fail-closed cases passed using synthetic data. These are inactive/
+offline proofs, not production or customer-visible acceptance. Active WA-01
+and WA-04 were not promoted; the live product-source gate remains
+`READY_FOR_PRODUCTION_APPROVAL`.
+
 ## Phase 1 — Gateway foundation
 
 | # | Test | How | Pass looks like |

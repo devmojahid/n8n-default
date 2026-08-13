@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T21:05:27Z",
-  "last_updated_by": "Codex Prompt 1J true final current-text-pilot gate verification",
+  "last_updated_at": "2026-08-13T22:12:30Z",
+  "last_updated_by": "Codex Prompt 1K-P product-source fix",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
@@ -11,6 +11,7 @@
     "FUTURE_SCALING_STRATEGY": "Dedicated transactional PostgreSQL inbox/outbox/data plane; Redis or n8n queue mode only when traffic and reliability requirements justify it.",
     "current_text_pilot_scope_status": "NOT_YET_ACCEPTED",
     "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
+    "product_source_status": "INACTIVE_CANDIDATE_VALIDATED_READY_FOR_PRODUCTION_APPROVAL",
     "owner_decision": "Do not introduce PostgreSQL, Redis, queue mode, or a new external transactional data plane in the current release. Preserve existing isolated PostgreSQL staging evidence for a future scaling phase.",
     "production_claims_not_allowed": [
       "enterprise ready",
@@ -404,6 +405,104 @@
       "Restore Config-sheet botName from Mira-Test to Mira, run one successful WA-04 sync, and verify Read Config, Build Config Rows, Upsert Config, and current cache all show Mira.",
       "Using the same authorized test number while the real service window is open, run the seven required P0-06 factual cases (English hours, Bangla identity, product/price, unknown product, delivery, unsupported/conflicting claim, prompt injection) and capture inbound, WA-01, SUB-1, and final Meta status evidence."
     ]
+  },
+  "prompt1k_product_source_fix": {
+    "captured_at": "2026-08-13T22:12:30Z",
+    "evidence_path": "tasks/evidence/PROMPT-1K-P-product-source-fix.md",
+    "target_instance": "https://vibeacademy.cloud",
+    "management_route": "n8n-local",
+    "manifest_parity": "PASS; active WA-01 xMlUjN9d6G1YGAuj and active WA-04 9nj2rDvOxQkRP0IO match the recorded live identity and version pointers",
+    "root_cause": "Active WA-04 reads Config, Quick_Replies, and Knowledge but not Products, so the live cache has no __products row. Active WA-01 does not parse or use a product snapshot and therefore cannot see P001. Products logic existed only in inactive Phase 3.",
+    "authoritative_source": {
+      "product_facts": "Google Sheets Products tab",
+      "business_policy": "Config businessInfo plus approved Knowledge policy rows",
+      "products_tab_snapshot": {
+        "schema": "wa_products",
+        "version": 1,
+        "source": "Google Sheets:Products",
+        "read_result": "P001 Sample T-Shirt (Red), 450 BDT, stock 25, active; P002 Sample T-Shirt (Black), 450 BDT, stock 10, inactive",
+        "active_product_count": 1,
+        "inactive_product_count": 1,
+        "out_of_stock_active_count": 0
+      },
+      "precedence": "Products owns product ID, name, price, currency, stock, category, description, and active status. Config/businessInfo and Knowledge own general business policy; duplicated product facts there do not override Products."
+    },
+    "active_production": {
+      "wa01_workflow_id": "xMlUjN9d6G1YGAuj",
+      "wa01_version_id": "d3c83768-9f9b-4b54-a378-f0a068ad5ebd",
+      "wa04_workflow_id": "9nj2rDvOxQkRP0IO",
+      "wa04_version_id": "b4a96a2d-7723-43b1-b584-a3855234f0b3",
+      "config_cache_table_id": "B1fxIalYyWzk4zkk",
+      "config_cache_has_products": false,
+      "production_workflow_logic_changed": false,
+      "production_behavior_changed_by_prompt1k": false
+    },
+    "inactive_candidates": {
+      "wa04_products_candidate": {
+        "workflow_id": "zmfxTteR1sTrjvvX",
+        "active": false,
+        "version_id": "d2a7935e-1cdb-4fce-8262-890b5e72d2dc",
+        "node_count": 14,
+        "connection_count": 12,
+        "repo_artifact": "real-workflows/whatsapp-ai-agent/v1.2.0-phase3/WA-04-config-sync-products.json",
+        "repo_artifact_sha256": "25379da54f7256d433b8d20c460ad0f33c6a36fbcd3cf1cf9643322f58bfed5b",
+        "change": "Products read, text-pilot normalization, fail-closed malformed/duplicate handling, and __products upsert using the existing cache table"
+      },
+      "wa01_text_candidate": {
+        "workflow_id": "RF1x7PyBvOOYTB6Z",
+        "active": false,
+        "version_id": "a005f85f-08d3-42d6-bc2d-1474333c3285",
+        "node_count": 62,
+        "connection_count": 44,
+        "repo_artifact": "real-workflows/whatsapp-ai-agent/v1.1.1/WA-01-gateway-brain.json",
+        "repo_artifact_sha256": "08bc704a001141391d3f21a5380943dfdca6aa7dc79183dfaa182872b2ce1e7b",
+        "change": "Parse __products, declare source precedence, exact active name/ID matching, deterministic price/stock output, and safe inactive/unknown handling"
+      },
+      "staging_harness": {
+        "workflow_id": "6P4XzmzQNgRkcE9H",
+        "active": false,
+        "version_id": "af329a07-438b-4cb0-badf-33cc72c00a59",
+        "repo_artifact": "real-workflows/whatsapp-ai-agent/staging/prompt1k-product-source-harness.json",
+        "repo_artifact_sha256": "650ea94fe5ab03cb419d44fa492a7714db28ba9514aa755241be6113da620a12",
+        "runtime_read": "HTTP 200; P001/P002 source rows returned; no cache, provider, AI, or customer side effect",
+        "persistent_execution_id": null
+      }
+    },
+    "contract_tests": {
+      "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1k-product-source.mjs",
+      "result": "9/9 passed",
+      "test_ids": [
+        "PRODUCT-01",
+        "PRODUCT-02",
+        "PRODUCT-03",
+        "PRODUCT-04",
+        "PRODUCT-05",
+        "PRODUCT-06",
+        "PRODUCT-07",
+        "PRODUCT-SOURCE-01",
+        "PRODUCT-SOURCE-02"
+      ],
+      "script_sha256": "97c4a2213d2f3cc518af7ab7d1362bc8e2e780ad43e41658377c24e0dbf55f40",
+      "evidence_class": "INACTIVE_STAGING_SYNTHETIC; not production or customer-visible acceptance"
+    },
+    "artifact_hashes": {
+      "wa01_candidate_repo": "08bc704a001141391d3f21a5380943dfdca6aa7dc79183dfaa182872b2ce1e7b",
+      "wa04_candidate_repo": "25379da54f7256d433b8d20c460ad0f33c6a36fbcd3cf1cf9643322f58bfed5b",
+      "staging_harness_repo": "650ea94fe5ab03cb419d44fa492a7714db28ba9514aa755241be6113da620a12",
+      "test_script_repo": "97c4a2213d2f3cc518af7ab7d1362bc8e2e780ad43e41658377c24e0dbf55f40"
+    },
+    "production_promotion": "READY_FOR_PRODUCTION_APPROVAL",
+    "real_meta_customer_visible_acceptance": "NOT_RUN; active production was intentionally not changed",
+    "rollback": {
+      "documented": true,
+      "tested": true,
+      "result": "Staging harness was deactivated and all production workflow/cache state remained unchanged. The active WA-01/WA-04 baseline exports and n8n version history remain the rollback reference."
+    },
+    "media_activated": false,
+    "postgresql_redis_queue_created": false,
+    "p0_11_started": false,
+    "prompt2_started": false,
+    "git_push_performed": false
   },
   "production_workflows": [
     {

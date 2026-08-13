@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "purpose": "Prompt 1K-P inactive, side-effect-free Products-tab read and text-pilot normalization harness.",
+  "management_route": "n8n-local",
+  "instance_identity": "https://vibeacademy.cloud",
+  "active": false,
+  "side_effect_boundary": "Reads the owner-approved Products tab only. It does not write wa_config_cache, call Meta, call an AI provider, activate a workflow, or send a customer message.",
+  "nodes": [
+    {
+      "id": "p1k-product-webhook",
+      "name": "P1K Product Source Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "p1k-product-source-contract-20260814",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Inactive staging-only trigger. No customer/provider path."
+    },
+    {
+      "id": "p1k-read-products",
+      "name": "P1K Read Products",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1KLmzTiAsWhPquoiJxo4BCD8arq2cxUTGngfwTIARi4A",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Products",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "stopWorkflow"
+    },
+    {
+      "id": "p1k-normalize-products",
+      "name": "P1K Normalize Text Products",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Text-pilot product contract. Products is authoritative for product facts.\n// Image URLs are optional here because media remains deferred; no image field\n// is allowed to make an otherwise valid text product disappear.\nconst rows = $input.all().map(item => item.json || {});\nconst truthy = ['true', 'yes', '1', 'active'];\nconst falsy = ['', 'false', 'no', '0', 'inactive'];\nconst hasSentinel = rows.some(row => String(row.id || '').trim() === '__SYNC_OK__' && falsy.includes(String(row.active ?? '').trim().toLowerCase()));\nconst idRe = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/;\nconst seen = new Set();\nconst products = [];\nconst invalid = [];\n\nfor (const row of rows) {\n  const id = String(row.id ?? '').trim();\n  if (!id || id === '__SYNC_OK__') continue;\n  const activeText = String(row.active ?? '').trim().toLowerCase();\n  const active = truthy.includes(activeText);\n  if (!active && !falsy.includes(activeText)) {\n    invalid.push({ id, reason: 'invalid_active' });\n    continue;\n  }\n  const name = String(row.name ?? '').trim();\n  const rawPrice = String(row.price ?? '').trim().replace(/,/g, '');\n  const numericPrice = Number(rawPrice);\n  const moneyMatch = rawPrice.match(/^(-?\\d+(?:\\.\\d+)?)\\s*([A-Za-z]{3})?$/);\n  const price = Number.isFinite(numericPrice) ? numericPrice : moneyMatch ? Number(moneyMatch[1]) : NaN;\n  const currency = String(row.currency ?? '').trim().toUpperCase() || (moneyMatch?.[2] || '').toUpperCase();\n  const rawStock = String(row.stock ?? '').trim().replace(/,/g, '');\n  const stockValue = Number(rawStock);\n  const stock = Number.isInteger(stockValue) && stockValue >= 0 ? stockValue : NaN;\n  const key = id.toLowerCase();\n  const image_urls = [];\n  for (const rawUrl of String(row.image_urls ?? '').split(/[|,]/).map(value => value.trim()).filter(Boolean)) {\n    try {\n      const url = new URL(rawUrl);\n      const host = url.hostname.toLowerCase();\n      if (url.protocol === 'https:' && !url.username && !url.password && host !== 'localhost' && !host.endsWith('.local')) image_urls.push(rawUrl);\n    } catch {}\n  }\n  let reason = '';\n  if (!idRe.test(id)) reason = 'invalid_id';\n  else if (seen.has(key)) reason = 'duplicate_id';\n  else if (!name) reason = 'missing_name';\n  else if (!Number.isFinite(price) || price < 0) reason = 'invalid_price';\n  else if (!/^[A-Z]{3}$/.test(currency)) reason = 'invalid_currency';\n  else if (!Number.isFinite(stock)) reason = 'invalid_stock';\n  if (reason) {\n    invalid.push({ id, reason });\n    continue;\n  }\n  seen.add(key);\n  products.push({\n    id,\n    name,\n    price,\n    currency,\n    description: String(row.description ?? '').trim(),\n    image_urls: image_urls.slice(0, 5),\n    stock,\n    category: String(row.category ?? '').trim(),\n    active\n  });\n}\n\n// Never publish a partial catalogue. A malformed row is an explicit sync\n// failure; the caller must retain the last-known-good snapshot.\nif (invalid.length) return [{ json: { ok: false, error: 'invalid_product_rows', invalid_rows: invalid } }];\nif (!products.length && !hasSentinel) return [{ json: { ok: false, error: 'empty_products_without_sync_sentinel' } }];\nproducts.sort((a, b) => a.id.localeCompare(b.id));\nconst snapshot = {\n  schema: 'wa_products',\n  version: 1,\n  source: 'Google Sheets:Products',\n  synced_at: $now.toISO(),\n  products\n};\nreturn [{\n  json: {\n    ok: true,\n    key: '__products',\n    value: JSON.stringify(snapshot),\n    snapshot,\n    active_count: products.filter(product => product.active && product.stock > 0).length,\n    inactive_count: products.filter(product => !product.active).length,\n    out_of_stock_count: products.filter(product => product.active && product.stock === 0).length\n  }\n}];"
+      }
+    },
+    {
+      "id": "p1k-summarize-products",
+      "name": "P1K Summarize Product Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const j = $json || {};\\nif (!j.ok) return [{ json: { ok: false, error: j.error || 'product_sync_failed', invalid_rows: j.invalid_rows || [] } }];\\nconst rows = Array.isArray(j.snapshot?.products) ? j.snapshot.products : [];\\nreturn [{ json: {\\n  ok: true,\\n  key: j.key,\\n  source: j.snapshot.source,\\n  schema: j.snapshot.schema,\\n  version: j.snapshot.version,\\n  synced_at: j.snapshot.synced_at,\\n  active_products: rows.filter(row => row.active === true).map(row => ({ id: row.id, name: row.name, price: row.price, currency: row.currency, stock: row.stock })),\\n  inactive_products: rows.filter(row => row.active !== true).map(row => ({ id: row.id, name: row.name })),\\n  active_count: j.active_count,\\n  inactive_count: j.inactive_count,\\n  out_of_stock_count: j.out_of_stock_count\\n} }];"
+      }
+    },
+    {
+      "id": "p1k-respond-products",
+      "name": "P1K Respond Product Snapshot",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1088,
+        300
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "P1K Product Source Webhook": {
+      "main": [
+        [
+          {
+            "node": "P1K Read Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1K Read Products": {
+      "main": [
+        [
+          {
+            "node": "P1K Normalize Text Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1K Normalize Text Products": {
+      "main": [
+        [
+          {
+            "node": "P1K Summarize Product Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "P1K Summarize Product Snapshot": {
+      "main": [
+        [
+          {
+            "node": "P1K Respond Product Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "timezone": "Asia/Dhaka"
+  },
+  "rollback": "Keep inactive. Remove only with explicit cleanup approval; no production workflow or cache row is modified by this harness."
+}

@@ -1,5 +1,34 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1K-P — 2026-08-14 · Product-source integration diagnosis and inactive fix
+
+- Re-verified the target through `n8n-local`; active WA-01
+  `xMlUjN9d6G1YGAuj` and active WA-04 `9nj2rDvOxQkRP0IO` were not changed.
+- Confirmed the root cause of the live P001 miss: active WA-04 does not read
+  the Products tab, the live cache has no `__products` row, and active WA-01
+  does not parse or use a product snapshot. Existing Products logic was only
+  in inactive Phase 3.
+- Added a side-effect-free inactive read harness
+  `6P4XzmzQNgRkcE9H`. Its runtime read returned P001 (`450 BDT`, stock `25`,
+  active) and P002 (inactive), with no cache/provider/customer side effect.
+  The harness was deactivated after the proof.
+- Hardened inactive Products candidate `zmfxTteR1sTrjvvX` with a text-only
+  normalization contract: Products-tab authority, active/stock/price/currency
+  validation, duplicate/malformed fail-closed behavior, last-known-good
+  preservation, and optional media URLs.
+- Hardened inactive text-compatible WA-01 candidate `RF1x7PyBvOOYTB6Z` to
+  parse `__products`, declare Products precedence over duplicate product facts,
+  perform exact name/ID matching, protect matched price/stock output after AI,
+  and hand off unknown/inactive product questions safely.
+- Added `scripts/test-prompt1k-product-source.mjs`: 9/9 synthetic contract
+  cases passed, including P001 name/ID, inactive P002, unknown product,
+  injection resistance, stock, price propagation, and fail-closed malformed
+  input.
+- No active production promotion was performed. Product-source status is
+  `NOT_YET_ACCEPTED` pending explicit production promotion approval and the
+  authorized real Meta product matrix. PostgreSQL, Redis, queue mode, media,
+  P0-11, Prompt 2, credentials, and Git push remain untouched.
+
 ## Prompt 1J — 2026-08-14 · True final current-text-pilot gate verification
 
 - Re-verified `https://vibeacademy.cloud` through `n8n-local`; active WA-01
