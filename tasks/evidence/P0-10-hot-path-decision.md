@@ -102,3 +102,17 @@ test was performed, and no customer message was sent.
 No runtime state changed. The active workflow set and golden baseline remain
 the rollback state. The audit script and this decision record are repository
 evidence only.
+
+## Prompt 1F current-pilot disposition — 2026-08-13
+
+The owner intentionally keeps Google Sheets as the human control panel and
+existing Data Tables as lightweight pilot state. The static audit still proves
+no Sheet read occurs before the WA-01 acknowledgement, and bounded
+last-known-good/retry behavior remains documented. Remote quota/load,
+high-concurrency queue depth, and no-loss/no-duplicate guarantees are not
+claimed. The isolated 34/34 transactional proof is future evidence only.
+Release disposition: `DEFERRED_FUTURE_ACCEPTED_RISK`, not `CLOSED`.
+
+Reopen when volume, quota/latency incidents, backlog, unattended paid use,
+multi-tenancy, SLA, or stronger delivery guarantees justify a dedicated data
+plane.

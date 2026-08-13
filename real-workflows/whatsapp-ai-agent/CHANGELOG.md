@@ -1,5 +1,30 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 1F — 2026-08-13 · Current supervised-pilot scope reconciliation (not full hardening)
+
+- Recorded the owner decision that the current release is a
+  **supervised small-business text pilot** using Google Sheets and the
+  existing n8n Data Tables for lightweight configuration/state.
+- Intentionally deferred PostgreSQL, Redis, queue mode, and any new external
+  transactional data plane. The existing Prompt-1B **34/34** PostgreSQL
+  staging result remains preserved future evidence only; no PostgreSQL
+  infrastructure was created or used in this reconciliation.
+- Reclassified the transactional/high-concurrency portions of P0-02, P0-03,
+  P0-05, P0-08, and P0-10 as explicit
+  `DEFERRED_FUTURE_ACCEPTED_RISK` dispositions without falsely changing their
+  evidence/status labels to `CLOSED`.
+- Kept P0-01 raw-byte HMAC as `READY_FOR_APPROVAL`; active WA-01 remains
+  unchanged. Kept P0-04 on the documented manual/admin fallback because
+  automatic owner echo is not proven. Kept P0-06 owner-data gated and P0-09
+  owner/legal/effective-retention gated.
+- Kept all Phase-3 media workflows inactive and classified real media as a
+  deferred owner feature; preserved 62/62 offline evidence and strict
+  candidate validation evidence.
+- Added current-pilot owner test dispositions for the missing Phase-1/Phase-2
+  rows. No real customer message, production setting, credential, webhook,
+  activation, or publish operation was performed. Prompt 1 remains not yet
+  accepted and P0-11 was not started.
+
 ## Prompt 1D — 2026-08-13 · Isolated HMAC runtime and inactive candidate validation (not cut over)
 
 - Re-verified the approved local `n8n-local` route, target identity, manifest

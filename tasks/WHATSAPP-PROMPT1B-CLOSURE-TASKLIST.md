@@ -95,3 +95,69 @@ ledger.
 - P0-02/P0-03/P0-05/P0-08/P0-10 remain blocked on the approved remote data
   plane. P0-04, P0-06, and P0-09 remain owner/live gated.
 - Prompt 1 is **NOT 100% COMPLETE**. Do not start P0-11.
+
+## Prompt 1F current-pilot scope reconciliation — 2026-08-13
+
+This section is the latest operator interpretation of the earlier Prompt-1B
+through Prompt-1D evidence. The machine-readable state file remains the
+canonical status source.
+
+### Owner release decision
+
+- `CURRENT_RELEASE_SCOPE`: `SUPERVISED_SMALL_BUSINESS_PILOT`.
+- Current storage: Google Sheets plus the existing n8n Data Tables for
+  lightweight configuration, knowledge, control data, and pilot state.
+- PostgreSQL, Redis, queue mode, and a new external transactional data plane
+  are intentionally deferred. No PostgreSQL infrastructure was created or
+  used in this reconciliation.
+- The existing Prompt-1B **34/34** PostgreSQL staging result remains preserved
+  future evidence only. It is not live integration and does not justify a
+  current no-loss/no-duplicate claim.
+
+### Deferred future accepted risks
+
+The following retain their original evidence and status labels, but their
+unresolved transactional/scale portions are explicitly accepted as pilot
+scope risks rather than repeatedly requesting a PostgreSQL endpoint:
+
+- P0-02 — current Data Table read-then-insert dedupe is not atomic.
+- P0-03 — current SUB-1 direct send has no durable intent/lease or arbitrary
+  concurrency duplicate guarantee.
+- P0-05 — the deterministic policy contract is preserved, but the current
+  direct sender is not a centralized durable no-bypass gate. Proactive
+  follow-ups/re-engagement remain disabled.
+- P0-08 — current WA-03/bounded retry visibility is best-effort; durable
+  retry/DLQ is deferred.
+- P0-10 — current Sheets/Data Table path is suitable only for the supervised
+  low-volume pilot; high-concurrency quota/backpressure and no-loss behavior
+  are not claimed.
+
+Reopen those designs on materially higher volume, frequent same-customer
+concurrency, duplicate/lost-event evidence, repeated Sheets/Data Table quota
+or latency incidents, unattended paid production, multi-tenant rollout,
+stronger SLA, meaningful backlog, or a business requirement for stronger
+delivery/idempotency guarantees.
+
+### Current non-PostgreSQL gates
+
+- P0-01: isolated raw-byte HMAC gate remains **READY_FOR_APPROVAL**; active
+  WA-01 is unchanged. No production promotion or Meta webhook change was
+  made.
+- P0-04: manual/admin pause-resume is the pilot fallback. Automatic
+  owner-echo support is not proven; the live Owner Echo node remains a no-op.
+- P0-06: grounding contract is 8/8, but owner-approved business data is
+  incomplete. The owner-data checklist is in the Prompt-1F evidence.
+- P0-07: media remains an inactive deferred feature; 62/62 offline evidence
+  and strict candidate validation are preserved.
+- P0-09: technical minimization is documented; no live retention setting was
+  changed and owner/legal periods remain unresolved.
+
+### Owner test queue
+
+Customer-visible or live-setting rows in `TEST-PLAN.md` are marked
+`READY_FOR_OWNER_TEST` with beginner-friendly steps. They are not PASS until
+the owner runs them with an authorized test number and records the execution,
+visible result, side effect, and restored setting. Do not deliberately break
+active production dependencies.
+
+`P0-11` remains outside this task list and Prompt 2 has not been started.

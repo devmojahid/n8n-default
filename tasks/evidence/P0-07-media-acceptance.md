@@ -76,3 +76,12 @@ draft/export (`a4003cc7...` / `0b37f8d2...`) or discarding the candidate. All
 media candidates remain inactive. The golden baseline under
 `real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/` remains
 the rollback reference for the active text system.
+
+## Prompt 1F current-pilot disposition — 2026-08-13
+
+The owner has not requested a media production launch in this reconciliation.
+All Phase-3 workflows remain inactive. The 62/62 offline suite, provider
+harness evidence, zero-error strict candidate validation, and HMAC candidate
+improvement are preserved. Real voice/image/Bangla-voice/customer-visible
+acceptance is a deferred owner feature, not a blocker for explicitly labeling
+the current release as text-only; it must not be called production-accepted.

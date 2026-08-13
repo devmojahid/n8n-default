@@ -147,7 +147,37 @@ media and full regression evidence remain the cutover gate.
 The Phase-3 candidate persists message statuses idempotently. `Owner Echo/Account Event`
 remain noOp placeholders until Phases 4/7.
 
-## 6. Scale posture
+## 6. Prompt 1F current-pilot scope boundary
+
+The current release is intentionally a **supervised small-business text
+pilot**. Google Sheets remains the merchant-facing control panel and the
+existing n8n Data Tables remain the lightweight cache/state layer already used
+by the pilot. The current design is suitable only for supervised, low-volume
+operation with bounded local retries, conservative caps, and operator review.
+
+This scope does not claim enterprise readiness, arbitrary-concurrency
+idempotency, guaranteed no-loss/no-duplicate delivery, or full disaster
+recovery. The current Data Table dedupe path is a separate read/check and
+write; SUB-1 remains a direct sender with post-send counters; error/DLQ and
+high-concurrency backpressure guarantees are not transactional guarantees.
+Proactive follow-ups/re-engagement remain disabled unless their policy gates
+are separately accepted.
+
+The isolated Prompt-1B transactional SQL/harness and its **34/34** synthetic
+result are retained as future design evidence. They are not a production
+migration, are not connected to n8n, and do not change the current storage
+strategy.
+
+Reopen a dedicated transactional PostgreSQL inbox/outbox/data plane when one
+of the following is observed: materially higher volume; frequent
+same-customer concurrency; duplicate/lost-event evidence; repeated Sheets or
+Data Table quota/latency incidents; unattended paid production; multi-business
+or multi-tenant rollout; a stronger SLA; a meaningful queue/backlog; or a
+business requirement for stronger delivery/idempotency guarantees. Redis or
+n8n queue mode are separate future decisions and are not introduced by Prompt
+1F.
+
+## 7. Scale posture
 
 Current: single n8n instance — Simple Memory (per-process) is acceptable and the Wait
 node (<65s) holding a worker slot is irrelevant. Documented upgrade path for queue mode:

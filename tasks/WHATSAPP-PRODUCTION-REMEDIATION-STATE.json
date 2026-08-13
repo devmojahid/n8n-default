@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T14:20:12Z",
-  "last_updated_by": "Codex Prompt 1D commit reconciliation",
+  "last_updated_at": "2026-08-13T15:23:18Z",
+  "last_updated_by": "Codex Prompt 1F current-pilot scope reconciliation",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -42,6 +42,33 @@
     "first_issue": "P0-01",
     "last_issue": "P0-10",
     "stop_after": "P0-10"
+  },
+  "current_release_scope": {
+    "decision_recorded_at": "2026-08-13T15:23:18Z",
+    "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
+    "CURRENT_STORAGE_STRATEGY": "Google Sheets plus existing n8n Data Tables for lightweight configuration, knowledge, control data, and existing pilot state.",
+    "FUTURE_SCALING_STRATEGY": "Dedicated transactional PostgreSQL inbox/outbox/data plane; Redis or n8n queue mode only when traffic and reliability requirements justify the operating burden.",
+    "current_text_pilot_scope": "NOT_YET_ACCEPTED",
+    "full_production_hardening": "NOT_COMPLETE_DEFERRED",
+    "production_claims_not_allowed": [
+      "enterprise ready",
+      "millions-of-users ready",
+      "fully idempotent under arbitrary concurrency",
+      "guaranteed no-loss/no-duplicate delivery",
+      "fully disaster-recoverable"
+    ],
+    "owner_decision": "Do not introduce PostgreSQL, Redis, queue mode, or a new external transactional data plane in the current release. Preserve the isolated PostgreSQL staging evidence for a future scaling phase.",
+    "future_reopen_triggers": [
+      "materially higher customer or message volume",
+      "frequent simultaneous messages for the same customer",
+      "duplicate or lost-event evidence",
+      "repeated Google Sheets or Data Table quota/latency incidents",
+      "unattended paid production requirement",
+      "multi-business or multi-tenant rollout",
+      "stronger SLA requirement",
+      "operationally meaningful queue or backlog",
+      "business requirement for stronger delivery or idempotency guarantees"
+    ]
   },
   "final_reconciliation": {
     "completed_at": "2026-08-13T12:10:03Z",
@@ -117,6 +144,36 @@
     "p0_11_started": false,
     "closure": "Prompt 1 remains NOT 100% COMPLETE; P0-01 isolated staging proof is ready for approval, while the remote transactional data plane and owner/live/media/retention gates remain open."
   },
+  "prompt1f_current_pilot_scope": {
+    "captured_at": "2026-08-13T15:23:18Z",
+    "evidence_path": "tasks/evidence/PROMPT-1F-current-pilot-scope-final.md",
+    "owner_scope_decision": "SUPERVISED_SMALL_BUSINESS_PILOT; PostgreSQL, Redis, queue mode, and a new external transactional data plane are intentionally deferred.",
+    "storage_strategy": "Google Sheets plus existing n8n Data Tables for lightweight pilot configuration/state.",
+    "future_transactional_strategy": "Dedicated PostgreSQL inbox/outbox/data plane, with Redis or n8n queue mode considered only after a documented reopen trigger.",
+    "postgres_infrastructure_created": false,
+    "postgres_staging_evidence_preserved": "34/34 isolated synthetic cases from Prompt 1B; not live-integrated and not a current production claim.",
+    "manifest_parity": "PASS; 12 manifest-tracked WhatsApp workflows matched n8n-local minimal metadata.",
+    "unexpected_production_drift": false,
+    "current_text_pilot_scope": "NOT_YET_ACCEPTED",
+    "full_production_hardening": "NOT_COMPLETE_DEFERRED",
+    "production_behavior_changed": false,
+    "production_activation_or_publish": false,
+    "credential_mutation": false,
+    "webhook_or_meta_change": false,
+    "real_customer_message_sent": false,
+    "media_active": false,
+    "p0_11_started": false,
+    "safe_non_postgres_checks": {
+      "hmac_fixture_contract": "12/12",
+      "owner_state_contract": "7/7",
+      "policy_contract": "10/10",
+      "grounding_contract": "8/8",
+      "phase3_offline": "62/62",
+      "retention_secret_like_findings": 0,
+      "static_inbox_outbox_error_hot_path_audits": "PASS; current limitations remain documented"
+    },
+    "closure": "Prompt 1 current-pilot reconciliation is complete as documentation/evidence. The text pilot is not accepted yet because non-deferred owner approval, business-data, retention, HMAC promotion, and live regression gates remain open. PostgreSQL-dependent guarantees are deferred future accepted risks, not closed."
+  },
   "bootstrap": {
     "id": "W0.01 / P0-18 FOUNDATION",
     "status": "COMPLETED_STATIC_BASELINE",
@@ -134,7 +191,10 @@
     "ready_for_approval": 2,
     "blocked": 3,
     "in_progress": 0,
-    "pending": 10
+    "pending": 10,
+    "deferred_future_accepted_risk": 5,
+    "current_pilot_scope_status": "NOT_YET_ACCEPTED",
+    "full_production_hardening_status": "NOT_COMPLETE_DEFERRED"
   },
   "issues": [
     {
@@ -145,6 +205,8 @@
       "prompt_scope": 1,
       "status": "READY_FOR_APPROVAL",
       "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "release_scope_disposition": "READY_FOR_PRODUCTION_APPROVAL",
+      "pilot_scope_note": "Raw-byte candidate is proven in an isolated n8n path; the active WA-01 HMAC path remains unchanged. Production migration, Meta retry acceptance, and any active webhook change require explicit approval.",
       "dependencies": [],
       "live_workflows": [
         "xMlUjN9d6G1YGAuj",
@@ -277,6 +339,9 @@
       "prompt_scope": 1,
       "status": "TESTED_STAGING",
       "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "release_scope_disposition": "DEFERRED_FUTURE_ACCEPTED_RISK",
+      "pilot_scope_note": "The current supervised pilot intentionally retains the existing Data Table read-then-insert path. The 34/34 isolated transactional proof is preserved as future architecture evidence, not a current production guarantee.",
+      "future_reopen_trigger": "Reopen on materially higher volume, same-customer concurrency, duplicate/lost-event evidence, unattended paid production, multi-tenant rollout, stronger SLA, meaningful backlog, or a business requirement for stronger idempotency/no-loss guarantees.",
       "dependencies": [
         "P0-01"
       ],
@@ -368,13 +433,13 @@
       "security_privacy_impact": "No new runtime storage or customer payload retention was introduced. The future inbox must use minimized payload references and bounded retention.",
       "customer_behavior_impact": "No production or inactive workflow behavior changed.",
       "commit_sha": "7c8d91d",
-      "blocked_reason": "The isolated transactional contract is staging-proven, but live integration remains BLOCKED_LIVE: the remote n8n API does not expose credentials/database inspection and no approved project PostgreSQL endpoint is available. The active WA-01 Data Table path therefore remains unchanged.",
+      "blocked_reason": "Owner decision: the transactional inbox is intentionally deferred for the current supervised pilot. The existing Data Table read-then-insert path remains a known concurrency/loss risk; the isolated contract is future evidence only.",
       "remaining_risks": [
         "Acknowledged events can still be lost if processing fails after the early 200 response.",
         "Concurrent or replayed deliveries can still pass the separate existence check before either insert commits.",
         "No durable retry/lease/dead-letter processing path exists for inbound events."
       ],
-      "next_action": "Obtain an approved reachable project PostgreSQL target/credential, create an inactive n8n integration, re-read and test it, then seek approval before any production cutover; keep P0-03 on this same foundation.",
+      "next_action": "Keep the current low-volume path supervised and monitor the documented reopen triggers. Reopen the PostgreSQL inbox design only when the owner approves a future scaling/hardening phase.",
       "updated_at": "2026-08-13T12:00:11Z"
     },
     {
@@ -385,6 +450,9 @@
       "prompt_scope": 1,
       "status": "TESTED_STAGING",
       "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "release_scope_disposition": "DEFERRED_FUTURE_ACCEPTED_RISK",
+      "pilot_scope_note": "The current supervised pilot keeps SUB-1 as the existing direct sender with bounded local retry and Data Table counters. The 34/34 isolated outbox proof is preserved for a future transactional phase; no no-duplicate guarantee is claimed now.",
+      "future_reopen_trigger": "Reopen on materially higher volume, frequent same-customer concurrency, duplicate-send evidence, unattended paid production, multi-tenant rollout, stronger SLA, meaningful backlog, or a business requirement for durable send idempotency/order.",
       "dependencies": [
         "P0-02"
       ],
@@ -476,13 +544,13 @@
       "security_privacy_impact": "No new outbound payload storage or credential handling was introduced. A future outbox must minimize payload retention and prevent duplicate external effects under restart ambiguity.",
       "customer_behavior_impact": "No production or inactive sender behavior changed.",
       "commit_sha": "7c8d91d",
-      "blocked_reason": "The isolated outbox contract is staging-proven, but live integration remains BLOCKED_LIVE because the remote n8n target has no accessible approved project PostgreSQL credential/endpoint and active SUB-1 still sends directly.",
+      "blocked_reason": "Owner decision: the durable outbox is intentionally deferred for the current supervised pilot. SUB-1 remains a direct sender with bounded local retry and non-transactional counters; the isolated outbox contract is future evidence only.",
       "remaining_risks": [
         "A crash after provider acceptance can still cause a duplicate on retry.",
         "Concurrent counter reads/upserts can oversubscribe per-customer or global caps.",
         "Outbound order and provider status reconciliation are not durable."
       ],
-      "next_action": "Obtain the reachable approved project PostgreSQL target/credential, build an inactive n8n outbox adapter around SUB-1, re-read and runtime-test it, then seek production cutover approval.",
+      "next_action": "Keep SUB-1 limited to supervised low-volume use and do not claim no-duplicate/order guarantees. Reopen the outbox design when a documented future scaling trigger occurs.",
       "updated_at": "2026-08-13T12:00:11Z"
     },
     {
@@ -493,6 +561,15 @@
       "prompt_scope": 1,
       "status": "BLOCKED_OWNER",
       "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "release_scope_disposition": "MANUAL_ADMIN_FALLBACK_ACCEPTED_FOR_PILOT",
+      "pilot_scope_note": "Automatic owner-echo support is not proven and the live Owner Echo node is a no-op. The pilot uses explicit administrator commands only; the Data Table state/read and direct sender are best-effort and do not prove atomic send veto.",
+      "manual_fallback_commands": [
+        "#pause <number> [minutes]",
+        "#resume <number>",
+        "#status",
+        "#off",
+        "#on"
+      ],
       "dependencies": [
         "P0-02",
         "P0-03"
@@ -588,13 +665,13 @@
       "security_privacy_impact": "No new customer state or owner data was written. The future state machine must minimize handoff content, isolate customer keys, and prevent an AI send after human ownership.",
       "customer_behavior_impact": "No production or inactive candidate behavior changed.",
       "commit_sha": "7c8d91d",
-      "blocked_reason": "The customer-specific state veto is staging-proven, but owner/account mode and webhook subscription support for owner-echo detection are unverified. Live n8n integration still depends on the approved reachable P0-02/P0-03 data plane.",
+      "blocked_reason": "Automatic owner-echo/account-mode capability is unverified and the live Owner Echo node is a no-op. The pilot therefore accepts only the explicit manual/admin fallback; atomic send-veto integration is deferred with the future transactional data plane.",
       "remaining_risks": [
         "A human reply may not be detected automatically because the owner-echo branch is noOp.",
         "AI and human actions can race through the current Data Table state/read and direct send path.",
         "The current handoff acknowledgement and pause semantics are not a closed, auditable state machine."
       ],
-      "next_action": "Obtain owner/account-mode and webhook subscription confirmation, then integrate the tested state machine with the approved shared transactional n8n data plane without assuming smb_message_echoes support.",
+      "next_action": "For the pilot, use and audit #pause/#resume/#status/#off/#on only. Reopen automatic owner-echo/state-machine integration after authoritative account-mode confirmation and a future transactional-boundary decision.",
       "updated_at": "2026-08-13T12:00:11Z"
     },
     {
@@ -605,6 +682,9 @@
       "prompt_scope": 1,
       "status": "TESTED_STAGING",
       "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "release_scope_disposition": "DEFERRED_FUTURE_ACCEPTED_RISK",
+      "pilot_scope_note": "The deterministic 24-hour/template contract is preserved and follow-up sending remains disabled in the observed pilot configuration. The active direct SUB-1 path is not a centralized no-bypass policy gate, so durable enforcement is deferred.",
+      "future_reopen_trigger": "Reopen when proactive messaging is enabled, the pilot becomes unattended/paid, template/suppression volume grows, or stronger no-bypass compliance evidence is required.",
       "dependencies": [
         "P0-03"
       ],
@@ -703,13 +783,13 @@
       "security_privacy_impact": "The contract fails closed for suppression, missing policy identity, ineligible templates, and unknown purposes; no new customer or template data was stored.",
       "customer_behavior_impact": "No production or inactive sender behavior changed.",
       "commit_sha": "7c8d91d",
-      "blocked_reason": "The policy decision is staging-proven at the isolated outbox boundary, but normal live producers still bypass it because no approved remote data-plane target/credential is available and no n8n workflow integration was authorized or performed.",
+      "blocked_reason": "The deterministic policy contract is staging-proven, but the current direct SUB-1 path is not a centralized no-bypass policy gate. For the supervised pilot, proactive follow-ups/re-engagement remain disabled; durable hard-gate enforcement is deferred.",
       "remaining_risks": [
         "A direct producer can still reach SUB-1 without the hard decision.",
         "Template status can change between any future queue decision and provider send unless rechecked at the outbox boundary.",
         "Consent/marketing registry completeness is not part of this Prompt-1 gate."
       ],
-      "next_action": "Integrate the policy function with an inactive n8n outbox adapter after the remote target/credential is approved; verify queue-time/send-time status changes before any production cutover. Keep later consent work in P0-13.",
+      "next_action": "Keep proactive messaging disabled and continue only supervised inbound use. Reopen centralized policy enforcement before enabling campaigns, follow-ups, or unattended paid production; keep consent work in P0-13.",
       "updated_at": "2026-08-13T12:00:11Z"
     },
     {
@@ -720,6 +800,21 @@
       "prompt_scope": 1,
       "status": "BLOCKED_OWNER",
       "evidence_level": "STATIC_PRESENT",
+      "release_scope_disposition": "BLOCKED_OWNER_DATA_REQUIRED",
+      "pilot_scope_note": "The fail-safe grounding contract passes 8/8, but the current cache is incomplete and not owner-approved. No factual business acceptance or invention-free live answer claim is made.",
+      "required_owner_data": [
+        "business identity and approved description",
+        "products/services with stable IDs",
+        "prices and currency",
+        "stock/freshness rule",
+        "delivery fees, areas, and timing",
+        "business hours and timezone",
+        "returns/refunds",
+        "warranty",
+        "payment policy",
+        "service area",
+        "handoff/escalation contacts and rules"
+      ],
       "dependencies": [],
       "live_workflows": [
         "xMlUjN9d6G1YGAuj",
@@ -807,7 +902,7 @@
         "Business facts can be stale or contradictory until a versioned readiness snapshot exists.",
         "The inactive products candidate is not a production-accepted catalog source."
       ],
-      "next_action": "Obtain owner-approved business data and integrate the fail-safe decision with the shared outbox after P0-03; keep the AI text path unchanged until then.",
+      "next_action": "Provide and approve the required business/catalog/policy fields, then validate the cached snapshot and run controlled English/Bangla factual tests. Keep the AI text path unchanged until that evidence exists.",
       "updated_at": "2026-08-13T11:18:00Z"
     },
     {
@@ -818,6 +913,8 @@
       "prompt_scope": 1,
       "status": "READY_FOR_APPROVAL",
       "evidence_level": "STATIC_PRESENT",
+      "release_scope_disposition": "DEFERRED_FEATURE_OWNER_DECISION",
+      "pilot_scope_note": "Phase-3 voice/image workflows remain inactive. The 62/62 offline evidence and zero-error candidate validation are preserved, but real media is not accepted or advertised in the current text-only pilot.",
       "dependencies": [
         "P0-03",
         "P0-06"
@@ -935,7 +1032,7 @@
         "Real voice/image and Bangla voice customer-visible acceptance is unproven.",
         "Privacy/execution retention cleanup needs a real candidate inspection."
       ],
-      "next_action": "Obtain explicit media-canary approval only after the shared text data plane and owner data gates are resolved; keep all media workflows inactive.",
+      "next_action": "Keep all media workflows inactive. Reopen the real canary only after the owner explicitly approves it and the current text-pilot owner/data/privacy gates are resolved.",
       "updated_at": "2026-08-13T14:20:12Z"
     },
     {
@@ -946,6 +1043,9 @@
       "prompt_scope": 1,
       "status": "TESTED_STAGING",
       "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "release_scope_disposition": "DEFERRED_FUTURE_ACCEPTED_RISK",
+      "pilot_scope_note": "The pilot retains the current attached WA-03 error workflow, bounded local retry, Data Table logging, and best-effort continuation behavior. Durable typed retry/DLQ guarantees are deferred; critical failures must not be described as fully recoverable.",
+      "future_reopen_trigger": "Reopen on repeated lost/hidden failures, unattended paid production, meaningful retry backlog, higher concurrency, or a business requirement for durable DLQ/recovery evidence.",
       "dependencies": [
         "P0-02",
         "P0-03"
@@ -1048,13 +1148,13 @@
       "security_privacy_impact": "The safe envelope excludes raw customer content, raw payload, and secrets; no new runtime logging or retention was introduced.",
       "customer_behavior_impact": "No production workflow behavior changed.",
       "commit_sha": "7c8d91d",
-      "blocked_reason": "Typed staging dispositions and durable retry/DLQ behavior are proven in isolation, but the live n8n consumers and continuation replacements remain BLOCKED_LIVE because the approved remote data-plane target/credential is unavailable. Removing active continuations without that integration would risk the working text path.",
+      "blocked_reason": "Typed staging dispositions and durable retry/DLQ behavior are proven in isolation, but durable consumers are intentionally deferred for the current pilot. Existing WA-03 and bounded local handling remain best-effort; removing active continuations without a replacement could disturb the working text path.",
       "remaining_risks": [
         "Critical failures can still be converted into apparently successful continuation paths.",
         "WA-03 logging/alert failure can itself be soft-continued without a second durable destination.",
         "No runtime fault-injection evidence proves final disposition for required failures."
       ],
-      "next_action": "Integrate the tested error/DLQ contract into inactive n8n inbox/outbox adapters after an approved reachable database/credential exists, then run remote fault injection before any active workflow change.",
+      "next_action": "Keep the current error workflow and bounded retry under supervision; record failures explicitly when observed. Reopen durable retry/DLQ integration after a documented scaling/reliability trigger.",
       "updated_at": "2026-08-13T12:00:11Z"
     },
     {
@@ -1065,6 +1165,9 @@
       "prompt_scope": 1,
       "status": "BLOCKED_OWNER",
       "evidence_level": "STATIC_PRESENT",
+      "release_scope_disposition": "TECHNICAL_MINIMIZATION_DOCUMENTED_OWNER_LEGAL_APPROVAL_REQUIRED",
+      "pilot_scope_note": "No live retention setting was changed. The current pilot uses the existing effective settings, with candidate workflows minimizing execution data; instance-wide pruning and owner/legal periods remain unverified.",
+      "retention_policy_status": "Technical minimization documented; legal/business retention periods intentionally not guessed.",
       "dependencies": [
         "P0-02",
         "P0-03",
@@ -1177,6 +1280,9 @@
       "prompt_scope": 1,
       "status": "TESTED_STAGING",
       "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "release_scope_disposition": "DEFERRED_FUTURE_ACCEPTED_RISK",
+      "pilot_scope_note": "The low-volume supervised pilot keeps Sheets as the human control panel and existing Data Tables for lightweight state. Static bounded/backpressure contracts and last-known-good behavior are documented, but high-concurrency quota/backpressure and no-loss guarantees are not claimed.",
+      "future_reopen_trigger": "Reopen on repeated Sheets/Data Table quota or latency incidents, materially higher volume, meaningful backlog, unattended paid production, multi-tenant rollout, or stronger SLA requirements.",
       "dependencies": [
         "P0-02",
         "P0-03",
@@ -1294,14 +1400,14 @@
       "security_privacy_impact": "No new customer data store, retry loop, or external side effect was introduced. The static contract keeps optional logging off the critical boundary and avoids claiming a durable queue where none exists.",
       "customer_behavior_impact": "No production behavior change; active WA-01, SUB-1, WA-04, and WA-05 were not written, activated, deactivated, or published.",
       "commit_sha": "7c8d91d",
-      "blocked_reason": "The isolated transactional/backpressure contract is staging-proven, but active Data Table/direct-send paths remain unchanged and the remote n8n target has no approved reachable project data-plane credential. Live Sheets quota/load behavior is therefore not proven.",
+      "blocked_reason": "Owner decision: high-concurrency/backpressure hardening is intentionally deferred for the current low-volume pilot. Sheets/Data Tables remain lightweight control/state storage, and live quota/load headroom is not claimed.",
       "remaining_risks": [
         "P0-02/P0-03 staging primitive must be integrated with an approved reachable n8n data plane.",
         "Cached configuration fallback during a live Sheets outage is statically specified but not runtime-proven.",
         "Actual quota headroom, queue depth, ACK latency, duplicate count, and lost-event count remain unmeasured.",
         "P0-08 typed error/DLQ handling must consume the same shared primitive."
       ],
-      "next_action": "Integrate the staging data plane with inactive n8n adapters after database/credential approval, then run remote Sheets/provider slowdown and synthetic burst tests before any production promotion.",
+      "next_action": "Keep Sheets as the control panel, use cached configuration, keep retries bounded, and monitor latency/quota/backlog. Reopen the transactional/backpressure design when a documented trigger occurs.",
       "updated_at": "2026-08-13T12:00:11Z"
     },
     {
@@ -1727,13 +1833,14 @@
     }
   ],
   "next_session": {
-    "start_with": "PROMPT1_ACTION_REQUIRED_POSTGRES: provide the approved dedicated staging PostgreSQL/network/credential/rollback inputs, then resume Prompt-1 inactive integration; do not start P0-11",
+    "start_with": "Prompt-1 current-pilot owner actions: approve the isolated HMAC promotion plan if desired, provide the missing owner business data, resolve technical/owner retention decisions, and run the READY_FOR_OWNER_TEST text rows; do not start P0-11",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
       "tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json",
       "tasks/evidence/PROMPT-1C-live-gate-reconciliation.md",
       "tasks/evidence/PROMPT-1D-live-closure.md",
+      "tasks/evidence/PROMPT-1F-current-pilot-scope-final.md",
       "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-probe.json",
       "real-workflows/whatsapp-ai-agent/staging/prompt1d-hmac-gate.json",
       "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
@@ -1741,16 +1848,20 @@
       "real-workflows/whatsapp-ai-agent/CHANGELOG.md"
     ],
     "blocked_dependencies": [
-      "P0-02/P0-03 transactional primitive is staging-proven but not integrated with the remote n8n target; credential/database reads return HTTP 403 and no approved project PostgreSQL endpoint is available.",
-      "P0-05 normal live producers still bypass the staging policy boundary until an inactive n8n outbox integration exists.",
-      "P0-08 active continuation/error paths remain unchanged until the integrated data plane is tested.",
-      "P0-10 remote Sheets/provider slowdown and load evidence remains unrun.",
-      "Owner-approved business/catalog data is still required for P0-06 factual acceptance.",
-      "Owner/account-mode confirmation and atomic send veto remain required for P0-04.",
-      "Owner approval is required for real media canary and production retention settings.",
-      "P0-01 active production raw-byte HMAC migration remains unpromoted; isolated staging gate is proven and candidate remains inactive.",
-      "The remote n8n credential/database route still returns HTTP 403 and no approved project PostgreSQL target is available."
+      "P0-01 raw-byte production migration and live Meta acceptance require explicit approval; active WA-01 remains unchanged.",
+      "P0-04 automatic owner-echo/account-mode capability is unverified; use the documented manual/admin fallback for the pilot.",
+      "P0-06 owner-approved business/catalog/policy data is still required for factual acceptance.",
+      "P0-09 effective instance pruning and owner/legal retention decisions remain unverified; no live setting was changed.",
+      "Phase-1/Phase-2 customer-visible regression rows remain READY_FOR_OWNER_TEST where controlled side effects are required.",
+      "P0-07 real media canary remains an owner decision; all Phase-3 workflows stay inactive."
     ],
-    "notes": "Prompt 1B staging proof remains valid. Prompt 1D added isolated n8n raw-byte HMAC runtime evidence and fixed the inactive Phase-3 candidate validation error without touching production. Prompt-1 acceptance is not 100% closed because remote data-plane, owner, business-data, retention, media, and production-approval gates remain open. Do not implement P0-11."
+    "deferred_future_accepted_risks": [
+      "P0-02 atomic inbox claim is not provided by current Data Tables.",
+      "P0-03 durable idempotent outbox and arbitrary-concurrency send guarantees are not provided by current SUB-1.",
+      "P0-05 centralized no-bypass durable policy enforcement is deferred; proactive follow-ups/re-engagement remain disabled.",
+      "P0-08 durable retry/DLQ guarantee is deferred; current error visibility is best-effort.",
+      "P0-10 high-concurrency Sheets/Data Table backpressure and no-loss guarantees are not claimed."
+    ],
+    "notes": "Prompt 1F records the owner's intentional supervised-pilot scope. Prompt 1B 34/34 PostgreSQL staging evidence remains preserved for a future scaling phase but is not rerun, integrated, or treated as current production proof. Current text-pilot scope is NOT YET ACCEPTED because non-deferred owner/live gates remain open. Do not implement P0-11."
   }
 }

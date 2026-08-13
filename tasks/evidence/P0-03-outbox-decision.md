@@ -80,3 +80,18 @@ approved. No real WhatsApp message was sent.
 Approve and provision a reversible transactional staging primitive together
 with the P0-02 inbox decision. Then implement and load-test one shared inbox /
 outbox data-plane boundary before changing SUB-1’s production call path.
+
+## Prompt 1F current-pilot disposition — 2026-08-13
+
+The owner intentionally defers PostgreSQL and a new outbox data plane for the
+current supervised pilot. SUB-1 remains the existing direct provider adapter
+with bounded local retry and non-transactional Data Table counters. The
+isolated 34/34 transactional proof is preserved for a future scaling phase;
+no durable no-duplicate, ordering, or arbitrary-concurrency guarantee is
+claimed now. Release disposition:
+`DEFERRED_FUTURE_ACCEPTED_RISK`, not `CLOSED`.
+
+Reopen on higher volume, same-customer concurrency, duplicate-send evidence,
+unattended paid production, multi-tenant rollout, stronger SLA, meaningful
+backlog, or a business requirement for durable send idempotency/order. No
+PostgreSQL infrastructure was created or used in Prompt 1F.

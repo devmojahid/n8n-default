@@ -2,9 +2,35 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-13T14:20:12Z",
-  "last_updated_by": "Codex Prompt 1D commit reconciliation",
-  "purpose": "Secret-free Prompt 1 golden baseline; no production workflow behavior was changed.",
+  "last_updated_at": "2026-08-13T15:23:18Z",
+  "last_updated_by": "Codex Prompt 1F current-pilot scope reconciliation",
+  "purpose": "Secret-free Prompt 1 golden baseline and current supervised-pilot scope record; no production workflow behavior was changed.",
+  "current_release_scope": {
+    "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
+    "CURRENT_STORAGE_STRATEGY": "Google Sheets plus existing n8n Data Tables for lightweight configuration, knowledge, control data, and existing pilot state.",
+    "FUTURE_SCALING_STRATEGY": "Dedicated transactional PostgreSQL inbox/outbox/data plane; Redis or n8n queue mode only when traffic and reliability requirements justify it.",
+    "current_text_pilot_scope_status": "NOT_YET_ACCEPTED",
+    "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
+    "owner_decision": "Do not introduce PostgreSQL, Redis, queue mode, or a new external transactional data plane in the current release. Preserve existing isolated PostgreSQL staging evidence for a future scaling phase.",
+    "production_claims_not_allowed": [
+      "enterprise ready",
+      "millions-of-users ready",
+      "fully idempotent under arbitrary concurrency",
+      "guaranteed no-loss/no-duplicate delivery",
+      "fully disaster-recoverable"
+    ],
+    "future_reopen_triggers": [
+      "materially higher customer or message volume",
+      "frequent simultaneous messages for the same customer",
+      "duplicate or lost-event evidence",
+      "repeated Google Sheets or Data Table quota/latency incidents",
+      "unattended paid production requirement",
+      "multi-business or multi-tenant rollout",
+      "stronger SLA requirement",
+      "operationally meaningful queue or backlog",
+      "business requirement for stronger delivery or idempotency guarantees"
+    ]
+  },
   "environment": {
     "repository_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -136,6 +162,23 @@
     "real_customer_message_sent": false,
     "p0_11_started": false,
     "closure": "Prompt 1 remains NOT 100% COMPLETE; P0-01 isolated staging proof is ready for production approval, while P0-02/P0-03/P0-05/P0-08/P0-10 remote integration and owner/live gates remain open."
+  },
+  "prompt1f_current_pilot_scope": {
+    "captured_at": "2026-08-13T15:23:18Z",
+    "evidence_path": "tasks/evidence/PROMPT-1F-current-pilot-scope-final.md",
+    "owner_decision": "Current release is a supervised small-business pilot. Do not introduce PostgreSQL, Redis, queue mode, or a new external transactional data plane now.",
+    "current_storage": "Google Sheets plus existing n8n Data Tables for lightweight configuration, knowledge, control data, and existing pilot state.",
+    "future_scaling": "Dedicated transactional PostgreSQL inbox/outbox/data plane; Redis or n8n queue mode only when traffic/reliability requirements justify it.",
+    "postgres_infrastructure_created": false,
+    "postgres_staging_evidence": "Preserved Prompt 1B 34/34 isolated synthetic cases; not rerun or integrated in Prompt 1F.",
+    "manifest_parity": "PASS; 12 manifest-tracked WhatsApp workflows matched current n8n-local minimal metadata.",
+    "unexpected_production_drift": false,
+    "current_text_pilot_scope_status": "NOT_YET_ACCEPTED",
+    "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
+    "production_behavior_changed": false,
+    "media_active": false,
+    "p0_11_started": false,
+    "push_performed": false
   },
   "production_workflows": [
     {
@@ -716,13 +759,17 @@
     "next_canonical_issue": "P0-11 — Recovery objective / restore / failover proof missing",
     "prompt1b_staging_data_plane_proven": true,
     "prompt1_acceptance_closed": false,
+    "current_text_pilot_scope": "NOT_YET_ACCEPTED",
+    "full_production_hardening": "NOT_COMPLETE_DEFERRED",
+    "future_transactional_risks_owner_accepted": true,
     "prompt1_remaining_gates": [
       "P0-01 production promotion and live Meta retry acceptance; isolated staging gate is proven",
-      "P0-02/P0-03/P0-05/P0-08/P0-10 remote n8n data-plane integration and runtime proof",
+      "P0-02/P0-03/P0-05/P0-08/P0-10 transactional/high-concurrency guarantees are intentionally deferred for the current supervised pilot; existing isolated staging evidence is future-only",
       "P0-04 owner account-mode/subscription confirmation",
       "P0-06 owner-approved business/catalog/policy data",
       "P0-07 approved real WhatsApp media canary",
-      "P0-09 owner/legal retention and effective n8n pruning proof"
+      "P0-09 owner/legal retention and effective n8n pruning proof",
+      "Phase-1/Phase-2 customer-visible regression rows marked READY_FOR_OWNER_TEST"
     ],
     "production_behavior_changed": false,
     "activation_performed": false,
@@ -731,6 +778,9 @@
     "credential_changed": false,
     "real_customer_message_sent": false,
     "test_only_workflows_temporarily_activated_and_returned_inactive": true,
-    "human_approval_required_for_next_live_behavior_change": true
+    "human_approval_required_for_next_live_behavior_change": true,
+    "postgres_infrastructure_created_in_prompt1f": false,
+    "p0_11_started": false,
+    "push_performed": false
   }
 }

@@ -88,3 +88,25 @@ the rollback reference.
 Confirm account-mode/echo availability and approve the explicit human-control
 semantics. Implement the state transition and send veto only after the shared
 transactional inbox/outbox foundation exists.
+
+## Prompt 1F current-pilot disposition — 2026-08-13
+
+Automatic owner-echo/account-mode capability remains unproven, and the live
+`🛑 Owner Echo (Phase 4)` node is a no-op. For the current supervised pilot,
+the supported operator fallback is explicit admin control:
+
+```text
+#pause <number> [minutes]
+#resume <number>
+#status
+#off
+#on
+```
+
+`#pause`/`#resume` write the target customer state in `wa_state`; `#off`/`#on`
+are global override controls. Another customer is not intentionally paused by
+the command, but the current Data Table read/direct-send path does not prove
+an atomic in-flight send veto. The 7/7 owner-state contract remains valid
+staging/design evidence. Release disposition is
+`MANUAL_ADMIN_FALLBACK_ACCEPTED_FOR_PILOT`; automatic owner-echo closure is
+not claimed.

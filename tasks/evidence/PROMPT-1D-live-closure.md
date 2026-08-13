@@ -117,3 +117,17 @@ requires explicit canary approval.
 
 Therefore Prompt 1 is **NOT 100% COMPLETE**. The next safe action is to
 provide the dedicated staging PostgreSQL contract above; do not begin P0-11.
+
+## Prompt 1F scope correction — 2026-08-13
+
+The later owner decision intentionally defers PostgreSQL and any new external
+transactional data plane for the current supervised small-business pilot.
+The `PROMPT1_ACTION_REQUIRED_POSTGRES` text above is preserved as historical
+Prompt-1D evidence, but it is no longer an action required in the current
+pilot scope. The existing 34/34 isolated PostgreSQL result remains future
+architecture evidence only.
+
+The isolated HMAC result remains current: 11/11 synthetic n8n HTTP cases
+passed, both test workflows are inactive, and the active WA-01 workflow was
+not changed. Production raw-byte migration and live Meta acceptance still
+require explicit approval.

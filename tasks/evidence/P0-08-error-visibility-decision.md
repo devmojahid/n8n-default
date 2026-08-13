@@ -75,3 +75,13 @@ provider output, storage failure, and optional logging failure.
 
 No runtime change was made. The unchanged active workflows and golden baseline
 remain rollback state.
+
+## Prompt 1F current-pilot disposition — 2026-08-13
+
+The typed error contract and 34/34 isolated evidence are preserved, but the
+owner intentionally defers the durable retry/DLQ data plane. The current
+pilot keeps the attached WA-03 workflow, bounded local retries, Data Table
+error logging, and supervised operator review as best-effort controls. It does
+not claim durable recovery or that every critical failure cannot be silently
+continued. Release disposition: `DEFERRED_FUTURE_ACCEPTED_RISK` for the
+durable portion.

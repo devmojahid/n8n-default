@@ -82,3 +82,13 @@ changed.
 Provide a durable template-status/policy snapshot source and approve the
 shared outbox integration. Then test the gate at queue time and immediately
 before provider send, including status changes between those points.
+
+## Prompt 1F current-pilot disposition — 2026-08-13
+
+The deterministic 10/10 policy contract and isolated staging cases remain
+valid evidence. The owner intentionally defers the durable shared outbox and
+central no-bypass enforcement for the current pilot, so the active direct
+SUB-1 path is not represented as fully policy-gated. Proactive follow-ups,
+re-engagement, and campaign behavior remain disabled in the observed pilot
+configuration. Release disposition for the durable enforcement portion is
+`DEFERRED_FUTURE_ACCEPTED_RISK`, not `CLOSED`.

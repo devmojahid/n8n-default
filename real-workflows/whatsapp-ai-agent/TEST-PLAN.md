@@ -17,13 +17,13 @@
 | 1.2 Signature verified lane | 2026-07-25 | ✅ PASS (exec `5755923`, HMAC == header byte-for-byte) |
 | 1.3 Unsigned request → 401 | 2026-07-31 | ✅ PASS (execution `6017047`) |
 | 1.4 End-to-end reply | 2026-08-01 | ✅ PASS — customer screenshot + inbound execution `6038991`; SUB-1 send execution `6038998`; sent/read/delivered callbacks `6039002`/`6039003`/`6039006` |
-| 1.5 Dedupe drop | — | ⏳ never run |
-| 1.6 botOn master switch | — | ⏳ never run |
+| 1.5 Dedupe drop | 2026-08-13 | 🟡 READY_FOR_OWNER_TEST — current Data Table check/insert is not atomic; no duplicate guarantee claimed |
+| 1.6 botOn master switch | 2026-08-13 | 🟡 READY_FOR_OWNER_TEST — requires an authorized test number and temporary Sheet edit |
 | 1.7 Config sync loop | 2026-07-31 | 🟡 Google auth + reads + guarded cache PASS (exec `6015739`); cache→reply not re-proven |
-| 1.8 Error handler fires | — | ⏳ never run (was mis-wired until 07-25) |
+| 1.8 Error handler fires | 2026-08-13 | 🟡 READY_FOR_OWNER_TEST — use an isolated/approved maintenance test; do not break active production |
 | 1.9 Maintenance manual run | 2026-07-31 | ✅ PASS (execution `6016218`) |
 | 2.1 Quick reply | 2026-08-01 | ✅ PASS — execution `6038991`: verified signature, `quick_hit=true`, no Agent node, one customer-visible greeting; SUB-1 returned `ok=true` (`6038998`) |
-| 2.2–2.8 Core engine | — | ⏳ remaining tests not yet run |
+| 2.2–2.8 Core engine | 2026-08-13 | 🟡 READY_FOR_OWNER_TEST — controlled customer-visible tests remain unrun |
 | 3.x Media | 2026-08-01 | 🟡 62/62 offline; isolated primary/fallback runtime PASS: OpenAI audio `6022041`/SUB-2 `6022043`, OpenAI image `6022030`/SUB-2 `6022033`, Gemini audio `6022021`, Gemini image `6022360`, forced STT fallback `6038198`, forced vision fallback `6038404`; real-customer matrix pending |
 
 ## Prompt 1B — isolated transactional staging evidence (2026-08-13)
@@ -90,6 +90,54 @@ database, schema, SSL, network, least-privilege, n8n credential, and rollback
 contract. Do not use another project's database or n8n internal tables.
 
 Prompt 1 remains **NOT 100% COMPLETE**. Do not start P0-11.
+
+## Prompt 1F — current supervised-pilot test disposition (2026-08-13)
+
+This is the latest release-scope reconciliation. It does not overwrite the
+historical rows above. `READY_FOR_OWNER_TEST` means the test is safe to run
+only with an owner-authorized test number/setting and must not be marked PASS
+until the execution path, customer-visible result, side effects, final
+provider/state result, and restoration step are recorded. Codex did not send
+real customer messages or change active settings in this reconciliation.
+
+### Safe evidence retained or re-run
+
+| Evidence | Result | Boundary |
+|---|---|---|
+| P0-01 HMAC fixture contract | `12/12 PASS` | Synthetic raw-byte fixtures; not active production migration |
+| P0-04 owner-state contract | `7/7 PASS` | Design contract; automatic owner echo and live atomic veto unproven |
+| P0-05 policy contract | `10/10 PASS` | Deterministic contract; current direct sender is not a centralized no-bypass gate |
+| P0-06 grounding contract | `8/8 PASS` | Fail-safe synthetic contract; owner business data not accepted |
+| P0-07 Phase-3 offline suite | `62/62 PASS` | Inactive media candidate only; no real media acceptance |
+| P0-09 artifact minimization scan | `0 secret-like findings` | Repository/state scan; live retention/pruning remains unknown |
+| P0-02/P0-03/P0-08/P0-10 data-plane proof | `34/34 PASS, preserved` | Disposable isolated PostgreSQL staging evidence; intentionally deferred, not current production proof |
+
+### Owner-controlled text regression queue
+
+Use a dedicated test number, back up the original setting before changing it,
+run one row at a time, and restore every setting immediately after the result
+is recorded. Never use a real customer conversation for these tests.
+
+| Test | Status | Beginner-friendly owner action | Required evidence before PASS |
+|---|---|---|---|
+| 1.5 Dedupe | `READY_FOR_OWNER_TEST` | With an authorized test event/replay facility, deliver the exact same signed event twice; inspect both executions by the same `wamid`. If no replay facility exists, record this as unrun rather than manufacturing a duplicate. | First event has one intended path; retry has zero duplicate reply/send side effects; record execution IDs and final table state. |
+| 1.6 `botOn` | `READY_FOR_OWNER_TEST` | Set the Config-sheet `botOn` value to false; wait for the one-minute sync; send one test message; confirm no reply; restore true and wait for sync. | Execution route, no-send side effect, restored cache value, and resume reply. |
+| 1.7 Sheet → cache → reply | `READY_FOR_OWNER_TEST` | Change only a harmless bot display value such as `botName`; wait for the one-minute sync; send one authorized test message; restore the original value. | Sync execution, cache version/value, visible reply using the new value, restoration. |
+| 1.8 Error handler | `READY_FOR_OWNER_TEST` | Do not break active production. Use an approved inactive/maintenance test or wait for a naturally observed failure; inspect WA-03 and `wa_errors`. | Error workflow ID, redacted error row, alert disposition, and proof that no false success was reported. |
+| 2.2 Burst | `READY_FOR_OWNER_TEST` | From one authorized test number, send `i want`, `a red shirt`, and `size L` within five seconds; do not repeat during the wait. | Exactly one customer-visible consolidated reply, loser path, state/log result, and send ID. |
+| 2.3 Mid-merge | `READY_FOR_OWNER_TEST` | Send one test message, wait about seven seconds during the buffer period, then send a second; use only the authorized test number. | Both messages have the expected reply path; no mid-merge message is silently lost. |
+| 2.4 AI + memory | `READY_FOR_OWNER_TEST` | Ask one harmless synthetic question, then ask a follow-up that depends on that answer; do not include personal data. | Both replies, memory key/path, no raw sensitive data in evidence. |
+| 2.5 Structured output | `READY_FOR_OWNER_TEST` | Ask one normal synthetic question; inspect the AI output and final reply. | Plain-text bounded reply, no raw malformed JSON/markdown leakage, execution path. |
+| 2.6 Admin controls | `READY_FOR_OWNER_TEST` | From the authorized admin number run `#status`; set `#off`, message from the test number, then run `#on`; restore any override. | Admin responses, customer silence while off, customer resume after on, restored state. |
+| 2.7 Opt-out/in | `READY_FOR_OWNER_TEST` | From the authorized test number send `STOP`, verify confirmation and silence; send `START`, verify confirmation and resume. | Suppression state, confirmation/reply behavior, restored opt-in state. |
+| 2.8 Bangla | `READY_FOR_OWNER_TEST` | Send a synthetic Bangla question such as `আপনারা কী বিক্রি করেন?` from the authorized test number; do not use real customer data. | Verified signature lane, customer-visible Bangla response or safe unavailable answer, provider/state result. |
+| 2.9 Spam | `READY_FOR_OWNER_TEST` | Send a synthetic 2,000-character test message from the authorized test number; confirm normal traffic is not altered afterward. | Spam route/skip, zero reply side effect, restored normal behavior. |
+| 2.10 Global cap | `READY_FOR_OWNER_TEST` | Temporarily set `globalDailySendCap=1`, sync, send one test from each of two authorized numbers, then restore the original cap. | First allowed, second blocked, `__global__` state, and restored cap. |
+| 2.11 SUB-1 failure | `READY_FOR_OWNER_TEST` | Use a naturally observed provider failure or an explicitly approved isolated harness; never point active production at a fake provider. | `{ok:false}`/error classification, `wa_errors` evidence, no false success, and no retry storm. |
+
+These owner-controlled rows remain open. A green validation or a synthetic
+contract result is not a substitute for the required customer-visible pilot
+evidence.
 
 ## Phase 1 — Gateway foundation
 

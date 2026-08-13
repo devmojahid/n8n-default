@@ -66,3 +66,23 @@ outbox exists; do not rely on a prompt-only sentence as the final control.
 
 Required owner action: provide an approved business-data snapshot and confirm
 the safe response/handoff behavior for facts not present in that snapshot.
+
+## Prompt 1F current-pilot disposition — 2026-08-13
+
+The owner-data gate remains open. The minimum approved checklist is:
+
+- business identity and approved description;
+- products/services with stable IDs;
+- prices and currency;
+- stock/freshness rule;
+- delivery fees, areas, and timing;
+- business hours and timezone;
+- returns/refunds;
+- warranty;
+- payment policy;
+- service area;
+- handoff/escalation contacts and rules.
+
+The 8/8 synthetic grounding contract is preserved and fails closed, but the
+current cache is incomplete and not owner-approved. No factual business
+acceptance or live invention-free answer claim is made.

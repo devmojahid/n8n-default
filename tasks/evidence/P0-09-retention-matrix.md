@@ -71,3 +71,19 @@ verified.
 
 No runtime setting or workflow was changed. The existing active settings and
 golden baseline remain rollback state. The matrix is documentation only.
+
+## Prompt 1F current-pilot disposition — 2026-08-13
+
+Technical minimization is documented, but no live retention setting was
+changed. Active workflows report `saveManualExecutions: true`; effective
+instance-wide success/error pruning remains unknown from the approved
+read-only route. Inactive media candidates use minimized execution settings,
+but that is not production proof.
+
+Practical pilot policy: do not copy raw customer messages/media/secrets into
+Git or evidence; retain only the minimum operational state needed for the
+supervised session; strip media after candidate processing; keep error rows
+redacted; and use pruning only after the owner/legal retention period is
+selected. Any live retention change requires the exact proposed setting,
+debugging/recovery tradeoff, approval, and rollback. No legal period is
+invented here.

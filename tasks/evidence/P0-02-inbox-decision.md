@@ -75,3 +75,19 @@ Choose and provision a reversible, supported transactional staging primitive
 (or explicitly accept a lower delivery guarantee). Then implement and test
 the inbox claim before changing the production acknowledgement/processing
 boundary. Do not treat this decision file as proof of atomic delivery.
+
+## Prompt 1F current-pilot disposition — 2026-08-13
+
+The owner intentionally defers PostgreSQL and any new transactional data
+plane for the current `SUPERVISED_SMALL_BUSINESS_PILOT`. The current
+Google Sheets/Data Table path remains in place for low-volume supervised use;
+its separate check/insert is a known concurrency and acknowledged-work-loss
+risk. This issue remains `TESTED_STAGING` / `STAGING_RUNTIME_PROVEN` for the
+isolated contract, with release disposition
+`DEFERRED_FUTURE_ACCEPTED_RISK`, not `CLOSED`.
+
+The Prompt-1B 34/34 PostgreSQL cases remain preserved future evidence only;
+no project PostgreSQL infrastructure was created or used in Prompt 1F. Reopen
+when volume, same-customer concurrency, duplicate/lost-event evidence,
+quota/latency incidents, unattended paid operation, multi-tenancy, SLA,
+backlog, or stronger idempotency requirements justify the future data plane.
