@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T10:40:00Z",
-  "last_updated_by": "Codex Prompt 1 P0-04",
+  "last_updated_at": "2026-08-13T11:00:00Z",
+  "last_updated_by": "Codex Prompt 1 P0-05",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -47,9 +47,9 @@
     "implemented_staging": 1,
     "tested_staging": 0,
     "ready_for_approval": 0,
-    "blocked": 3,
+    "blocked": 4,
     "in_progress": 0,
-    "pending": 16
+    "pending": 15
   },
   "issues": [
     {
@@ -476,8 +476,8 @@
       "priority": "P0",
       "wave": "W5",
       "prompt_scope": 1,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "BLOCKED_DEPENDENCY",
+      "evidence_level": "STATIC_PRESENT",
       "dependencies": [
         "P0-03"
       ],
@@ -487,35 +487,95 @@
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/ARCHITECTURE.md",
-        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md"
+        "real-workflows/whatsapp-ai-agent/TEST-PLAN.md",
+        "real-workflows/whatsapp-ai-agent/scripts/test-prompt1-policy-gate.mjs",
+        "tasks/evidence/P0-05-policy-gate-decision.md"
       ],
-      "root_cause_summary": "No deterministic final outbound service-window/template eligibility gate exists before the external send.",
-      "research": [],
+      "root_cause_summary": "WA-01 producers reach SUB-1 directly and SUB-1 sends without a centralized decision for service-window eligibility, approved template status/purpose/locale, suppression, or unknown policy state.",
+      "research": [
+        {
+          "source": "https://whatsappbusiness.com/policy/",
+          "accessed_at": "2026-08-13",
+          "authority": "WhatsApp Business official policy",
+          "claim": "A business may reply without a template within 24 hours of the last user message; outside the window, business-initiated messages require an approved Message Template, and opt-out requests must be respected.",
+          "implementation_consequence": "Policy must be a deterministic fail-closed decision before external send; marketing/consent completeness remains later scope."
+        },
+        {
+          "source": "https://www.postman.com/meta/whatsapp-business-platform/request/f7o759z/fetch-message-templates",
+          "accessed_at": "2026-08-13",
+          "authority": "Meta-maintained official reference",
+          "claim": "The WABA message_templates surface returns template name, language, status, category, and ID, including APPROVED status.",
+          "implementation_consequence": "The future gate must validate template identity, status, category/purpose, and locale at decision time."
+        },
+        {
+          "source": "https://www.postman.com/meta/whatsapp-business-platform/folder/o48mro7/messages",
+          "accessed_at": "2026-08-13",
+          "authority": "Meta-maintained official reference",
+          "claim": "Messages are sent through the phone-number messages endpoint and receive a provider message ID that can be tracked by webhook status.",
+          "implementation_consequence": "The policy decision belongs at the shared outbound boundary, before the provider adapter and outbox finalization."
+        }
+      ],
       "implementation": {
-        "planned": [],
-        "completed": [],
+        "planned": [
+          "Integrate one deterministic policy decision at the durable outbox boundary consumed by every outbound producer.",
+          "Use fail-closed suppression, purpose, 24-hour window, approved template status/category/locale, and missing-state decisions.",
+          "Test queue-time and send-time status changes, including a template becoming paused/rejected after enqueue."
+        ],
+        "completed": [
+          "Mapped current outbound producers to the active WA-01 and SUB-1 live workflow IDs from n8n-local inventory.",
+          "Re-verified current Meta policy and template/message reference behavior from official sources.",
+          "Added a ten-case repository-only deterministic fail-closed policy contract.",
+          "Recorded that later consent/marketing completeness is outside Prompt 1 and that follow-up sending remains disabled in current config."
+        ],
         "not_done": [
-          "Implement one deterministic gate at the outbox/send boundary after the shared primitive exists."
+          "No live or inactive workflow was modified; no central bypass-proof gate exists yet.",
+          "No template registry/status snapshot was created and no provider send test was run.",
+          "Full consent/marketing policy remains P0-13 scope."
         ]
       },
-      "before_hashes": {},
-      "after_hashes": {},
-      "tests": [],
+      "before_hashes": {
+        "gateway_workflow_id": "xMlUjN9d6G1YGAuj",
+        "sender_workflow_id": "UauPWBGKfCHRD2SH",
+        "sender_published_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc",
+        "config_cache_table_id": "B1fxIalYyWzk4zkk",
+        "followups_enabled_in_observed_config": false
+      },
+      "after_hashes": {
+        "policy_contract_script_sha256": "732901fd0abb4bc37539de004efea0341e653ab09df9e8be927ea1030d9e0c82",
+        "production_workflow_changed": false
+      },
+      "tests": [
+        {
+          "test_id": "POLICY-01..10",
+          "status": "CURRENT_PASS_STATIC",
+          "execution_ids": [],
+          "result": "Ten deterministic cases pass: in-window service reply, expired window, approved/missing/rejected/paused template, opt-out, locale mismatch, unknown purpose, missing identity, and status change before send.",
+          "command": "node real-workflows/whatsapp-ai-agent/scripts/test-prompt1-policy-gate.mjs"
+        },
+        {
+          "test_id": "P0-05-LIVE-01..05",
+          "status": "BLOCKED_DEPENDENCY",
+          "execution_ids": [],
+          "result": "No live policy-gated send was run; the shared durable outbox required for bypass-proof enforcement is not available."
+        }
+      ],
       "execution_ids": [],
       "rollback": {
-        "documented": false,
+        "documented": true,
         "tested": false,
-        "result": ""
+        "result": "No runtime change was made. Existing active sender/gateway artifacts and the golden baseline remain rollback state."
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
-      "blocked_reason": "",
+      "security_privacy_impact": "The contract fails closed for suppression, missing policy identity, ineligible templates, and unknown purposes; no new customer or template data was stored.",
+      "customer_behavior_impact": "No production or inactive sender behavior changed.",
+      "commit_sha": "53ea011",
+      "blocked_reason": "P0-03's shared durable outbox and policy snapshot source are unavailable, so normal outbound producers can still bypass the repository-only contract. No production policy claim is made.",
       "remaining_risks": [
-        "Template registry/status and approved owner policy data are absent."
+        "A direct producer can still reach SUB-1 without the hard decision.",
+        "Template status can change between any future queue decision and provider send unless rechecked at the outbox boundary.",
+        "Consent/marketing registry completeness is not part of this Prompt-1 gate."
       ],
-      "next_action": "Implement one deterministic gate at the outbox/send boundary after the shared primitive exists.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Integrate the deterministic gate with the shared P0-03 outbox after the transactional foundation is approved; keep later consent work in P0-13.",
+      "updated_at": "2026-08-13T11:00:00Z"
     },
     {
       "id": "P0-06",
