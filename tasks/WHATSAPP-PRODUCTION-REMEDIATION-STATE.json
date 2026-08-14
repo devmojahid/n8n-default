@@ -2683,7 +2683,7 @@
       "production_promotion_state": "NOT_PROMOTED_READY_FOR_PROTECTED_REVIEW",
       "rollback": "Preserve current per-domain keys and versioned local export before any candidate write.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "Active production still uses the legacy multi-row path; single-row publication is not yet provider/runtime proven and does not claim a cross-row transaction.",
       "next_action": "Protected review, isolated runtime test, and authorized promotion decision; do not activate automatically."
     },
@@ -2709,7 +2709,7 @@
       "production_promotion_state": "NOT_PROMOTED_READY_FOR_PROTECTED_REVIEW",
       "rollback": "Keep existing synchronous nodes in a recoverable version until an inactive async candidate is proven.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "Noncritical Sheets latency and quota failures can still affect parent execution duration.",
       "next_action": "Run isolated no-customer-side-effect timing/failure tests, then protected review; do not claim durable queue delivery."
     },
@@ -2735,7 +2735,7 @@
       "production_promotion_state": "NOT_PROMOTED_STRONG_GUARANTEE_DEFERRED",
       "rollback": "Do not introduce Postgres, Redis, or queue mode; preserve existing debounce behavior and use additive lease metadata only if safe.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "Guaranteed distributed FIFO and crash-proof duplicate prevention remain unproven.",
       "next_action": "Keep BEST_EFFORT_CURRENT_PILOT_SERIALIZATION bounded; only reopen transactional FIFO after an owner-approved infrastructure trigger."
     },
@@ -2761,7 +2761,7 @@
       "production_promotion_state": "NOT_PROMOTED_STRONG_GUARANTEE_DEFERRED",
       "rollback": "Preserve current cap values and customer-visible block behavior; temporary values require full restore proof.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "Exact-once cap consumption and cross-execution transactionality are not available on the current primitive.",
       "next_action": "Run isolated cap boundary/failure tests, then protected review; retain strong transactionality as deferred future risk."
     },
@@ -2787,7 +2787,7 @@
       "production_promotion_state": "NOT_PROMOTED_READY_FOR_PROTECTED_REVIEW",
       "rollback": "Preserve existing send route and provider credentials; stage typed return changes before any active promotion.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "HTTP success alone is not final delivery; ambiguous sends still require status reconciliation.",
       "next_action": "Run isolated/staging sender failure tests and authorized regression before any protected promotion."
     },
@@ -2813,7 +2813,7 @@
       "production_promotion_state": "NOT_PROMOTED_READY_FOR_PROTECTED_REVIEW",
       "rollback": "Existing no-op status branch is a recoverable baseline; stage status handling before any protected write.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "Delivery failures and out-of-order callbacks are not currently queryable or reconciled.",
       "next_action": "Run isolated duplicate/out-of-order status tests and obtain authorized provider-correlated proof before promotion."
     },
@@ -2839,7 +2839,7 @@
       "production_promotion_state": "NOT_PROMOTED_READY_FOR_PROTECTED_REVIEW",
       "rollback": "Keep current manual/admin fallback; high-impact controls must be staged and reversible.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "Duplicate or malformed privileged inputs need stronger explicit protection.",
       "next_action": "Run isolated admin negative/expiry/duplicate tests; protected production promotion remains P3-ACT-004."
     },
@@ -2865,7 +2865,7 @@
       "production_promotion_state": "NOT_PROMOTED_AUTOMATIC_ECHO_DEFERRED",
       "rollback": "Preserve manual/admin pause fallback; do not enable owner echo without account-level proof.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "Automatic owner echo and atomic human-over-AI ownership remain unproven.",
       "next_action": "Keep manual fallback; only reopen automatic echo after P3-ACT-002 capability and provider-correlated proof."
     },
@@ -2891,7 +2891,7 @@
       "production_promotion_state": "NOT_PROMOTED_READY_FOR_PROTECTED_REVIEW",
       "rollback": "Do not suppress AI solely because a handoff flag exists; preserve the conservative current fallback until case creation is proven.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "A customer can be flagged for human help without a durable operator-owned case.",
       "next_action": "Run isolated handoff lifecycle/failure tests; protected production promotion remains P3-ACT-004 and no SLA is configured."
     },
@@ -2917,7 +2917,7 @@
       "production_promotion_state": "NOT_PROMOTED_EXTERNAL_DESTINATION_DEFERRED",
       "rollback": "Preserve WA-03 WhatsApp alerting as a fallback; no new paid/external infrastructure without owner approval.",
       "human_action": "",
-      "commit": "",
+      "commit": "9a11f7b",
       "remaining_risk": "WhatsApp alert delivery is not independent of a WhatsApp/provider outage; external destination is unavailable/unapproved.",
       "next_action": "Run isolated alert dedupe/failure/redaction tests; keep WhatsApp same-domain only and await P3-ACT-003 for independent destination."
     }
@@ -2934,6 +2934,8 @@
     "push_performed": false,
     "stop_point": "STOP_BEFORE_P1-11",
     "next_canonical_work": "VERIFY_P3-ACT-004; DO_NOT_EXECUTE_P1-11",
+    "implementation_commit": "9a11f7b",
+    "final_reconciliation_commit": "PENDING",
     "production_runtime_proven": false,
     "customer_accepted": false,
     "deferred_owner_actions": ["P3-ACT-002", "P3-ACT-003"],
