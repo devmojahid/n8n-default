@@ -112,3 +112,29 @@ The checkpoint entries below are historical execution snapshots. The final accep
 - P0-11 through P0-16 synthetic harnesses are classified as `OFFLINE_FIXTURE` where no inactive n8n runtime was exercised. The tested capacity result remains `TESTED_ENVELOPE — NOT BUSINESS SLA`.
 - No production workflow, credential, Data Table, webhook, Meta setting, customer state, or provider send was changed by this closure. Push performed: `NO`.
 - Closure documentation/state commit: `c9baad1` (local only; no push).
+
+### 2026-08-15 — true final owner-gate recheck
+
+- The supplied P2-ACT-002, P2-ACT-003, and P2-ACT-006 owner fields were
+  bracketed examples/placeholders, not owner facts. No action was falsely
+  promoted to `VERIFIED`; those three existing actions remain the only open
+  current-release actions.
+- Fresh read-only `n8n-local` health, inventory, and full reads passed against
+  `https://vibeacademy.cloud`: 17 workflows, 7 active, 10 inactive, no
+  unexpected manifest drift. WA-01, SUB-1, WA-03, WA-04, and WA-05 active
+  version pointers match the manifest; all tracked candidates remain inactive.
+- The diagnostic still exposes only MCP control-plane version `2.69.0`; the
+  installed n8n server version remains `UNKNOWN`. No n8n write, publish,
+  activation, customer message, credential operation, or Meta/Data Table
+  mutation was performed.
+- Existing offline Prompt-2 checks passed again. P0-12 remains
+  `TESTED_ENVELOPE — NOT BUSINESS SLA`; P0-11 and P0-16 still lack full
+  recovery/independent-alert proof. P0-17 product/mixed-language evidence was
+  preserved and not repeated.
+- Reconciled the machine summary counter from the ten current dispositions:
+  `pending=0`, `in_progress=0`, `researched=0`, `tested_staging=1`,
+  `ready_for_approval=8`, `blocked=0`, `deferred=0`, `closed=1`. The current
+  TEST-PLAN 1.7 scoreboard is now explicitly `SUPERSEDED_CURRENT` for the old
+  `Mira-Test` blocker; historical evidence remains unchanged.
+- Evidence record: `tasks/evidence/P2-OWNER-GATE-VERIFICATION-2026-08-15.md`.
+- True acceptance remains open; stop before P1-01. Push performed: `NO`.

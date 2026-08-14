@@ -1,5 +1,22 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 2 — 2026-08-15 · True final owner-gate verification
+
+- Re-ran the approved read-only `n8n-local` parity check. The target remains
+  `https://vibeacademy.cloud`; active production pointers match the manifest,
+  tracked candidates remain inactive, and no production drift was found.
+- The supplied monitoring, recovery, and installed-version fields were
+  bracketed examples/placeholders rather than owner evidence. P2-ACT-002,
+  P2-ACT-003, and P2-ACT-006 therefore remain the only open current-release
+  actions. No n8n, production, customer-message, credential, Meta, or Data
+  Table change was made.
+- Reconciled the Prompt-2 summary to the current dispositions
+  (`READY_FOR_APPROVAL=8`, `TESTED_STAGING=1`, `CLOSED=1`) and marked the
+  current TEST-PLAN 1.7 scoreboard row as `SUPERSEDED_CURRENT`; historical
+  `Mira-Test` evidence remains intact.
+- Prompt-2 acceptance remains **NOT COMPLETE** because the owner/infrastructure
+  facts required by P0-11, P0-16, and P0-19 were not supplied. Git push: **NO**.
+
 ## Prompt 2 — 2026-08-14 · Final acceptance closure reconciliation
 
 - Reconciled current live/source truth through fresh `n8n-local` reads: the

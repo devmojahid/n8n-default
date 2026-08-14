@@ -29,6 +29,15 @@ matrix records 38 passes, 0 blocked rows, and 6 media rows deferred by scope.
 This does not accept media, proactive messaging, multi-tenant behavior,
 arbitrary-concurrency guarantees, disaster recovery, or enterprise claims.
 
+## Prompt 2 true final owner-gate recheck — 2026-08-15
+
+The current owner-gate continuation supplied only bracketed example/place-holder
+values for P2-ACT-002, P2-ACT-003, and P2-ACT-006. Those values are not evidence,
+so the three existing actions remain open. Fresh read-only `n8n-local` parity
+still shows the current cache/source bot name as `Mira`; the old `Mira-Test`
+restoration wording below is historical evidence only and is not a current
+action. No product or mixed-language WhatsApp test was repeated.
+
 ## Scoreboard (update after every run)
 
 | Test | Last run | Result |
@@ -39,7 +48,7 @@ arbitrary-concurrency guarantees, disaster recovery, or enterprise claims.
 | 1.4 End-to-end reply | 2026-08-01 | ✅ PASS — customer screenshot + inbound execution `6038991`; SUB-1 send execution `6038998`; sent/read/delivered callbacks `6039002`/`6039003`/`6039006` |
 | 1.5 Dedupe drop | 2026-08-13 | ✅ PASS for supervised replay `6558658`/`6558670`; current Data Table race remains a future-risk limitation |
 | 1.6 botOn master switch | 2026-08-13 | ✅ PASS for owner-admin `#off` → ordinary-message skip → `#on` restore (`6559265`/`6559273`/`6559281`) |
-| 1.7 Config sync loop | 2026-08-14 | 🟠 READY_FOR_OWNER_TEST — temporary `Mira-Test` was consumed by real WA-01 `6565615` and delivered/read via `6565619`/`6565625`–`6565628`, but the required restore to `Mira` is not evidenced; latest WA-04 `6566137` still syncs the temporary value |
+| 1.7 Config sync loop | 2026-08-15 | ✅ SUPERSEDED_CURRENT — current source/cache bot name is `Mira`; the historical `Mira-Test` execution and restoration wording remain preserved below as Prompt-1 evidence; no repeat action is open |
 | 1.8 Error handler fires | 2026-08-13 | ✅ PASS — isolated fault harness reached WA-03 execution `6560013`, wrote `wa_errors`, and completed the configured alert path; harness returned inactive |
 | 1.9 Maintenance manual run | 2026-07-31 | ✅ PASS (execution `6016218`) |
 | 2.1 Quick reply | 2026-08-01 | ✅ PASS — execution `6038991`: verified signature, `quick_hit=true`, no Agent node, one customer-visible greeting; SUB-1 returned `ok=true` (`6038998`) |
