@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "captured_at": "2026-08-14T19:54:30.115Z",
+  "captured_at": "2026-08-14T19:59:30.252Z",
   "target_instance": "https://vibeacademy.cloud",
   "management_route": "n8n-local",
   "health": {
@@ -86,7 +86,7 @@
     "saved_draft_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
     "published_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
     "execution_version_id": "NOT_EXPOSED_BY_APPROVED_N8N_EXECUTIONS_RESPONSE",
-    "latest_execution_id": "6609459",
+    "latest_execution_id": "6609638",
     "latest_execution_status": "success",
     "updated_at": "2026-08-14T18:28:03.329Z",
     "semantic_classification": "APPROVED_LEGITIMATE_CURRENT_PRODUCTION_STATE_MANIFEST_STALE",

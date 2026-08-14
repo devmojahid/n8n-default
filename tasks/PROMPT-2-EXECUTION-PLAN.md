@@ -182,7 +182,7 @@ The checkpoint entries below are historical execution snapshots. The final accep
   test-only source-contract harness with no production caller, Meta send, or
   production cache/table mutation. It was deactivated with one
   `deactivateWorkflow` operation and re-read inactive.
-- Latest WA-04 execution `6609459` completed successfully and read/upserted Config,
+- Latest WA-04 execution `6609638` completed successfully and read/upserted Config,
   Quick_Replies, Knowledge, and Products. The current `__products` snapshot
   contains active P001 (450 BDT, stock 25) and inactive P002; no customer
   message was sent. Validation has zero errors; existing non-blocking warnings

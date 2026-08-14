@@ -2,7 +2,7 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-14T19:54:30.115Z",
+  "last_updated_at": "2026-08-14T19:59:30.252Z",
   "last_updated_by": "Codex Prompt 2 P2-ACT-007 live-drift reconciliation",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
@@ -1267,7 +1267,7 @@
   },
   "drift_check": {
     "status": "RECONCILED_LEGITIMATE_MANIFEST_STALENESS_TEST_HARNESS_DEACTIVATED",
-    "basis": "Fresh 2026-08-14T19:54:30.115Z n8n-local parity plus semantic comparison classified current WA-04 92594fa5-ad9e-4720-82af-11222a497668 as the approved product-source promotion with a stale d444b20b-304c-49b1-bc54-6183f7a7ea30 pointer; the conclusively identified TEST-P1K harness was deactivated.",
+    "basis": "Fresh 2026-08-14T19:59:30.252Z n8n-local parity plus semantic comparison classified current WA-04 92594fa5-ad9e-4720-82af-11222a497668 as the approved product-source promotion with a stale d444b20b-304c-49b1-bc54-6183f7a7ea30 pointer; the conclusively identified TEST-P1K harness was deactivated.",
     "limitations": [
       "Exact live body SHA-256 was not recomputed from MCP payloads.",
       "Config values not required for baseline comparison were not exported.",
@@ -1276,7 +1276,7 @@
     ]
   },
   "current_state_reconciliation": {
-    "captured_at": "2026-08-14T19:54:30.115Z",
+    "captured_at": "2026-08-14T19:59:30.252Z",
     "source": "Historical product/source reconciliation plus fresh read-only n8n-local health, inventory, workflow parity, and readiness check",
     "current_bot_name": "Mira",
     "historical_miratest_status": "SUPERSEDED_CURRENT_CACHE_MIRA",

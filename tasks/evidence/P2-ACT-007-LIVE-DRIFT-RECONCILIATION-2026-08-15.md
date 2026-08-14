@@ -40,7 +40,7 @@ For the current live workflow:
 | Saved/draft version | `92594fa5-ad9e-4720-82af-11222a497668` |
 | Published version | `92594fa5-ad9e-4720-82af-11222a497668` |
 | Execution version ID | Not exposed by the approved `n8n_executions` response |
-| Latest successful execution | `6609459` |
+| Latest successful execution | `6609638` |
 | Last modified | `2026-08-14T18:28:03.329Z` |
 | Active | `true` |
 | Nodes / enabled nodes | 14 / 13 (the extra node is a sticky note) |
@@ -110,7 +110,7 @@ logic was not modified. It was not deleted.
 - Active production set unchanged: WA-01, SUB-1, WA-03, WA-04, and WA-05.
 - WA-04 remained active and was not published, rolled back, or edited.
 - TEST-P1K is inactive and classified `TEST_ONLY` in the manifest/lock.
-- Latest WA-04 execution `6609459` succeeded. It read and upserted Config,
+- Latest WA-04 execution `6609638` succeeded. It read and upserted Config,
   Quick_Replies, Knowledge, and Products; each touched node returned expected
   output. Current `__products` contains active P001 (Sample T-Shirt (Red),
   450 BDT, stock 25) and inactive P002; no cache mutation was performed by
