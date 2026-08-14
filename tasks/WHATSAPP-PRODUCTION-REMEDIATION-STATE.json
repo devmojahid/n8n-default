@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-13T22:51:29Z",
-  "last_updated_by": "Codex Prompt 1K-P2 final read-only live parity",
+  "last_updated_at": "2026-08-14T00:00:00Z",
+  "last_updated_by": "Codex Prompt 2 initialization and bounded Prompt-1 handoff",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -42,6 +42,43 @@
     "first_issue": "P0-01",
     "last_issue": "P0-10",
     "stop_after": "P0-10"
+  },
+  "prompt2_scope": {
+    "prompt_number": 2,
+    "canonical_first_issue": "P0-11",
+    "canonical_last_issue": "P0-20",
+    "execution_order": [
+      "P0-18",
+      "P0-19",
+      "P0-20",
+      "P0-13",
+      "P0-14",
+      "P0-15",
+      "P0-16",
+      "P0-11",
+      "P0-12",
+      "P0-17",
+      "P0-20_FINAL"
+    ],
+    "started_at": "2026-08-14T00:00:00Z",
+    "completed_at": "",
+    "stop_before": "P1-01",
+    "execution_status": "IN_PROGRESS",
+    "push_performed": false
+  },
+  "prompt2_handoff": {
+    "captured_at": "2026-08-14T00:00:00Z",
+    "status": "RECONCILED_ONCE",
+    "current_text_pilot": "CURRENT_LIMITATION; SUPERVISED_SMALL_BUSINESS_PILOT; NOT_YET_ACCEPTED_AS_UNRESTRICTED_PRODUCTION",
+    "bot_name_test_1_7": "SUPERSEDED_OLD_BLOCKER; CURRENT_CACHE_READS_Mira",
+    "business_source_consistency": "CURRENT_CACHE_RECONCILED; HISTORICAL_CONFLICT_PRESERVED",
+    "product_source": "PRODUCTION_RUNTIME_PROVEN_SOURCE_TO_CACHE; POST_PROMOTION_PRODUCT_A_TO_F_MATRIX_PENDING",
+    "media": "DEFERRED_OWNER; ALL_PHASE3_WORKFLOWS_INACTIVE",
+    "transactional_architecture": "DEFERRED_FUTURE_ACCEPTED_RISK; GOOGLE_SHEETS_PLUS_N8N_DATA_TABLES",
+    "retention": "CURRENT_LIMITATION; TECHNICAL_MINIMIZATION_ACCEPTED_EFFECTIVE_PRUNING_AND_LEGAL_RETENTION_UNKNOWN",
+    "unexpected_live_drift": false,
+    "installed_n8n_version": "UNKNOWN",
+    "n8n_control_plane_version": "2.69.0; NOT_INSTALLED_SERVER_VERSION"
   },
   "current_release_scope": {
     "decision_recorded_at": "2026-08-13T15:23:18Z",
@@ -2374,12 +2411,43 @@
       "updated_at": "2026-08-13T09:46:25.836Z"
     }
   ],
+  "prompt2_summary": {
+    "pending": 7,
+    "in_progress": 1,
+    "researched": 0,
+    "tested_staging": 1,
+    "ready_for_approval": 0,
+    "blocked": 0,
+    "deferred": 0,
+    "closed": 1,
+    "last_updated_at": "2026-08-14T00:00:00Z"
+  },
+  "prompt2_issue_dispositions": {
+    "P0-11": {"status": "PENDING", "evidence_level": "UNVERIFIED", "release_disposition": "CURRENT_RELEASE_REQUIRED", "evidence": [], "commit": "", "human_actions": ["P2-ACT-003"]},
+    "P0-12": {"status": "PENDING", "evidence_level": "UNVERIFIED", "release_disposition": "CURRENT_RELEASE_REQUIRED_WITH_TESTED_ENVELOPE", "evidence": [], "commit": "", "human_actions": ["P2-ACT-004"]},
+    "P0-13": {"status": "PENDING", "evidence_level": "UNVERIFIED", "release_disposition": "CURRENT_RELEASE_REQUIRED_FOR_ACTIVE_OUTBOUND; PROACTIVE_DISABLED", "evidence": [], "commit": "", "human_actions": ["P2-ACT-001"]},
+    "P0-14": {"status": "PENDING", "evidence_level": "UNVERIFIED", "release_disposition": "CURRENT_RELEASE_REQUIRED", "evidence": [], "commit": "", "human_actions": []},
+    "P0-15": {"status": "PENDING", "evidence_level": "UNVERIFIED", "release_disposition": "CURRENT_SINGLE_TENANT_BOUNDARY; FUTURE_MULTI_TENANT_DEFERRED", "evidence": [], "commit": "", "human_actions": []},
+    "P0-16": {"status": "PENDING", "evidence_level": "UNVERIFIED", "release_disposition": "CURRENT_RELEASE_REQUIRED; INDEPENDENT_ALERTING MAY NEED APPROVAL", "evidence": [], "commit": "", "human_actions": ["P2-ACT-002"]},
+    "P0-17": {"status": "PENDING", "evidence_level": "UNVERIFIED", "release_disposition": "TEXT_PILOT_MATRIX_REQUIRED; MEDIA_DEFERRED", "evidence": [], "commit": "", "human_actions": ["P2-ACT-005"]},
+    "P0-18": {"status": "CLOSED", "evidence_level": "PRODUCTION_RUNTIME_PROVEN", "release_disposition": "CURRENT_RELEASE_REQUIRED", "evidence": ["tasks/evidence/P0-18-deployment-lock-2026-08-14.md", "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-14.json"], "commit": "", "human_actions": []},
+    "P0-19": {"status": "TESTED_STAGING", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED", "evidence": ["tasks/evidence/P0-19-vendor-compatibility-2026-08-14.md", "tasks/VENDOR-COMPATIBILITY-REGISTER.json"], "commit": "", "human_actions": []},
+    "P0-20": {"status": "IN_PROGRESS", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK", "evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md"], "commit": "", "human_actions": []}
+  },
+  "prompt2_human_actions": {
+    "queue_path": "tasks/PROMPT-2-HUMAN-ACTIONS.md",
+    "open_action_ids": ["P2-ACT-001", "P2-ACT-002", "P2-ACT-003", "P2-ACT-004", "P2-ACT-005"],
+    "superseded_action_ids": ["PROMPT1-TEST1.7-MIRATEST-RESTORE", "PROMPT1-P0.06-OPENING-HOURS-RECONCILIATION"]
+  },
   "next_session": {
-    "start_with": "Run the authorized post-promotion PRODUCT-A through PRODUCT-F matrix against the active text path, correlate final Meta statuses, and do not start P0-11 or Prompt 2",
+    "start_with": "Read tasks/PROMPT-2-EXECUTION-PLAN.md and tasks/PROMPT-2-HUMAN-ACTIONS.md, then continue the current wave at P0-18; do not restart Prompt 1 or start P1",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
       "tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json",
+      "tasks/PROMPT-2-EXECUTION-PLAN.md",
+      "tasks/PROMPT-2-HUMAN-ACTIONS.md",
+      "tasks/VENDOR-COMPATIBILITY-REGISTER.json",
       "tasks/evidence/PROMPT-1C-live-gate-reconciliation.md",
       "tasks/evidence/PROMPT-1D-live-closure.md",
       "tasks/evidence/PROMPT-1F-current-pilot-scope-final.md",

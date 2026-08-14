@@ -1,8 +1,24 @@
 # WhatsApp AI Customer Automation Agent
 
-Production WhatsApp Cloud API AI agent for a real business: text + image + voice in,
-human-like buffered replies out, 100% configurable from one Google Sheet, with human
-handover, follow-ups, and anti-ban safeguards. Built on n8n (`vibeacademy-cloud`).
+Supervised small-business WhatsApp text pilot for one business. The current release
+boundary covers the active inbound text path, buffered replies, quick replies, AI/text
+handling, opt-out controls, configuration cache, and manual human fallback. Media,
+proactive follow-ups/re-engagement, automatic owner echo, multi-tenant operation,
+enterprise scale, guaranteed delivery, and million-user capacity are not current
+release claims. See `tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md` for evidence-backed
+status and limits. Built on n8n (`vibeacademy-cloud`).
+
+## Current release boundary — reconciled 2026-08-14
+
+`CURRENT_RELEASE_SCOPE = SUPERVISED_SMALL_BUSINESS_PILOT` and the release is **not yet
+accepted as an unrestricted production guarantee**. The current live product source
+promotion is present in `__products`, while the post-promotion PRODUCT-A through
+PRODUCT-F customer/provider matrix remains pending. Phase-3 media workflows remain
+inactive by owner decision. The original plan is preserved as `TARGET VISION / NOT
+CURRENT RELEASE EVIDENCE`.
+
+The canonical Prompt-2 capability matrix is at
+`../../tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md` from the repository root.
 
 ## Read these in order
 

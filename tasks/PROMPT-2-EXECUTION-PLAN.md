@@ -1,0 +1,86 @@
+# Prompt 2 Execution Plan — WhatsApp Production Remediation
+
+Status: IN_PROGRESS
+Started: 2026-08-14
+Repository: `/home/mojahid/dev/n8n`
+Approved management route: `n8n-local`
+Current release boundary: `SUPERVISED_SMALL_BUSINESS_PILOT`
+
+This is the single durable Prompt-2 operator plan. It processes P0-11 through P0-20 exactly once, in dependency-aware waves, and stops before P1. It does not reopen Prompt 1 or the owner-deferred PostgreSQL, Redis, queue-mode, media, or multi-tenant architecture.
+
+## Prompt-1 handoff reconciliation
+
+The one bounded handoff pass was completed on 2026-08-14 from the repository, current `n8n-local` state, current Data Tables, and the latest Prompt-1 evidence. Historical records remain unchanged; the following is current truth:
+
+| Area | Current status | Evidence / consequence |
+|---|---|---|
+| Text pilot | `CURRENT_LIMITATION` / not yet accepted as an unrestricted production claim | Current scope remains one supervised small-business text pilot; Prompt-1 deferred guarantees remain explicit. |
+| Bot name / TEST 1.7 | `SUPERSEDED_OLD_BLOCKER` | Current live cache reads `Mira`; do not ask for the old `Mira-Test` restoration again. |
+| Business source | `CURRENTLY_RECONCILED` with historical conflict preserved | Current cache `businessInfo` and `__knowledge` agree on the observed delivery/opening-hours values; historical disagreement remains evidence only. |
+| Product source | `PRODUCTION_RUNTIME_PROVEN` for source-to-cache promotion; customer matrix pending | Active WA-04 feeds `__products`; current cache contains the promoted product snapshot. Post-promotion PRODUCT-A through PRODUCT-F real/provider acceptance is not present in current evidence. |
+| Media | `DEFERRED_OWNER` | Phase-3 gateway, SUB-2, provider harness, and product-media candidates remain inactive. Offline evidence is not customer acceptance. |
+| Transactional architecture | `DEFERRED_FUTURE_ACCEPTED_RISK` | Google Sheets plus n8n Data Tables remain the current pilot strategy. PostgreSQL staging is preserved for future triggers; Redis and queue mode remain deferred. |
+| Retention | `CURRENT_LIMITATION` | Technical minimization is accepted; effective instance pruning and legal/business retention decisions remain unverified. No live retention setting was changed. |
+| Live parity | `ACCEPTED_CURRENT` | `n8n-local` health is healthy; current tracked production versions and candidate active states match the current manifest/evidence. Installed n8n server version remains `UNKNOWN`. |
+
+## Canonical Prompt-2 scope
+
+The current canonical master plan verifies these exact issue titles:
+
+| ID | Canonical title |
+|---|---|
+| P0-11 | Recovery objective / restore / failover proof missing |
+| P0-12 | Live load/order/cap/memory/retry proof missing |
+| P0-13 | Consent evidence model missing/incomplete |
+| P0-14 | Prompt-injection/security threat model incomplete |
+| P0-15 | Tenant-isolation contract missing |
+| P0-16 | Independent monitoring/SLO evidence missing |
+| P0-17 | Full E2E language/media/malformed acceptance matrix missing |
+| P0-18 | Machine-readable live/candidate manifest + deployment lock missing |
+| P0-19 | Continuous Meta/API/model version verification missing |
+| P0-20 | Product marketing claim exceeds proven phases |
+
+## Dependency-aware execution scoreboard
+
+| Wave | Issue | Dependency | Current evidence | Planned minimum work | Test gate | Status | Commit | Human Action | Next action |
+|---|---|---|---|---|---|---|---|---|---|
+| P2-A | P0-18 | Prompt-1 manifest/live parity | Existing manifest reconciled to current live version pointers; fresh parity captured | Add deterministic repository deployment lock and mismatch fixtures | Baseline pass plus wrong ID/hash/active candidate/missing rollback/target mismatch failures | `CLOSED` | — | — | Keep fresh parity mandatory before protected writes |
+| P2-A | P0-19 | P0-18 release identity | Current configured values; installed n8n server version unknown | Add vendor/model register and non-mutating freshness/status checker | Supported, deprecated, unknown, runtime/public mismatch, stale fixtures | `TESTED_STAGING` | — | — | Review unknowns on the 30-day cadence |
+| P2-A | P0-20 | All later issues for final closure | Current README lead claim corrected; matrix is current but final closure waits | Add current-release capability matrix and correct current claims without rewriting target vision | Claim scan and matrix consistency | `IN_PROGRESS` | — | — | Reconcile after P0-11..19 |
+| P2-B | P0-13 | Current outbound inventory | Follow-ups disabled; suppression is in existing state path | Add auditable consent contract and deterministic offline tests; keep proactive messaging disabled | Consent, withdrawal, category mismatch, retry suppression, active reply unaffected | `PENDING` | — | P2-ACT-001 | Record owner/legal choices if required |
+| P2-B | P0-14 | P0-13 suppression and P0-20 claims | Existing grounding/policy contracts; threat model incomplete | Add trust-boundary model and synthetic adversarial corpus/test harness | No secret/config/product/tenant/suppression bypass | `PENDING` | — | — | Run corpus and static security checks |
+| P2-B | P0-15 | Current single-business scope | No tenant key in current pilot state model | Document single-business isolation contract and future multi-tenant requirements; no SaaS redesign | Synthetic A/B memory/state isolation and wrong-scope cases | `PENDING` | — | — | Record deferred future contract |
+| P2-C | P0-16 | Existing WA-03/WA-04/status observability | Error workflow and tables exist; independent alert proof absent | Inventory signals, define proposed SLOs, add safe simulator/runbook; no paid service | Stale config/provider timeout/malformed/send rejection detection | `PENDING` | — | P2-ACT-002 | Owner approval for independent destination |
+| P2-C | P0-11 | P0-18 lock and recovery artifacts | Baseline/exports exist; clean restore and RPO/RTO proof incomplete | Add inventory, safe artifact restore/rollback harness, operator runbook | Disposable restore classification and hash/rollback verification | `PENDING` | — | P2-ACT-003 | Verify secure secret backup and approve RPO/RTO |
+| P2-D | P0-12 | P0-15 isolation and P0-16 signals | Pilot limitations known; no defensible live load envelope | Add side-effect-free synthetic capacity/retry/order harness and honest envelope | Concurrency/order/memory/cap/retry failure cases | `PENDING` | — | P2-ACT-004 | Owner/business traffic envelope if needed |
+| P2-D | P0-17 | P0-13/P0-14 and Prompt-1 product evidence | Text evidence is mixed inherited/current; media deferred | Add one evidence-layered E2E matrix; no real customer test without approval | Matrix schema; malformed/security/text/product/deferred rows | `PENDING` | — | P2-ACT-005 | Authorized post-promotion PRODUCT-A..F matrix |
+| FINAL | P0-20 | P0-11..19 reconciliation | Claims lock opened in P2-A; final evidence pending | Reconcile matrix, README/current release wording, and final status | Current claims do not exceed evidence | `PENDING` | — | — | Stop after final reconciliation; do not start P1 |
+
+## Current wave
+
+`P2-A — Control Plane / Truth Lock`, starting with P0-18.
+
+## Guardrails and stop point
+
+- No production workflow, credential, Meta setting, webhook, Data Table, or customer state has been changed by Prompt 2 at initialization.
+- Any future n8n write requires a fresh health check, exact immutable workflow identity, parity check, rollback reference, and explicit approval where the change affects production.
+- Repository-only artifacts and inactive/offline tests are allowed; they do not become runtime or customer proof automatically.
+- Local commits are bounded and path-limited. Git push is forbidden.
+- After P0-20 final reconciliation, stop. The next canonical issue, if applicable, is recorded but not started.
+
+## Checkpoint log
+
+### 2026-08-14 — initialization / handoff
+
+- Read current repository controls, Prompt-1 state/evidence, canonical master plan, current architecture, test plan, changelog, and target vision.
+- Confirmed branch `main`; preserved pre-existing `.codex/config.toml` whitespace change and untracked user-supplied `MASTER-REMEDIATION-PROMPT-2.md`.
+- Confirmed fresh `n8n-local` health against `https://vibeacademy.cloud`; control-plane version `2.69.0` is not used as installed n8n version.
+- Listed current live inventory: 17 workflows, 7 active, 10 inactive, no archived workflows; production/candidate parity currently matches the manifest for tracked assets.
+- Confirmed current cache facts without copying secrets or customer content: bot name `Mira`, bot enabled, follow-ups disabled, product cache promoted, media candidates inactive.
+
+### 2026-08-14 — P2-A control-plane checkpoint
+
+- P0-18: reconciled the stale Prompt-1 rollback version pointer to the current live WA-01 published/draft pointer while preserving the older value as historical evidence; added role classification and fail-closed deployment lock.
+- P0-18 tests: protected baseline passed; wrong workflow ID, changed export hash, active candidate, missing rollback, wrong target, and stale parity fixtures failed; explicit manifest-only mode passed only as a weaker offline check.
+- P0-19: added the 30-day vendor/model compatibility register and non-mutating checker. Unknown n8n server version, Graph API public support, account model access, and quota headroom remain explicit unknowns.
+- P0-20: opened the claims lock, corrected the current README lead wording, and added the evidence-backed capability matrix. Final P0-20 closure is intentionally pending later-wave evidence.

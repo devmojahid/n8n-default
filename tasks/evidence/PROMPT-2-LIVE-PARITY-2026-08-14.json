@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "evidence_type": "PROMPT_2_LIVE_PARITY",
+  "captured_at": "2026-08-14T09:31:15Z",
+  "target_instance": "https://vibeacademy.cloud",
+  "management_route": "n8n-local",
+  "health": {
+    "status": "ok",
+    "mcp_control_plane_version": "2.69.0",
+    "installed_n8n_version": "UNKNOWN",
+    "version_truth_note": "The MCP/control-plane version is not used as the installed n8n server version."
+  },
+  "inventory": {
+    "total_workflows": 17,
+    "active_workflows": 7,
+    "inactive_workflows": 10,
+    "archived_workflows": 0,
+    "has_more": false,
+    "next_cursor": null
+  },
+  "production_workflows": {
+    "xMlUjN9d6G1YGAuj": {"active": true, "published_version_id": "8b585104-c136-401b-9cce-c1555202d3c0", "draft_version_id": "8b585104-c136-401b-9cce-c1555202d3c0", "node_count": 62, "connection_source_count": 43, "error_workflow_id": "Mpjm0J2RnXZV1azn", "timezone": "Asia/Dhaka"},
+    "UauPWBGKfCHRD2SH": {"active": true, "published_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc", "draft_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc", "node_count": 15, "connection_source_count": 10, "error_workflow_id": "Mpjm0J2RnXZV1azn", "timezone": "Asia/Dhaka"},
+    "Mpjm0J2RnXZV1azn": {"active": true, "published_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2", "draft_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2", "node_count": 9, "connection_source_count": 6, "error_workflow_id": null, "timezone": "Asia/Dhaka"},
+    "9nj2rDvOxQkRP0IO": {"active": true, "published_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30", "draft_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30", "node_count": 14, "connection_source_count": 12, "error_workflow_id": "Mpjm0J2RnXZV1azn", "timezone": "Asia/Dhaka"},
+    "SFTYrhPr2xQKvFuf": {"active": true, "published_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0", "draft_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0", "node_count": 5, "connection_source_count": 3, "error_workflow_id": "Mpjm0J2RnXZV1azn", "timezone": "Asia/Dhaka"}
+  },
+  "candidate_workflows": {
+    "c4ln9FOjjUP30MsP": {"active": false, "published_version_id": null, "draft_version_id": "2b233383-3dc8-4f65-a4e5-4b0d7b6e1bc5", "node_count": 90},
+    "6Ge4MJ3DgB9xKEYo": {"active": false, "published_version_id": null, "draft_version_id": "d0fcdb01-92a2-4902-984c-15fb94345d1d", "node_count": 65},
+    "zmfxTteR1sTrjvvX": {"active": false, "published_version_id": null, "draft_version_id": "d2a7935e-1cdb-4fce-8262-890b5e72d2dc", "node_count": 14},
+    "GRGbbZQ8BNJbZqgt": {"active": false, "published_version_id": null, "draft_version_id": "ced3a2ec-30a1-425a-a316-0e5f0bd1e794", "node_count": 16},
+    "RF1x7PyBvOOYTB6Z": {"active": false, "published_version_id": null, "draft_version_id": "a005f85f-08d3-42d6-bc2d-1474333c3285", "node_count": 62},
+    "PKOZSMwI261FMAlj": {"active": false, "published_version_id": null, "draft_version_id": "36086f3c-5d95-4af0-8711-64e0d3d47c7e", "node_count": 3},
+    "Up6ArQI8ZdUPB2UO": {"active": false, "published_version_id": null, "draft_version_id": "d38b62b0-4288-4227-8d99-0be0a6a26e41", "node_count": 5},
+    "1F4PliSUWox7oY99": {"active": false, "published_version_id": null, "draft_version_id": "bc0648c9-65c9-4fdb-a0f5-33a6c4bf3631", "node_count": 2}
+  },
+  "utility_and_excluded_inventory": {
+    "active_utility": ["N3Yfiqgo6ZvjpS3A"],
+    "excluded_messenger_scope": ["G7nZckgyM88Y468I", "sVFcX9bcvO7x2qRo"],
+    "excluded_test_scope": ["6P4XzmzQNgRkcE9H"]
+  },
+  "parity_result": "PASS_CURRENT_TRACKED_WORKFLOWS_AND_CANDIDATE_STATES_MATCH_RELEASE_LOCK",
+  "limitations": [
+    "Exact live workflow body SHA-256 was not recomputed from the MCP response; repository export hashes remain rollback artifact hashes.",
+    "Credential values, customer content, phone numbers, and provider payloads were not copied.",
+    "Installed n8n server version remains UNKNOWN through the approved diagnostic route."
+  ]
+}

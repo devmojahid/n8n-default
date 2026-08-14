@@ -1,5 +1,24 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 2 — 2026-08-14 · Control-plane and release-claim lock (P0-18/P0-19/P0-20)
+
+- Completed the bounded Prompt-1 handoff and reconciled current live truth through
+  `n8n-local`: current bot name is `Mira`, the promoted `__products` cache is present,
+  media candidates remain inactive, and the current pilot still defers PostgreSQL,
+  Redis, queue mode, proactive messaging, and multi-tenant architecture.
+- Reconciled the release manifest to the current live workflow pointers and added a
+  fail-closed repository deployment lock requiring fresh parity evidence, explicit
+  production/candidate/test/utility roles, rollback artifacts, and no automatic
+  publish/activation. Protected and negative fixture tests pass.
+- Added the 30-day non-mutating vendor/model compatibility register. Unknown installed
+  n8n server version, Graph API public support, account model access, and quota headroom
+  remain explicitly unknown; no API/model upgrade was performed.
+- Opened the P0-20 claims lock, corrected the current README boundary to a supervised
+  small-business text pilot, and linked the evidence-backed capability matrix. The
+  original target vision and historical audit records were preserved.
+- Prompt-2 current-release acceptance remains open; no production workflow, credential,
+  webhook, Meta setting, customer state, or Git remote was changed. Git push: **NO**.
+
 ## Prompt 1K-P2 — 2026-08-14 · Minimum product-source production promotion
 
 - Applied the owner-approved product-only promotion through `n8n-local`.
