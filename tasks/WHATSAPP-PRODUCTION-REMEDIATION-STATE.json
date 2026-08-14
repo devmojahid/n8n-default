@@ -66,7 +66,8 @@
     "closure_reconciliation_status": "COMPLETE_SCOPE_FREEZE_RECONCILIATION_BLOCKED_LIVE_DRIFT",
     "stop_before": "P1-01",
     "execution_status": "COMPLETE",
-    "push_performed": false
+    "push_performed": false,
+    "current_scope_freeze_commit": "c074a42"
   },
   "current_issue_status_authority": {
     "current_prompt2_fields": "issues[].status, issues[].evidence_level, issues[].release_disposition, issues[].current_prompt2_evidence, and issues[].current_prompt2_human_actions",
@@ -2531,6 +2532,7 @@
     "deferred_future_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
     "matrix_status": "CURRENT_TEXT_PILOT_MATRIX_ACCEPTED_MEDIA_DEFERRED",
     "current_pilot_acceptance": "NOT_COMPLETE_BLOCKED_LIVE_DRIFT",
+    "closure_commit": "c074a42",
     "owner_scope_freeze_evidence": "tasks/evidence/P2-CURRENT-PILOT-SCOPE-FREEZE-2026-08-15.md",
     "fresh_readonly_checks": {
       "n8n_local_health": "PASS",

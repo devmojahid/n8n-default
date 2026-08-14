@@ -58,7 +58,7 @@ The current canonical master plan verifies these exact issue titles:
 
 ## Current wave
 
-`FINAL — owner scope freeze reconciled; Prompt-2 acceptance is blocked only by current live parity drift under P2-ACT-007; P2-ACT-002/P2-ACT-003/P2-ACT-006 are deferred future infrastructure actions; stop before P1-01.`
+`FINAL — owner scope freeze reconciled; Prompt-2 acceptance is blocked only by current live parity drift under P2-ACT-007; P2-ACT-002/P2-ACT-003/P2-ACT-006 are deferred future infrastructure actions; closure commit c074a42; stop before P1-01.`
 
 ## Guardrails and stop point
 
