@@ -1301,6 +1301,7 @@
     },
     "live_drift_classification": "APPROVED_LEGITIMATE_CURRENT_PRODUCTION_STATE_MANIFEST_STALE",
     "production_changes_in_closure": "TEST_P1K_DEACTIVATED_ONLY; NO_PRODUCTION_WORKFLOW_BEHAVIOR_CHANGE",
+    "closure_commit": "66edcd3",
     "push_performed": false
   },
   "last_accepted_test_ids": [

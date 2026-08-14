@@ -1,6 +1,7 @@
 # P2-ACT-007 — Live-drift reconciliation — 2026-08-15
 
 Status: `VERIFIED`
+Local closure commit: `66edcd3`
 
 This record is the current closure evidence for the Prompt-2 live-parity
 blocker. It preserves the earlier blocked read in
