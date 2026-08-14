@@ -1,6 +1,6 @@
 # Prompt 2 Execution Plan — WhatsApp Production Remediation
 
-Status: IN_PROGRESS
+Status: PROMPT_2_EXECUTION_COMPLETE; ACCEPTANCE_PENDING_HUMAN_ACTIONS
 Started: 2026-08-14
 Repository: `/home/mojahid/dev/n8n`
 Approved management route: `n8n-local`
@@ -44,21 +44,21 @@ The current canonical master plan verifies these exact issue titles:
 
 | Wave | Issue | Dependency | Current evidence | Planned minimum work | Test gate | Status | Commit | Human Action | Next action |
 |---|---|---|---|---|---|---|---|---|---|
-| P2-A | P0-18 | Prompt-1 manifest/live parity | Existing manifest reconciled to current live version pointers; fresh parity captured | Add deterministic repository deployment lock and mismatch fixtures | Baseline pass plus wrong ID/hash/active candidate/missing rollback/target mismatch failures | `CLOSED` | — | — | Keep fresh parity mandatory before protected writes |
-| P2-A | P0-19 | P0-18 release identity | Current configured values; installed n8n server version unknown | Add vendor/model register and non-mutating freshness/status checker | Supported, deprecated, unknown, runtime/public mismatch, stale fixtures | `TESTED_STAGING` | — | — | Review unknowns on the 30-day cadence |
-| P2-A | P0-20 | All later issues for final closure | Current README lead claim corrected; matrix is current but final closure waits | Add current-release capability matrix and correct current claims without rewriting target vision | Claim scan and matrix consistency | `IN_PROGRESS` | — | — | Reconcile after P0-11..19 |
-| P2-B | P0-13 | Current outbound inventory | Follow-ups disabled; suppression is in existing state path | Add auditable consent contract and deterministic offline tests; keep proactive messaging disabled | Consent, withdrawal, category mismatch, retry suppression, active reply unaffected | `PENDING` | — | P2-ACT-001 | Record owner/legal choices if required |
-| P2-B | P0-14 | P0-13 suppression and P0-20 claims | Existing grounding/policy contracts; threat model incomplete | Add trust-boundary model and synthetic adversarial corpus/test harness | No secret/config/product/tenant/suppression bypass | `PENDING` | — | — | Run corpus and static security checks |
-| P2-B | P0-15 | Current single-business scope | No tenant key in current pilot state model | Document single-business isolation contract and future multi-tenant requirements; no SaaS redesign | Synthetic A/B memory/state isolation and wrong-scope cases | `PENDING` | — | — | Record deferred future contract |
-| P2-C | P0-16 | Existing WA-03/WA-04/status observability | Error workflow and tables exist; independent alert proof absent | Inventory signals, define proposed SLOs, add safe simulator/runbook; no paid service | Stale config/provider timeout/malformed/send rejection detection | `PENDING` | — | P2-ACT-002 | Owner approval for independent destination |
-| P2-C | P0-11 | P0-18 lock and recovery artifacts | Baseline/exports exist; clean restore and RPO/RTO proof incomplete | Add inventory, safe artifact restore/rollback harness, operator runbook | Disposable restore classification and hash/rollback verification | `PENDING` | — | P2-ACT-003 | Verify secure secret backup and approve RPO/RTO |
-| P2-D | P0-12 | P0-15 isolation and P0-16 signals | Pilot limitations known; no defensible live load envelope | Add side-effect-free synthetic capacity/retry/order harness and honest envelope | Concurrency/order/memory/cap/retry failure cases | `PENDING` | — | P2-ACT-004 | Owner/business traffic envelope if needed |
-| P2-D | P0-17 | P0-13/P0-14 and Prompt-1 product evidence | Text evidence is mixed inherited/current; media deferred | Add one evidence-layered E2E matrix; no real customer test without approval | Matrix schema; malformed/security/text/product/deferred rows | `PENDING` | — | P2-ACT-005 | Authorized post-promotion PRODUCT-A..F matrix |
-| FINAL | P0-20 | P0-11..19 reconciliation | Claims lock opened in P2-A; final evidence pending | Reconcile matrix, README/current release wording, and final status | Current claims do not exceed evidence | `PENDING` | — | — | Stop after final reconciliation; do not start P1 |
+| P2-A | P0-18 | Prompt-1 manifest/live parity | Existing manifest reconciled to current live version pointers; fresh parity captured | Add deterministic repository deployment lock and mismatch fixtures | Baseline pass plus wrong ID/hash/active candidate/missing rollback/target mismatch failures | `CLOSED` | `18fff71` | — | Keep fresh parity mandatory before protected writes |
+| P2-A | P0-19 | P0-18 release identity | Current configured values; installed n8n server version unknown | Add vendor/model register and non-mutating freshness/status checker | Supported, deprecated, unknown, runtime/public mismatch, stale fixtures | `TESTED_STAGING` | `18fff71` | — | Review unknowns on the 30-day cadence |
+| P2-A | P0-20 | All later issues for final closure | Claims lock opened, later evidence reconciled, and current wording remains bounded | Add current-release capability matrix and correct current claims without rewriting target vision | Claim scan and matrix consistency | `READY_FOR_APPROVAL` | `18fff71` plus final state commit | P2-ACT-001..005 | Verify human/provider gates; stop before P1 |
+| P2-B | P0-13 | Current outbound inventory | Follow-ups disabled; suppression is in existing `wa_state` path | Add auditable consent contract and deterministic offline tests; keep proactive messaging disabled | Consent, withdrawal, category mismatch, retry suppression, active reply unaffected | `READY_FOR_APPROVAL` | `7a5820e` | P2-ACT-001 | Record owner/legal choices if required |
+| P2-B | P0-14 | P0-13 suppression and P0-20 claims | Existing grounding/policy contracts; threat model/corpus added | Add trust-boundary model and synthetic adversarial corpus/test harness | No secret/config/product/tenant/suppression bypass | `READY_FOR_APPROVAL` | `7a5820e` | — | Review n8n audit limitation and retain media deferral |
+| P2-B | P0-15 | Current single-business scope | Current state has no tenant key; single-business boundary is explicit | Document single-business isolation contract and future multi-tenant requirements; no SaaS redesign | Synthetic A/B memory/state isolation and wrong-scope cases | `READY_FOR_APPROVAL` | `7a5820e` | — | Keep multi-tenant unclaimed |
+| P2-C | P0-16 | Existing WA-03/WA-04/status observability | Signal contract and safe game-day simulator pass; independent alert proof absent | Inventory signals, define proposed SLOs, add safe simulator/runbook; no paid service | Stale config/provider timeout/malformed/send rejection detection | `READY_FOR_APPROVAL` | `17b8d55` | P2-ACT-002 | Owner approval for independent destination |
+| P2-C | P0-11 | P0-18 lock and recovery artifacts | Recovery inventory, hashes, disposable restore, and inactive rollback drill pass; full backup/RPO/RTO proof incomplete | Add inventory, safe artifact restore/rollback harness, operator runbook | Disposable restore classification and hash/rollback verification | `READY_FOR_APPROVAL` | `17b8d55` | P2-ACT-003 | Verify secure secret backup and approve RPO/RTO |
+| P2-D | P0-12 | P0-15 isolation and P0-16 signals | Synthetic capacity/order/cap/memory/retry envelope passes; live latency/lost-event measurement remains unknown | Add side-effect-free synthetic capacity/retry/order harness and honest envelope | Concurrency/order/memory/cap/retry failure cases | `READY_FOR_APPROVAL` | `17b8d55` | P2-ACT-004 | Owner/business traffic envelope if needed |
+| P2-D | P0-17 | P0-13/P0-14 and Prompt-1 product evidence | Evidence-layered 44-row matrix passes schema; product A-F post-promotion and mixed-language customer-visible rows absent; media deferred | Add one evidence-layered E2E matrix; no real customer test without approval | Matrix schema; malformed/security/text/product/deferred rows | `BLOCKED_OWNER` | `17b8d55` | P2-ACT-005 | Authorized post-promotion PRODUCT-A..F matrix |
+| FINAL | P0-20 | P0-11..19 reconciliation | Claims matrix and current README remain within evidence; open current-release gates prevent unrestricted acceptance | Reconcile matrix, README/current release wording, and final status | Current claims do not exceed evidence | `READY_FOR_APPROVAL` | — | P2-ACT-001..005 | Verify Prompt-2 human actions; stop before P1 |
 
 ## Current wave
 
-`P2-A — Control Plane / Truth Lock`, starting with P0-18.
+`FINAL — Prompt-2 reconciliation complete; stop before P1-01.`
 
 ## Guardrails and stop point
 
@@ -84,3 +84,19 @@ The current canonical master plan verifies these exact issue titles:
 - P0-18 tests: protected baseline passed; wrong workflow ID, changed export hash, active candidate, missing rollback, wrong target, and stale parity fixtures failed; explicit manifest-only mode passed only as a weaker offline check.
 - P0-19: added the 30-day vendor/model compatibility register and non-mutating checker. Unknown n8n server version, Graph API public support, account model access, and quota headroom remain explicit unknowns.
 - P0-20: opened the claims lock, corrected the current README lead wording, and added the evidence-backed capability matrix. Final P0-20 closure is intentionally pending later-wave evidence.
+
+### 2026-08-14 — P2-B policy/security/isolation checkpoint
+
+- P0-13: consent contract and 12 deterministic synthetic cases pass. Current proactive messaging remains disabled; `P2-ACT-001` is the single owner/legal action.
+- P0-14: threat model covers customer, multilingual, memory, Sheet, product, URL, media, model-output, admin, API, error, and parser boundaries. Nineteen-case corpus and six forbidden-action checks pass. The n8n built-in audit returned HTTP 403; custom findings are recorded without auto-fix.
+- P0-15: single-business contract and nine synthetic isolation/scope cases pass. Current keys are not multi-tenant-safe; the future multi-tenant contract is documented and unclaimed.
+
+### 2026-08-14 — P2-C/P2-D and final reconciliation checkpoint
+
+- P0-16: 13 privacy-minimized signals, proposed SLO dimensions, and five safe game-day cases are documented; independent alerting and owner-approved numeric SLOs remain open under `P2-ACT-002`.
+- P0-11: five current workflow recovery exports, manifest/rollback references, a disposable artifact restore, and inactive rollback checks pass. Full n8n database/credential restore, backup custody, RPO/RTO, and failover remain open under `P2-ACT-003`.
+- P0-12: the side-effect-free synthetic envelope covers same-customer concurrency 2/5/10/20 and 100 synthetic customers. Cross-customer leaks and unbounded retries are absent in the harness; live throughput/latency and business SLA remain unmeasured under `P2-ACT-004`.
+- P0-17: the 44-row evidence-layered matrix passes integrity checks. Five post-promotion product rows plus the mixed-language customer-visible row remain owner-blocked under `P2-ACT-005`; six media rows remain deferred by scope.
+- P0-20: final claim reconciliation keeps the release at a supervised small-business text pilot, excludes media/proactive/multi-tenant/enterprise/million-user guarantees, and does not call the current release unrestricted production accepted.
+- Final fresh `n8n-local` recheck at `2026-08-14T10:05:49Z` passed: 17 workflows (7 active, 10 inactive, 0 archived); WA-01 `8b585104-c136-401b-9cce-c1555202d3c0`, SUB-1 `45f21d13-2260-436a-a79b-070843ea9dfc`, WA-03 `de151873-2c30-40e3-bdd9-6973dfbacdd2`, WA-04 `d444b20b-304c-49b1-bc54-6183f7a7ea30`, and WA-05 `18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0` remain active; all eight tracked candidates remain inactive; no unexpected drift.
+- Prompt-2 execution is complete for all ten issues; acceptance remains open only at the documented human/current-release evidence gates. No production workflow, credential, Meta setting, Data Table, customer state, or provider send was changed by Prompt 2.

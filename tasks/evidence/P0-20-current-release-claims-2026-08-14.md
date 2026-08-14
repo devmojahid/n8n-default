@@ -1,6 +1,6 @@
 # P0-20 Current Release Claims Evidence — 2026-08-14
 
-Status: `IN_PROGRESS` at the opening control-plane wave; final closure waits for P0-11 through P0-19 reconciliation.
+Status: `READY_FOR_APPROVAL`; Prompt-2 execution processed P0-11 through P0-19, but current-release acceptance remains open for the documented human/provider evidence gates.
 
 ## Current claim lock
 
@@ -24,3 +24,11 @@ Current operator/customer/release wording was searched for unsupported claims in
 ## Closure condition
 
 P0-20 cannot close until the final P0-11..P0-19 scoreboard is reconciled and the matrix contains an evidence reference for each current-release claim. An open human action affecting a deferred feature does not silently become a current claim; a required current-release action keeps acceptance open.
+
+## Final Prompt-2 reconciliation
+
+- The final P0-11..P0-19 dispositions are recorded in `tasks/PROMPT-2-EXECUTION-PLAN.md` and `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`.
+- Current claims remain limited to a supervised single-business text pilot. Media, proactive campaigns/follow-ups, multi-tenant operation, million-user scale, enterprise readiness, and automatic failover remain excluded or deferred.
+- Product source promotion is live and source/cache proven, but post-promotion PRODUCT-A through PRODUCT-F provider/customer acceptance and one mixed-language customer-visible row remain open under `P2-ACT-005`.
+- Independent alerting/SLO ownership, recovery backup/RPO/RTO ownership, consent/legal decisions, and business traffic/SLA scope remain open under the Prompt-2 human-action queue.
+- Therefore the current release is not represented as unrestricted production accepted, and Prompt-2 acceptance remains `NOT_COMPLETE`.

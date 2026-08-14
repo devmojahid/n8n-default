@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
   "evidence_type": "PROMPT_2_LIVE_PARITY",
-  "captured_at": "2026-08-14T09:31:15Z",
+  "captured_at": "2026-08-14T10:05:49Z",
+  "initial_capture_at": "2026-08-14T09:31:15Z",
   "target_instance": "https://vibeacademy.cloud",
   "management_route": "n8n-local",
   "health": {
@@ -41,6 +42,22 @@
     "excluded_test_scope": ["6P4XzmzQNgRkcE9H"]
   },
   "parity_result": "PASS_CURRENT_TRACKED_WORKFLOWS_AND_CANDIDATE_STATES_MATCH_RELEASE_LOCK",
+  "final_recheck": {
+    "captured_at": "2026-08-14T10:05:49Z",
+    "health": "PASS",
+    "workflow_inventory": "17 total; 7 active; 10 inactive; 0 archived; no pagination",
+    "production_active_version_ids": {
+      "xMlUjN9d6G1YGAuj": "8b585104-c136-401b-9cce-c1555202d3c0",
+      "UauPWBGKfCHRD2SH": "45f21d13-2260-436a-a79b-070843ea9dfc",
+      "Mpjm0J2RnXZV1azn": "de151873-2c30-40e3-bdd9-6973dfbacdd2",
+      "9nj2rDvOxQkRP0IO": "d444b20b-304c-49b1-bc54-6183f7a7ea30",
+      "SFTYrhPr2xQKvFuf": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0"
+    },
+    "production_active_states": "all five tracked production workflows active",
+    "phase3_and_test_candidate_active_states": "all eight tracked candidates inactive",
+    "unexpected_drift": false,
+    "production_or_customer_mutation": false
+  },
   "limitations": [
     "Exact live workflow body SHA-256 was not recomputed from the MCP response; repository export hashes remain rollback artifact hashes.",
     "Credential values, customer content, phone numbers, and provider payloads were not copied.",

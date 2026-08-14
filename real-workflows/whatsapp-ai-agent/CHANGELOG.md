@@ -19,6 +19,15 @@
 - Prompt-2 current-release acceptance remains open; no production workflow, credential,
   webhook, Meta setting, customer state, or Git remote was changed. Git push: **NO**.
 
+## Prompt 2 — 2026-08-14 · Policy, security, operations, recovery, capacity, and E2E evidence (P0-11/P0-12/P0-13/P0-14/P0-15/P0-16/P0-17)
+
+- Added deterministic consent/suppression contract tests while keeping proactive messaging disabled by current release scope.
+- Added the current single-business trust-boundary threat model, 19 synthetic prompt-injection cases, and explicit n8n audit limitation; no auto-fix or production security mutation was performed.
+- Added the single-business isolation contract and synthetic A/B memory/scope tests; multi-tenant operation remains unclaimed.
+- Added privacy-minimized monitoring signals, proposed SLO dimensions, a safe game-day simulator, recovery inventory/runbook with inactive rollback drill, and a side-effect-free synthetic capacity/order/cap/memory/retry envelope.
+- Added the 44-row evidence-layered E2E matrix. Post-promotion PRODUCT-A through PRODUCT-F and one mixed-language customer-visible row remain human/provider evidence gates; media rows remain deferred and all media candidates remain inactive.
+- Prompt-2 execution processed all ten issues and stopped before P1-01. Current release claims remain bounded; acceptance is not complete while the documented human actions remain open. Git push: **NO**.
+
 ## Prompt 1K-P2 — 2026-08-14 · Minimum product-source production promotion
 
 - Applied the owner-approved product-only promotion through `n8n-local`.
