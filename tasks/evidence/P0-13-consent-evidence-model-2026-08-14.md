@@ -1,6 +1,6 @@
 # P0-13 Consent Evidence Model — 2026-08-14
 
-Status: `TESTED_STAGING` / `READY_FOR_APPROVAL` for the contract and deterministic harness. No proactive producer was activated and no production table was created.
+Status: `OFFLINE_FIXTURE` / `READY_FOR_APPROVAL` for the contract and deterministic harness. No inactive n8n runtime path was exercised in this closure, no proactive producer was activated, and no production table was created.
 
 ## Current outbound inventory
 
@@ -34,8 +34,8 @@ The [Meta-maintained WhatsApp Business Platform collection](https://www.postman.
 
 Command: `node real-workflows/whatsapp-ai-agent/scripts/test-prompt2-consent-contract.mjs`
 
-Result: 12 deterministic synthetic cases passed: valid proof, no evidence, withdrawal, category mismatch, locale mismatch, duplicate grant, opt-out, re-opt-in, retry suppression, active reply unaffected, proactive disabled, and unknown outbound mode. This is offline/staging evidence, not legal approval or customer-visible campaign proof.
+Result: 12 deterministic synthetic cases passed: valid proof, no evidence, withdrawal, category mismatch, locale mismatch, duplicate grant, opt-out, re-opt-in, retry suppression, active reply unaffected, proactive disabled, and unknown outbound mode. This is offline fixture evidence, not inactive n8n runtime, legal approval, or customer-visible campaign proof.
 
 ## Human action
 
-`P2-ACT-001` remains open for owner/legal decisions on approved wording, purposes/categories, proof source, and retention. Current release acceptance must not advertise proactive messaging while it is open.
+`P2-ACT-001` is not required for the current release because proactive marketing, campaigns, re-engagement, follow-ups, and reminders are disabled by scope. The future wording, purposes/categories, proof source, and retention decision remains a reopen prerequisite; current release claims must continue to exclude proactive messaging.

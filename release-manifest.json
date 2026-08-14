@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-14T09:31:15Z",
-  "last_updated_by": "Codex Prompt 2 P0-18 live parity and deployment-lock reconciliation",
+  "last_updated_at": "2026-08-14T14:41:27Z",
+  "last_updated_by": "Codex Prompt 2 final acceptance closure reconciliation",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
@@ -11,7 +11,7 @@
     "FUTURE_SCALING_STRATEGY": "Dedicated transactional PostgreSQL inbox/outbox/data plane; Redis or n8n queue mode only when traffic and reliability requirements justify it.",
     "current_text_pilot_scope_status": "NOT_YET_ACCEPTED",
     "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
-    "product_source_status": "LIVE_PROMOTION_APPLIED_REAL_ACCEPTANCE_PENDING",
+    "product_source_status": "LIVE_PROMOTION_AND_CURRENT_TEXT_MATRIX_CUSTOMER_ACCEPTED",
     "owner_decision": "Do not introduce PostgreSQL, Redis, queue mode, or a new external transactional data plane in the current release. Preserve existing isolated PostgreSQL staging evidence for a future scaling phase.",
     "production_claims_not_allowed": [
       "enterprise ready",
@@ -63,7 +63,7 @@
       "phase3_gemini_audio": "gemini-3.6-flash",
       "phase3_gemini_vision": "gemini-3.6-flash"
     },
-    "model_support_status": "Account/provider support for configured custom-looking IDs was not independently API-verified; do not change model IDs from this manifest."
+    "model_support_status": "Current chat path gpt-5.4-mini is runtime-proven in active WA-01; utility/vision/transcription account access and Meta v25.0 public support remain unverified; do not auto-change model or API IDs."
   },
   "prompt1_staging_data_plane": {
     "status": "STAGING_RUNTIME_PROVEN_NOT_LIVE_INTEGRATED",
@@ -1244,13 +1244,28 @@
   },
   "drift_check": {
     "status": "NO_UNEXPECTED_VERSION_DRIFT_OBSERVED",
-    "basis": "All tracked workflow IDs and states matched before the owner-approved WA-01 write. After the write, active/draft WA-01 version d3c83768-9f9b-4b54-a378-f0a068ad5ebd and the changed HMAC/admin nodes were re-read and recorded; unrelated workflows remained unchanged.",
+    "basis": "Fresh 2026-08-14 n8n-local parity read found all tracked workflow IDs and states matching the manifest. Current active/draft WA-01 is 8b585104-c136-401b-9cce-c1555202d3c0; the older d3c83768-9f9b-4b54-a378-f0a068ad5ebd value is historical Prompt-1 evidence only.",
     "limitations": [
       "Exact live body SHA-256 was not recomputed from MCP payloads.",
       "Config values not required for baseline comparison were not exported.",
       "Credential reads and built-in database audit were rejected with HTTP 403.",
       "The active WA-01 graph was changed under explicit owner approval; no Meta webhook configuration or credential value was changed."
     ]
+  },
+  "current_state_reconciliation": {
+    "captured_at": "2026-08-14T14:41:27Z",
+    "source": "Fresh n8n-local health, workflow parity, Data Table/cache reads, current executions, and Meta status callbacks",
+    "current_bot_name": "Mira",
+    "historical_miratest_status": "SUPERSEDED_CURRENT_CACHE_MIRA",
+    "historical_opening_hours_conflict": "SUPERSEDED_CURRENT_BUSINESSINFO_AND_KNOWLEDGE_AGREE",
+    "product_matrix_status": "CUSTOMER_ACCEPTED_CURRENT_EXECUTION_AND_PROVIDER_STATUS_CORRELATED",
+    "current_prompt2_acceptance": "NOT_COMPLETE",
+    "open_human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
+    "not_required_current_release_actions": ["P2-ACT-001", "P2-ACT-004"],
+    "verified_actions": ["P2-ACT-005"],
+    "live_parity": "PASS_NO_UNEXPECTED_DRIFT",
+    "production_changes_in_closure": false,
+    "push_performed": false
   },
   "last_accepted_test_ids": [
     "TEST-PLAN-1.1",
@@ -1292,14 +1307,26 @@
     "DP-EVIDENCE-01"
   ],
   "approval_status": {
+    "status_scope": "Prompt-1 processing history plus current Prompt-2 closure fields; current_prompt2_acceptance and current_state_reconciliation are authoritative for current status",
     "prompt1_processed_through": "P0-10",
-    "next_canonical_issue": "P0-11 — Recovery objective / restore / failover proof missing",
+    "prompt2_processed_through": "P0-20",
+    "next_canonical_issue": "P1-01 — do not start until Prompt-2 acceptance is complete",
     "prompt1b_staging_data_plane_proven": true,
     "prompt1_acceptance_closed": false,
     "current_text_pilot_scope": "NOT_YET_ACCEPTED",
     "full_production_hardening": "NOT_COMPLETE_DEFERRED",
+    "prompt2_execution": "COMPLETE_ALL_TEN_ISSUES_PROCESSED",
+    "prompt2_acceptance": "NOT_COMPLETE_OPEN_P2-ACT-002_P2-ACT-003_P2-ACT-006",
+    "prompt2_current_action_status": {
+      "P2-ACT-001": "NOT_REQUIRED_CURRENT_RELEASE_PROACTIVE_DISABLED",
+      "P2-ACT-002": "OPEN",
+      "P2-ACT-003": "OPEN",
+      "P2-ACT-004": "NOT_REQUIRED_CURRENT_RELEASE_NO_BUSINESS_SLA",
+      "P2-ACT-005": "VERIFIED",
+      "P2-ACT-006": "OPEN_INSTALLED_N8N_SERVER_VERSION_UNKNOWN"
+    },
     "future_transactional_risks_owner_accepted": true,
-    "prompt1_remaining_gates": [
+    "historical_prompt1_remaining_gates": [
       "P0-01 real Meta retry/redelivery acceptance remains unproven even though the owner-approved active raw-byte boundary and authorized test-number evidence passed",
       "P0-02/P0-03/P0-05/P0-08/P0-10 transactional/high-concurrency guarantees are intentionally deferred for the current supervised pilot; existing isolated staging evidence is future-only",
       "P0-04 automatic owner-echo/account-mode confirmation remains unproven; manual/admin fallback is accepted for the pilot",
@@ -1308,6 +1335,15 @@
       "P0-07 approved real WhatsApp media canary",
       "P0-09 effective n8n pruning/legal retention remains a known limitation accepted for the pilot",
       "1.7 temporary Mira-Test value was consumed by real WA-01 and delivered/read, but restoration to Mira is not evidenced and the current cache still contains Mira-Test",
+      "The pre-existing active WA-01 Debounce.amount strict-validation error is accepted as a known validator limitation for the current pilot"
+    ],
+    "prompt1_remaining_gates": [
+      "P0-01 real Meta retry/redelivery acceptance remains unproven even though the owner-approved active raw-byte boundary and authorized test-number evidence passed",
+      "P0-02/P0-03/P0-05/P0-08/P0-10 transactional/high-concurrency guarantees are intentionally deferred for the current supervised pilot; existing isolated staging evidence is future-only",
+      "P0-04 automatic owner-echo/account-mode confirmation remains unproven; manual/admin fallback is accepted for the pilot",
+      "P0-06 seven-case factual matrix and current source/cache evidence remain bounded by the supervised pilot; historical source conflicts are superseded where current cache values agree",
+      "P0-07 approved real WhatsApp media canary remains deferred by owner decision",
+      "P0-09 effective n8n pruning/legal retention remains a known limitation accepted for the pilot",
       "The pre-existing active WA-01 Debounce.amount strict-validation error is accepted as a known validator limitation for the current pilot"
     ],
     "production_behavior_changed": true,
@@ -1321,7 +1357,8 @@
     "human_approval_required_for_next_live_behavior_change": true,
     "postgres_infrastructure_created_in_prompt1f": false,
     "postgres_infrastructure_created_in_prompt1g": false,
-    "p0_11_started": false,
+    "prompt1_p0_11_started": false,
+    "p0_11_started": true,
     "push_performed": false
   }
 }

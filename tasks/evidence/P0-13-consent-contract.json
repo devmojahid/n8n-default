@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "contract": "P0-13-CONSENT-EVIDENCE",
-  "captured_at": "2026-08-14T09:31:15Z",
+  "captured_at": "2026-08-14T14:41:27Z",
   "release_scope": "SUPERVISED_SMALL_BUSINESS_PILOT",
   "current_storage": {
     "suppression_source": "existing wa_state row keyed by pseudonymous wa_id; current opt_out field",
@@ -47,6 +47,8 @@
     "locale_mismatch": "DENY_PROACTIVE_OR_REQUIRE_REVIEW",
     "llm_authority": "NONE"
   },
+  "current_release_action_status": "NOT_REQUIRED_PROACTIVE_MESSAGING_DISABLED",
+  "future_reopen_action": "P2-ACT-001",
   "future_record_example_fields_only": {
     "customer_key": "sha256:synthetic-customer-a",
     "business_scope": "SINGLE_BUSINESS_CURRENT_PILOT",

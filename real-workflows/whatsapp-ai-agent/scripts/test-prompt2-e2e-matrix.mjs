@@ -19,8 +19,8 @@ const byId = new Map(matrix.rows.map((row) => [row.test_id, row]));
 for (const id of required) assert.ok(byId.has(id), `missing required matrix row ${id}`);
 assert.equal(matrix.production_changed, false);
 assert.equal(matrix.current_release_scope, 'SUPERVISED_SMALL_BUSINESS_TEXT_PILOT');
-assert.equal(matrix.summary.customer_visible_post_promotion_product_matrix, 'NOT_RUN');
-assert.equal(matrix.human_action, 'P2-ACT-005');
+assert.equal(matrix.summary.customer_visible_post_promotion_product_matrix, 'PASS_7_ROWS_CURRENT_EXECUTION_AND_PROVIDER_STATUS_CORRELATED');
+assert.equal(matrix.human_action, null);
 
 for (const row of matrix.rows) {
   for (const field of ['test_id', 'category', 'evidence_layer', 'expected', 'actual', 'workflow_or_execution_id', 'provider_message_id', 'final_provider_status', 'customer_visible_result', 'cleanup_restoration', 'status', 'evidence_reference']) assert.ok(Object.hasOwn(row, field), `${row.test_id}: missing ${field}`);
@@ -32,8 +32,10 @@ for (const row of matrix.rows) {
 }
 
 const productRows = matrix.rows.filter((row) => row.test_id.startsWith('E2E-PRODUCT-'));
-assert.equal(productRows.filter((row) => row.status === 'BLOCKED').length, 5);
-assert.equal(byId.get('E2E-PRODUCT-E').status, 'PASS');
+assert.equal(productRows.filter((row) => row.status === 'PASS').length, 6);
+assert.equal(productRows.filter((row) => row.evidence_layer === 'CUSTOMER_VISIBLE').length, 6);
+assert.equal(byId.get('E2E-TEXT-MIXED-BN-EN').status, 'PASS');
+assert.equal(byId.get('E2E-TEXT-MIXED-BN-EN').evidence_layer, 'CUSTOMER_VISIBLE');
 assert.equal(matrix.rows.filter((row) => row.status === 'FAIL').length, 0);
 
 console.log(JSON.stringify({
@@ -43,6 +45,6 @@ console.log(JSON.stringify({
   pass_rows: matrix.rows.filter((row) => row.status === 'PASS').length,
   blocked_rows: matrix.rows.filter((row) => row.status === 'BLOCKED').length,
   deferred_media_rows: matrix.rows.filter((row) => row.category === 'media' && row.status === 'DEFERRED').length,
-  product_post_promotion: 'NOT_RUN_P2-ACT-005',
+  product_post_promotion: 'PASS_7_ROWS_CURRENT_EXECUTION_AND_PROVIDER_STATUS_CORRELATED',
   production_changed: false,
 }, null, 2));

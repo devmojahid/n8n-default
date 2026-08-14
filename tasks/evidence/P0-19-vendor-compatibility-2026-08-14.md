@@ -1,13 +1,13 @@
 # P0-19 Vendor Compatibility Evidence — 2026-08-14
 
-Status: `IMPLEMENTED_STAGING` / `READY_FOR_APPROVAL` for the non-mutating register and checker. Production model/API configuration was not changed.
+Status: `TESTED_STAGING` / `STATIC_PRESENT` for the non-mutating register and checker. Production model/API configuration was not changed.
 
 ## Current result
 
 - Current configured values were reconciled from the live `n8n-local` cache/graph without copying credentials or customer data.
 - Installed n8n server version is `UNKNOWN`. The healthy `n8n-local` control-plane version `2.69.0` is recorded separately and is not used as the server version.
 - Graph API `v25.0` is configured and runtime-present in the cache. Direct official version-support/deprecation confirmation was not available from the accessible official Meta search during this pass, so the register deliberately records `CONFIGURED_RUNTIME_PROVEN_PUBLIC_SUPPORT_UNCLEAR`; no upgrade was performed.
-- OpenAI `gpt-5.4-mini`, `gpt-5.4-nano`, and `whisper-1` are listed by current official OpenAI model pages/catalogues. Account-level availability and current n8n provider execution were not independently probed, so the register does not turn public documentation into account proof.
+- OpenAI `gpt-5.4-mini`, `gpt-5.4-nano`, and `whisper-1` are listed by current official OpenAI model pages/catalogues. A current active WA-01 execution resolved the configured chat path to `gpt-5.4-mini` and completed the AI/structured-output path, so that chat model is `ACCOUNT_RUNTIME_PROVEN / PUBLIC_DOCUMENTATION_SUPPORTED`; utility, vision, and transcription account/runtime proof remains unclaimed.
 - The inactive Phase-3 model values remain inactive. Current official OpenAI material lists GPT-5.6 Luna, and current official Gemini material lists `gemini-3.6-flash`; neither fact authorizes activation or a production model change.
 - Google Sheets quota behavior is documented by Google; current account headroom remains unknown. The current pilot stays within the owner-approved Sheets/Data Table architecture.
 

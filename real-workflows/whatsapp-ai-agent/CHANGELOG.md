@@ -1,5 +1,26 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 2 — 2026-08-14 · Final acceptance closure reconciliation
+
+- Reconciled current live/source truth through fresh `n8n-local` reads: the
+  current bot name is `Mira`, current business information and Knowledge values
+  agree, and the historical `Mira-Test`/opening-hours blockers are preserved as
+  superseded history rather than active actions.
+- Verified P2-ACT-005 from current post-promotion WA-01/SUB-1 executions and
+  correlated Meta callbacks for PRODUCT-A through PRODUCT-F plus the mixed
+  Bangla-English row. The P0-17 matrix now records 38 passes, 0 blocked rows,
+  and six media rows deferred by scope; no raw customer PII or screenshots were
+  stored.
+- Corrected evidence taxonomy: local recovery, capacity, consent, security,
+  isolation, and monitoring harnesses are `OFFLINE_FIXTURE` where no inactive
+  n8n runtime was exercised. The capacity result remains
+  `TESTED_ENVELOPE — NOT BUSINESS SLA`.
+- P2-ACT-001 and P2-ACT-004 are not required for the current scope because
+  proactive producers and business SLA claims are disabled. P2-ACT-002,
+  P2-ACT-003, and P2-ACT-006 remain the exact open current-release actions.
+- No production workflow, credential, Data Table, webhook, Meta setting,
+  customer state, provider send, or Git remote was changed. Git push: **NO**.
+
 ## Prompt 2 — 2026-08-14 · Control-plane and release-claim lock (P0-18/P0-19/P0-20)
 
 - Completed the bounded Prompt-1 handoff and reconciled current live truth through

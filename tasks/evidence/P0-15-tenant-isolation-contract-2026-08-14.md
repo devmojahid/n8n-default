@@ -1,6 +1,6 @@
 # P0-15 Tenant-Isolation Contract — 2026-08-14
 
-Status: `TESTED_STAGING`; current disposition is `CURRENT_SINGLE_TENANT_BOUNDARY_PROVEN / FUTURE_MULTI_TENANT_DEFERRED`. No multi-tenant architecture or production ingress gate was activated.
+Status: `OFFLINE_FIXTURE`; current disposition is `CURRENT_SINGLE_TENANT_BOUNDARY_PROVEN / FUTURE_MULTI_TENANT_DEFERRED`. No inactive n8n runtime isolation path was exercised in this closure, and no multi-tenant architecture or production ingress gate was activated.
 
 ## Current scope
 
@@ -15,11 +15,11 @@ The state-key audit finds customer state and memory keyed by `wa_id`, dedupe by 
 - Future tenant-aware keys must include business/tenant scope for every state, consent, handoff, product, memory, metric, quota, and recovery operation.
 - `MULTI_TENANT = NOT CURRENTLY PROVEN` remains a P0-20 claim lock.
 
-## Tests
+## Offline synthetic tests
 
 Command: `node real-workflows/whatsapp-ai-agent/scripts/test-prompt2-tenant-isolation.mjs`
 
-Result: nine synthetic cases passed, including A/B memory separation, wrong phone/business metadata rejection in the candidate contract, current `wa_id` memory key inspection, and explicit future tenant-key distinction. This is not a cross-tenant production test because the current release intentionally has no second tenant.
+Result: nine offline synthetic cases passed, including A/B memory separation, wrong phone/business metadata rejection in the candidate contract, current `wa_id` memory key inspection, and explicit future tenant-key distinction. This is not an inactive n8n runtime or cross-tenant production test because the current release intentionally has no second tenant.
 
 ## Research / decision
 

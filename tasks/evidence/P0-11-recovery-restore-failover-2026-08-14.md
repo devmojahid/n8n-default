@@ -1,6 +1,6 @@
 # P0-11 Recovery / Restore / Failover Evidence — 2026-08-14
 
-Status: `TESTED_STAGING` / `READY_FOR_APPROVAL` for repository artifact restoration and inactive rollback procedure. Full n8n database/credential restore, business RPO/RTO, provider-side state recovery, and automatic failover are not proven.
+Status: `OFFLINE_FIXTURE` / `READY_FOR_APPROVAL` for repository artifact restoration and rollback classification. No inactive n8n import/runtime restore was exercised in this closure. Full n8n database/credential restore, business RPO/RTO, provider-side state recovery, and automatic failover are not proven.
 
 ## Recovery inventory
 
@@ -9,11 +9,11 @@ Status: `TESTED_STAGING` / `READY_FOR_APPROVAL` for repository artifact restorat
 - The current live version-history read found WA-01 history IDs 568/503/492 and WA-04 history ID 567; SUB-1, WA-03, and WA-05 had no versions returned through the same read-only operation. This is not treated as proof that no other backup layer exists.
 - Secure backup existence/custody for the n8n encryption key, credential database, and infrastructure volumes is not visible through the approved read-only route. `P2-ACT-003` remains open.
 
-## Drill and rollback
+## Offline artifact drill and rollback
 
 Command: `node real-workflows/whatsapp-ai-agent/scripts/test-prompt2-recovery-artifacts.mjs`
 
-The harness validates all five production recovery exports, node/connection presence, repository hashes, baseline/primary rollback directories, current contract presence, inactive candidate classification, and a disposable metadata restore. It passes 12 assertions. It proves repository/inactive-artifact recovery only; it does not import into production or send to Meta.
+The harness validates all five production recovery exports, node/connection presence, repository hashes, baseline/primary rollback directories, current contract presence, inactive candidate classification, and a disposable metadata restore. It passes 12 assertions. It proves repository/metadata recovery only; it did not import into n8n, and it does not import into production or send to Meta.
 
 Rollback remains approval-gated and inactive/staging-first. The pre-fix `live-backup-2026-07-25/` path is explicitly forbidden. The deployment lock is the shared P0-18 control rather than a second manifest.
 

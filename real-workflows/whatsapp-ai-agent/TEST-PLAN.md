@@ -9,6 +9,26 @@
 > **Phase gate rule: a phase is "done" only when its section below has been run against
 > the live bot and each row's Result column is filled in.** Record the date + execution ID.
 
+## Prompt 2 closure verification — 2026-08-14
+
+This current closure section supersedes stale current-status wording in older
+historical rows without rewriting their evidence. Fresh `n8n-local` reads show
+the current cache bot name is `Mira`; current `businessInfo` and `__knowledge`
+opening-hours/delivery values agree. The historical `Mira-Test` restoration and
+opening-hours conflict are therefore superseded-current blockers, not open
+actions.
+
+The post-promotion product/mixed-language matrix is now current customer/provider
+evidence: PRODUCT-A `6597529`/`6597536`, PRODUCT-B `6597564`/`6597569`, PRODUCT-C
+`6597598`/`6597604`, PRODUCT-D `6597739`/`6597745`, PRODUCT-E `6597947`/`6597959`,
+PRODUCT-F `6597981`/`6597988`, and MIXED-LANGUAGE `6598012`/`6598019`. Each row
+has a redacted provider reference and final Meta callback status in
+`tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md`; the current P0-17
+matrix records 38 passes, 0 blocked rows, and 6 media rows deferred by scope.
+
+This does not accept media, proactive messaging, multi-tenant behavior,
+arbitrary-concurrency guarantees, disaster recovery, or enterprise claims.
+
 ## Scoreboard (update after every run)
 
 | Test | Last run | Result |

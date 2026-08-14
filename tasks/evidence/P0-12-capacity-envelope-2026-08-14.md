@@ -1,6 +1,6 @@
 # P0-12 Capacity / Order / Cap / Memory / Retry Evidence — 2026-08-14
 
-Status: `TESTED_STAGING` / `READY_FOR_APPROVAL` for a reproducible synthetic envelope. It is explicitly `TESTED_ENVELOPE — NOT BUSINESS SLA`; no real WhatsApp load was generated.
+Status: `OFFLINE_FIXTURE` / `READY_FOR_APPROVAL` for a reproducible synthetic envelope. It is explicitly `TESTED_ENVELOPE — NOT BUSINESS SLA`; no real WhatsApp load and no inactive n8n runtime load were generated.
 
 ## Envelope
 
@@ -26,4 +26,4 @@ Google’s [official Sheets API limits](https://developers.google.com/workspace/
 
 ## Human action / next step
 
-`P2-ACT-004` asks the owner/business operator to confirm expected traffic and whether the technical envelope should remain explicitly non-SLA. If realistic current traffic exceeds the envelope or causes duplicate/lost events, record the trigger and seek an architecture decision; do not silently redesign the data plane.
+The owner has explicitly supplied no public/business SLA for this supervised pilot. `TESTED_ENVELOPE — NOT BUSINESS SLA` remains the current release boundary. If a business SLA is later requested, or realistic current traffic exceeds the envelope or causes duplicate/lost events, record the trigger and seek an architecture decision; do not silently redesign the data plane.

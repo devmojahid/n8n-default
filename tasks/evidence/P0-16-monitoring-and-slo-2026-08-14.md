@@ -1,6 +1,6 @@
 # P0-16 Independent Monitoring and SLO Evidence — 2026-08-14
 
-Status: `TESTED_STAGING` / `READY_FOR_APPROVAL`. Monitoring controls and a safe simulator are documented; independent external alerting and owner-approved numeric SLOs are not yet proven.
+Status: `OFFLINE_FIXTURE` / `READY_FOR_APPROVAL`. Monitoring controls and a safe simulator are documented; no inactive n8n monitoring runtime was exercised, and independent external alerting and owner-approved numeric SLOs are not yet proven.
 
 ## Existing observability inventory
 
@@ -20,7 +20,7 @@ Candidate SLO dimensions are webhook availability, ACK latency, reply latency, s
 
 Command: `node real-workflows/whatsapp-ai-agent/scripts/test-prompt2-monitoring-contract.mjs`
 
-Ten assertions pass across config stale, provider timeout, malformed request, send rejection, error-handler invocation, false-customer-success prevention, bounded retry, and runbook routing. The simulator sends no WhatsApp message, mutates no customer state, and exposes no webhook secret. It is offline/staging evidence, not independent production alert proof.
+Ten assertions pass across config stale, provider timeout, malformed request, send rejection, error-handler invocation, false-customer-success prevention, bounded retry, and runbook routing. The simulator sends no WhatsApp message, mutates no customer state, and exposes no webhook secret. It is offline fixture evidence, not inactive n8n runtime or independent production alert proof.
 
 ## Known limitations
 

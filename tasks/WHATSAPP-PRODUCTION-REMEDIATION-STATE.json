@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-14T10:05:49Z",
-  "last_updated_by": "Codex Prompt 2 final reconciliation",
+  "last_updated_at": "2026-08-14T14:41:27Z",
+  "last_updated_by": "Codex Prompt 2 final acceptance closure reconciliation",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -62,9 +62,18 @@
     ],
     "started_at": "2026-08-14T00:00:00Z",
     "completed_at": "2026-08-14T10:05:49Z",
+    "closure_reconciliation_completed_at": "2026-08-14T14:41:27Z",
+    "closure_reconciliation_status": "COMPLETE_STATE_COHERENCE_AND_ACCEPTANCE_VERDICT_RECORDED",
     "stop_before": "P1-01",
     "execution_status": "COMPLETE",
     "push_performed": false
+  },
+  "current_issue_status_authority": {
+    "current_prompt2_fields": "issues[].status, issues[].evidence_level, issues[].release_disposition, issues[].current_prompt2_evidence, and issues[].current_prompt2_human_actions",
+    "disposition_map": "prompt2_issue_dispositions",
+    "legacy_prompt1_bootstrap_fields_preserved": true,
+    "legacy_prompt1_status_fields_are_not_current": true,
+    "captured_at": "2026-08-14T14:41:27Z"
   },
   "prompt2_handoff": {
     "captured_at": "2026-08-14T00:00:00Z",
@@ -72,7 +81,7 @@
     "current_text_pilot": "CURRENT_LIMITATION; SUPERVISED_SMALL_BUSINESS_PILOT; NOT_YET_ACCEPTED_AS_UNRESTRICTED_PRODUCTION",
     "bot_name_test_1_7": "SUPERSEDED_OLD_BLOCKER; CURRENT_CACHE_READS_Mira",
     "business_source_consistency": "CURRENT_CACHE_RECONCILED; HISTORICAL_CONFLICT_PRESERVED",
-    "product_source": "PRODUCTION_RUNTIME_PROVEN_SOURCE_TO_CACHE; POST_PROMOTION_PRODUCT_A_TO_F_MATRIX_PENDING",
+    "product_source": "PRODUCTION_RUNTIME_PROVEN_SOURCE_TO_CACHE; CURRENT_PRODUCT_A_TO_F_AND_MIXED_MATRIX_CUSTOMER_ACCEPTED",
     "media": "DEFERRED_OWNER; ALL_PHASE3_WORKFLOWS_INACTIVE",
     "transactional_architecture": "DEFERRED_FUTURE_ACCEPTED_RISK; GOOGLE_SHEETS_PLUS_N8N_DATA_TABLES",
     "retention": "CURRENT_LIMITATION; TECHNICAL_MINIMIZATION_ACCEPTED_EFFECTIVE_PRUNING_AND_LEGAL_RETENTION_UNKNOWN",
@@ -80,7 +89,7 @@
     "installed_n8n_version": "UNKNOWN",
     "n8n_control_plane_version": "2.69.0; NOT_INSTALLED_SERVER_VERSION"
   },
-  "prompt2_current_notes": "Prompt-2 handoff reconciled current live cache/source truth: botName is Mira, business source values agree in current cache, product source promotion is live with post-promotion PRODUCT-A..F acceptance pending, and media/PostgreSQL/Redis/queue mode remain deferred. Process P0-11 through P0-20 only, then stop before P1.",
+  "prompt2_current_notes": "Prompt-2 closure reconciled current live cache/source truth: botName is Mira, current business source values agree, and the post-promotion PRODUCT-A..F plus mixed-language matrix is customer/provider accepted. Media/PostgreSQL/Redis/queue mode remain deferred. P2-ACT-002, P2-ACT-003, and P2-ACT-006 are the only open current-release actions; stop before P1.",
   "current_release_scope": {
     "decision_recorded_at": "2026-08-13T15:23:18Z",
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
@@ -109,6 +118,7 @@
     ]
   },
   "final_reconciliation": {
+    "status_scope": "HISTORICAL_PROMPT1_HANDOFF; prompt2_final_reconciliation is the current Prompt-2 acceptance authority",
     "completed_at": "2026-08-13T12:10:03Z",
     "n8n_local_health": "PASS; connected to https://vibeacademy.cloud; installed version remains UNKNOWN; MCP control plane 2.69.0",
     "workflow_inventory": "PASS; 13 workflows re-listed; active WhatsApp IDs and inactive candidate IDs match the manifest",
@@ -650,19 +660,21 @@
     "limitation": "Current activeVersionId/versionId, node counts, connection counts, settings, workflow names, and relevant node configurations were re-read through n8n-local. Existing v1.1.1/live-baseline exports are the rollback artifacts; exact live body hashes were not recomputed from MCP payloads."
   },
   "summary": {
+    "summary_scope": "CURRENT_CANONICAL_P0_01_TO_P0_20_ISSUE_FIELDS",
+    "historical_prompt1_bootstrap_summary": {"closed": 0, "implemented_staging": 0, "tested_staging": 5, "ready_for_approval": 4, "blocked": 1, "pending": 10},
     "p0_total": 20,
-    "closed": 0,
+    "closed": 1,
     "implemented_staging": 0,
-    "tested_staging": 5,
-    "ready_for_approval": 4,
+    "tested_staging": 6,
+    "ready_for_approval": 12,
     "blocked": 1,
     "in_progress": 0,
-    "pending": 10,
+    "pending": 0,
     "deferred_future_accepted_risk": 5,
     "current_pilot_scope_status": "NOT_YET_ACCEPTED",
     "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
-    "prompt1k_product_source_status": "LIVE_PROMOTION_APPLIED_REAL_ACCEPTANCE_PENDING",
-    "prompt1k_p2_product_source_status": "NOT_YET_ACCEPTED_REAL_CUSTOMER_MATRIX_PENDING"
+    "prompt1k_product_source_status": "LIVE_PROMOTION_AND_CURRENT_TEXT_MATRIX_CUSTOMER_ACCEPTED",
+    "prompt1k_p2_product_source_status": "CUSTOMER_ACCEPTED_CURRENT_PRODUCT_AND_MIXED_LANGUAGE_MATRIX"
   },
   "issues": [
     {
@@ -1996,21 +2008,26 @@
       "priority": "P0",
       "wave": "W10",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "OFFLINE_FIXTURE",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_RELEASE_REQUIRED; FULL_RECOVERY_AND_RPO_RTO_APPROVAL_OPEN",
+      "current_prompt2_evidence": ["tasks/evidence/P0-11-recovery-restore-failover-2026-08-14.md", "tasks/RECOVERY-RUNBOOK.md", "tasks/evidence/P0-11-version-history-2026-08-14.json"],
+      "current_prompt2_human_actions": ["P2-ACT-003"],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
       ],
-      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "root_cause_summary": "Current-pilot recovery evidence exists only at repository/metadata level; secure infrastructure backup custody and business recovery objectives remain unverified.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["Offline recovery artifact/hash/classification and rollback harness; operator recovery runbook."],
         "not_done": [
-          "Do not start in Prompt 1."
+          "n8n database/credential/encryption-key backup custody, measured RPO/RTO, and automatic failover are not proven."
         ]
       },
       "before_hashes": {},
@@ -2022,15 +2039,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Do not start in Prompt 1.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Verify P2-ACT-003; retain offline-only recovery classification until backup custody and RPO/RTO are proven.",
+      "updated_at": "2026-08-14T14:41:27Z"
     },
     {
       "id": "P0-12",
@@ -2038,21 +2055,26 @@
       "priority": "P0",
       "wave": "W10",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "OFFLINE_FIXTURE",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_RELEASE_REQUIRED_WITH_TESTED_ENVELOPE; TESTED_ENVELOPE_NOT_BUSINESS_SLA",
+      "current_prompt2_evidence": ["tasks/evidence/P0-12-capacity-envelope-2026-08-14.md", "tasks/evidence/P0-12-capacity-envelope.json"],
+      "current_prompt2_human_actions": [],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
       ],
-      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "root_cause_summary": "A conservative synthetic capacity envelope is measured offline; live n8n/provider latency and arbitrary-concurrency guarantees remain outside the current pilot claim.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["Offline synthetic order/memory/cap/retry envelope and explicit non-SLA boundary."],
         "not_done": [
-          "Do not start in Prompt 1."
+          "No live load proof or business SLA is claimed; current Data Table concurrency limitations remain documented."
         ]
       },
       "before_hashes": {},
@@ -2064,15 +2086,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Do not start in Prompt 1.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Keep TESTED_ENVELOPE — NOT BUSINESS SLA; reopen only on an owner SLA request or documented scaling trigger.",
+      "updated_at": "2026-08-14T14:41:27Z"
     },
     {
       "id": "P0-13",
@@ -2080,21 +2102,26 @@
       "priority": "P0",
       "wave": "W5/W9",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "OFFLINE_FIXTURE",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_RELEASE_REQUIRED_FOR_ACTIVE_OUTBOUND; PROACTIVE_DISABLED_BY_RELEASE_SCOPE",
+      "current_prompt2_evidence": ["tasks/evidence/P0-13-consent-evidence-model-2026-08-14.md", "tasks/evidence/P0-13-consent-contract.json"],
+      "current_prompt2_human_actions": [],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
       ],
-      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "root_cause_summary": "Deterministic consent/suppression contract is documented and tested offline; proactive messaging is disabled by current scope.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["Consent evidence contract and 12 offline deterministic suppression cases."],
         "not_done": [
-          "Do not start in Prompt 1."
+          "Future proactive wording, purpose, proof, and retention remain a reopen prerequisite; no current campaign claim is made."
         ]
       },
       "before_hashes": {},
@@ -2106,15 +2133,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Do not start in Prompt 1.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Keep proactive messaging disabled; future reopening requires the consent/legal decision represented by P2-ACT-001.",
+      "updated_at": "2026-08-14T14:41:27Z"
     },
     {
       "id": "P0-14",
@@ -2122,21 +2149,26 @@
       "priority": "P0",
       "wave": "W6/W9",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "OFFLINE_FIXTURE",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_RELEASE_REQUIRED; DEFENSE_IN_DEPTH_NO_PERFECT_PREVENTION_CLAIM",
+      "current_prompt2_evidence": ["tasks/evidence/P0-14-PROMPT-INJECTION-THREAT-MODEL-2026-08-14.md", "tasks/evidence/P0-14-adversarial-corpus.json"],
+      "current_prompt2_human_actions": [],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
       ],
-      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "root_cause_summary": "Trust-boundary threat model and synthetic adversarial corpus are documented; inactive-runtime corpus proof and perfect-prevention claims are not made.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["Offline threat model and 19-case adversarial corpus with forbidden-action assertions."],
         "not_done": [
-          "Do not start in Prompt 1."
+          "n8n built-in audit was unavailable through the route; media/tool threats remain deferred with candidates inactive."
         ]
       },
       "before_hashes": {},
@@ -2148,15 +2180,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Do not start in Prompt 1.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Retain offline adversarial corpus and current Product-E live guard; do not claim perfect prompt-injection prevention.",
+      "updated_at": "2026-08-14T14:41:27Z"
     },
     {
       "id": "P0-15",
@@ -2164,21 +2196,26 @@
       "priority": "P0",
       "wave": "W9",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "OFFLINE_FIXTURE",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_SINGLE_TENANT_BOUNDARY_PROVEN; FUTURE_MULTI_TENANT_DEFERRED",
+      "current_prompt2_evidence": ["tasks/evidence/P0-15-tenant-isolation-contract-2026-08-14.md", "tasks/evidence/P0-15-tenant-isolation-contract.json"],
+      "current_prompt2_human_actions": [],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
       ],
-      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "root_cause_summary": "The current single-business boundary and future multi-tenant contract are documented; current state keys are not multi-tenant-safe by design.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["Offline synthetic A/B state/memory and wrong-scope isolation contract tests."],
         "not_done": [
-          "Do not start in Prompt 1."
+          "Future multi-tenant isolation is deferred and not a current release claim."
         ]
       },
       "before_hashes": {},
@@ -2190,15 +2227,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Do not start in Prompt 1.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Keep TENANT_SCOPE=SINGLE_BUSINESS; do not market or implement multi-tenant behavior without a new isolation program.",
+      "updated_at": "2026-08-14T14:41:27Z"
     },
     {
       "id": "P0-16",
@@ -2206,21 +2243,26 @@
       "priority": "P0",
       "wave": "W4/W11",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "OFFLINE_FIXTURE",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_RELEASE_REQUIRED; INDEPENDENT_ALERTING_AND_SLO_APPROVAL_OPEN",
+      "current_prompt2_evidence": ["tasks/evidence/P0-16-monitoring-and-slo-2026-08-14.md", "tasks/evidence/P0-16-monitoring-contract.json"],
+      "current_prompt2_human_actions": ["P2-ACT-002"],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
       ],
-      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "root_cause_summary": "Privacy-minimized monitoring signals and an offline game-day simulator exist; independent alerting and owner-approved SLOs remain unproven.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["Offline monitoring signal contract, proposed SLO dimensions, and safe game-day simulator."],
         "not_done": [
-          "Do not start in Prompt 1."
+          "Independent alert destination and SLO ownership remain open under P2-ACT-002."
         ]
       },
       "before_hashes": {},
@@ -2232,15 +2274,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Do not start in Prompt 1.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Verify P2-ACT-002; keep independent alerting and owner-approved SLOs open until proven.",
+      "updated_at": "2026-08-14T14:41:27Z"
     },
     {
       "id": "P0-17",
@@ -2248,21 +2290,26 @@
       "priority": "P0",
       "wave": "W1/W7/W10",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "CUSTOMER_ACCEPTED",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_TEXT_PILOT_MATRIX_ACCEPTED; MEDIA_DEFERRED_BY_SCOPE",
+      "current_prompt2_evidence": ["tasks/evidence/P0-17-e2e-acceptance-matrix-2026-08-14.md", "tasks/evidence/P0-17-e2e-acceptance-matrix.json", "tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md"],
+      "current_prompt2_human_actions": [],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
       ],
-      "root_cause_summary": "Future Prompt 2+ blocker; not in Prompt 1 scope.",
+      "root_cause_summary": "The current text/product/malformed matrix is reconciled; media rows remain deferred by explicit release scope.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["44-row matrix: 38 current text rows pass, 0 blocked, and 6 media rows are deferred; seven product/mixed rows have current provider correlation."],
         "not_done": [
-          "Do not start in Prompt 1."
+          "Media acceptance is intentionally deferred; all Phase-3/media candidates remain inactive."
         ]
       },
       "before_hashes": {},
@@ -2274,15 +2321,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Do not start in Prompt 1.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Preserve the current seven-row text/product matrix; keep all media candidates inactive and deferred.",
+      "updated_at": "2026-08-14T14:41:27Z"
     },
     {
       "id": "P0-18",
@@ -2290,8 +2337,13 @@
       "priority": "P0",
       "wave": "W0",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "CLOSED",
+      "evidence_level": "PRODUCTION_RUNTIME_PROVEN",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_RELEASE_REQUIRED",
+      "current_prompt2_evidence": ["tasks/evidence/P0-18-deployment-lock-2026-08-14.md", "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-14.json"],
+      "current_prompt2_human_actions": [],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
@@ -2299,13 +2351,13 @@
         "release-manifest.json",
         "tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json"
       ],
-      "root_cause_summary": "Bootstrap foundation is created in W0.01; canonical P0-18 repair remains future scope under the Prompt 1 boundary.",
+      "root_cause_summary": "Machine-readable release identity and a fail-closed repository deployment lock now protect current live/candidate parity.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["Current manifest parity, explicit workflow classifications, rollback references, and mismatch fixture tests."],
         "not_done": [
-          "Do not open as a repair in Prompt 1; use bootstrap artifacts as baseline only."
+          "Live MCP parity is still mandatory before any protected write; no automatic publish or activation is allowed."
         ]
       },
       "before_hashes": {},
@@ -2317,15 +2369,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope; manifest does not authorize deployment."
       ],
-      "next_action": "Do not open as a repair in Prompt 1; use bootstrap artifacts as baseline only.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Require fresh n8n-local parity and the deployment lock before any protected write.",
+      "updated_at": "2026-08-14T14:41:27Z"
     },
     {
       "id": "P0-19",
@@ -2333,21 +2385,26 @@
       "priority": "P0",
       "wave": "W0 + ongoing",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "TESTED_STAGING",
+      "evidence_level": "STATIC_PRESENT",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_RELEASE_REQUIRED; INSTALLED_SERVER_VERSION_UNKNOWN",
+      "current_prompt2_evidence": ["tasks/evidence/P0-19-vendor-compatibility-2026-08-14.md", "tasks/VENDOR-COMPATIBILITY-REGISTER.json"],
+      "current_prompt2_human_actions": ["P2-ACT-006"],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md"
       ],
-      "root_cause_summary": "Future Prompt 2+ blocker; only baseline identifiers are captured now.",
+      "root_cause_summary": "A non-mutating vendor/model compatibility register and watcher exist; installed n8n server version and Meta v25.0 public support remain unknown.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["30-day register, freshness/status checker, current chat-model runtime reconciliation, and no-auto-upgrade policy."],
         "not_done": [
-          "Do not start in Prompt 1."
+          "Verify the target installed server version through P2-ACT-006 or retain UNKNOWN."
         ]
       },
       "before_hashes": {},
@@ -2359,15 +2416,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Do not start in Prompt 1.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Verify P2-ACT-006 or retain installed_n8n_version=UNKNOWN; continue the non-mutating 30-day compatibility watch.",
+      "updated_at": "2026-08-14T14:41:27Z"
     },
     {
       "id": "P0-20",
@@ -2375,21 +2432,26 @@
       "priority": "P0",
       "wave": "W0 + release gates",
       "prompt_scope": 2,
-      "status": "PENDING",
-      "evidence_level": "UNVERIFIED",
+      "status": "READY_FOR_APPROVAL",
+      "evidence_level": "STATIC_PRESENT",
+      "historical_prompt1_status": "PENDING",
+      "historical_prompt1_evidence_level": "UNVERIFIED",
+      "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK; OPEN_CURRENT_GATES_PREVENT_UNRESTRICTED_ACCEPTANCE",
+      "current_prompt2_evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md"],
+      "current_prompt2_human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/README.md"
       ],
-      "root_cause_summary": "Future Prompt 2+ blocker; current classification remains supervised text pilot with inactive media candidate.",
+      "root_cause_summary": "Current release claims and capability matrix are bounded to evidence; remaining current gates prevent unrestricted acceptance.",
       "research": [],
       "implementation": {
         "planned": [],
-        "completed": [],
+        "completed": ["Current-release claim scan and evidence-linked capability matrix; future vision preserved as non-release intent."],
         "not_done": [
-          "Do not start in Prompt 1."
+          "Verify P2-ACT-002, P2-ACT-003, and P2-ACT-006 before any unrestricted acceptance claim."
         ]
       },
       "before_hashes": {},
@@ -2401,15 +2463,15 @@
         "tested": false,
         "result": ""
       },
-      "security_privacy_impact": "Not assessed at bootstrap; no production behavior change.",
-      "customer_behavior_impact": "No production behavior change at bootstrap.",
-      "commit_sha": "",
+      "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
+      "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
+      "commit_sha": "CLOSURE_COMMIT_PENDING",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Do not start in Prompt 1.",
-      "updated_at": "2026-08-13T09:46:25.836Z"
+      "next_action": "Keep current claims bounded; verify P2-ACT-002, P2-ACT-003, and P2-ACT-006 before any unrestricted acceptance claim.",
+      "updated_at": "2026-08-14T14:41:27Z"
     }
   ],
   "prompt2_summary": {
@@ -2418,48 +2480,57 @@
     "researched": 0,
     "tested_staging": 1,
     "ready_for_approval": 7,
-    "blocked": 1,
+    "blocked": 0,
     "deferred": 0,
     "closed": 1,
-    "last_updated_at": "2026-08-14T10:05:49Z"
+    "last_updated_at": "2026-08-14T14:41:27Z"
   },
   "prompt2_issue_dispositions": {
-    "P0-11": {"status": "READY_FOR_APPROVAL", "evidence_level": "STAGING_RUNTIME_PROVEN", "release_disposition": "CURRENT_RELEASE_REQUIRED; FULL_RECOVERY_AND_RPO_RTO_APPROVAL_OPEN", "evidence": ["tasks/evidence/P0-11-recovery-restore-failover-2026-08-14.md", "tasks/RECOVERY-RUNBOOK.md", "tasks/evidence/P0-11-version-history-2026-08-14.json"], "commit": "17b8d55", "human_actions": ["P2-ACT-003"]},
-    "P0-12": {"status": "READY_FOR_APPROVAL", "evidence_level": "STAGING_RUNTIME_PROVEN", "release_disposition": "CURRENT_RELEASE_REQUIRED_WITH_TESTED_ENVELOPE; LIVE_LATENCY_AND_BUSINESS_SLA_OPEN", "evidence": ["tasks/evidence/P0-12-capacity-envelope-2026-08-14.md", "tasks/evidence/P0-12-capacity-envelope.json"], "commit": "17b8d55", "human_actions": ["P2-ACT-004"]},
-    "P0-13": {"status": "READY_FOR_APPROVAL", "evidence_level": "STAGING_RUNTIME_PROVEN", "release_disposition": "CURRENT_RELEASE_REQUIRED_FOR_ACTIVE_OUTBOUND; PROACTIVE_DISABLED", "evidence": ["tasks/evidence/P0-13-consent-evidence-model-2026-08-14.md", "tasks/evidence/P0-13-consent-contract.json"], "commit": "7a5820e", "human_actions": ["P2-ACT-001"]},
-    "P0-14": {"status": "READY_FOR_APPROVAL", "evidence_level": "STAGING_RUNTIME_PROVEN", "release_disposition": "CURRENT_RELEASE_REQUIRED", "evidence": ["tasks/evidence/P0-14-PROMPT-INJECTION-THREAT-MODEL-2026-08-14.md", "tasks/evidence/P0-14-adversarial-corpus.json"], "commit": "7a5820e", "human_actions": []},
-    "P0-15": {"status": "READY_FOR_APPROVAL", "evidence_level": "STAGING_RUNTIME_PROVEN", "release_disposition": "CURRENT_SINGLE_TENANT_BOUNDARY; FUTURE_MULTI_TENANT_DEFERRED", "evidence": ["tasks/evidence/P0-15-tenant-isolation-contract-2026-08-14.md", "tasks/evidence/P0-15-tenant-isolation-contract.json"], "commit": "7a5820e", "human_actions": []},
-    "P0-16": {"status": "READY_FOR_APPROVAL", "evidence_level": "STAGING_RUNTIME_PROVEN", "release_disposition": "CURRENT_RELEASE_REQUIRED; INDEPENDENT_ALERTING_AND_SLO_APPROVAL_OPEN", "evidence": ["tasks/evidence/P0-16-monitoring-and-slo-2026-08-14.md", "tasks/evidence/P0-16-monitoring-contract.json"], "commit": "17b8d55", "human_actions": ["P2-ACT-002"]},
-    "P0-17": {"status": "BLOCKED_OWNER", "evidence_level": "STAGING_RUNTIME_PROVEN", "release_disposition": "TEXT_PILOT_MATRIX_REQUIRED; PRODUCT_AND_MIXED_LANGUAGE_ACCEPTANCE_OPEN; MEDIA_DEFERRED", "evidence": ["tasks/evidence/P0-17-e2e-acceptance-matrix-2026-08-14.md", "tasks/evidence/P0-17-e2e-acceptance-matrix.json"], "commit": "17b8d55", "human_actions": ["P2-ACT-005"]},
+    "P0-11": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED; FULL_RECOVERY_AND_RPO_RTO_APPROVAL_OPEN", "evidence": ["tasks/evidence/P0-11-recovery-restore-failover-2026-08-14.md", "tasks/RECOVERY-RUNBOOK.md", "tasks/evidence/P0-11-version-history-2026-08-14.json"], "commit": "17b8d55", "human_actions": ["P2-ACT-003"]},
+    "P0-12": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED_WITH_TESTED_ENVELOPE; TESTED_ENVELOPE_NOT_BUSINESS_SLA", "evidence": ["tasks/evidence/P0-12-capacity-envelope-2026-08-14.md", "tasks/evidence/P0-12-capacity-envelope.json"], "commit": "17b8d55", "human_actions": []},
+    "P0-13": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED_FOR_ACTIVE_OUTBOUND; PROACTIVE_DISABLED_BY_RELEASE_SCOPE", "evidence": ["tasks/evidence/P0-13-consent-evidence-model-2026-08-14.md", "tasks/evidence/P0-13-consent-contract.json"], "commit": "7a5820e", "human_actions": []},
+    "P0-14": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED; DEFENSE_IN_DEPTH_NO_PERFECT_PREVENTION_CLAIM", "evidence": ["tasks/evidence/P0-14-PROMPT-INJECTION-THREAT-MODEL-2026-08-14.md", "tasks/evidence/P0-14-adversarial-corpus.json"], "commit": "7a5820e", "human_actions": []},
+    "P0-15": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_SINGLE_TENANT_BOUNDARY_PROVEN; FUTURE_MULTI_TENANT_DEFERRED", "evidence": ["tasks/evidence/P0-15-tenant-isolation-contract-2026-08-14.md", "tasks/evidence/P0-15-tenant-isolation-contract.json"], "commit": "7a5820e", "human_actions": []},
+    "P0-16": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED; INDEPENDENT_ALERTING_AND_SLO_APPROVAL_OPEN", "evidence": ["tasks/evidence/P0-16-monitoring-and-slo-2026-08-14.md", "tasks/evidence/P0-16-monitoring-contract.json"], "commit": "17b8d55", "human_actions": ["P2-ACT-002"]},
+    "P0-17": {"status": "READY_FOR_APPROVAL", "evidence_level": "CUSTOMER_ACCEPTED", "release_disposition": "CURRENT_TEXT_PILOT_MATRIX_ACCEPTED; MEDIA_DEFERRED", "evidence": ["tasks/evidence/P0-17-e2e-acceptance-matrix-2026-08-14.md", "tasks/evidence/P0-17-e2e-acceptance-matrix.json", "tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md"], "commit": "CLOSURE_COMMIT_PENDING", "human_actions": []},
     "P0-18": {"status": "CLOSED", "evidence_level": "PRODUCTION_RUNTIME_PROVEN", "release_disposition": "CURRENT_RELEASE_REQUIRED", "evidence": ["tasks/evidence/P0-18-deployment-lock-2026-08-14.md", "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-14.json"], "commit": "18fff71", "human_actions": []},
-    "P0-19": {"status": "TESTED_STAGING", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED", "evidence": ["tasks/evidence/P0-19-vendor-compatibility-2026-08-14.md", "tasks/VENDOR-COMPATIBILITY-REGISTER.json"], "commit": "18fff71", "human_actions": []},
-    "P0-20": {"status": "READY_FOR_APPROVAL", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK; OPEN GATES PREVENT UNRESTRICTED ACCEPTANCE", "evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md"], "commit": "0395ca0", "human_actions": ["P2-ACT-001", "P2-ACT-002", "P2-ACT-003", "P2-ACT-004", "P2-ACT-005"]}
+    "P0-19": {"status": "TESTED_STAGING", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED; INSTALLED_SERVER_VERSION_UNKNOWN", "evidence": ["tasks/evidence/P0-19-vendor-compatibility-2026-08-14.md", "tasks/VENDOR-COMPATIBILITY-REGISTER.json"], "commit": "18fff71", "human_actions": ["P2-ACT-006"]},
+    "P0-20": {"status": "READY_FOR_APPROVAL", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK; OPEN_CURRENT_GATES_PREVENT_UNRESTRICTED_ACCEPTANCE", "evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md"], "commit": "CLOSURE_COMMIT_PENDING", "human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"]}
   },
   "prompt2_final_reconciliation": {
-    "completed_at": "2026-08-14T10:05:49Z",
+    "completed_at": "2026-08-14T14:41:27Z",
     "execution_status": "COMPLETE_ALL_TEN_ISSUES_PROCESSED",
-    "acceptance_status": "NOT_COMPLETE_OPEN_CURRENT_RELEASE_AND_OWNER_ACTIONS",
-    "live_parity": "PASS_FRESH_N8N_LOCAL_RECHECK_2026-08-14T10:05:49Z; NO_UNEXPECTED_DRIFT",
+    "acceptance_status": "NOT_COMPLETE_OPEN_P2-ACT-002_P2-ACT-003_P2-ACT-006",
+    "live_parity": "PASS_FRESH_N8N_LOCAL_RECHECK_2026-08-14T14:32:43Z; NO_UNEXPECTED_DRIFT",
     "production_workflow_changes": false,
     "production_customer_messages": false,
     "production_credentials_or_meta_settings_changed": false,
     "push_performed": false,
     "stop_point": "STOP_BEFORE_P1-01",
-    "open_human_actions": ["P2-ACT-001", "P2-ACT-002", "P2-ACT-003", "P2-ACT-004", "P2-ACT-005"]
+    "verified_human_actions": ["P2-ACT-005"],
+    "not_required_current_release_actions": ["P2-ACT-001", "P2-ACT-004"],
+    "open_human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
+    "matrix_status": "CURRENT_TEXT_PILOT_MATRIX_ACCEPTED_MEDIA_DEFERRED",
+    "evidence_taxonomy_correction": "P0-11 through P0-16 synthetic/repository harnesses are OFFLINE_FIXTURE where no inactive n8n runtime was exercised",
+    "stop_point": "STOP_BEFORE_P1-01"
   },
   "prompt2_human_actions": {
     "queue_path": "tasks/PROMPT-2-HUMAN-ACTIONS.md",
-    "open_action_ids": ["P2-ACT-001", "P2-ACT-002", "P2-ACT-003", "P2-ACT-004", "P2-ACT-005"],
+    "open_action_ids": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
+    "not_required_action_ids": ["P2-ACT-001", "P2-ACT-004"],
+    "verified_action_ids": ["P2-ACT-005"],
     "superseded_action_ids": ["PROMPT1-TEST1.7-MIRATEST-RESTORE", "PROMPT1-P0.06-OPENING-HOURS-RECONCILIATION"]
   },
   "next_session": {
-    "start_with": "VERIFY PROMPT-2 HUMAN ACTIONS P2-ACT-001 through P2-ACT-005; do not restart Prompt 1 or start P1",
+    "start_with": "VERIFY PROMPT-2 HUMAN ACTIONS P2-ACT-002, P2-ACT-003, and P2-ACT-006; do not restart Prompt 1 or start P1",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
       "tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json",
       "tasks/PROMPT-2-EXECUTION-PLAN.md",
       "tasks/PROMPT-2-HUMAN-ACTIONS.md",
+      "tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md",
+      "tasks/evidence/P0-17-e2e-acceptance-matrix.json",
       "tasks/VENDOR-COMPATIBILITY-REGISTER.json",
       "tasks/evidence/PROMPT-1C-live-gate-reconciliation.md",
       "tasks/evidence/PROMPT-1D-live-closure.md",
@@ -2482,12 +2553,12 @@
     "blocked_dependencies": [
       "P0-01 real Meta retry/redelivery evidence remains unproven; the owner-approved active raw-byte boundary and authorized test-number evidence passed.",
       "P0-04 automatic owner-echo/account-mode capability is unverified; use the documented manual/admin fallback for the pilot.",
-      "P0-06 current cache businessInfo and __knowledge values are reconciled; historical opening-hours conflict remains preserved, while the seven-case factual matrix remains unrun.",
+      "P0-06 current cache businessInfo and __knowledge values are reconciled; historical opening-hours conflict remains preserved. The current product/mixed-language matrix is accepted separately in P0-17; broader inherited Prompt-1 factual gates remain bounded.",
       "P0-09 effective instance pruning and owner/legal retention decisions remain unverified; the owner accepted the technical pilot limitation and no live setting was changed.",
       "1.7 old Mira-Test restoration blocker is superseded; current source/cache read Mira during Prompt-2 handoff.",
       "The active WA-01 strict validator retains a pre-existing dynamic Debounce.amount issue classified as ACCEPTED_KNOWN_VALIDATOR_LIMITATION_FOR_CURRENT_PILOT.",
       "P0-07 real media canary remains an owner decision; all Phase-3 workflows stay inactive.",
-      "Prompt 1K-P2 product-only promotion is live and the __products cache is proven; the post-promotion authorized real product matrix and final Meta statuses remain unrecorded."
+      "Prompt 1K-P2 product-only promotion is live and the __products cache is proven; the post-promotion seven-row product/mixed-language matrix and final Meta statuses are now recorded in P2-ACT-005 evidence."
     ],
     "deferred_future_accepted_risks": [
       "P0-02 atomic inbox claim is not provided by current Data Tables.",
@@ -2496,6 +2567,6 @@
       "P0-08 durable retry/DLQ guarantee is deferred; current error visibility is best-effort.",
       "P0-10 high-concurrency Sheets/Data Table backpressure and no-loss guarantees are not claimed."
     ],
-    "notes": "Prompt-2 processed P0-11 through P0-20 and stopped before P1-01. Current text-pilot claims remain bounded and not unrestricted production accepted. Verify P2-ACT-001 through P2-ACT-005 before any acceptance decision; preserve media, PostgreSQL, Redis, queue-mode, and multi-tenant deferrals."
+    "notes": "Prompt-2 processed P0-11 through P0-20 and stopped before P1-01. Current text-pilot claims remain bounded and not unrestricted production accepted. Verify P2-ACT-002, P2-ACT-003, and P2-ACT-006 before any acceptance decision; P2-ACT-001 and P2-ACT-004 are not required for the current scope; preserve media, PostgreSQL, Redis, queue-mode, and multi-tenant deferrals."
   }
 }

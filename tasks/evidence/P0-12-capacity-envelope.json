@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "evidence_type": "P0-12-SYNTHETIC-CAPACITY-ENVELOPE",
-  "captured_at": "2026-08-14T09:31:15Z",
+  "captured_at": "2026-08-14T14:41:27Z",
   "classification": "TESTED_ENVELOPE_NOT_BUSINESS_SLA",
   "side_effects": {"real_whatsapp": false, "provider_send": false, "customer_state": false, "production_workflow": false},
   "envelope": {
@@ -30,5 +30,7 @@
     "No business SLA or millions-user capacity claim is supported.",
     "Escalate architecture only after a documented current-traffic/reopen trigger."
   ],
-  "owner_action": "P2-ACT-004"
+  "owner_action": null,
+  "current_release_action_status": "NOT_REQUIRED_NO_BUSINESS_SLA",
+  "future_reopen_trigger": "Owner requests a business SLA or documented traffic/reliability trigger occurs"
 }
