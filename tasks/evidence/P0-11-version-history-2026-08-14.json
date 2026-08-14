@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "evidence_type": "READ_ONLY_WORKFLOW_VERSION_HISTORY",
+  "captured_at": "2026-08-14T09:48:00Z",
+  "target_instance": "https://vibeacademy.cloud",
+  "management_route": "n8n-local",
+  "installed_n8n_version": "UNKNOWN",
+  "versions": {
+    "xMlUjN9d6G1YGAuj": [{"history_id": 568, "version_number": 3, "created_at": "2026-08-13 22:33:58", "operation_count": 3}, {"history_id": 503, "version_number": 2, "created_at": "2026-08-13 16:51:53", "operation_count": 1}, {"history_id": 492, "version_number": 1, "created_at": "2026-08-13 16:42:40", "operation_count": 3}],
+    "9nj2rDvOxQkRP0IO": [{"history_id": 567, "version_number": 1, "created_at": "2026-08-13 22:33:13", "operation_count": 6}],
+    "UauPWBGKfCHRD2SH": [],
+    "Mpjm0J2RnXZV1azn": [],
+    "SFTYrhPr2xQKvFuf": []
+  },
+  "destructive_operation_performed": false,
+  "interpretation": "Workflow history is one recovery layer; repository exports, encrypted credential/database backups, control-plane data, and infrastructure recovery remain separate dependencies."
+}

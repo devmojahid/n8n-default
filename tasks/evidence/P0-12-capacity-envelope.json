@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "evidence_type": "P0-12-SYNTHETIC-CAPACITY-ENVELOPE",
+  "captured_at": "2026-08-14T09:31:15Z",
+  "classification": "TESTED_ENVELOPE_NOT_BUSINESS_SLA",
+  "side_effects": {"real_whatsapp": false, "provider_send": false, "customer_state": false, "production_workflow": false},
+  "envelope": {
+    "same_customer_concurrency": [2, 5, 10, 20],
+    "many_synthetic_customers": 100,
+    "messages_per_synthetic_customer": 5,
+    "memory_markers": 100,
+    "per_customer_cap_fixture": 30,
+    "global_cap_fixture": 2000,
+    "max_transient_retries": 2,
+    "provider_outcomes": ["timeout", "429_like", "5xx", "permanent_rejection", "ambiguous_send"]
+  },
+  "result": {
+    "cross_customer_memory_leaks": 0,
+    "cap_violations_in_serial_model": 0,
+    "unbounded_retry_loops": 0,
+    "permanent_rejections_marked_success": 0,
+    "ambiguous_sends_claimed_delivered": 0,
+    "same_customer_duplicate_window": "POSSIBLE_CURRENT_DATA_TABLE_LIMITATION",
+    "lost_event_live_measurement": "UNKNOWN",
+    "throughput_and_latency_live_measurement": "UNKNOWN"
+  },
+  "current_pilot_limits": [
+    "Data Table dedupe/cap reads and writes are not arbitrary-concurrency atomic.",
+    "Synthetic loop elapsed time is not n8n/provider latency.",
+    "No business SLA or millions-user capacity claim is supported.",
+    "Escalate architecture only after a documented current-traffic/reopen trigger."
+  ],
+  "owner_action": "P2-ACT-004"
+}

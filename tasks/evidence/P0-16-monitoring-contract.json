@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "contract": "P0-16-CURRENT-PILOT-MONITORING",
+  "captured_at": "2026-08-14T09:31:15Z",
+  "scope": "SUPERVISED_SMALL_BUSINESS_PILOT",
+  "privacy": {
+    "raw_customer_text_required": false,
+    "raw_media_required": false,
+    "secret_values_required": false,
+    "preferred_dimensions": ["workflow_id", "execution_id", "status_code", "reason_code", "age", "latency_bucket"]
+  },
+  "existing_signals": [
+    {"id": "ingress_health", "source": "n8n-local health plus provider/webhook evidence", "severity": "P1", "current_proof": "PARTIAL"},
+    {"id": "signature_rejects", "source": "WA-01 gate/error paths", "severity": "P1", "current_proof": "STATIC_AND_HISTORICAL_RUNTIME"},
+    {"id": "malformed_events", "source": "WA-01 parse/rejection paths", "severity": "P1", "current_proof": "STAGING_REQUIRED"},
+    {"id": "workflow_failures", "source": "WA-03 and execution history", "severity": "P1", "current_proof": "PRODUCTION_INTERNAL_RUNTIME"},
+    {"id": "soft_failures", "source": "node outputs, wa_errors, status table", "severity": "P1", "current_proof": "PARTIAL"},
+    {"id": "buffer_age", "source": "wa_buffer timestamps", "severity": "P1", "current_proof": "SOURCE_PRESENT_MEASUREMENT_PENDING"},
+    {"id": "config_freshness", "source": "wa_config_cache __synced_at and WA-04 executions", "severity": "P1", "current_proof": "CURRENT_CACHE_READ"},
+    {"id": "product_snapshot_age", "source": "wa_config_cache __products synced_at", "severity": "P1", "current_proof": "CURRENT_CACHE_READ"},
+    {"id": "provider_status_failures", "source": "wa_message_status and callbacks", "severity": "P1", "current_proof": "HISTORICAL_RUNTIME"},
+    {"id": "cap_rejects", "source": "SUB-1 and wa_state counters", "severity": "P1", "current_proof": "STATIC_AND_HISTORICAL_RUNTIME"},
+    {"id": "handoff_requests", "source": "wa_handoffs", "severity": "P2", "current_proof": "TABLE_PRESENT"},
+    {"id": "n8n_health", "source": "approved n8n-local health check", "severity": "P1", "current_proof": "LIVE_PASS"},
+    {"id": "backup_age", "source": "repository rollback artifacts and operator backup inventory", "severity": "P1", "current_proof": "STATIC_PRESENT"}
+  ],
+  "slo_policy": {
+    "status": "OWNER_APPROVAL_REQUIRED_AFTER_BASELINE_MEASUREMENT",
+    "candidate_targets": [
+      "webhook availability",
+      "acknowledgement latency",
+      "reply latency",
+      "send success/final provider failure",
+      "configuration freshness",
+      "incident detection time",
+      "restore duration",
+      "unresolved high-severity failures"
+    ],
+    "no_invented_numeric_target": true,
+    "measurement_window": "Collect a representative supervised-pilot baseline before committing numbers"
+  },
+  "independent_path": {
+    "currently_proven": false,
+    "same_failure_domain_warning": "WA-03 and WhatsApp admin alert cannot be the only monitor for WA-01/Meta failure",
+    "candidate": "independent read-only HTTPS/host health probe with operator-owned alert destination",
+    "paid_service_added": false,
+    "owner_action": "P2-ACT-002"
+  },
+  "safe_canary": {
+    "mode": "synthetic_read_only_simulator",
+    "customer_messages": false,
+    "customer_state_mutation": false,
+    "provider_send": false,
+    "webhook_secret_exposure": false
+  },
+  "game_day_cases": [
+    "config source unavailable",
+    "provider timeout",
+    "stale product/config cache",
+    "malformed authenticated/unauthenticated request",
+    "send rejection",
+    "error-handler invocation"
+  ]
+}
