@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "captured_at": "2026-08-14T18:54:18Z",
+  "captured_at": "2026-08-14T19:54:30.115Z",
   "target_instance": "https://vibeacademy.cloud",
   "management_route": "n8n-local",
   "health": {
@@ -16,8 +16,8 @@
   },
   "inventory": {
     "total_workflows": 17,
-    "active_workflows": 8,
-    "inactive_workflows": 9,
+    "active_workflows": 7,
+    "inactive_workflows": 10,
     "archived_workflows": 0
   },
   "production_workflows": {
@@ -25,53 +25,95 @@
       "name": "WA-01",
       "active": true,
       "published_version_id": "8b585104-c136-401b-9cce-c1555202d3c0",
-      "draft_version_id": "8b585104-c136-401b-9cce-c1555202d3c0"
+      "draft_version_id": "8b585104-c136-401b-9cce-c1555202d3c0",
+      "last_modified_at": "2026-08-13T22:33:58.951Z",
+      "node_count": 62,
+      "connection_count": 43
     },
     "UauPWBGKfCHRD2SH": {
       "name": "SUB-1",
       "active": true,
       "published_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc",
-      "draft_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc"
+      "draft_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc",
+      "last_modified_at": "2026-07-28T14:28:24.173Z",
+      "node_count": 15,
+      "connection_count": 10
     },
     "Mpjm0J2RnXZV1azn": {
       "name": "WA-03",
       "active": true,
       "published_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2",
-      "draft_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2"
+      "draft_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2",
+      "last_modified_at": "2026-07-25T06:47:21.153Z",
+      "node_count": 9,
+      "connection_count": 6
     },
     "9nj2rDvOxQkRP0IO": {
       "name": "WA-04",
       "active": true,
       "published_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
       "draft_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
-      "approved_published_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30"
+      "last_modified_at": "2026-08-14T18:28:03.329Z",
+      "node_count": 14,
+      "connection_count": 12,
+      "historical_approved_published_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30"
     },
     "SFTYrhPr2xQKvFuf": {
       "name": "WA-05",
       "active": true,
       "published_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0",
-      "draft_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0"
+      "draft_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0",
+      "last_modified_at": "2026-07-22T14:17:21.532Z",
+      "node_count": 5,
+      "connection_count": 3
     }
   },
   "candidate_workflows": {
-    "6P4XzmzQNgRkcE9H": {
-      "name": "TEST-P1K",
-      "classification": "TEST_ONLY",
-      "active": true,
-      "current_version_id": "cd921fb4-0f23-457b-abd8-cbc2e5917c78",
-      "draft_version_id": "cd921fb4-0f23-457b-abd8-cbc2e5917c78",
-      "approved_active": false,
-      "approved_version_id": "af329a07-438b-4cb0-badf-33cc72c00a59"
-    }
+    "c4ln9FOjjUP30MsP": {"name": "WA-01 Phase 3", "classification": "INACTIVE_CANDIDATE", "active": false, "published_version_id": null, "draft_version_id": "2b233383-3dc8-4f65-a4e5-4b0d7b6e1bc5", "node_count": 90, "connection_count": 69},
+    "6Ge4MJ3DgB9xKEYo": {"name": "SUB-2 Phase 3", "classification": "INACTIVE_CANDIDATE", "active": false, "published_version_id": null, "draft_version_id": "d0fcdb01-92a2-4902-984c-15fb94345d1d", "node_count": 65, "connection_count": 59},
+    "zmfxTteR1sTrjvvX": {"name": "WA-04 · Config Sync + Products — v1.2.0 (Phase 3, INACTIVE)", "classification": "INACTIVE_CANDIDATE", "active": false, "published_version_id": null, "draft_version_id": "d2a7935e-1cdb-4fce-8262-890b5e72d2dc", "node_count": 14, "connection_count": 12},
+    "GRGbbZQ8BNJbZqgt": {"name": "TEST-03 · Phase 3 Media Providers (INACTIVE)", "classification": "TEST_ONLY", "active": false, "published_version_id": null, "draft_version_id": "ced3a2ec-30a1-425a-a316-0e5f0bd1e794", "node_count": 16, "connection_count": 15},
+    "RF1x7PyBvOOYTB6Z": {"name": "WA-01 · WhatsApp Gateway + Brain — v1.1.2 (Handoff Queue + Self-Alert Guard, INACTIVE)", "classification": "INACTIVE_CANDIDATE", "active": false, "published_version_id": null, "draft_version_id": "a005f85f-08d3-42d6-bc2d-1474333c3285", "node_count": 62, "connection_count": 44},
+    "PKOZSMwI261FMAlj": {"name": "TEST-P1D · Raw-byte HMAC probe (INACTIVE)", "classification": "TEST_ONLY", "active": false, "published_version_id": null, "draft_version_id": "36086f3c-5d95-4af0-8711-64e0d3d47c7e", "node_count": 3, "connection_count": 2},
+    "Up6ArQI8ZdUPB2UO": {"name": "TEST-P1D · Raw-byte HMAC gate (INACTIVE)", "classification": "TEST_ONLY", "active": false, "published_version_id": null, "draft_version_id": "d38b62b0-4288-4227-8d99-0be0a6a26e41", "node_count": 5, "connection_count": 3},
+    "1F4PliSUWox7oY99": {"name": "TEST-P1G · Error Handler Isolated Fault (INACTIVE)", "classification": "TEST_ONLY", "active": false, "published_version_id": null, "draft_version_id": "bc0648c9-65c9-4fdb-a0f5-33a6c4bf3631", "node_count": 2, "connection_count": 1},
+    "6P4XzmzQNgRkcE9H": {"name": "TEST-P1K", "classification": "TEST_ONLY", "active": false, "published_version_id": null, "draft_version_id": "cd921fb4-0f23-457b-abd8-cbc2e5917c78", "node_count": 5, "connection_count": 4}
   },
-  "parity_result": "BLOCKED_LIVE_DRIFT",
-  "drift": [
-    "WA-04 current active version differs from approved manifest/evidence pointer",
-    "TEST-P1K is active although manifest/evidence classify it inactive",
-    "Fresh inventory is 8 active / 9 inactive versus historical 7 active / 10 inactive"
+  "utility_workflows": {
+    "N3Yfiqgo6ZvjpS3A": {"name": "Utility review", "classification": "UTILITY_REVIEW_REQUIRED", "active": true, "published_version_id": "4e5000d0-bd16-4783-972f-30a93107b5c9", "draft_version_id": "bf79e836-75e2-4589-b37d-eff6bc0efffb", "node_count": 6, "connection_count": 5}
+  },
+  "wa04_version_semantics": {
+    "saved_draft_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
+    "published_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
+    "execution_version_id": "NOT_EXPOSED_BY_APPROVED_N8N_EXECUTIONS_RESPONSE",
+    "latest_execution_id": "6609459",
+    "latest_execution_status": "success",
+    "updated_at": "2026-08-14T18:28:03.329Z",
+    "semantic_classification": "APPROVED_LEGITIMATE_CURRENT_PRODUCTION_STATE_MANIFEST_STALE",
+    "historical_approved_published_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30"
+  },
+  "test_p1k": {
+    "workflow_id": "6P4XzmzQNgRkcE9H",
+    "name": "TEST-P1K · Products Source Contract (INACTIVE)",
+    "classification": "TEST_ONLY",
+    "active_before": true,
+    "active_after": false,
+    "draft_version_id": "cd921fb4-0f23-457b-abd8-cbc2e5917c78",
+    "published_version_id_after": null,
+    "purpose": "Prompt-1K product-source contract harness; no production caller, Meta send, or production cache/table mutation",
+    "deactivation_operation": "deactivateWorkflow"
+  },
+  "parity_result": "PASS_CURRENT_TRACKED_WORKFLOWS_AND_CANDIDATE_STATES_MATCH_RELEASE_LOCK",
+  "drift_reconciled": [
+    "WA-04 manifest pointer d444b20b-304c-49b1-bc54-6183f7a7ea30 reconciled to the current published/draft 92594fa5-ad9e-4720-82af-11222a497668 after semantic comparison",
+    "TEST-P1K was conclusively identified as the known test-only Prompt-1K harness and deactivated",
+    "No production workflow behavior, credential, Meta setting, or customer state was changed"
   ],
-  "evidence": "tasks/evidence/P0-18-live-drift-2026-08-15.md",
-  "production_writes_performed": false,
+  "evidence": "tasks/evidence/P2-ACT-007-LIVE-DRIFT-RECONCILIATION-2026-08-15.md",
+  "current_live_full_data_pretty_json_sha256": "afc90e86a47d599d85831db97fe908bf92e5c30e806a8cb5bd6b1a3c86834361",
+  "current_live_full_data_hash_method": "sha256(JSON.stringify(n8n_get_workflow(full).data, null, 2))",
+  "production_workflow_behavior_changed": false,
+  "test_only_write_performed": true,
   "customer_messages_sent": false,
   "credentials_or_meta_settings_changed": false
 }

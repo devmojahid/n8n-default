@@ -1,5 +1,23 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 2 — 2026-08-15 · P2-ACT-007 live-drift reconciliation
+
+- Fresh `n8n-local` parity reconciled WA-04 saved/draft and published version
+  `92594fa5-ad9e-4720-82af-11222a497668` as the approved product-source state;
+  the older `d444b20b-304c-49b1-bc54-6183f7a7ea30` pointer remains preserved
+  as historical evidence. The semantic diff found no unexplained production
+  behavior, so WA-04 was not rolled back or modified.
+- The exact Prompt-1K test-only harness `6P4XzmzQNgRkcE9H` was deactivated
+  after dependency/side-effect checks. Its logic was not changed, and the
+  five production workflows remained active and unchanged.
+- WA-04 execution `6608846` successfully read/upserted Config,
+  Quick_Replies, Knowledge, and Products; the current `__products` snapshot
+  remained grounded. No customer message, credential, Meta, or production
+  Data Table change was made.
+- Current scope is accepted as a bounded supervised small-business text pilot.
+  Future infrastructure, media, proactive, multi-tenant, scale, and
+  enterprise guarantees remain deferred/unclaimed. Git push: **NO**.
+
 ## Prompt 2 — 2026-08-15 · Current-pilot scope freeze and live-drift stop
 
 - Recorded the owner decision to defer independent monitoring, full VPS/

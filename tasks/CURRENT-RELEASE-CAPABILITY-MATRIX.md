@@ -2,16 +2,15 @@
 
 This is the current-release claims lock for P0-20. It is not a rewrite of the original product vision. The original plan remains a `TARGET VISION / NOT CURRENT RELEASE EVIDENCE`. “Production runtime proven” means a relevant live or authorized internal runtime path was observed; it does not by itself mean the whole supervised pilot is accepted.
 
-Current release classification: **Supervised small-business text pilot — bounded claims only; current release identity is not yet accepted because fresh live parity is `BLOCKED_LIVE_DRIFT` (P0-18/P0-20).**
+Current release classification: **Accepted Supervised small-business text pilot — bounded claims only; current live identity and deployment lock are reconciled and current scope is accepted.**
 
 The owner has explicitly deferred independent monitoring, full infrastructure
 recovery/RPO/RTO, and installed-server-version verification until
 owner-controlled VPS/hosting access. Those items remain unverified future
 hardening, not current-pilot guarantees. The manual readiness result
 `https://vibeacademy.cloud/healthz/readiness -> {"status":"ok"}` is not
-independent monitoring proof. Fresh live drift is recorded in
-`tasks/evidence/P0-18-live-drift-2026-08-15.md` and must be reconciled before
-the current release identity can be accepted.
+independent monitoring proof. The live identity reconciliation is recorded in
+`tasks/evidence/P2-ACT-007-LIVE-DRIFT-RECONCILIATION-2026-08-15.md`.
 
 Evidence levels are kept distinct: `OFFLINE_FIXTURE`, `INACTIVE_N8N_RUNTIME`, `PRODUCTION_INTERNAL_RUNTIME`, `REAL_PROVIDER`, `CUSTOMER_VISIBLE`, `DEFERRED`, and `NOT_RUN`.
 
@@ -43,7 +42,7 @@ Evidence levels are kept distinct: `OFFLINE_FIXTURE`, `INACTIVE_N8N_RUNTIME`, `P
 | Multi-business / multi-tenant | `DEFERRED_FUTURE_SCALING` | `DEFERRED` | P0-15 single-business contract | `MULTI_TENANT = NOT CURRENTLY PROVEN`. |
 | Million-user scale | `DEFERRED_FUTURE_SCALING` | `DEFERRED` | Owner scope and P0-12 | No scale promise. |
 | Disaster recovery | `DEFERRED_FUTURE_SCALING` | `DEFERRED` | P0-11 failover boundary; `FUTURE-INFRASTRUCTURE-HARDENING.md` | Full disaster recovery is not proven; `AUTOMATIC_FAILOVER = NOT PART OF CURRENT PILOT`. |
-| Current release identity / deployment lock | `UNKNOWN` | `HISTORICAL_RUNTIME` + `BLOCKED_LIVE` | P0-18 historical lock evidence plus fresh drift evidence | Do not publish, activate, deactivate, or claim current release acceptance until P2-ACT-007 reconciles live WA-04 and TEST-P1K state/version pointers. |
+| Current release identity / deployment lock | `CURRENT_PRODUCTION_ACCEPTED` | `PRODUCTION_RUNTIME_PROVEN` | P0-18/P2-ACT-007 fresh `n8n-local` parity and protected preflight | Current WA-01/WA-04/SUB-1/WA-03/WA-05 identities and inactive/test roles are explicit; current scope is accepted without claiming unrestricted or enterprise deployment. |
 | Enterprise readiness | `NOT_IMPLEMENTED` | `NOT_RUN` | Current scope and Prompt-1 limitations | No enterprise/SLA/compliance guarantee. |
 
 ## Claim rules

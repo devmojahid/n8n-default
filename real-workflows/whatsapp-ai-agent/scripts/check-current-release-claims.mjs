@@ -31,6 +31,6 @@ console.log(JSON.stringify({
   test: 'P0-20 current release claim lock',
   status: 'PASS_STATIC_CLAIMS_BOUNDARY',
   capabilities: requiredCapabilities.length,
-  current_release: 'SUPERVISED_SMALL_BUSINESS_PILOT_NOT_YET_ACCEPTED',
+  current_release: 'ACCEPTED_SUPERVISED_SMALL_BUSINESS_PILOT_BOUNDED_CLAIMS',
   historical_vision_preserved: true,
 }, null, 2));

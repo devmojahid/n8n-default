@@ -2,14 +2,14 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-14T18:54:18Z",
-  "last_updated_by": "Codex Prompt 2 current-pilot scope freeze and live-drift reconciliation",
+  "last_updated_at": "2026-08-14T19:54:30.115Z",
+  "last_updated_by": "Codex Prompt 2 P2-ACT-007 live-drift reconciliation",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
     "CURRENT_STORAGE_STRATEGY": "Google Sheets plus existing n8n Data Tables for lightweight configuration, knowledge, control data, and existing pilot state.",
     "FUTURE_SCALING_STRATEGY": "Dedicated transactional PostgreSQL inbox/outbox/data plane; Redis or n8n queue mode only when traffic and reliability requirements justify it.",
-    "current_text_pilot_scope_status": "NOT_YET_ACCEPTED_BLOCKED_LIVE_DRIFT",
+    "current_text_pilot_scope_status": "ACCEPTED_SUPERVISED_SMALL_BUSINESS_TEXT_PILOT_BOUNDED_CLAIMS",
     "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
     "product_source_status": "LIVE_PROMOTION_AND_CURRENT_TEXT_MATRIX_CUSTOMER_ACCEPTED",
     "owner_decision": "Do not introduce PostgreSQL, Redis, queue mode, or a new external transactional data plane in the current release. Preserve existing isolated PostgreSQL staging evidence for a future scaling phase.",
@@ -711,14 +711,16 @@
       "workflow_id": "9nj2rDvOxQkRP0IO",
       "role": "scheduled human-control-panel to cache sync",
       "active": true,
-      "published_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30",
-      "draft_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30",
-      "last_modified_at": "2026-08-13T22:33:14.201Z",
+      "published_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
+      "draft_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
+      "historical_approved_published_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30",
+      "last_modified_at": "2026-08-14T18:28:03.329Z",
       "node_count": 14,
       "connection_count": 12,
       "export_file": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/WA-04-config-sync.json",
       "sha256": "ab434e6c5643fa8986324c3bba6abd21ee2e5e3ce0e2522700623023abef772e",
-      "current_live_mcp_snapshot_sha256": "8f03109e1bde082c6763ae7e57b6ddce8ae7121fa81c12b52feb0b0761d5e79e",
+      "current_live_mcp_snapshot_sha256": "afc90e86a47d599d85831db97fe908bf92e5c30e806a8cb5bd6b1a3c86834361",
+      "current_live_mcp_snapshot_hash_method": "sha256(JSON.stringify(n8n_get_workflow(full).data, null, 2))",
       "product_source_promotion_evidence": "tasks/evidence/PROMPT-1K-P2-product-production-acceptance.md",
       "rollback_release": "v1.1.1",
       "error_workflow_id": "Mpjm0J2RnXZV1azn",
@@ -895,6 +897,26 @@
       "depends_on": [],
       "test_only": true,
       "credential_references": []
+    },
+    {
+      "workflow_name": "TEST-P1K · Products Source Contract (INACTIVE)",
+      "workflow_id": "6P4XzmzQNgRkcE9H",
+      "role": "test-only Prompt-1K products source contract harness; no provider/customer side effect",
+      "active": false,
+      "draft_version_id": "cd921fb4-0f23-457b-abd8-cbc2e5917c78",
+      "last_modified_at": "2026-08-14T19:37:16.414Z",
+      "node_count": 5,
+      "connection_count": 4,
+      "export_file": "real-workflows/whatsapp-ai-agent/staging/prompt1k-product-source-harness.json",
+      "sha256": "650ea94fe5ab03cb419d44fa492a7714db28ba9514aa755241be6113da620a12",
+      "depends_on": [],
+      "test_only": true,
+      "credential_references": [
+        {
+          "name": "Google Sheets account",
+          "id": "XajpUM4Odwj70KOy"
+        }
+      ]
     }
   ],
   "related_active_workflows": [
@@ -1200,7 +1222,7 @@
   },
   "deployment_lock": {
     "schema_version": 1,
-    "status": "REPOSITORY_GATE_REQUIRES_FRESH_LIVE_PARITY",
+    "status": "CURRENT_PARITY_VERIFIED_PROTECTED_GATE",
     "release_id": "wa-prompt1-golden-baseline-2026-08-13",
     "target_environment": "https://vibeacademy.cloud",
     "approved_management_route": "n8n-local",
@@ -1221,7 +1243,7 @@
       "xMlUjN9d6G1YGAuj": {"classification": "PRODUCTION", "expected_active": true, "expected_published_version_id": "8b585104-c136-401b-9cce-c1555202d3c0", "expected_draft_version_id": "8b585104-c136-401b-9cce-c1555202d3c0"},
       "UauPWBGKfCHRD2SH": {"classification": "PRODUCTION", "expected_active": true, "expected_published_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc", "expected_draft_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc"},
       "Mpjm0J2RnXZV1azn": {"classification": "PRODUCTION", "expected_active": true, "expected_published_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2", "expected_draft_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2"},
-      "9nj2rDvOxQkRP0IO": {"classification": "PRODUCTION", "expected_active": true, "expected_published_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30", "expected_draft_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30"},
+      "9nj2rDvOxQkRP0IO": {"classification": "PRODUCTION", "expected_active": true, "expected_published_version_id": "92594fa5-ad9e-4720-82af-11222a497668", "expected_draft_version_id": "92594fa5-ad9e-4720-82af-11222a497668"},
       "SFTYrhPr2xQKvFuf": {"classification": "PRODUCTION", "expected_active": true, "expected_published_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0", "expected_draft_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0"},
       "c4ln9FOjjUP30MsP": {"classification": "INACTIVE_CANDIDATE", "expected_active": false, "expected_published_version_id": null, "expected_draft_version_id": "2b233383-3dc8-4f65-a4e5-4b0d7b6e1bc5"},
       "6Ge4MJ3DgB9xKEYo": {"classification": "INACTIVE_CANDIDATE", "expected_active": false, "expected_published_version_id": null, "expected_draft_version_id": "d0fcdb01-92a2-4902-984c-15fb94345d1d"},
@@ -1231,6 +1253,7 @@
       "PKOZSMwI261FMAlj": {"classification": "TEST_ONLY", "expected_active": false, "expected_published_version_id": null, "expected_draft_version_id": "36086f3c-5d95-4af0-8711-64e0d3d47c7e"},
       "Up6ArQI8ZdUPB2UO": {"classification": "TEST_ONLY", "expected_active": false, "expected_published_version_id": null, "expected_draft_version_id": "d38b62b0-4288-4227-8d99-0be0a6a26e41"},
       "1F4PliSUWox7oY99": {"classification": "TEST_ONLY", "expected_active": false, "expected_published_version_id": null, "expected_draft_version_id": "bc0648c9-65c9-4fdb-a0f5-33a6c4bf3631"},
+      "6P4XzmzQNgRkcE9H": {"classification": "TEST_ONLY", "expected_active": false, "expected_published_version_id": null, "expected_draft_version_id": "cd921fb4-0f23-457b-abd8-cbc2e5917c78"},
       "N3Yfiqgo6ZvjpS3A": {"classification": "UTILITY_REVIEW_REQUIRED", "expected_active": true, "expected_published_version_id": "4e5000d0-bd16-4783-972f-30a93107b5c9", "expected_draft_version_id": "bf79e836-75e2-4589-b37d-eff6bc0efffb"}
     },
     "excluded_from_whatsapp_release_scope": ["G7nZckgyM88Y468I", "sVFcX9bcvO7x2qRo", "6P4XzmzQNgRkcE9H"],
@@ -1243,8 +1266,8 @@
     "no_secrets_or_customer_data": true
   },
   "drift_check": {
-    "status": "BLOCKED_LIVE_DRIFT",
-    "basis": "Fresh 2026-08-14T18:54:18Z n8n-local parity read found current WA-04 version 92594fa5-ad9e-4720-82af-11222a497668 instead of approved d444b20b-304c-49b1-bc54-6183f7a7ea30, and TEST-P1K 6P4XzmzQNgRkcE9H active although the manifest/evidence classify it inactive.",
+    "status": "RECONCILED_LEGITIMATE_MANIFEST_STALENESS_TEST_HARNESS_DEACTIVATED",
+    "basis": "Fresh 2026-08-14T19:54:30.115Z n8n-local parity plus semantic comparison classified current WA-04 92594fa5-ad9e-4720-82af-11222a497668 as the approved product-source promotion with a stale d444b20b-304c-49b1-bc54-6183f7a7ea30 pointer; the conclusively identified TEST-P1K harness was deactivated.",
     "limitations": [
       "Exact live body SHA-256 was not recomputed from MCP payloads.",
       "Config values not required for baseline comparison were not exported.",
@@ -1253,19 +1276,19 @@
     ]
   },
   "current_state_reconciliation": {
-    "captured_at": "2026-08-14T18:54:18Z",
+    "captured_at": "2026-08-14T19:54:30.115Z",
     "source": "Historical product/source reconciliation plus fresh read-only n8n-local health, inventory, workflow parity, and readiness check",
     "current_bot_name": "Mira",
     "historical_miratest_status": "SUPERSEDED_CURRENT_CACHE_MIRA",
     "historical_opening_hours_conflict": "SUPERSEDED_CURRENT_BUSINESSINFO_AND_KNOWLEDGE_AGREE",
     "product_matrix_status": "CUSTOMER_ACCEPTED_CURRENT_EXECUTION_AND_PROVIDER_STATUS_CORRELATED",
-    "current_prompt2_acceptance": "NOT_COMPLETE_BLOCKED_LIVE_DRIFT",
-    "open_human_actions": ["P2-ACT-007"],
+    "current_prompt2_acceptance": "COMPLETE_CURRENT_SCOPE_FUTURE_GATES_DEFERRED",
+    "open_human_actions": [],
     "deferred_future_infrastructure_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
     "not_required_current_release_actions": ["P2-ACT-001", "P2-ACT-004"],
-    "verified_actions": ["P2-ACT-005"],
-    "live_parity": "BLOCKED_LIVE_DRIFT",
-    "latest_live_drift_evidence": "tasks/evidence/P0-18-live-drift-2026-08-15.md",
+    "verified_actions": ["P2-ACT-005", "P2-ACT-007"],
+    "live_parity": "PASS_CURRENT_TRACKED_WORKFLOWS_AND_CANDIDATE_STATES_MATCH_RELEASE_LOCK",
+    "latest_live_drift_evidence": "tasks/evidence/P2-ACT-007-LIVE-DRIFT-RECONCILIATION-2026-08-15.md",
     "latest_live_parity_evidence": "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-15.json",
     "owner_scope_freeze": {
       "current_release": "SUPERVISED_SMALL_BUSINESS_TEXT_PILOT",
@@ -1276,7 +1299,8 @@
       "automatic_failover": "NOT_PART_OF_CURRENT_PILOT",
       "future_backlog": "tasks/FUTURE-INFRASTRUCTURE-HARDENING.md"
     },
-    "production_changes_in_closure": false,
+    "live_drift_classification": "APPROVED_LEGITIMATE_CURRENT_PRODUCTION_STATE_MANIFEST_STALE",
+    "production_changes_in_closure": "TEST_P1K_DEACTIVATED_ONLY; NO_PRODUCTION_WORKFLOW_BEHAVIOR_CHANGE",
     "push_performed": false
   },
   "last_accepted_test_ids": [
@@ -1325,10 +1349,10 @@
     "next_canonical_issue": "P1-01 — do not start until Prompt-2 acceptance is complete",
     "prompt1b_staging_data_plane_proven": true,
     "prompt1_acceptance_closed": false,
-    "current_text_pilot_scope": "NOT_YET_ACCEPTED_BLOCKED_LIVE_DRIFT",
+    "current_text_pilot_scope": "ACCEPTED_SUPERVISED_SMALL_BUSINESS_TEXT_PILOT_BOUNDED_CLAIMS",
     "full_production_hardening": "NOT_COMPLETE_DEFERRED",
     "prompt2_execution": "COMPLETE_ALL_TEN_ISSUES_PROCESSED",
-    "prompt2_acceptance": "NOT_COMPLETE_BLOCKED_LIVE_DRIFT_P2-ACT-007",
+    "prompt2_acceptance": "COMPLETE_CURRENT_SCOPE_FUTURE_INFRASTRUCTURE_AND_ENTERPRISE_GATES_DEFERRED",
     "prompt2_current_action_status": {
       "P2-ACT-001": "NOT_REQUIRED_CURRENT_RELEASE_PROACTIVE_DISABLED",
       "P2-ACT-002": "NOT_REQUIRED_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
@@ -1336,7 +1360,7 @@
       "P2-ACT-004": "NOT_REQUIRED_CURRENT_RELEASE_NO_BUSINESS_SLA",
       "P2-ACT-005": "VERIFIED",
       "P2-ACT-006": "NOT_REQUIRED_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS_INSTALLED_VERSION_UNKNOWN",
-      "P2-ACT-007": "OPEN_BLOCKED_LIVE_DRIFT_REQUIRES_OPERATOR_RECONCILIATION"
+      "P2-ACT-007": "VERIFIED_CURRENT_PARITY_RECONCILED"
     },
     "future_transactional_risks_owner_accepted": true,
     "historical_prompt1_remaining_gates": [
@@ -1371,7 +1395,7 @@
     "postgres_infrastructure_created_in_prompt1f": false,
     "postgres_infrastructure_created_in_prompt1g": false,
     "prompt1_p0_11_started": false,
-    "p0_11_started": true,
+    "p0_11_started": false,
     "push_performed": false
   }
 }

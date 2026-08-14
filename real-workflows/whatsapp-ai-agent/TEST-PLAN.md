@@ -37,22 +37,23 @@ P2-ACT-003 full infrastructure recovery, and P2-ACT-006 host-level version
 verification until owner-controlled VPS/hosting access. They remain
 unverified future hardening, not open current-session actions. The manual
 readiness result `https://vibeacademy.cloud/healthz/readiness -> {"status":"ok"}`
-is not independent monitoring proof. Fresh `n8n-local` parity instead found
-current WA-04 and TEST-P1K identity/state drift; that is the only open current
-action (P2-ACT-007), and no product or mixed-language WhatsApp test was
-repeated.
+is not independent monitoring proof. P2-ACT-007 subsequently reconciled the
+live identity: WA-04 `92594fa5…` is the approved product-source state and
+TEST-P1K is inactive. No product or mixed-language WhatsApp test was repeated.
 
 ## Prompt 2 current scope-freeze parity checkpoint — 2026-08-15
 
-- Current live inventory: 17 workflows, 8 active, 9 inactive.
-- Approved WA-04 pointer: `d444b20b-304c-49b1-bc54-6183f7a7ea30`; fresh current
-  pointer: `92594fa5-ad9e-4720-82af-11222a497668`.
-- Approved TEST-P1K state: inactive; fresh current state: active at
-  `cd921fb4-0f23-457b-abd8-cbc2e5917c78`.
-- Classification: `BLOCKED_LIVE_DRIFT`; see
-  `tasks/evidence/P0-18-live-drift-2026-08-15.md`.
-- No workflow write, publish, activation/deactivation, rollback, customer
-  message, credential change, Meta change, or Data Table mutation was made.
+- Current live inventory after reconciliation: 17 workflows, 7 active, 10 inactive.
+- WA-04 saved/draft and published pointer: `92594fa5-ad9e-4720-82af-11222a497668`;
+  historical `d444b20b-304c-49b1-bc54-6183f7a7ea30` remains preserved.
+- TEST-P1K `6P4XzmzQNgRkcE9H`: inactive at draft
+  `cd921fb4-0f23-457b-abd8-cbc2e5917c78` after the approved test-only
+  `deactivateWorkflow` operation.
+- Classification: `PASS_CURRENT_TRACKED_WORKFLOWS_AND_CANDIDATE_STATES_MATCH_RELEASE_LOCK`;
+  see `tasks/evidence/P2-ACT-007-LIVE-DRIFT-RECONCILIATION-2026-08-15.md`.
+- No WA-04 write, publish, rollback, customer message, credential change,
+  Meta change, or production Data Table mutation was made; only TEST-P1K was
+  safely deactivated.
 
 ## Scoreboard (update after every run)
 
@@ -462,14 +463,21 @@ above are not rewritten.
 
 | Surface | Current result | Evidence |
 |---|---|---|
-| WA-04 Products read/normalize/upsert | ✅ PASS | Active `9nj2rDvOxQkRP0IO`; execution `6569166`; 2 source rows, one normalized `__products` snapshot, one successful upsert |
+| WA-04 Products read/normalize/upsert | ✅ PASS | Active `9nj2rDvOxQkRP0IO`; current successful execution `6608846`; 2 source rows, one normalized `__products` snapshot, one successful upsert |
 | Live `__products` cache | ✅ PASS | Data Table `B1fxIalYyWzk4zkk`; P001 active at 450 BDT/stock 25; P002 inactive |
 | WA-01 product consumption structure | ✅ PASS | Active `xMlUjN9d6G1YGAuj`; three existing Code-node bodies changed; runtime validation 0 errors |
 | Product contract | ✅ PASS | `test-prompt1k-product-source.mjs`: 9/9 |
-| PRODUCT-A..F real WhatsApp matrix | 🟠 NOT RUN POST-PROMOTION | No new authorized inbound execution arrived during the observation window; no provider status was fabricated |
-| Current product-source acceptance | 🟠 NOT YET ACCEPTED | Customer-visible product facts and final Meta delivery statuses remain required |
+| PRODUCT-A..F real WhatsApp matrix | ✅ VERIFIED | Current post-promotion customer/provider evidence is preserved in `tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md`; no repeat was performed for this drift reconciliation |
+| Current product-source acceptance | ✅ ACCEPTED_CURRENT_SCOPE | Product facts, inactive/unknown handling, prompt-injection resistance, stock, and mixed Bangla-English evidence are accepted for the bounded supervised text pilot |
 
-The real inbound execution available for historical context (`6567518`)
-predates this promotion and is not sufficient for PRODUCT-A..F acceptance.
-The exact remaining manual test is documented in
-`tasks/evidence/PROMPT-1K-P2-product-production-acceptance.md`.
+The historical pre-promotion execution (`6567518`) remains historical and is
+not used as current proof. The current post-promotion matrix is maintained in
+the P2-ACT-005 evidence record; this closure did not send another WhatsApp
+message.
+
+## Prompt 2 — P2-ACT-007 current closure
+
+The current WA-04 identity and candidate active states now match the release
+lock. TEST-P1K is inactive, WA-04 `92594fa5…` is the verified saved/published
+state, and the earlier live-drift snapshot remains preserved as history. The
+current bounded supervised text pilot is accepted; full P0 hardening is not.

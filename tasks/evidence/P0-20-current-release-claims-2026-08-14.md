@@ -42,3 +42,16 @@ reconciled. No broader claim is made.
 - Product source promotion is live and the seven-row post-promotion product/mixed-language matrix is `CUSTOMER_ACCEPTED`; `P2-ACT-005` is verified and closed for the current text pilot.
 - Independent alerting/SLO ownership (`P2-ACT-002`), recovery backup/RPO/RTO ownership (`P2-ACT-003`), and installed n8n server-version verification (`P2-ACT-006`) are deferred until owner-controlled VPS/hosting access; they are not verified and are not current-session actions. Consent/legal decisions are future-only while proactive messaging is disabled; no business traffic/SLA action is required for the current pilot.
 - Therefore the current release is not represented as unrestricted production accepted, and Prompt-2 acceptance remains `NOT_COMPLETE`.
+
+## Current closure reconciliation — 2026-08-15
+
+The prior blocked claim snapshot is preserved. P2-ACT-007 has now reconciled
+the live identity lock: WA-04 `92594fa5…` is the approved product-source
+state, the stale `d444b20b…` pointer is retained as history, and the known
+TEST-P1K test harness is inactive. Current claims are therefore accepted only
+as a **bounded supervised small-business text pilot**. P0-20 is `CLOSED` for
+that current scope; it does not claim unrestricted production, media,
+proactive campaigns, multi-tenancy, enterprise readiness, arbitrary scale,
+independent monitoring, full disaster recovery, or automatic failover. See
+`tasks/evidence/P2-ACT-007-LIVE-DRIFT-RECONCILIATION-2026-08-15.md` and the
+fresh parity record.

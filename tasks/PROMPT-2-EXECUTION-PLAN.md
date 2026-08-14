@@ -1,6 +1,6 @@
 # Prompt 2 Execution Plan — WhatsApp Production Remediation
 
-Status: PROMPT_2_EXECUTION_COMPLETE; CURRENT_SCOPE_RECONCILIATION_BLOCKED_LIVE_DRIFT_P2-ACT-007
+Status: PROMPT_2_EXECUTION_COMPLETE; CURRENT_SCOPE_ACCEPTANCE_COMPLETE; P2-ACT-007_VERIFIED
 Started: 2026-08-14
 Repository: `/home/mojahid/dev/n8n`
 Approved management route: `n8n-local`
@@ -14,14 +14,14 @@ The one bounded handoff pass was completed on 2026-08-14 from the repository, cu
 
 | Area | Current status | Evidence / consequence |
 |---|---|---|
-| Text pilot | `CURRENT_LIMITATION` / not yet accepted as an unrestricted production claim | Current scope remains one supervised small-business text pilot; Prompt-1 deferred guarantees remain explicit. |
+| Text pilot | `ACCEPTED_CURRENT_SCOPE` / bounded supervised pilot only | Current scope is one supervised small-business text pilot; Prompt-1 deferred guarantees remain explicit. |
 | Bot name / TEST 1.7 | `SUPERSEDED_OLD_BLOCKER` | Current live cache reads `Mira`; do not ask for the old `Mira-Test` restoration again. |
 | Business source | `CURRENTLY_RECONCILED` with historical conflict preserved | Current cache `businessInfo` and `__knowledge` agree on the observed delivery/opening-hours values; historical disagreement remains evidence only. |
 | Product source | `CUSTOMER_ACCEPTED` for the current text matrix | Active WA-04 feeds `__products`; current cache contains the promoted snapshot. PRODUCT-A through PRODUCT-F and mixed Bangla-English are now correlated through current WA-01/SUB-1 executions and Meta final statuses. |
 | Media | `DEFERRED_OWNER` | Phase-3 gateway, SUB-2, provider harness, and product-media candidates remain inactive. Offline evidence is not customer acceptance. |
 | Transactional architecture | `DEFERRED_FUTURE_ACCEPTED_RISK` | Google Sheets plus n8n Data Tables remain the current pilot strategy. PostgreSQL staging is preserved for future triggers; Redis and queue mode remain deferred. |
 | Retention | `CURRENT_LIMITATION` | Technical minimization is accepted; effective instance pruning and legal/business retention decisions remain unverified. No live retention setting was changed. |
-| Live parity | `BLOCKED_LIVE_DRIFT` | Fresh `n8n-local` health is healthy, but live WA-04 version `92594fa5-...` differs from approved `d444b20b-...`, and TEST-P1K is active although manifest/evidence classify it inactive. Installed n8n server version remains `UNKNOWN`. See `tasks/evidence/P0-18-live-drift-2026-08-15.md`. |
+| Live parity | `PASS_CURRENT_TRACKED_WORKFLOWS_AND_CANDIDATE_STATES_MATCH_RELEASE_LOCK` | Fresh `n8n-local` health/inventory/full reads prove WA-04 saved/published `92594fa5-...` is the approved product-source graph, the stale `d444b20b-...` pointer was reconciled, and TEST-P1K is inactive. Installed n8n server version remains `UNKNOWN`. See `tasks/evidence/P2-ACT-007-LIVE-DRIFT-RECONCILIATION-2026-08-15.md`. |
 
 ## Canonical Prompt-2 scope
 
@@ -44,9 +44,9 @@ The current canonical master plan verifies these exact issue titles:
 
 | Wave | Issue | Dependency | Current evidence | Planned minimum work | Test gate | Status | Commit | Human Action | Next action |
 |---|---|---|---|---|---|---|---|---|---|
-| P2-A | P0-18 | Prompt-1 manifest/live parity | Repository lock and historical parity are preserved; fresh read reports WA-04 version drift and an active TEST-P1K candidate | Hold all n8n writes and reconcile the live pointers through P2-ACT-007 | Fresh live identity/state matches an approved record before protected writes | `BLOCKED_LIVE` | `18fff71`, `c9baad1` | P2-ACT-007 | Operator confirms/reconciles exact live change; rerun parity |
+| P2-A | P0-18 | Prompt-1 manifest/live parity | Current WA-04 `92594fa5-...` is semantically the approved product-source promotion; TEST-P1K was conclusively identified as the known test-only harness and deactivated | Reconcile current manifest/lock to live truth; preserve historical `d444b20b-...` pointer and deactivate only TEST-P1K | Fresh live identity/state matches the reconciled release lock; protected preflight passes | `CLOSED` | `PENDING_P2_ACT_007_CLOSURE_COMMIT` | — | Stop after final parity; do not start P1 |
 | P2-A | P0-19 | P0-18 release identity | Vendor/model register remains current enough for the bounded pilot; installed n8n server version is `UNKNOWN` | Keep non-mutating register and no-auto-upgrade policy | Unknown/version freshness fixtures; no version claim | `DEFERRED_FUTURE_ACCEPTED_RISK` | `18fff71`, `c9baad1` | — | Reopen only after owner-controlled VPS/container access |
-| P2-A | P0-20 | All later issues for final closure | Claims remain bounded to a supervised text pilot; current live identity drift prevents acceptance | Keep capability matrix bounded and blocked by P0-18 | Claim scan plus current live parity | `BLOCKED_LIVE` | `18fff71`, `0395ca0`, `c9baad1` | P2-ACT-007 | Resolve live drift; stop before P1 |
+| P2-A | P0-20 | All later issues for final closure | Claims are bounded to the proven supervised text pilot and current live identity is now reconciled | Keep capability matrix bounded; preserve future/deferred exclusions | Claim scan plus current live parity | `CLOSED` | `PENDING_P2_ACT_007_CLOSURE_COMMIT` | — | Stop before P1 |
 | P2-B | P0-13 | Current outbound inventory | Support suppression contract is preserved; proactive producers are disabled by scope | Keep consent contract and deterministic tests; no campaigns | Offline consent/suppression cases; no proactive claim | `DEFERRED_FUTURE_ACCEPTED_RISK` | `7a5820e`, `c9baad1` | — | Reopen only if proactive scope changes |
 | P2-B | P0-14 | P0-13 suppression and P0-20 claims | Threat model/corpus and current product guard support defense in depth; no perfect-security claim | Preserve trust boundaries and synthetic corpus | No secret/config/product/tenant/suppression bypass in corpus | `DEFERRED_FUTURE_ACCEPTED_RISK` | `7a5820e`, `c9baad1` | — | Keep media/tool threats deferred |
 | P2-B | P0-15 | Current single-business scope | Single-business boundary and offline A/B isolation evidence are current; multi-tenant is unclaimed | Preserve single-business contract; no SaaS redesign | Synthetic A/B memory/state isolation | `DEFERRED_FUTURE_ACCEPTED_RISK` | `7a5820e`, `c9baad1` | — | Keep multi-tenant unclaimed |
@@ -54,11 +54,11 @@ The current canonical master plan verifies these exact issue titles:
 | P2-C | P0-11 | P0-18 lock and recovery artifacts | Repository rollback/inactive artifact proof is preserved; full VPS backup/key/RPO/RTO is inaccessible and deferred | Preserve runbook and rollback artifacts; no destructive restore | Offline artifact/hash checks only | `DEFERRED_FUTURE_ACCEPTED_RISK` | `17b8d55`, `c9baad1` | — | Reopen after owner-controlled VPS |
 | P2-D | P0-12 | P0-15 isolation and P0-16 signals | Conservative synthetic envelope remains `TESTED_ENVELOPE — NOT BUSINESS SLA` | Preserve side-effect-free capacity evidence; do not load-test real WhatsApp | Offline order/memory/cap/retry cases | `DEFERRED_FUTURE_ACCEPTED_RISK` | `17b8d55`, `c9baad1` | — | Reopen on SLA/scaling trigger |
 | P2-D | P0-17 | P0-13/P0-14 and Prompt-1 product evidence | 44-row matrix has 38 current text passes, 0 blocked, and 6 media rows deferred; product/mixed-language evidence is customer/provider correlated | Preserve one matrix; keep media inactive | Matrix schema and current customer/provider evidence | `DEFERRED_FUTURE_ACCEPTED_RISK` | `17b8d55`, `c9baad1` | — | No repeat product tests; do not activate media |
-| FINAL | P0-20 | P0-11..19 reconciliation | Claims are bounded, but P0-18 fresh live drift blocks current release identity acceptance | Reconcile current claims after P2-ACT-007 | Current claims do not exceed evidence and live parity passes | `BLOCKED_LIVE` | `0395ca0`, `c9baad1` | P2-ACT-007 | Resolve drift; stop before P1 |
+| FINAL | P0-20 | P0-11..19 reconciliation | Claims are bounded and P2-ACT-007 has reconciled current live identity | Reconcile current claims after P2-ACT-007 | Current claims do not exceed evidence and live parity passes | `CLOSED` | `PENDING_P2_ACT_007_CLOSURE_COMMIT` | — | Stop before P1 |
 
 ## Current wave
 
-`FINAL — owner scope freeze reconciled; Prompt-2 acceptance is blocked only by current live parity drift under P2-ACT-007; P2-ACT-002/P2-ACT-003/P2-ACT-006 are deferred future infrastructure actions; closure commit c074a42; stop before P1-01.`
+`FINAL — P2-ACT-007 verified; current live parity and deployment lock pass; Prompt-2 current-scope acceptance is complete. P2-ACT-002/P2-ACT-003/P2-ACT-006 remain deferred future infrastructure actions; full P0 hardening is not complete; stop before P1-01.`
 
 ## Guardrails and stop point
 
@@ -163,3 +163,31 @@ The checkpoint entries below are historical execution snapshots. The final accep
   future/deferred bounded issues and two live-blocked issues (P0-18/P0-20).
   Prompt-2 execution remains complete; current-pilot acceptance is not
   complete until the live drift is reconciled. Push performed: `NO`.
+
+### 2026-08-15 — P2-ACT-007 live-drift reconciliation
+
+- Fresh `n8n-local` health and full inventory/readback passed against
+  `https://vibeacademy.cloud`: 17 workflows, 7 active, 10 inactive, and no
+  archived workflows. WA-01, SUB-1, WA-03, WA-04, and WA-05 remain the five
+  active production workflows; all candidates, including TEST-P1K, are
+  inactive after the approved test-only deactivation.
+- WA-04 saved/draft and published version are both
+  `92594fa5-ad9e-4720-82af-11222a497668`; the approved
+  `d444b20b-304c-49b1-bc54-6183f7a7ea30` pointer was stale. Semantic comparison
+  found the approved Products read/normalization/cache path and no unknown
+  production behavior, so classification is
+  `APPROVED_LEGITIMATE_CURRENT_PRODUCTION_STATE_MANIFEST_STALE`; no WA-04
+  rollback or write was performed.
+- TEST-P1K `6P4XzmzQNgRkcE9H` was conclusively verified as the known Prompt-1K
+  test-only source-contract harness with no production caller, Meta send, or
+  production cache/table mutation. It was deactivated with one
+  `deactivateWorkflow` operation and re-read inactive.
+- Latest WA-04 execution `6609459` completed successfully and read/upserted Config,
+  Quick_Replies, Knowledge, and Products. The current `__products` snapshot
+  contains active P001 (450 BDT, stock 25) and inactive P002; no customer
+  message was sent. Validation has zero errors; existing non-blocking warnings
+  remain documented.
+- P2-ACT-007 is `VERIFIED`; P0-18 and P0-20 are `CLOSED` for the current
+  bounded release scope. Prompt-2 acceptance is complete for the current
+  supervised pilot; future infrastructure/enterprise/media/scaling guarantees
+  remain deferred and unclaimed. Push performed: `NO`.
