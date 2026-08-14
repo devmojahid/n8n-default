@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "contract": "P0-13-CONSENT-EVIDENCE",
+  "captured_at": "2026-08-14T09:31:15Z",
+  "release_scope": "SUPERVISED_SMALL_BUSINESS_PILOT",
+  "current_storage": {
+    "suppression_source": "existing wa_state row keyed by pseudonymous wa_id; current opt_out field",
+    "new_production_table": false,
+    "raw_conversation_storage_in_contract": false
+  },
+  "required_fields": [
+    "customer_key",
+    "business_scope",
+    "purpose",
+    "source",
+    "proof_reference",
+    "granted_at",
+    "locale",
+    "withdrawn_at",
+    "current_suppression",
+    "last_updated_at",
+    "provenance_version"
+  ],
+  "allowed_purposes": ["SERVICE", "TRANSACTIONAL", "MARKETING", "REENGAGEMENT"],
+  "allowed_sources": ["EXPLICIT_INBOUND", "CHECKOUT", "SIGNED_FORM", "OWNER_APPROVED_IMPORT", "UNKNOWN"],
+  "invariants": [
+    "The LLM cannot grant, withdraw, or override consent.",
+    "Opt-out/suppression is evaluated deterministically before any proactive outbound decision.",
+    "Unknown proof fails closed for proactive/template/campaign use.",
+    "Withdrawn consent fails closed until an explicit re-opt-in is recorded for the same purpose.",
+    "A normal inbound service message is not inferred to be marketing consent.",
+    "Duplicate grants with the same proof reference are idempotent; conflicting duplicate records require review.",
+    "An opt-out control confirmation may be sent as the direct response to the opt-out action; it does not reactivate proactive messaging."
+  ],
+  "current_outbound_surface": [
+    {"producer": "WA-01 inbound service response", "status": "ACTIVE", "consent_mode": "INBOUND_SERVICE_REPLY"},
+    {"producer": "WA-01 quick reply / AI / product response", "status": "ACTIVE", "consent_mode": "INBOUND_SERVICE_REPLY"},
+    {"producer": "WA-03/WA-01 admin or handoff alert", "status": "ACTIVE", "consent_mode": "OPERATOR_ALERT_NOT_CUSTOMER_CAMPAIGN"},
+    {"producer": "WA-02 follow-up", "status": "INACTIVE_NOT_IMPLEMENTED", "consent_mode": "PROACTIVE"},
+    {"producer": "Reminder/re-engagement/campaign/template producer", "status": "DEFERRED", "consent_mode": "PROACTIVE"}
+  ],
+  "current_release_policy": {
+    "PROACTIVE_MESSAGING": "DISABLED_BY_RELEASE_SCOPE",
+    "unknown_consent": "DENY_PROACTIVE",
+    "withdrawn_consent": "DENY_PROACTIVE",
+    "category_mismatch": "DENY_PROACTIVE",
+    "locale_mismatch": "DENY_PROACTIVE_OR_REQUIRE_REVIEW",
+    "llm_authority": "NONE"
+  },
+  "future_record_example_fields_only": {
+    "customer_key": "sha256:synthetic-customer-a",
+    "business_scope": "SINGLE_BUSINESS_CURRENT_PILOT",
+    "purpose": "SERVICE",
+    "source": "EXPLICIT_INBOUND",
+    "proof_reference": "secure-record-ref:synthetic-001",
+    "granted_at": "2026-08-14T00:00:00Z",
+    "locale": "en",
+    "withdrawn_at": null,
+    "current_suppression": false,
+    "last_updated_at": "2026-08-14T00:00:00Z",
+    "provenance_version": "consent-v1"
+  }
+}

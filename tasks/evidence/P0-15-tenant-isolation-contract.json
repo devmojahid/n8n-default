@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "contract": "P0-15-SINGLE-BUSINESS-ISOLATION",
+  "captured_at": "2026-08-14T09:31:15Z",
+  "TENANT_SCOPE": "SINGLE_BUSINESS",
+  "current_scope": {
+    "meta_app": "configured current app; identifier intentionally not copied",
+    "waba": "configured current WABA; identifier intentionally not copied",
+    "phone_number": "configured current phone-number scope; identifier intentionally not copied",
+    "google_sheet": "current merchant control panel; sheet identifier intentionally not copied",
+    "configuration": "single wa_config_cache snapshot",
+    "memory_namespace": "wa_id session key",
+    "data_tables": ["wa_config_cache", "wa_dedupe", "wa_buffer", "wa_state", "wa_errors", "wa_handoffs", "wa_message_status"],
+    "credentials": "named n8n credential references only",
+    "operator": "single supervised business operator"
+  },
+  "current_state_key_audit": {
+    "customer_state": "wa_id",
+    "dedupe": "wamid",
+    "buffer": "wa_id plus row identity",
+    "memory": "wa_id",
+    "global_cap": "__global__",
+    "tenant_key_present": false,
+    "multi_business_safe": false
+  },
+  "current_controls": {
+    "single_business_declaration": true,
+    "customer_memory_separation": "required and synthetically tested",
+    "ingress_phone_business_allowlist": "candidate contract evaluated offline; not promoted to active production without approval",
+    "cross_tenant_marketing_claim": false,
+    "new_database_or_queue": false
+  },
+  "future_multi_tenant_requirements": [
+    "tenant-aware primary keys for state, dedupe, buffer, consent, handoff, status, and caps",
+    "tenant-specific credentials and Meta phone/WABA binding",
+    "tenant-specific config/product/knowledge snapshots",
+    "tenant-aware memory and handoff",
+    "tenant quotas, metrics, audit, and recovery",
+    "negative cross-tenant tests for every read/write/action path",
+    "owner-approved multi-business release and marketing claim"
+  ],
+  "release_disposition": "CURRENT_SINGLE_TENANT_BOUNDARY_PROVEN_FUTURE_MULTI_TENANT_DEFERRED"
+}
