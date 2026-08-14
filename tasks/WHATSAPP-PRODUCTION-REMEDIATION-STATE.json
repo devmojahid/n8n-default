@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-14T18:17:18Z",
-  "last_updated_by": "Codex Prompt 2 owner-gate verification and counter reconciliation",
+  "last_updated_at": "2026-08-14T18:54:18Z",
+  "last_updated_by": "Codex Prompt 2 current-pilot scope freeze and live-drift reconciliation",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -62,8 +62,8 @@
     ],
     "started_at": "2026-08-14T00:00:00Z",
     "completed_at": "2026-08-14T10:05:49Z",
-    "closure_reconciliation_completed_at": "2026-08-14T14:41:27Z",
-    "closure_reconciliation_status": "COMPLETE_STATE_COHERENCE_AND_ACCEPTANCE_VERDICT_RECORDED",
+    "closure_reconciliation_completed_at": "2026-08-14T18:54:18Z",
+    "closure_reconciliation_status": "COMPLETE_SCOPE_FREEZE_RECONCILIATION_BLOCKED_LIVE_DRIFT",
     "stop_before": "P1-01",
     "execution_status": "COMPLETE",
     "push_performed": false
@@ -71,31 +71,34 @@
   "current_issue_status_authority": {
     "current_prompt2_fields": "issues[].status, issues[].evidence_level, issues[].release_disposition, issues[].current_prompt2_evidence, and issues[].current_prompt2_human_actions",
     "disposition_map": "prompt2_issue_dispositions",
+    "current_scope_freeze_fields": "prompt2_final_reconciliation, prompt2_human_actions, current_release_scope.owner_scope_freeze, and tasks/FUTURE-INFRASTRUCTURE-HARDENING.md",
+    "current_live_parity_authority": "Fresh n8n-local read; historical parity artifacts remain historical when a later read reports drift",
     "legacy_prompt1_bootstrap_fields_preserved": true,
     "legacy_prompt1_status_fields_are_not_current": true,
-    "captured_at": "2026-08-14T14:41:27Z"
+    "captured_at": "2026-08-14T18:54:18Z"
   },
   "prompt2_handoff": {
     "captured_at": "2026-08-14T00:00:00Z",
     "status": "RECONCILED_ONCE",
-    "current_text_pilot": "CURRENT_LIMITATION; SUPERVISED_SMALL_BUSINESS_PILOT; NOT_YET_ACCEPTED_AS_UNRESTRICTED_PRODUCTION",
+    "current_text_pilot": "CURRENT_LIMITATION; SUPERVISED_SMALL_BUSINESS_PILOT; NOT_YET_ACCEPTED_AS_UNRESTRICTED_PRODUCTION; CURRENT_PARITY_BLOCKED",
     "bot_name_test_1_7": "SUPERSEDED_OLD_BLOCKER; CURRENT_CACHE_READS_Mira",
     "business_source_consistency": "CURRENT_CACHE_RECONCILED; HISTORICAL_CONFLICT_PRESERVED",
     "product_source": "PRODUCTION_RUNTIME_PROVEN_SOURCE_TO_CACHE; CURRENT_PRODUCT_A_TO_F_AND_MIXED_MATRIX_CUSTOMER_ACCEPTED",
     "media": "DEFERRED_OWNER; ALL_PHASE3_WORKFLOWS_INACTIVE",
     "transactional_architecture": "DEFERRED_FUTURE_ACCEPTED_RISK; GOOGLE_SHEETS_PLUS_N8N_DATA_TABLES",
     "retention": "CURRENT_LIMITATION; TECHNICAL_MINIMIZATION_ACCEPTED_EFFECTIVE_PRUNING_AND_LEGAL_RETENTION_UNKNOWN",
-    "unexpected_live_drift": false,
+    "unexpected_live_drift": true,
     "installed_n8n_version": "UNKNOWN",
-    "n8n_control_plane_version": "2.69.0; NOT_INSTALLED_SERVER_VERSION"
+    "n8n_control_plane_version": "2.69.0; NOT_INSTALLED_SERVER_VERSION",
+    "current_prompt2_live_parity": "BLOCKED_LIVE_DRIFT; see tasks/evidence/P0-18-live-drift-2026-08-15.md"
   },
-  "prompt2_current_notes": "Prompt-2 closure reconciled current live cache/source truth: botName is Mira, current business source values agree, and the post-promotion PRODUCT-A..F plus mixed-language matrix is customer/provider accepted. Media/PostgreSQL/Redis/queue mode remain deferred. P2-ACT-002, P2-ACT-003, and P2-ACT-006 are the only open current-release actions; stop before P1.",
+  "prompt2_current_notes": "Current scope is SUPERVISED_SMALL_BUSINESS_PILOT. Product/text evidence remains accepted for the bounded pilot and P2-ACT-002, P2-ACT-003, and P2-ACT-006 are deferred until owner-controlled VPS/hosting access; they are not verified. Fresh n8n-local parity found unapproved current WA-04 and TEST-P1K active/version state, so P0-18/P0-20 and current pilot acceptance are blocked by P2-ACT-007. No n8n writes were performed; stop before P1.",
   "current_release_scope": {
     "decision_recorded_at": "2026-08-13T15:23:18Z",
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
     "CURRENT_STORAGE_STRATEGY": "Google Sheets plus existing n8n Data Tables for lightweight configuration, knowledge, control data, and existing pilot state.",
     "FUTURE_SCALING_STRATEGY": "Dedicated transactional PostgreSQL inbox/outbox/data plane; Redis or n8n queue mode only when traffic and reliability requirements justify the operating burden.",
-    "current_text_pilot_scope": "NOT_YET_ACCEPTED",
+    "current_text_pilot_scope": "NOT_YET_ACCEPTED_BLOCKED_LIVE_DRIFT",
     "full_production_hardening": "NOT_COMPLETE_DEFERRED",
     "production_claims_not_allowed": [
       "enterprise ready",
@@ -115,7 +118,14 @@
       "stronger SLA requirement",
       "operationally meaningful queue or backlog",
       "business requirement for stronger delivery or idempotency guarantees"
-    ]
+    ],
+    "owner_scope_freeze": {
+      "monitoring": "DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
+      "full_infrastructure_recovery": "DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
+      "installed_n8n_server_version": "UNKNOWN; DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
+      "automatic_failover": "NOT_PART_OF_CURRENT_PILOT",
+      "future_backlog": "tasks/FUTURE-INFRASTRUCTURE-HARDENING.md"
+    }
   },
   "final_reconciliation": {
     "status_scope": "HISTORICAL_PROMPT1_HANDOFF; prompt2_final_reconciliation is the current Prompt-2 acceptance authority",
@@ -128,7 +138,13 @@
     "production_behavior_changed": false,
     "production_activation_or_publish": false,
     "git_push_performed": false,
-    "p0_11_started": false
+    "p0_11_started": false,
+    "current_prompt2_live_reconciliation": {
+      "status": "BLOCKED_LIVE_DRIFT",
+      "evidence": "tasks/evidence/P0-18-live-drift-2026-08-15.md",
+      "observed_at": "2026-08-14T18:54:18Z",
+      "note": "The preceding fields are preserved historical Prompt-1 snapshot values; current Prompt-2 parity is authoritative in prompt2_final_reconciliation."
+    }
   },
   "prompt1c_live_gate_reconciliation": {
     "captured_at": "2026-08-13T12:33:25Z",
@@ -2008,13 +2024,13 @@
       "priority": "P0",
       "wave": "W10",
       "prompt_scope": 2,
-      "status": "READY_FOR_APPROVAL",
+      "status": "DEFERRED_FUTURE_ACCEPTED_RISK",
       "evidence_level": "OFFLINE_FIXTURE",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_RELEASE_REQUIRED; FULL_RECOVERY_AND_RPO_RTO_APPROVAL_OPEN",
-      "current_prompt2_evidence": ["tasks/evidence/P0-11-recovery-restore-failover-2026-08-14.md", "tasks/RECOVERY-RUNBOOK.md", "tasks/evidence/P0-11-version-history-2026-08-14.json"],
-      "current_prompt2_human_actions": ["P2-ACT-003"],
+      "release_disposition": "CURRENT_RELEASE_LIMITATION_ACCEPTED; FULL_INFRASTRUCTURE_RECOVERY_AND_RPO_RTO_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
+      "current_prompt2_evidence": ["tasks/evidence/P0-11-recovery-restore-failover-2026-08-14.md", "tasks/RECOVERY-RUNBOOK.md", "tasks/evidence/P0-11-version-history-2026-08-14.json", "tasks/FUTURE-INFRASTRUCTURE-HARDENING.md"],
+      "current_prompt2_human_actions": [],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
@@ -2046,8 +2062,8 @@
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Verify P2-ACT-003; retain offline-only recovery classification until backup custody and RPO/RTO are proven.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "next_action": "Keep repository rollback evidence; reopen full backup/key custody, isolated restore, and measured RPO/RTO only after owner-controlled VPS/hosting access.",
+      "updated_at": "2026-08-14T18:54:18Z"
     },
     {
       "id": "P0-12",
@@ -2055,11 +2071,11 @@
       "priority": "P0",
       "wave": "W10",
       "prompt_scope": 2,
-      "status": "READY_FOR_APPROVAL",
+      "status": "DEFERRED_FUTURE_ACCEPTED_RISK",
       "evidence_level": "OFFLINE_FIXTURE",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_RELEASE_REQUIRED_WITH_TESTED_ENVELOPE; TESTED_ENVELOPE_NOT_BUSINESS_SLA",
+      "release_disposition": "CURRENT_PILOT_ENVELOPE_ACCEPTED; TESTED_ENVELOPE_NOT_BUSINESS_SLA; HIGHER_SCALE_AND_ARBITRARY_CONCURRENCY_DEFERRED",
       "current_prompt2_evidence": ["tasks/evidence/P0-12-capacity-envelope-2026-08-14.md", "tasks/evidence/P0-12-capacity-envelope.json"],
       "current_prompt2_human_actions": [],
       "dependencies": [],
@@ -2093,8 +2109,8 @@
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Keep TESTED_ENVELOPE — NOT BUSINESS SLA; reopen only on an owner SLA request or documented scaling trigger.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "next_action": "Keep TESTED_ENVELOPE — NOT BUSINESS SLA; reopen only on an owner SLA request or documented scaling/concurrency trigger.",
+      "updated_at": "2026-08-14T18:54:18Z"
     },
     {
       "id": "P0-13",
@@ -2102,11 +2118,11 @@
       "priority": "P0",
       "wave": "W5/W9",
       "prompt_scope": 2,
-      "status": "READY_FOR_APPROVAL",
+      "status": "DEFERRED_FUTURE_ACCEPTED_RISK",
       "evidence_level": "OFFLINE_FIXTURE",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_RELEASE_REQUIRED_FOR_ACTIVE_OUTBOUND; PROACTIVE_DISABLED_BY_RELEASE_SCOPE",
+      "release_disposition": "CURRENT_SUPPORT_SCOPE_ACCEPTED; PROACTIVE_MESSAGING_DISABLED_BY_RELEASE_SCOPE; FUTURE_CONSENT_PURPOSE_AND_RETENTION_DEFERRED",
       "current_prompt2_evidence": ["tasks/evidence/P0-13-consent-evidence-model-2026-08-14.md", "tasks/evidence/P0-13-consent-contract.json"],
       "current_prompt2_human_actions": [],
       "dependencies": [],
@@ -2140,8 +2156,8 @@
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Keep proactive messaging disabled; future reopening requires the consent/legal decision represented by P2-ACT-001.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "next_action": "Keep proactive messaging disabled and deterministic suppression intact; reopen future consent/legal work only if proactive scope changes.",
+      "updated_at": "2026-08-14T18:54:18Z"
     },
     {
       "id": "P0-14",
@@ -2149,11 +2165,11 @@
       "priority": "P0",
       "wave": "W6/W9",
       "prompt_scope": 2,
-      "status": "READY_FOR_APPROVAL",
+      "status": "DEFERRED_FUTURE_ACCEPTED_RISK",
       "evidence_level": "OFFLINE_FIXTURE",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_RELEASE_REQUIRED; DEFENSE_IN_DEPTH_NO_PERFECT_PREVENTION_CLAIM",
+      "release_disposition": "CURRENT_SUPERVISED_PILOT_DEFENSE_IN_DEPTH_ACCEPTED; NO_PERFECT_PREVENTION_CLAIM; FUTURE_MEDIA_AND_TOOL_THREATS_DEFERRED",
       "current_prompt2_evidence": ["tasks/evidence/P0-14-PROMPT-INJECTION-THREAT-MODEL-2026-08-14.md", "tasks/evidence/P0-14-adversarial-corpus.json"],
       "current_prompt2_human_actions": [],
       "dependencies": [],
@@ -2187,8 +2203,8 @@
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Retain offline adversarial corpus and current Product-E live guard; do not claim perfect prompt-injection prevention.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "next_action": "Retain the threat model/corpus and current product guard; reopen broader media/tool-runtime testing only with an approved feature scope.",
+      "updated_at": "2026-08-14T18:54:18Z"
     },
     {
       "id": "P0-15",
@@ -2196,11 +2212,11 @@
       "priority": "P0",
       "wave": "W9",
       "prompt_scope": 2,
-      "status": "READY_FOR_APPROVAL",
+      "status": "DEFERRED_FUTURE_ACCEPTED_RISK",
       "evidence_level": "OFFLINE_FIXTURE",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_SINGLE_TENANT_BOUNDARY_PROVEN; FUTURE_MULTI_TENANT_DEFERRED",
+      "release_disposition": "CURRENT_SINGLE_BUSINESS_BOUNDARY_ACCEPTED; FUTURE_MULTI_TENANT_DEFERRED",
       "current_prompt2_evidence": ["tasks/evidence/P0-15-tenant-isolation-contract-2026-08-14.md", "tasks/evidence/P0-15-tenant-isolation-contract.json"],
       "current_prompt2_human_actions": [],
       "dependencies": [],
@@ -2235,7 +2251,7 @@
         "Future scope."
       ],
       "next_action": "Keep TENANT_SCOPE=SINGLE_BUSINESS; do not market or implement multi-tenant behavior without a new isolation program.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "updated_at": "2026-08-14T18:54:18Z"
     },
     {
       "id": "P0-16",
@@ -2243,13 +2259,13 @@
       "priority": "P0",
       "wave": "W4/W11",
       "prompt_scope": 2,
-      "status": "READY_FOR_APPROVAL",
+      "status": "DEFERRED_FUTURE_ACCEPTED_RISK",
       "evidence_level": "OFFLINE_FIXTURE",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_RELEASE_REQUIRED; INDEPENDENT_ALERTING_AND_SLO_APPROVAL_OPEN",
+      "release_disposition": "CURRENT_RELEASE_LIMITATION_ACCEPTED; INDEPENDENT_MONITORING_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
       "current_prompt2_evidence": ["tasks/evidence/P0-16-monitoring-and-slo-2026-08-14.md", "tasks/evidence/P0-16-monitoring-contract.json"],
-      "current_prompt2_human_actions": ["P2-ACT-002"],
+      "current_prompt2_human_actions": [],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
@@ -2281,8 +2297,8 @@
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Verify P2-ACT-002; keep independent alerting and owner-approved SLOs open until proven.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "next_action": "Keep the manual readiness check documented; reopen independent monitoring and owner-approved SLO proof after owner-controlled VPS/hosting access or an unattended/SLA requirement.",
+      "updated_at": "2026-08-14T18:54:18Z"
     },
     {
       "id": "P0-17",
@@ -2290,11 +2306,11 @@
       "priority": "P0",
       "wave": "W1/W7/W10",
       "prompt_scope": 2,
-      "status": "READY_FOR_APPROVAL",
+      "status": "DEFERRED_FUTURE_ACCEPTED_RISK",
       "evidence_level": "CUSTOMER_ACCEPTED",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_TEXT_PILOT_MATRIX_ACCEPTED; MEDIA_DEFERRED_BY_SCOPE",
+      "release_disposition": "CURRENT_TEXT_PRODUCT_AND_MIXED_LANGUAGE_MATRIX_ACCEPTED; MEDIA_DEFERRED_BY_SCOPE",
       "current_prompt2_evidence": ["tasks/evidence/P0-17-e2e-acceptance-matrix-2026-08-14.md", "tasks/evidence/P0-17-e2e-acceptance-matrix.json", "tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md"],
       "current_prompt2_human_actions": [],
       "dependencies": [],
@@ -2329,7 +2345,7 @@
         "Future scope."
       ],
       "next_action": "Preserve the current seven-row text/product matrix; keep all media candidates inactive and deferred.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "updated_at": "2026-08-14T18:54:18Z"
     },
     {
       "id": "P0-18",
@@ -2337,13 +2353,13 @@
       "priority": "P0",
       "wave": "W0",
       "prompt_scope": 2,
-      "status": "CLOSED",
-      "evidence_level": "PRODUCTION_RUNTIME_PROVEN",
+      "status": "BLOCKED_LIVE",
+      "evidence_level": "HISTORICAL_RUNTIME",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_RELEASE_REQUIRED",
-      "current_prompt2_evidence": ["tasks/evidence/P0-18-deployment-lock-2026-08-14.md", "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-14.json"],
-      "current_prompt2_human_actions": [],
+      "release_disposition": "CURRENT_RELEASE_REQUIRED; BLOCKED_LIVE_DRIFT",
+      "current_prompt2_evidence": ["tasks/evidence/P0-18-deployment-lock-2026-08-14.md", "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-14.json", "tasks/evidence/P0-18-live-drift-2026-08-15.md"],
+      "current_prompt2_human_actions": ["P2-ACT-007"],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
@@ -2351,13 +2367,13 @@
         "release-manifest.json",
         "tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json"
       ],
-      "root_cause_summary": "Machine-readable release identity and a fail-closed repository deployment lock now protect current live/candidate parity.",
+      "root_cause_summary": "The repository manifest and fail-closed lock exist, but fresh live state no longer matches the approved WA-04 version pointer and TEST-P1K inactive classification.",
       "research": [],
       "implementation": {
         "planned": [],
         "completed": ["Current manifest parity, explicit workflow classifications, rollback references, and mismatch fixture tests."],
         "not_done": [
-          "Live MCP parity is still mandatory before any protected write; no automatic publish or activation is allowed."
+          "Fresh live parity must be reconciled before any protected write; no automatic publish, activation, deactivation, or rollback is allowed."
         ]
       },
       "before_hashes": {},
@@ -2372,12 +2388,12 @@
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
       "commit_sha": "c9baad1",
-      "blocked_reason": "",
+      "blocked_reason": "Fresh n8n-local read reports WA-04 current version 92594fa5-... instead of approved d444b20b-... and TEST-P1K active with current version cd921fb4-... although manifest/evidence classify it inactive.",
       "remaining_risks": [
-        "Future scope; manifest does not authorize deployment."
+        "Current live identity/candidate-state drift remains unresolved; manifest does not authorize deployment."
       ],
-      "next_action": "Require fresh n8n-local parity and the deployment lock before any protected write.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "next_action": "Resolve P2-ACT-007 through owner/operator history review or approved reconciliation, then rerun read-only parity before any protected write.",
+      "updated_at": "2026-08-14T18:54:18Z"
     },
     {
       "id": "P0-19",
@@ -2385,13 +2401,13 @@
       "priority": "P0",
       "wave": "W0 + ongoing",
       "prompt_scope": 2,
-      "status": "TESTED_STAGING",
+      "status": "DEFERRED_FUTURE_ACCEPTED_RISK",
       "evidence_level": "STATIC_PRESENT",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_RELEASE_REQUIRED; INSTALLED_SERVER_VERSION_UNKNOWN",
-      "current_prompt2_evidence": ["tasks/evidence/P0-19-vendor-compatibility-2026-08-14.md", "tasks/VENDOR-COMPATIBILITY-REGISTER.json"],
-      "current_prompt2_human_actions": ["P2-ACT-006"],
+      "release_disposition": "CURRENT_RELEASE_LIMITATION_ACCEPTED; INSTALLED_SERVER_VERSION_UNKNOWN; HOST_VERIFICATION_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
+      "current_prompt2_evidence": ["tasks/evidence/P0-19-vendor-compatibility-2026-08-14.md", "tasks/VENDOR-COMPATIBILITY-REGISTER.json", "tasks/FUTURE-INFRASTRUCTURE-HARDENING.md"],
+      "current_prompt2_human_actions": [],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
@@ -2404,7 +2420,7 @@
         "planned": [],
         "completed": ["30-day register, freshness/status checker, current chat-model runtime reconciliation, and no-auto-upgrade policy."],
         "not_done": [
-          "Verify the target installed server version through P2-ACT-006 or retain UNKNOWN."
+          "Installed server version remains UNKNOWN until owner-controlled host/container access exists; no upgrade is authorized."
         ]
       },
       "before_hashes": {},
@@ -2423,8 +2439,8 @@
       "remaining_risks": [
         "Future scope."
       ],
-      "next_action": "Verify P2-ACT-006 or retain installed_n8n_version=UNKNOWN; continue the non-mutating 30-day compatibility watch.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "next_action": "Retain installed_n8n_version=UNKNOWN and continue the non-mutating compatibility watch; reopen host verification after owner-controlled VPS/container access.",
+      "updated_at": "2026-08-14T18:54:18Z"
     },
     {
       "id": "P0-20",
@@ -2432,26 +2448,26 @@
       "priority": "P0",
       "wave": "W0 + release gates",
       "prompt_scope": 2,
-      "status": "READY_FOR_APPROVAL",
+      "status": "BLOCKED_LIVE",
       "evidence_level": "STATIC_PRESENT",
       "historical_prompt1_status": "PENDING",
       "historical_prompt1_evidence_level": "UNVERIFIED",
-      "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK; OPEN_CURRENT_GATES_PREVENT_UNRESTRICTED_ACCEPTANCE",
-      "current_prompt2_evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md"],
-      "current_prompt2_human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
+      "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK; BLOCKED_BY_P0-18_LIVE_DRIFT",
+      "current_prompt2_evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md", "tasks/evidence/P0-18-live-drift-2026-08-15.md"],
+      "current_prompt2_human_actions": ["P2-ACT-007"],
       "dependencies": [],
       "live_workflows": [],
       "candidate_workflows": [],
       "repo_files": [
         "real-workflows/whatsapp-ai-agent/README.md"
       ],
-      "root_cause_summary": "Current release claims and capability matrix are bounded to evidence; remaining current gates prevent unrestricted acceptance.",
+      "root_cause_summary": "Current release claims remain bounded to the supervised text pilot, but current live manifest/candidate drift prevents current release identity and claims from being accepted.",
       "research": [],
       "implementation": {
         "planned": [],
         "completed": ["Current-release claim scan and evidence-linked capability matrix; future vision preserved as non-release intent."],
         "not_done": [
-          "Verify P2-ACT-002, P2-ACT-003, and P2-ACT-006 before any unrestricted acceptance claim."
+          "Keep all claims bounded and resolve P2-ACT-007 before accepting the current release identity."
         ]
       },
       "before_hashes": {},
@@ -2466,43 +2482,44 @@
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
       "commit_sha": "c9baad1",
-      "blocked_reason": "",
+      "blocked_reason": "P0-18 fresh live parity is unresolved; no unrestricted current-release claim is made.",
       "remaining_risks": [
-        "Future scope."
+        "Fresh live parity is blocked by unapproved WA-04 and TEST-P1K state/version pointers.",
+        "Future media, proactive, multi-tenant, scale, recovery, monitoring, and enterprise claims remain excluded."
       ],
-      "next_action": "Keep current claims bounded; verify P2-ACT-002, P2-ACT-003, and P2-ACT-006 before any unrestricted acceptance claim.",
-      "updated_at": "2026-08-14T14:41:27Z"
+      "next_action": "Keep current claims bounded; resolve live drift through P2-ACT-007 before any current-pilot acceptance claim.",
+      "updated_at": "2026-08-14T18:54:18Z"
     }
   ],
   "prompt2_summary": {
     "pending": 0,
     "in_progress": 0,
     "researched": 0,
-    "tested_staging": 1,
-    "ready_for_approval": 8,
-    "blocked": 0,
-    "deferred": 0,
-    "closed": 1,
-    "last_updated_at": "2026-08-14T18:17:18Z",
-    "counter_basis": "Derived from the ten current prompt2_issue_dispositions statuses: READY_FOR_APPROVAL=8, TESTED_STAGING=1, CLOSED=1; all other status counts are zero."
+    "tested_staging": 0,
+    "ready_for_approval": 0,
+    "blocked": 2,
+    "deferred": 8,
+    "closed": 0,
+    "last_updated_at": "2026-08-14T18:54:18Z",
+    "counter_basis": "Derived from the ten current prompt2_issue_dispositions statuses: DEFERRED_FUTURE_ACCEPTED_RISK=8 and BLOCKED_LIVE=2; all other status counts are zero."
   },
   "prompt2_issue_dispositions": {
-    "P0-11": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED; FULL_RECOVERY_AND_RPO_RTO_APPROVAL_OPEN", "evidence": ["tasks/evidence/P0-11-recovery-restore-failover-2026-08-14.md", "tasks/RECOVERY-RUNBOOK.md", "tasks/evidence/P0-11-version-history-2026-08-14.json"], "commit": "17b8d55", "human_actions": ["P2-ACT-003"]},
-    "P0-12": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED_WITH_TESTED_ENVELOPE; TESTED_ENVELOPE_NOT_BUSINESS_SLA", "evidence": ["tasks/evidence/P0-12-capacity-envelope-2026-08-14.md", "tasks/evidence/P0-12-capacity-envelope.json"], "commit": "17b8d55", "human_actions": []},
-    "P0-13": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED_FOR_ACTIVE_OUTBOUND; PROACTIVE_DISABLED_BY_RELEASE_SCOPE", "evidence": ["tasks/evidence/P0-13-consent-evidence-model-2026-08-14.md", "tasks/evidence/P0-13-consent-contract.json"], "commit": "7a5820e", "human_actions": []},
-    "P0-14": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED; DEFENSE_IN_DEPTH_NO_PERFECT_PREVENTION_CLAIM", "evidence": ["tasks/evidence/P0-14-PROMPT-INJECTION-THREAT-MODEL-2026-08-14.md", "tasks/evidence/P0-14-adversarial-corpus.json"], "commit": "7a5820e", "human_actions": []},
-    "P0-15": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_SINGLE_TENANT_BOUNDARY_PROVEN; FUTURE_MULTI_TENANT_DEFERRED", "evidence": ["tasks/evidence/P0-15-tenant-isolation-contract-2026-08-14.md", "tasks/evidence/P0-15-tenant-isolation-contract.json"], "commit": "7a5820e", "human_actions": []},
-    "P0-16": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED; INDEPENDENT_ALERTING_AND_SLO_APPROVAL_OPEN", "evidence": ["tasks/evidence/P0-16-monitoring-and-slo-2026-08-14.md", "tasks/evidence/P0-16-monitoring-contract.json"], "commit": "17b8d55", "human_actions": ["P2-ACT-002"]},
-    "P0-17": {"status": "READY_FOR_APPROVAL", "evidence_level": "CUSTOMER_ACCEPTED", "release_disposition": "CURRENT_TEXT_PILOT_MATRIX_ACCEPTED; MEDIA_DEFERRED_BY_SCOPE", "evidence": ["tasks/evidence/P0-17-e2e-acceptance-matrix-2026-08-14.md", "tasks/evidence/P0-17-e2e-acceptance-matrix.json", "tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md"], "commit": "c9baad1", "human_actions": []},
-    "P0-18": {"status": "CLOSED", "evidence_level": "PRODUCTION_RUNTIME_PROVEN", "release_disposition": "CURRENT_RELEASE_REQUIRED", "evidence": ["tasks/evidence/P0-18-deployment-lock-2026-08-14.md", "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-14.json"], "commit": "18fff71", "human_actions": []},
-    "P0-19": {"status": "TESTED_STAGING", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED; INSTALLED_SERVER_VERSION_UNKNOWN", "evidence": ["tasks/evidence/P0-19-vendor-compatibility-2026-08-14.md", "tasks/VENDOR-COMPATIBILITY-REGISTER.json"], "commit": "18fff71", "human_actions": ["P2-ACT-006"]},
-    "P0-20": {"status": "READY_FOR_APPROVAL", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK; OPEN_CURRENT_GATES_PREVENT_UNRESTRICTED_ACCEPTANCE", "evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md"], "commit": "c9baad1", "human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"]}
+    "P0-11": {"status": "DEFERRED_FUTURE_ACCEPTED_RISK", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_LIMITATION_ACCEPTED; FULL_INFRASTRUCTURE_RECOVERY_AND_RPO_RTO_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS", "evidence": ["tasks/evidence/P0-11-recovery-restore-failover-2026-08-14.md", "tasks/RECOVERY-RUNBOOK.md", "tasks/evidence/P0-11-version-history-2026-08-14.json", "tasks/FUTURE-INFRASTRUCTURE-HARDENING.md"], "commit": "17b8d55", "human_actions": []},
+    "P0-12": {"status": "DEFERRED_FUTURE_ACCEPTED_RISK", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_PILOT_ENVELOPE_ACCEPTED; TESTED_ENVELOPE_NOT_BUSINESS_SLA; HIGHER_SCALE_AND_ARBITRARY_CONCURRENCY_DEFERRED", "evidence": ["tasks/evidence/P0-12-capacity-envelope-2026-08-14.md", "tasks/evidence/P0-12-capacity-envelope.json"], "commit": "17b8d55", "human_actions": []},
+    "P0-13": {"status": "DEFERRED_FUTURE_ACCEPTED_RISK", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_SUPPORT_SCOPE_ACCEPTED; PROACTIVE_MESSAGING_DISABLED_BY_RELEASE_SCOPE; FUTURE_CONSENT_PURPOSE_AND_RETENTION_DEFERRED", "evidence": ["tasks/evidence/P0-13-consent-evidence-model-2026-08-14.md", "tasks/evidence/P0-13-consent-contract.json"], "commit": "7a5820e", "human_actions": []},
+    "P0-14": {"status": "DEFERRED_FUTURE_ACCEPTED_RISK", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_SUPERVISED_PILOT_DEFENSE_IN_DEPTH_ACCEPTED; NO_PERFECT_PREVENTION_CLAIM; FUTURE_MEDIA_AND_TOOL_THREATS_DEFERRED", "evidence": ["tasks/evidence/P0-14-PROMPT-INJECTION-THREAT-MODEL-2026-08-14.md", "tasks/evidence/P0-14-adversarial-corpus.json"], "commit": "7a5820e", "human_actions": []},
+    "P0-15": {"status": "DEFERRED_FUTURE_ACCEPTED_RISK", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_SINGLE_BUSINESS_BOUNDARY_ACCEPTED; FUTURE_MULTI_TENANT_DEFERRED", "evidence": ["tasks/evidence/P0-15-tenant-isolation-contract-2026-08-14.md", "tasks/evidence/P0-15-tenant-isolation-contract.json"], "commit": "7a5820e", "human_actions": []},
+    "P0-16": {"status": "DEFERRED_FUTURE_ACCEPTED_RISK", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_LIMITATION_ACCEPTED; INDEPENDENT_MONITORING_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS", "evidence": ["tasks/evidence/P0-16-monitoring-and-slo-2026-08-14.md", "tasks/evidence/P0-16-monitoring-contract.json"], "commit": "17b8d55", "human_actions": []},
+    "P0-17": {"status": "DEFERRED_FUTURE_ACCEPTED_RISK", "evidence_level": "CUSTOMER_ACCEPTED", "release_disposition": "CURRENT_TEXT_PRODUCT_AND_MIXED_LANGUAGE_MATRIX_ACCEPTED; MEDIA_DEFERRED_BY_SCOPE", "evidence": ["tasks/evidence/P0-17-e2e-acceptance-matrix-2026-08-14.md", "tasks/evidence/P0-17-e2e-acceptance-matrix.json", "tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md"], "commit": "c9baad1", "human_actions": []},
+    "P0-18": {"status": "BLOCKED_LIVE", "evidence_level": "HISTORICAL_RUNTIME", "release_disposition": "CURRENT_RELEASE_REQUIRED; BLOCKED_LIVE_DRIFT", "evidence": ["tasks/evidence/P0-18-deployment-lock-2026-08-14.md", "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-14.json", "tasks/evidence/P0-18-live-drift-2026-08-15.md"], "commit": "18fff71", "human_actions": ["P2-ACT-007"]},
+    "P0-19": {"status": "DEFERRED_FUTURE_ACCEPTED_RISK", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_LIMITATION_ACCEPTED; INSTALLED_SERVER_VERSION_UNKNOWN; HOST_VERIFICATION_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS", "evidence": ["tasks/evidence/P0-19-vendor-compatibility-2026-08-14.md", "tasks/VENDOR-COMPATIBILITY-REGISTER.json", "tasks/FUTURE-INFRASTRUCTURE-HARDENING.md"], "commit": "18fff71", "human_actions": []},
+    "P0-20": {"status": "BLOCKED_LIVE", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK; BLOCKED_BY_P0-18_LIVE_DRIFT", "evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md", "tasks/evidence/P0-18-live-drift-2026-08-15.md"], "commit": "c9baad1", "human_actions": ["P2-ACT-007"]}
   },
   "prompt2_final_reconciliation": {
-    "completed_at": "2026-08-14T14:41:27Z",
+    "completed_at": "2026-08-14T18:54:18Z",
     "execution_status": "COMPLETE_ALL_TEN_ISSUES_PROCESSED",
-    "acceptance_status": "NOT_COMPLETE_OPEN_P2-ACT-002_P2-ACT-003_P2-ACT-006",
-    "live_parity": "PASS_FRESH_N8N_LOCAL_RECHECK_2026-08-14T14:32:43Z; NO_UNEXPECTED_DRIFT",
+    "acceptance_status": "NOT_COMPLETE_BLOCKED_LIVE_DRIFT_P2-ACT-007",
+    "live_parity": "BLOCKED_LIVE_DRIFT_FRESH_N8N_LOCAL_RECHECK_2026-08-14T18:54:18Z",
     "production_workflow_changes": false,
     "production_customer_messages": false,
     "production_credentials_or_meta_settings_changed": false,
@@ -2510,28 +2527,39 @@
     "stop_point": "STOP_BEFORE_P1-01",
     "verified_human_actions": ["P2-ACT-005"],
     "not_required_current_release_actions": ["P2-ACT-001", "P2-ACT-004"],
-    "open_human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
+    "open_human_actions": ["P2-ACT-007"],
+    "deferred_future_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
     "matrix_status": "CURRENT_TEXT_PILOT_MATRIX_ACCEPTED_MEDIA_DEFERRED",
+    "current_pilot_acceptance": "NOT_COMPLETE_BLOCKED_LIVE_DRIFT",
+    "owner_scope_freeze_evidence": "tasks/evidence/P2-CURRENT-PILOT-SCOPE-FREEZE-2026-08-15.md",
+    "fresh_readonly_checks": {
+      "n8n_local_health": "PASS",
+      "manual_readiness": "PASS_STATUS_OK_NOT_INDEPENDENT_MONITORING_PROOF",
+      "deployment_lock": "FAIL_CLOSED_CURRENT_PARITY_DRIFT",
+      "offline_prompt2_suite": "PASS_NO_PRODUCTION_SIDE_EFFECTS"
+    },
     "evidence_taxonomy_correction": "P0-11 through P0-16 synthetic/repository harnesses are OFFLINE_FIXTURE where no inactive n8n runtime was exercised",
     "latest_owner_gate_verification": {
-      "verified_at": "2026-08-14T18:17:18Z",
-      "evidence": "tasks/evidence/P2-OWNER-GATE-VERIFICATION-2026-08-15.md",
-      "owner_input_status": "PLACEHOLDER_VALUES_ONLY_NOT_EVIDENCE",
-      "P2-ACT-002": "OPEN_NO_MONITORING_FACTS_OR_ALERT_PROOF_SUPPLIED",
-      "P2-ACT-003": "OPEN_NO_BACKUP_KEY_CUSTODY_OR_APPROVED_RPO_RTO_FACTS_SUPPLIED",
-      "P2-ACT-006": "OPEN_INSTALLED_N8N_SERVER_VERSION_REMAINS_UNKNOWN",
-      "fresh_live_parity": "PASS_N8N_LOCAL; NO_UNEXPECTED_DRIFT; NO_PRODUCTION_WRITES"
+      "verified_at": "2026-08-14T18:54:18Z",
+      "evidence": "tasks/evidence/P2-CURRENT-PILOT-SCOPE-FREEZE-2026-08-15.md",
+      "owner_input_status": "CURRENT_SCOPE_FREEZE_ACCEPTED; INFRASTRUCTURE_ACCESS_UNAVAILABLE",
+      "P2-ACT-002": "DEFERRED_UNTIL_OWNER_CONTROLLED_VPS; READINESS_MANUAL_ONLY_NOT_MONITORING_PROOF",
+      "P2-ACT-003": "DEFERRED_UNTIL_OWNER_CONTROLLED_VPS; FULL_BACKUP_RESTORE_RPO_RTO_UNPROVEN",
+      "P2-ACT-006": "DEFERRED_UNTIL_OWNER_CONTROLLED_VPS; INSTALLED_N8N_SERVER_VERSION_UNKNOWN",
+      "P2-ACT-007": "OPEN_CURRENT_LIVE_DRIFT_REQUIRES_OPERATOR_RECONCILIATION",
+      "fresh_live_parity": "BLOCKED_LIVE_DRIFT; NO_PRODUCTION_WRITES"
     }
   },
   "prompt2_human_actions": {
     "queue_path": "tasks/PROMPT-2-HUMAN-ACTIONS.md",
-    "open_action_ids": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
-    "not_required_action_ids": ["P2-ACT-001", "P2-ACT-004"],
+    "open_action_ids": ["P2-ACT-007"],
+    "deferred_action_ids": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
+    "not_required_action_ids": ["P2-ACT-001", "P2-ACT-002", "P2-ACT-003", "P2-ACT-004", "P2-ACT-006"],
     "verified_action_ids": ["P2-ACT-005"],
     "superseded_action_ids": ["PROMPT1-TEST1.7-MIRATEST-RESTORE", "PROMPT1-P0.06-OPENING-HOURS-RECONCILIATION"]
   },
   "next_session": {
-    "start_with": "VERIFY PROMPT-2 HUMAN ACTIONS P2-ACT-002, P2-ACT-003, and P2-ACT-006; do not restart Prompt 1 or start P1",
+    "start_with": "VERIFY P2-ACT-007 live drift reconciliation through fresh read-only n8n-local parity; do not repeat deferred P2-ACT-002/P2-ACT-003/P2-ACT-006, restart Prompt 1, or start P1",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
@@ -2576,6 +2604,6 @@
       "P0-08 durable retry/DLQ guarantee is deferred; current error visibility is best-effort.",
       "P0-10 high-concurrency Sheets/Data Table backpressure and no-loss guarantees are not claimed."
     ],
-    "notes": "Prompt-2 processed P0-11 through P0-20 and stopped before P1-01. Current text-pilot claims remain bounded and not unrestricted production accepted. Verify P2-ACT-002, P2-ACT-003, and P2-ACT-006 before any acceptance decision; P2-ACT-001 and P2-ACT-004 are not required for the current scope; preserve media, PostgreSQL, Redis, queue-mode, and multi-tenant deferrals."
+    "notes": "Prompt-2 processed P0-11 through P0-20 and stopped before P1-01. Current text/product evidence remains bounded and P2-ACT-002/P2-ACT-003/P2-ACT-006 are deferred until owner-controlled VPS/hosting access; P2-ACT-007 is the only open current action because fresh live parity reports unapproved WA-04 and TEST-P1K state/version drift. P2-ACT-001 and P2-ACT-004 are not required for the current scope; preserve media, PostgreSQL, Redis, queue-mode, and multi-tenant deferrals."
   }
 }

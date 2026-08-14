@@ -1,6 +1,6 @@
 # P0-19 Vendor Compatibility Evidence — 2026-08-14
 
-Status: `TESTED_STAGING` / `STATIC_PRESENT` for the non-mutating register and checker. Production model/API configuration was not changed.
+Status: `DEFERRED_FUTURE_ACCEPTED_RISK` / `STATIC_PRESENT` for the non-mutating register and checker. Production model/API configuration was not changed; installed n8n server version remains UNKNOWN until owner-controlled VPS/container access.
 
 ## Current result
 
@@ -42,3 +42,12 @@ Required process:
 Command: `node real-workflows/whatsapp-ai-agent/scripts/test-vendor-compatibility.mjs`
 
 Result: five fixture families passed: supported/current, unknown identification, explicit deprecation failure, runtime/public mismatch failure, and stale timestamp failure. `automatic_changes=false` remains enforced.
+
+## 2026-08-15 current-pilot scope freeze
+
+The installed n8n server version remains UNKNOWN. The owner does not
+currently have VPS/container access, so P2-ACT-006 is NOT_REQUIRED for the
+current pilot and is deferred until OWNER-CONTROLLED VPS/HOSTING ACCESS
+AVAILABLE. MCP/control-plane 2.69.0 is not server-version evidence. No
+upgrade or model/API change was made. Future verification is tracked in
+tasks/FUTURE-INFRASTRUCTURE-HARDENING.md.

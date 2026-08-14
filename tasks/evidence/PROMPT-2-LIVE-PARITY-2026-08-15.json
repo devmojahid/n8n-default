@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-08-14T18:54:18Z",
+  "target_instance": "https://vibeacademy.cloud",
+  "management_route": "n8n-local",
+  "health": {
+    "status": "ok",
+    "installed_n8n_version": "UNKNOWN",
+    "mcp_control_plane_version": "2.69.0"
+  },
+  "readiness": {
+    "status": "ok",
+    "evidence_type": "MANUAL_READ_ONLY_HTTP_CHECK",
+    "endpoint": "/healthz/readiness",
+    "independent_monitoring_proven": false
+  },
+  "inventory": {
+    "total_workflows": 17,
+    "active_workflows": 8,
+    "inactive_workflows": 9,
+    "archived_workflows": 0
+  },
+  "production_workflows": {
+    "xMlUjN9d6G1YGAuj": {
+      "name": "WA-01",
+      "active": true,
+      "published_version_id": "8b585104-c136-401b-9cce-c1555202d3c0",
+      "draft_version_id": "8b585104-c136-401b-9cce-c1555202d3c0"
+    },
+    "UauPWBGKfCHRD2SH": {
+      "name": "SUB-1",
+      "active": true,
+      "published_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc",
+      "draft_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc"
+    },
+    "Mpjm0J2RnXZV1azn": {
+      "name": "WA-03",
+      "active": true,
+      "published_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2",
+      "draft_version_id": "de151873-2c30-40e3-bdd9-6973dfbacdd2"
+    },
+    "9nj2rDvOxQkRP0IO": {
+      "name": "WA-04",
+      "active": true,
+      "published_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
+      "draft_version_id": "92594fa5-ad9e-4720-82af-11222a497668",
+      "approved_published_version_id": "d444b20b-304c-49b1-bc54-6183f7a7ea30"
+    },
+    "SFTYrhPr2xQKvFuf": {
+      "name": "WA-05",
+      "active": true,
+      "published_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0",
+      "draft_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0"
+    }
+  },
+  "candidate_workflows": {
+    "6P4XzmzQNgRkcE9H": {
+      "name": "TEST-P1K",
+      "classification": "TEST_ONLY",
+      "active": true,
+      "current_version_id": "cd921fb4-0f23-457b-abd8-cbc2e5917c78",
+      "draft_version_id": "cd921fb4-0f23-457b-abd8-cbc2e5917c78",
+      "approved_active": false,
+      "approved_version_id": "af329a07-438b-4cb0-badf-33cc72c00a59"
+    }
+  },
+  "parity_result": "BLOCKED_LIVE_DRIFT",
+  "drift": [
+    "WA-04 current active version differs from approved manifest/evidence pointer",
+    "TEST-P1K is active although manifest/evidence classify it inactive",
+    "Fresh inventory is 8 active / 9 inactive versus historical 7 active / 10 inactive"
+  ],
+  "evidence": "tasks/evidence/P0-18-live-drift-2026-08-15.md",
+  "production_writes_performed": false,
+  "customer_messages_sent": false,
+  "credentials_or_meta_settings_changed": false
+}

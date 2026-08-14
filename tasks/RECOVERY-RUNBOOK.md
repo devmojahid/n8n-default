@@ -4,6 +4,18 @@ Scope: `SUPERVISED_SMALL_BUSINESS_PILOT`
 Target: `https://vibeacademy.cloud` through `n8n-local`
 Automatic failover: `NOT_PART_OF_CURRENT_PILOT`
 
+## Owner-controlled infrastructure boundary
+
+The owner currently does not control the underlying VPS/hosting environment.
+Therefore persistent n8n database/volume backup, separate encryption-key
+custody, full credential/database restore, and measured infrastructure RPO/RTO
+are **not proven** and are explicitly
+`DEFERRED_UNTIL_OWNER_CONTROLLED_VPS`. This does not erase the repository
+workflow exports, hashes, inactive rollback evidence, or this runbook. Do not
+request or record secrets, and do not perform a destructive production restore.
+The future verification sequence is tracked in
+`tasks/FUTURE-INFRASTRUCTURE-HARDENING.md`.
+
 This procedure is an operator guide, not authorization to restore or publish production. Never paste secrets, customer content, tokens, encryption keys, or raw provider URLs into this file or Git.
 
 ## Recovery inventory
@@ -63,4 +75,4 @@ The current safe rollback method is versioned/inactive restoration: choose the m
 
 ## RPO/RTO and failover boundary
 
-The Prompt-2 artifact drill measures repository/export restoration only. Full n8n database/credential/encryption-key restore, business RPO/RTO, provider-side state, and automatic failover are not proven by it. `P2-ACT-003` remains open for secure backup custody and owner-approved RPO/RTO. The current pilot has no standby system and makes no automatic-failover or enterprise-HA claim.
+The Prompt-2 artifact drill measures repository/export restoration only. Full n8n database/credential/encryption-key restore, business RPO/RTO, provider-side state, and automatic failover are not proven by it. `P2-ACT-003` is deferred until owner-controlled VPS/hosting access and is not a current-session action. The current pilot has no standby system and makes no automatic-failover or enterprise-HA claim.

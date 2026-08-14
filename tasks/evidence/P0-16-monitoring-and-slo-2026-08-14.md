@@ -1,6 +1,6 @@
 # P0-16 Independent Monitoring and SLO Evidence — 2026-08-14
 
-Status: `OFFLINE_FIXTURE` / `READY_FOR_APPROVAL`. Monitoring controls and a safe simulator are documented; no inactive n8n monitoring runtime was exercised, and independent external alerting and owner-approved numeric SLOs are not yet proven.
+Status: `OFFLINE_FIXTURE` / `DEFERRED_FUTURE_ACCEPTED_RISK`. Monitoring controls and a safe simulator are documented; no inactive n8n monitoring runtime was exercised, and independent external alerting and owner-approved numeric SLOs are not yet proven. The owner defers them until owner-controlled VPS/hosting access.
 
 ## Existing observability inventory
 
@@ -14,7 +14,7 @@ Status: `OFFLINE_FIXTURE` / `READY_FOR_APPROVAL`. Monitoring controls and a safe
 
 `tasks/evidence/P0-16-monitoring-contract.json` defines privacy-minimized signals for ingress, signature rejects, malformed events, hard/soft failures, buffer age, cache/product freshness, provider status failures, cap rejects, handoffs, n8n health, and backup age. It deliberately does not invent numeric SLOs before measuring the supervised pilot baseline.
 
-Candidate SLO dimensions are webhook availability, ACK latency, reply latency, send/final failure, cache freshness, incident detection, restore duration, and unresolved high-severity failures. `P2-ACT-002` is the one owner action for an independent alert destination and ownership.
+Candidate SLO dimensions are webhook availability, ACK latency, reply latency, send/final failure, cache freshness, incident detection, restore duration, and unresolved high-severity failures. `P2-ACT-002` is retained as a deferred future item for independent alert destination and ownership, not a current-session action.
 
 ## Safe game-day simulator
 
@@ -27,3 +27,13 @@ Ten assertions pass across config stale, provider timeout, malformed request, se
 - Built-in n8n security/database audit is HTTP 403 through the approved route; monitoring evidence does not claim those unavailable checks.
 - Soft-failure and external provider visibility remain partial because current WA-03 is not an independent system and durable retry/DLQ remains a Prompt-1 deferred risk.
 - No automatic failover or paid monitoring service is part of the current pilot.
+
+## 2026-08-15 current-pilot scope freeze
+
+The owner does not control the underlying VPS/hosting account. Independent
+external monitoring and owner-approved infrastructure SLO proof are therefore
+DEFERRED_UNTIL_OWNER_CONTROLLED_VPS; P2-ACT-002 is NOT_REQUIRED for the
+current pilot, not VERIFIED. The manual readiness response
+{"status":"ok"} is recorded separately and is not independent monitoring or
+alert-delivery proof. Future work is tracked in
+tasks/FUTURE-INFRASTRUCTURE-HARDENING.md.

@@ -1,5 +1,25 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 2 — 2026-08-15 · Current-pilot scope freeze and live-drift stop
+
+- Recorded the owner decision to defer independent monitoring, full VPS/
+  database/credential recovery and measured RPO/RTO, and host-level installed
+  n8n version verification until owner-controlled VPS/hosting access. These
+  remain unverified future hardening and are no longer repeated current-pilot
+  actions; the future backlog is `tasks/FUTURE-INFRASTRUCTURE-HARDENING.md`.
+- Manual readiness returned `{"status":"ok"}` from the documented endpoint;
+  this is not independent monitoring or recovery proof. Installed n8n server
+  version remains `UNKNOWN`; MCP/control-plane `2.69.0` is not used as that
+  version.
+- Fresh read-only `n8n-local` parity found `BLOCKED_LIVE_DRIFT`: WA-04 is at
+  current version `92594fa5-ad9e-4720-82af-11222a497668` rather than approved
+  `d444b20b-304c-49b1-bc54-6183f7a7ea30`, and TEST-P1K is active at
+  `cd921fb4-0f23-457b-abd8-cbc2e5917c78` although manifest/evidence classify it
+  inactive. P2-ACT-007 is the only open current action.
+- Reconciled state, manifest, capability matrix, recovery runbook, vendor
+  register, execution plan, and human-action queue without changing n8n or
+  repeating the verified product/mixed-language matrix. Git push: **NO**.
+
 ## Prompt 2 — 2026-08-15 · True final owner-gate verification
 
 - Re-ran the approved read-only `n8n-local` parity check. The target remains

@@ -1,4 +1,4 @@
-# Test & Verification Plan — updated 2026-08-14
+# Test & Verification Plan — updated 2026-08-15
 
 > Rule (from hard experience): `validate_workflow` passing and a green execution prove
 > NOTHING about correctness — most nodes deliberately continue on error so customers
@@ -31,12 +31,28 @@ arbitrary-concurrency guarantees, disaster recovery, or enterprise claims.
 
 ## Prompt 2 true final owner-gate recheck — 2026-08-15
 
-The current owner-gate continuation supplied only bracketed example/place-holder
-values for P2-ACT-002, P2-ACT-003, and P2-ACT-006. Those values are not evidence,
-so the three existing actions remain open. Fresh read-only `n8n-local` parity
-still shows the current cache/source bot name as `Mira`; the old `Mira-Test`
-restoration wording below is historical evidence only and is not a current
-action. No product or mixed-language WhatsApp test was repeated.
+The owner has now explicitly frozen the current release as
+`SUPERVISED_SMALL_BUSINESS_TEXT_PILOT` and deferred P2-ACT-002 monitoring,
+P2-ACT-003 full infrastructure recovery, and P2-ACT-006 host-level version
+verification until owner-controlled VPS/hosting access. They remain
+unverified future hardening, not open current-session actions. The manual
+readiness result `https://vibeacademy.cloud/healthz/readiness -> {"status":"ok"}`
+is not independent monitoring proof. Fresh `n8n-local` parity instead found
+current WA-04 and TEST-P1K identity/state drift; that is the only open current
+action (P2-ACT-007), and no product or mixed-language WhatsApp test was
+repeated.
+
+## Prompt 2 current scope-freeze parity checkpoint — 2026-08-15
+
+- Current live inventory: 17 workflows, 8 active, 9 inactive.
+- Approved WA-04 pointer: `d444b20b-304c-49b1-bc54-6183f7a7ea30`; fresh current
+  pointer: `92594fa5-ad9e-4720-82af-11222a497668`.
+- Approved TEST-P1K state: inactive; fresh current state: active at
+  `cd921fb4-0f23-457b-abd8-cbc2e5917c78`.
+- Classification: `BLOCKED_LIVE_DRIFT`; see
+  `tasks/evidence/P0-18-live-drift-2026-08-15.md`.
+- No workflow write, publish, activation/deactivation, rollback, customer
+  message, credential change, Meta change, or Data Table mutation was made.
 
 ## Scoreboard (update after every run)
 

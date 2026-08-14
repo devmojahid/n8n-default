@@ -1,8 +1,17 @@
-# Current Release Capability Matrix — 2026-08-14
+# Current Release Capability Matrix — 2026-08-15
 
 This is the current-release claims lock for P0-20. It is not a rewrite of the original product vision. The original plan remains a `TARGET VISION / NOT CURRENT RELEASE EVIDENCE`. “Production runtime proven” means a relevant live or authorized internal runtime path was observed; it does not by itself mean the whole supervised pilot is accepted.
 
-Current release classification: **Supervised small-business text pilot — not yet accepted as an unrestricted production guarantee**.
+Current release classification: **Supervised small-business text pilot — bounded claims only; current release identity is not yet accepted because fresh live parity is `BLOCKED_LIVE_DRIFT` (P0-18/P0-20).**
+
+The owner has explicitly deferred independent monitoring, full infrastructure
+recovery/RPO/RTO, and installed-server-version verification until
+owner-controlled VPS/hosting access. Those items remain unverified future
+hardening, not current-pilot guarantees. The manual readiness result
+`https://vibeacademy.cloud/healthz/readiness -> {"status":"ok"}` is not
+independent monitoring proof. Fresh live drift is recorded in
+`tasks/evidence/P0-18-live-drift-2026-08-15.md` and must be reconciled before
+the current release identity can be accepted.
 
 Evidence levels are kept distinct: `OFFLINE_FIXTURE`, `INACTIVE_N8N_RUNTIME`, `PRODUCTION_INTERNAL_RUNTIME`, `REAL_PROVIDER`, `CUSTOMER_VISIBLE`, `DEFERRED`, and `NOT_RUN`.
 
@@ -24,16 +33,17 @@ Evidence levels are kept distinct: `OFFLINE_FIXTURE`, `INACTIVE_N8N_RUNTIME`, `P
 | Automatic owner echo | `UNKNOWN` | `NOT_RUN` | Prompt-1 handoff reconciliation | Do not advertise automatic owner detection/echo. |
 | Follow-ups/reminders | `DEFERRED_FEATURE_OWNER_DECISION` | `DEFERRED` | `followupsOn=false`; P0-13 | `PROACTIVE_MESSAGING = DISABLED_BY_RELEASE_SCOPE`. |
 | Re-engagement/campaigns | `DEFERRED_FEATURE_OWNER_DECISION` | `DEFERRED` | No active producer; P0-13 | No campaign or re-engagement compliance claim. |
-| Consent evidence | `CURRENT_RELEASE_LIMITATION_ACCEPTED` | `OFFLINE_FIXTURE` | P0-13 consent contract/tests; proactive producers disabled | Deterministic suppression is required for current outbound paths; future proactive wording/purpose/proof/retention remains deferred and is not advertised. |
+| Consent evidence | `CURRENT_RELEASE_LIMITATION_ACCEPTED` | `OFFLINE_FIXTURE` | P0-13 consent contract/tests; proactive producers disabled | Deterministic suppression is required for current inbound-support reply paths; future proactive wording/purpose/proof/retention remains deferred and is not advertised. |
 | Approved templates | `DEFERRED_FEATURE_OWNER_DECISION` | `DEFERRED` | No active proactive producer | Do not claim template campaign readiness. |
 | Provider delivery status | `PRODUCTION_RUNTIME_PROVEN` | `REAL_PROVIDER` | Historical authorized `wamid` callback evidence | Each new acceptance must correlate `wamid` and final status; HTTP success is not delivery proof. |
-| Prompt-injection defenses | `LIVE_IMPLEMENTED_ACCEPTANCE_PENDING` | `OFFLINE_FIXTURE` | P0-14 threat model/corpus/tests; current Product-E customer-visible guard row in P0-17 | Offline corpus and one current product-injection result support defense in depth; no claim of perfect prevention or arbitrary tool safety. |
-| Pilot recovery | `LIVE_IMPLEMENTED_ACCEPTANCE_PENDING` | `OFFLINE_FIXTURE` | P0-11 repository artifact/rollback harness | Repository/metadata recovery is checked; inactive n8n import, encryption-key backup, RPO/RTO, and failover remain unproven. |
-| Independent monitoring | `LIVE_IMPLEMENTED_ACCEPTANCE_PENDING` | `OFFLINE_FIXTURE` | P0-16 monitoring contract/simulator | WA-03 and tables exist; independent alert destination still needs approval/proof. |
-| Load/capacity envelope | `LIVE_IMPLEMENTED_ACCEPTANCE_PENDING` | `OFFLINE_FIXTURE` | P0-12 synthetic harness | `TESTED_ENVELOPE — NOT BUSINESS SLA`; live provider latency and arbitrary-concurrency guarantees are not claimed. |
+| Prompt-injection defenses | `CURRENT_RELEASE_LIMITATION_ACCEPTED` | `OFFLINE_FIXTURE` + `CUSTOMER_VISIBLE` | P0-14 threat model/corpus/tests; current Product-E customer-visible guard row in P0-17 | Defense in depth is accepted for the supervised text pilot; no claim of perfect prevention or arbitrary tool safety. |
+| Pilot recovery | `DEFERRED_FUTURE_SCALING` | `DEFERRED` + `OFFLINE_FIXTURE` | P0-11 repository artifact/rollback harness; `FUTURE-INFRASTRUCTURE-HARDENING.md` | Repository rollback is preserved; full VPS/database/credential restore, measured RPO/RTO, and failover are unproven and deferred until owner-controlled VPS access. |
+| Independent monitoring | `DEFERRED_FUTURE_SCALING` | `DEFERRED` + `OFFLINE_FIXTURE` | P0-16 contract/simulator; manual readiness only; `FUTURE-INFRASTRUCTURE-HARDENING.md` | No independent external-monitoring or 24/7 SLO guarantee is made; reopen after owner-controlled VPS access or an unattended/SLA requirement. |
+| Load/capacity envelope | `CURRENT_RELEASE_LIMITATION_ACCEPTED` | `OFFLINE_FIXTURE` | P0-12 synthetic harness | `TESTED_ENVELOPE — NOT BUSINESS SLA`; live provider latency, arbitrary-concurrency, no-loss, and no-duplicate guarantees are not claimed. |
 | Multi-business / multi-tenant | `DEFERRED_FUTURE_SCALING` | `DEFERRED` | P0-15 single-business contract | `MULTI_TENANT = NOT CURRENTLY PROVEN`. |
 | Million-user scale | `DEFERRED_FUTURE_SCALING` | `DEFERRED` | Owner scope and P0-12 | No scale promise. |
-| Disaster recovery | `DEFERRED_FUTURE_SCALING` | `DEFERRED` | P0-11 failover boundary | `AUTOMATIC_FAILOVER = NOT PART OF CURRENT PILOT`. |
+| Disaster recovery | `DEFERRED_FUTURE_SCALING` | `DEFERRED` | P0-11 failover boundary; `FUTURE-INFRASTRUCTURE-HARDENING.md` | Full disaster recovery is not proven; `AUTOMATIC_FAILOVER = NOT PART OF CURRENT PILOT`. |
+| Current release identity / deployment lock | `UNKNOWN` | `HISTORICAL_RUNTIME` + `BLOCKED_LIVE` | P0-18 historical lock evidence plus fresh drift evidence | Do not publish, activate, deactivate, or claim current release acceptance until P2-ACT-007 reconciles live WA-04 and TEST-P1K state/version pointers. |
 | Enterprise readiness | `NOT_IMPLEMENTED` | `NOT_RUN` | Current scope and Prompt-1 limitations | No enterprise/SLA/compliance guarantee. |
 
 ## Claim rules

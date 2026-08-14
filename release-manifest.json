@@ -2,14 +2,14 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-14T14:41:27Z",
-  "last_updated_by": "Codex Prompt 2 final acceptance closure reconciliation",
+  "last_updated_at": "2026-08-14T18:54:18Z",
+  "last_updated_by": "Codex Prompt 2 current-pilot scope freeze and live-drift reconciliation",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
     "CURRENT_STORAGE_STRATEGY": "Google Sheets plus existing n8n Data Tables for lightweight configuration, knowledge, control data, and existing pilot state.",
     "FUTURE_SCALING_STRATEGY": "Dedicated transactional PostgreSQL inbox/outbox/data plane; Redis or n8n queue mode only when traffic and reliability requirements justify it.",
-    "current_text_pilot_scope_status": "NOT_YET_ACCEPTED",
+    "current_text_pilot_scope_status": "NOT_YET_ACCEPTED_BLOCKED_LIVE_DRIFT",
     "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
     "product_source_status": "LIVE_PROMOTION_AND_CURRENT_TEXT_MATRIX_CUSTOMER_ACCEPTED",
     "owner_decision": "Do not introduce PostgreSQL, Redis, queue mode, or a new external transactional data plane in the current release. Preserve existing isolated PostgreSQL staging evidence for a future scaling phase.",
@@ -1204,7 +1204,7 @@
     "release_id": "wa-prompt1-golden-baseline-2026-08-13",
     "target_environment": "https://vibeacademy.cloud",
     "approved_management_route": "n8n-local",
-    "live_parity_evidence": "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-14.json",
+    "live_parity_evidence": "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-15.json",
     "live_parity_max_age_hours": 24,
     "protected_write_rules": {
       "fresh_n8n_local_health_required": true,
@@ -1243,8 +1243,8 @@
     "no_secrets_or_customer_data": true
   },
   "drift_check": {
-    "status": "NO_UNEXPECTED_VERSION_DRIFT_OBSERVED",
-    "basis": "Fresh 2026-08-14 n8n-local parity read found all tracked workflow IDs and states matching the manifest. Current active/draft WA-01 is 8b585104-c136-401b-9cce-c1555202d3c0; the older d3c83768-9f9b-4b54-a378-f0a068ad5ebd value is historical Prompt-1 evidence only.",
+    "status": "BLOCKED_LIVE_DRIFT",
+    "basis": "Fresh 2026-08-14T18:54:18Z n8n-local parity read found current WA-04 version 92594fa5-ad9e-4720-82af-11222a497668 instead of approved d444b20b-304c-49b1-bc54-6183f7a7ea30, and TEST-P1K 6P4XzmzQNgRkcE9H active although the manifest/evidence classify it inactive.",
     "limitations": [
       "Exact live body SHA-256 was not recomputed from MCP payloads.",
       "Config values not required for baseline comparison were not exported.",
@@ -1253,17 +1253,29 @@
     ]
   },
   "current_state_reconciliation": {
-    "captured_at": "2026-08-14T14:41:27Z",
-    "source": "Fresh n8n-local health, workflow parity, Data Table/cache reads, current executions, and Meta status callbacks",
+    "captured_at": "2026-08-14T18:54:18Z",
+    "source": "Historical product/source reconciliation plus fresh read-only n8n-local health, inventory, workflow parity, and readiness check",
     "current_bot_name": "Mira",
     "historical_miratest_status": "SUPERSEDED_CURRENT_CACHE_MIRA",
     "historical_opening_hours_conflict": "SUPERSEDED_CURRENT_BUSINESSINFO_AND_KNOWLEDGE_AGREE",
     "product_matrix_status": "CUSTOMER_ACCEPTED_CURRENT_EXECUTION_AND_PROVIDER_STATUS_CORRELATED",
-    "current_prompt2_acceptance": "NOT_COMPLETE",
-    "open_human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
+    "current_prompt2_acceptance": "NOT_COMPLETE_BLOCKED_LIVE_DRIFT",
+    "open_human_actions": ["P2-ACT-007"],
+    "deferred_future_infrastructure_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"],
     "not_required_current_release_actions": ["P2-ACT-001", "P2-ACT-004"],
     "verified_actions": ["P2-ACT-005"],
-    "live_parity": "PASS_NO_UNEXPECTED_DRIFT",
+    "live_parity": "BLOCKED_LIVE_DRIFT",
+    "latest_live_drift_evidence": "tasks/evidence/P0-18-live-drift-2026-08-15.md",
+    "latest_live_parity_evidence": "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-15.json",
+    "owner_scope_freeze": {
+      "current_release": "SUPERVISED_SMALL_BUSINESS_TEXT_PILOT",
+      "tenant_scope": "SINGLE_BUSINESS",
+      "monitoring": "DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
+      "full_infrastructure_recovery": "DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
+      "installed_n8n_server_version": "UNKNOWN; DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
+      "automatic_failover": "NOT_PART_OF_CURRENT_PILOT",
+      "future_backlog": "tasks/FUTURE-INFRASTRUCTURE-HARDENING.md"
+    },
     "production_changes_in_closure": false,
     "push_performed": false
   },
@@ -1313,17 +1325,18 @@
     "next_canonical_issue": "P1-01 — do not start until Prompt-2 acceptance is complete",
     "prompt1b_staging_data_plane_proven": true,
     "prompt1_acceptance_closed": false,
-    "current_text_pilot_scope": "NOT_YET_ACCEPTED",
+    "current_text_pilot_scope": "NOT_YET_ACCEPTED_BLOCKED_LIVE_DRIFT",
     "full_production_hardening": "NOT_COMPLETE_DEFERRED",
     "prompt2_execution": "COMPLETE_ALL_TEN_ISSUES_PROCESSED",
-    "prompt2_acceptance": "NOT_COMPLETE_OPEN_P2-ACT-002_P2-ACT-003_P2-ACT-006",
+    "prompt2_acceptance": "NOT_COMPLETE_BLOCKED_LIVE_DRIFT_P2-ACT-007",
     "prompt2_current_action_status": {
       "P2-ACT-001": "NOT_REQUIRED_CURRENT_RELEASE_PROACTIVE_DISABLED",
-      "P2-ACT-002": "OPEN",
-      "P2-ACT-003": "OPEN",
+      "P2-ACT-002": "NOT_REQUIRED_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
+      "P2-ACT-003": "NOT_REQUIRED_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS",
       "P2-ACT-004": "NOT_REQUIRED_CURRENT_RELEASE_NO_BUSINESS_SLA",
       "P2-ACT-005": "VERIFIED",
-      "P2-ACT-006": "OPEN_INSTALLED_N8N_SERVER_VERSION_UNKNOWN"
+      "P2-ACT-006": "NOT_REQUIRED_DEFERRED_UNTIL_OWNER_CONTROLLED_VPS_INSTALLED_VERSION_UNKNOWN",
+      "P2-ACT-007": "OPEN_BLOCKED_LIVE_DRIFT_REQUIRES_OPERATOR_RECONCILIATION"
     },
     "future_transactional_risks_owner_accepted": true,
     "historical_prompt1_remaining_gates": [
