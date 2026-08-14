@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-14T14:41:27Z",
-  "last_updated_by": "Codex Prompt 2 final acceptance closure reconciliation",
+  "last_updated_at": "2026-08-14T15:14:16Z",
+  "last_updated_by": "Codex Prompt 2 final acceptance closure commit-reference reconciliation",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -2041,7 +2041,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
@@ -2088,7 +2088,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
@@ -2135,7 +2135,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
@@ -2182,7 +2182,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
@@ -2229,7 +2229,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
@@ -2276,7 +2276,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
@@ -2323,7 +2323,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
@@ -2371,7 +2371,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope; manifest does not authorize deployment."
@@ -2418,7 +2418,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
@@ -2465,7 +2465,7 @@
       },
       "security_privacy_impact": "Prompt-2 closure evidence reviewed; no secrets/PII were added and no production behavior changed.",
       "customer_behavior_impact": "No production behavior changed during Prompt-2 closure; the evidence layer and current release boundary are recorded in current_prompt2_evidence.",
-      "commit_sha": "CLOSURE_COMMIT_PENDING",
+      "commit_sha": "c9baad1",
       "blocked_reason": "",
       "remaining_risks": [
         "Future scope."
@@ -2492,10 +2492,10 @@
     "P0-14": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED; DEFENSE_IN_DEPTH_NO_PERFECT_PREVENTION_CLAIM", "evidence": ["tasks/evidence/P0-14-PROMPT-INJECTION-THREAT-MODEL-2026-08-14.md", "tasks/evidence/P0-14-adversarial-corpus.json"], "commit": "7a5820e", "human_actions": []},
     "P0-15": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_SINGLE_TENANT_BOUNDARY_PROVEN; FUTURE_MULTI_TENANT_DEFERRED", "evidence": ["tasks/evidence/P0-15-tenant-isolation-contract-2026-08-14.md", "tasks/evidence/P0-15-tenant-isolation-contract.json"], "commit": "7a5820e", "human_actions": []},
     "P0-16": {"status": "READY_FOR_APPROVAL", "evidence_level": "OFFLINE_FIXTURE", "release_disposition": "CURRENT_RELEASE_REQUIRED; INDEPENDENT_ALERTING_AND_SLO_APPROVAL_OPEN", "evidence": ["tasks/evidence/P0-16-monitoring-and-slo-2026-08-14.md", "tasks/evidence/P0-16-monitoring-contract.json"], "commit": "17b8d55", "human_actions": ["P2-ACT-002"]},
-    "P0-17": {"status": "READY_FOR_APPROVAL", "evidence_level": "CUSTOMER_ACCEPTED", "release_disposition": "CURRENT_TEXT_PILOT_MATRIX_ACCEPTED; MEDIA_DEFERRED", "evidence": ["tasks/evidence/P0-17-e2e-acceptance-matrix-2026-08-14.md", "tasks/evidence/P0-17-e2e-acceptance-matrix.json", "tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md"], "commit": "CLOSURE_COMMIT_PENDING", "human_actions": []},
+    "P0-17": {"status": "READY_FOR_APPROVAL", "evidence_level": "CUSTOMER_ACCEPTED", "release_disposition": "CURRENT_TEXT_PILOT_MATRIX_ACCEPTED; MEDIA_DEFERRED", "evidence": ["tasks/evidence/P0-17-e2e-acceptance-matrix-2026-08-14.md", "tasks/evidence/P0-17-e2e-acceptance-matrix.json", "tasks/evidence/P2-ACT-005-product-matrix-2026-08-14.md"], "commit": "c9baad1", "human_actions": []},
     "P0-18": {"status": "CLOSED", "evidence_level": "PRODUCTION_RUNTIME_PROVEN", "release_disposition": "CURRENT_RELEASE_REQUIRED", "evidence": ["tasks/evidence/P0-18-deployment-lock-2026-08-14.md", "tasks/evidence/PROMPT-2-LIVE-PARITY-2026-08-14.json"], "commit": "18fff71", "human_actions": []},
     "P0-19": {"status": "TESTED_STAGING", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED; INSTALLED_SERVER_VERSION_UNKNOWN", "evidence": ["tasks/evidence/P0-19-vendor-compatibility-2026-08-14.md", "tasks/VENDOR-COMPATIBILITY-REGISTER.json"], "commit": "18fff71", "human_actions": ["P2-ACT-006"]},
-    "P0-20": {"status": "READY_FOR_APPROVAL", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK; OPEN_CURRENT_GATES_PREVENT_UNRESTRICTED_ACCEPTANCE", "evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md"], "commit": "CLOSURE_COMMIT_PENDING", "human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"]}
+    "P0-20": {"status": "READY_FOR_APPROVAL", "evidence_level": "STATIC_PRESENT", "release_disposition": "CURRENT_RELEASE_REQUIRED_CLAIM_LOCK; OPEN_CURRENT_GATES_PREVENT_UNRESTRICTED_ACCEPTANCE", "evidence": ["tasks/evidence/P0-20-current-release-claims-2026-08-14.md", "tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md"], "commit": "c9baad1", "human_actions": ["P2-ACT-002", "P2-ACT-003", "P2-ACT-006"]}
   },
   "prompt2_final_reconciliation": {
     "completed_at": "2026-08-14T14:41:27Z",
