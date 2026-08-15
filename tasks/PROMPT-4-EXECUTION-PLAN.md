@@ -1,0 +1,167 @@
+# Prompt 4 Execution Plan — P1-11 through P1-20
+
+Status is intentionally separated into process status and evidence level. A
+passing local control fixture is not production proof. This file is the one
+Prompt-4 operator plan; issue state remains additive in
+`tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`.
+
+## One-time Prompt-3 handoff
+
+Reconciled once on 2026-08-16 Asia/Dhaka after a fresh `n8n-local` health,
+inventory, workflow read, version-history read, validation, audit, and
+manifest comparison.
+
+- `PROMPT-3 HANDOFF = RECONCILED_ONCE`
+- `PROMPT 3 EXECUTION = COMPLETE`
+- `PROMPT 3 ACCEPTANCE = COMPLETE_BOUNDED_CURRENT_SCOPE`
+- `CURRENT SUPERVISED TEXT/PRODUCT PILOT = ACCEPTED_WITH_BOUNDED_CLAIMS`
+- `P3-ACT-004 = VERIFIED`; `P3-ACT-005 = VERIFIED`
+- `P3-ACT-002 = DEFERRED_OWNER`; `P3-ACT-003 = DEFERRED_OWNER`
+- No Prompt-3 action is currently `OPEN` or `READY_FOR_USER`.
+- The current post-f63 evidence remains inherited for the tested P001 and
+  handoff paths. It is not reused as proof for a changed Prompt-4 path.
+- Current n8n target is the approved `n8n-local` route to
+  `https://vibeacademy.cloud`; installed n8n server version is `UNKNOWN`.
+- Fresh inventory is 20 workflows, 8 active, 0 archived. Media and test
+  candidates remain inactive. The async Sheets support workflow is active as
+  an intentional noncritical dependency despite stale inactive wording in its
+  name; that is recorded as a metadata discrepancy, not silently changed.
+- Current approved versions: WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`,
+  SUB-1 `60c0bc9d-5e08-444a-b102-1b05abf6f185`, WA-03
+  `68bc2079-0702-493c-95c4-476961998fa6`, WA-04
+  `7c69bebf-0748-4cd8-8529-122c3eba9c7e`, WA-05
+  `18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0`, and async support
+  `1ff4350a-a9c4-4745-a911-12032f368089`.
+- No Prompt-4 production write, activation, customer/provider test,
+  credential change, Data Table mutation, or external side effect has been
+  performed by this plan so far.
+
+## Canonical scope
+
+The current canonical remediation master plan and Prompt-4 require exactly
+these ten issues and stop before P1-21:
+
+| Issue | Canonical title |
+|---|---|
+| P1-11 | Retry budgets + exponential backoff + jitter + Retry-After + DLQ |
+| P1-12 | Circuit breakers for Meta/OpenAI/Gemini/Sheets/media download |
+| P1-13 | Semantic response assertions: no placeholder/invented price/language mismatch/etc. |
+| P1-14 | Prompt-injection/instruction-conflict defenses around retrieved content |
+| P1-15 | Media malware/zip-bomb/oversize/time-limit controls where appropriate |
+| P1-16 | Retention/deletion workflows for customer data/transcripts/media/execution logs |
+| P1-17 | Tenant-aware IDs/access checks everywhere |
+| P1-18 | Correlation IDs across subworkflows |
+| P1-19 | Synthetic canaries + production shadow tests |
+| P1-20 | Feature flags + percentage rollout + instant kill switch |
+
+`P1-21` is outside this plan and will not be executed.
+
+## Dependency-aware execution order
+
+1. P1-18 — correlation foundation
+2. P1-11 — retry ownership and budgets
+3. P1-12 — dependency-specific breaker behavior
+4. P1-13 — deterministic semantic assertions
+5. P1-14 — retrieved-content trust boundaries
+6. P1-17 — defensive single-business scope
+7. P1-16 — scoped retention/deletion controls
+8. P1-15 — inactive media hardening
+9. P1-20 — flags, deterministic rollout, final kill veto
+10. P1-19 — isolated canary/shadow controls
+
+This follows the canonical default order. The local control library is kept
+dependency-light so the first staging evidence can cover all ten without
+introducing PostgreSQL, Redis, queue mode, a new Data Table, an AV service, or
+another monitoring platform.
+
+## Issue scoreboard / operator queue
+
+| Wave | Issue | Dependency | Reality | Required runtime change | Evidence invalidated | Test gate | Evidence level | Status | Commit | Human Action | Next action |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| P4-A | P1-18 | Prompt-3 `trace_id` | B — partial current production | Preserve one ingress trace and prove Data Table/Merge/Execute/no-wait/error/subworkflow continuity | P1-18 affected trace paths only; Prompt-3 content evidence inherited | TRACE-01..12 plus exact inactive candidate path | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-001 | Wire the smallest inactive candidate and re-read its return envelope |
+| P4-B | P1-11 | P1-18 | B — partial current production | One retry owner, typed classification, bounded attempt/elapsed budgets, Retry-After, ambiguous Meta send reconciliation, terminal ledger | SUB-1 sender/failure evidence and directly shared status paths | RETRY-01..16 plus retry/failure envelope contract | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-001 | Integrate only after idempotency/ambiguous-send review; do not enable native resend blindly |
+| P4-B | P1-12 | P1-11 | E for text dependencies; D/F for media/Gemini | Provider+operation+business breaker with safe degradation and bounded half-open behavior | Dependency failure evidence only; normal product/handoff evidence inherited | BREAKER-01..14 plus provider-specific staging fault injection | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-001 | Choose current Data Table state contract or record pilot limitation before live wiring |
+| P4-C | P1-13 | P1-18, P1-11 | B — partial current production | Deterministic final semantic gate before SUB-1; source-backed price/stock, placeholder, language, policy, opt-out/handoff checks | Product/language/fallback/send paths if gate is wired | SEM-01..15 plus current product/source regression | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-001 | Add to inactive WA-01 candidate only after exact node contract review |
+| P4-C | P1-14 | P1-13 | B/C — partial plus offline-only | T0/T1/T2 data envelope, deterministic action allowlist, delimited retrieved content, no privileged model control | AI prompt/output and injection paths only | INJECT-01..16 plus inactive media transcript cases | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-001 | Inspect prompt field allowlist and candidate graph before any integration |
+| P4-D | P1-17 | P1-18 | B/F — defensive single-business scope; full multi-tenant deferred | Reuse current business/phone binding; fail closed on wrong scope for touched reads/writes | Scope-sensitive paths only; no broad historical migration | SCOPE-01..11 plus live candidate scope fixtures | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-004 | Preserve `SINGLE_BUSINESS`; do not claim multi-tenant readiness |
+| P4-D | P1-16 | P1-17 | B/F — cleanup partial; host retention unknown | Synthetic-only dry-run and explicitly scoped deletion contract; preserve protected evidence; document host limits | No runtime evidence invalidated by dry-run-only work | RETENTION-01..12 plus WA-05 read-only audit | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-002 | Owner/legal retention decision and host access remain deferred; no real delete |
+| P4-E | P1-15 | P1-14 | D/F — staging/inactive only | Byte/signature, size, archive, timeout, MIME and cleanup controls in inactive media candidate | Media candidate evidence only; text pilot inherited | MEDIA-SEC-01..14; candidate remains inactive | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-003 | Harden candidate only; no media activation or AV purchase |
+| P4-F | P1-20 | P1-18, P1-17 | B — broad bot/admin controls partial | Safe-default feature decision, stable bucket, flag audit, final live kill veto before customer side effect | Only feature-controlled paths | FLAG-01..15 plus candidate final-boundary test | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-001 | Decide exact current feature scope; keep media/proactive flags disabled |
+| P4-F | P1-19 | P1-20 | C/F — offline only; provider/customer canary deferred | Synthetic/no-side-effect shadow envelope with version fingerprint and deduped failure signal | Canary/shadow evidence only | CANARY-01..12; no customer/provider side effect | OFFLINE_FIXTURE | TESTED_STAGING | pending | P4-ACT-001 | Add only a controlled inactive/deployment-time canary if justified |
+
+`pending` in the Commit column means this staging wave has not yet been
+committed. The first control fixture is complete; it does not imply any row is
+production-integrated.
+
+## Current wave: P4-A / shared control seam
+
+Added, side-effect-free staging artifacts:
+
+- `real-workflows/whatsapp-ai-agent/scripts/prompt4-controls.mjs`
+- `real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs`
+
+The fixture currently passes 137 cases across TRACE, RETRY, BREAKER, SEM,
+INJECT, MEDIA-SEC, RETENTION, SCOPE, FLAG, and CANARY families. It uses only
+synthetic identifiers and no provider calls, customer data, credentials,
+workflow writes, Data Table writes, or n8n executions.
+
+## Evidence inheritance and invalidation map
+
+Inherited without invalidation:
+
+- Prompt-3 post-f63 P001 and handoff provider/status correlation for the exact
+  versions and paths already tested.
+- HMAC, product-source, opt-out, admin authorization, handoff, status
+  reconciliation, and async projection evidence where no Prompt-4 runtime
+  path has changed.
+- Prompt-3 regression incident records and rollback references as historical
+  constraints.
+
+Invalidated only if the corresponding runtime path is changed:
+
+- P1-18: trace continuity and subworkflow return evidence.
+- P1-11: sender retry, ambiguous outcome, terminal failure, and provider/status
+  correlation evidence.
+- P1-12: provider failure/degraded behavior and recovery evidence.
+- P1-13/P1-14: AI output, prompt construction, semantic fallback, and
+  injection-sensitive paths.
+- P1-17/P1-16: scope-sensitive state and deletion/retention behavior.
+- P1-15: inactive media candidate only; media pilot evidence remains out of
+  scope.
+- P1-20/P1-19: feature-gated/canary paths only.
+
+Markdown, state, evidence, or changelog edits alone do not invalidate a valid
+runtime proof. Before any production behavior change, this map must be
+narrowed to exact workflow versions, nodes, interfaces, and retests.
+
+## Boundaries and unresolved risks
+
+- Current release remains `SUPERVISED_SMALL_BUSINESS_PILOT`.
+- Google Sheets remains merchant control plane; n8n Data Tables remain the
+  lightweight runtime/cache/state layer.
+- No PostgreSQL, Redis, queue mode, new external broker, malware scanner,
+  paid monitoring, or multi-tenant platform is introduced by the staging seam.
+- Media, proactive messaging, enterprise HA/DR, arbitrary concurrency,
+  exactly-once/zero-duplicate claims, automatic owner echo, and full host-level
+  retention remain unclaimed/deferred.
+- Native n8n retry settings cannot by themselves provide dynamic
+  `Retry-After` behavior or safe ambiguous Meta resend semantics; any live
+  integration must make the retry owner explicit.
+- Installed n8n server version is still `UNKNOWN`.
+- The stale async-support workflow name is a metadata parity item; its active
+  state is intentional in the release manifest and was not changed.
+
+## Wave gate
+
+Before leaving staging:
+
+1. review the exact inactive candidate graph and current node schemas;
+2. define the cross-workflow field survival matrix;
+3. run the relevant inactive/runtime failure tests;
+4. re-read saved and published version identities;
+5. check manifest parity and rollback;
+6. update only invalidated evidence;
+7. obtain protected promotion approval if a live behavior change is still
+   required.
+
+Do not start P1-21 from this file.

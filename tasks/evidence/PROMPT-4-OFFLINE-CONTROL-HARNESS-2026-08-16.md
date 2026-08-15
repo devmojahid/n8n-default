@@ -1,0 +1,154 @@
+# Prompt 4 Offline Control Harness — 2026-08-16
+
+## Evidence classification
+
+- Evidence level: `OFFLINE_FIXTURE`
+- Environment: local repository, Node.js 22.22.1
+- n8n target: not called by the harness; approved route remains `n8n-local`
+- Production behavior changed: `false`
+- Provider/customer side effects: `false`
+- Data Table/workflow/credential mutations: `false`
+- Synthetic namespace: `synthetic:*`
+- Raw customer content, phone numbers, media, secrets: none
+
+## Artifacts
+
+- `real-workflows/whatsapp-ai-agent/scripts/prompt4-controls.mjs`
+- `real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs`
+
+Run command:
+
+```text
+node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs
+```
+
+Result on 2026-08-16 Asia/Dhaka:
+
+```json
+{
+  "passed": 137,
+  "failed": 0,
+  "evidence_level": "OFFLINE_FIXTURE",
+  "production_changed": false,
+  "customer_side_effects": false
+}
+```
+
+The 137 cases cover the ten Prompt-4 families: trace continuity, retry
+classification/budgets, breaker transitions, semantic assertions, retrieved
+content trust/action validation, media byte/type/size/time checks, scoped
+retention planning, defensive business/customer scope, deterministic flags and
+kill veto, and no-side-effect canary/shadow envelopes.
+
+## Implemented control seam
+
+The local seam provides:
+
+- one canonical `trace_id` with explicit ingress generation and downstream
+  continuity checks;
+- typed retry classification, bounded exponential backoff, jitter,
+  `Retry-After` floor, attempt/elapsed budgets, ambiguous Meta-send handling,
+  and redacted terminal failure records;
+- provider/operation/business breaker state with `CLOSED`, `OPEN`, and
+  `HALF_OPEN`, failure-class filtering, bounded probe allowance, and safe
+  recovery transitions;
+- deterministic product-source/price/availability, placeholder, language,
+  internal-marker, opt-out, and handoff assertions;
+- T0/T1/T2 trust classification, data-only delimiters, privileged-action
+  rejection, and allowlisted tool parameters;
+- actual-byte media signature/MIME/size/archive/processing-time checks for
+  inactive staging use;
+- explicit scoped dry-run deletion plans with wildcard/empty-scope,
+  authorization, legal-hold, protected-row, and raw-content safeguards;
+- defensive single-business scope checks and pseudonymous scope keys;
+- deterministic feature bucketing, safe defaults, final kill-switch veto, and
+  opt-out/handoff/security precedence;
+- version-fingerprinted synthetic shadow envelopes with explicit side-effect,
+  customer-state, cap, and handoff isolation assertions;
+- generic field/failure envelope helpers for future cross-workflow integration.
+
+These are pure helpers. They do not prove that the current active WA-01,
+SUB-1, WA-03, WA-04, WA-05, or async workflows consume them.
+
+## Current-source research used for design
+
+Checked 2026-08-16 Asia/Dhaka / 2026-08-15 UTC where the source timestamp is
+UTC:
+
+1. n8n official error handling documents Error Trigger/error workflows and
+   retry execution behavior. Consequence: an error workflow is an observation
+   path, not a dynamic Retry-After-aware sender retry owner.
+2. n8n official Data Tables documentation describes project-scoped tables and
+   row operations. Consequence: current Data Tables remain a lightweight
+   bounded pilot primitive, not a distributed transactional queue.
+3. Google Sheets official usage limits document 429 responses, exponential
+   backoff with jitter, bounded retries, and request timeouts. Consequence:
+   Sheets projection remains noncritical/off-hot-path and retry must be capped.
+4. OpenAI official rate-limit/data-control documentation describes rate-limit
+   headers/request IDs and endpoint-specific storage behavior. Consequence:
+   provider request IDs remain separate from trace identity and data-retention
+   claims must not be generalized from one endpoint.
+5. Google Gemini official troubleshooting/rate-limit guidance distinguishes
+   retryable 429/5xx/network conditions from non-retryable 400/403 conditions
+   and recommends bounded exponential backoff/jitter. Consequence: no broad
+   retry of ordinary validation/auth failures.
+6. Meta-maintained WhatsApp Business Platform collections show provider
+   message status callbacks and caution that status order should be interpreted
+   with timestamps. Consequence: HTTP acceptance/provider message ID and final
+   delivery status remain separate evidence layers.
+7. OWASP file-upload and LLM guidance supports actual signature/size and
+   decompression controls, least privilege, separation of untrusted content,
+   and adversarial testing. Consequence: media remains inactive and retrieved
+   content cannot be treated as privileged instruction.
+
+Community/forum/social discovery was used only to identify investigation leads;
+it did not override official documentation or current live n8n behavior.
+
+## What this evidence does not prove
+
+- no live runtime integration or production publication;
+- no provider/customer acceptance;
+- no dynamic n8n Retry-After implementation;
+- no durable DLQ/replay, exactly-once, or zero-duplicate guarantee;
+- no atomic/distributed breaker guarantee or fleet-wide half-open probe;
+- no perfect prompt-injection resistance;
+- no malware scanning or media production acceptance;
+- no legal retention period, host-level execution/binary/backup deletion, or
+  provider-side deletion;
+- no multi-tenant readiness;
+- no production percentage rollout or final Meta-send kill-switch proof;
+- no production canary/shadow execution.
+
+## Fresh read-only n8n checkpoint
+
+The same session performed a fresh read-only check after the fixture work:
+
+- `n8n-local` health connected to `https://vibeacademy.cloud`; installed n8n
+  version remains `UNKNOWN`; MCP/control-plane version reported `2.69.0`.
+- Inventory remained 20 workflows, 8 active, 0 archived. WA-01, SUB-1,
+  WA-03, WA-04, WA-05, and async projection retained the Prompt-3 approved
+  identities; media/test candidates remained inactive.
+- Data Table inventory returned 11 existing project-scoped tables. No rows
+  were read or mutated by this checkpoint.
+- Partial-update dry validation of WA-01 with zero operations returned valid
+  and applied zero operations.
+- Runtime validation returned zero errors for WA-01 (89 nodes/105
+  connections), SUB-1 (18/19), WA-03 (13/12), WA-05 (4/3), and async support
+  (4/3). WA-04 returned zero errors and its two known `executeOnce` warnings.
+- The read-only security scan returned 0 critical, 5 high, 13 medium, and 1
+  low finding across 20 workflows. The high findings are pre-existing webhook
+  authentication/hardcoded-test-fixture findings (including active WA-01 and
+  the active Meta verify utility); they were not silently broadened into this
+  Prompt-4 staging change. The built-in audit endpoint itself returned HTTP
+  403, so no built-in audit proof is claimed.
+
+These live observations confirm the target and boundaries; they do not upgrade
+the local fixture to runtime or production evidence.
+
+## Required next evidence
+
+Before any live behavior change, map the exact inactive candidate nodes and
+field survival matrix, write the branch-scoped evidence invalidation map,
+validate/re-read saved versus published versions, run the affected inactive
+tests, preserve rollback, and obtain the applicable protected approval. Keep
+all media/test workflows inactive.

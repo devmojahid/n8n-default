@@ -1,5 +1,19 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 4 — 2026-08-16 · side-effect-free control seam
+
+Opened canonical P1-11 through P1-20 and recorded the one-time Prompt-3
+handoff in the durable Prompt-4 plan/state. Added pure control primitives and
+a 137-case synthetic fixture for trace continuity, bounded retry/error
+classification, breaker transitions, semantic assertions, retrieved-content
+trust boundaries, inactive media limits, scoped retention planning,
+single-business scope checks, deterministic rollout/kill-veto decisions, and
+no-side-effect canary/shadow envelopes.
+
+This is `OFFLINE_FIXTURE` evidence only. No production workflow, credential,
+Data Table, provider, customer, media, or rollout behavior changed. Prompt-4
+acceptance remains incomplete; P1-21 is outside scope. Push performed: **NO**.
+
 ## Prompt 3 — 2026-08-15 · Final post-f63 P1-01 closure
 
 Fresh post-fix owner tests were correlated after WA-01
