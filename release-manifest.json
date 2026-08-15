@@ -2,7 +2,7 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-15T10:06:22Z",
+  "last_updated_at": "2026-08-15T10:38:40Z",
   "last_updated_by": "Codex Prompt 3 targeted P1-01 propagation repair verification",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
@@ -999,7 +999,7 @@
     }
   ],
   "prompt3_reconciliation": {
-    "captured_at": "2026-08-15T10:06:22Z",
+    "captured_at": "2026-08-15T10:38:40Z",
     "scope": "P1-01 through P1-10 only; stop before P1-11",
     "management_route": "n8n-local",
     "target_api_identity": "https://vibeacademy.cloud",
@@ -1030,7 +1030,7 @@
     "full_p1_program": "NOT_COMPLETE; P1-11 onward out of scope",
     "open_human_actions": ["P3-ACT-005"],
     "deferred_owner_actions": ["P3-ACT-002", "P3-ACT-003"],
-    "repository_reconciliation_commit": "PENDING_LOCAL_CLOSURE_COMMIT",
+    "repository_reconciliation_commit": "4bb04df",
     "media_activated": false,
     "proactive_messaging_enabled": false,
     "postgres_redis_queue_mode_added": false,

@@ -3,7 +3,7 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-15T10:06:22Z",
+  "last_updated_at": "2026-08-15T10:38:40Z",
   "last_updated_by": "Codex Prompt 3 targeted P1-01 propagation repair verification",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
@@ -2658,7 +2658,7 @@
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-15T10:06:22Z",
+    "last_updated_at": "2026-08-15T10:38:40Z",
     "counter_basis": "Reconciled from prompt3_issues after the fresh 09:39–09:43 UTC batch: P1-01 is IN_PROGRESS after a concrete legacy-unpinned AI/handoff propagation gap and a live surgical fix; P1-02, P1-06, and P1-07 have specific current production/no-wait, provider-status, and authorized-status evidence; six issues retain honest isolated-runtime status. P3-ACT-005 remains READY_FOR_USER for only the affected P001 and handoff paths."
   },
   "prompt3_issues": [
@@ -2686,7 +2686,7 @@
       "production_promotion_state": "PROMOTED_P3-ACT-004; EMERGENCY_REPAIR_APPLIED; P1-01_PROPAGATION_FIX_APPLIED; TARGETED_POST_FIX_P3-ACT-005_PENDING",
       "rollback": "Preserve current per-domain keys and versioned local export before any candidate write.",
       "human_action": "",
-      "commit": "PENDING_LOCAL_CLOSURE_COMMIT",
+      "commit": "4bb04df",
       "remaining_risk": "The first live P001 and handoff AI calls did not carry the source config_version into SUB-1; the fix is live and validated structurally, but fresh post-fix P001/handoff executions are required before the one-turn identity invariant can be accepted. Single-row publication does not claim a cross-row transaction or eliminate stale-source risk outside the validated required read set.",
       "next_action": "Run only the targeted P3-ACT-005 P001 and human-handoff retest; do not repeat hi/#status or alter the snapshot architecture."
     },
@@ -2944,6 +2944,7 @@
     "next_canonical_work": "VERIFY_TARGETED_POST_FIX_P3-ACT-005_P001_AND_HANDOFF; THEN_STOP_BEFORE_P1-11",
     "implementation_commit": "9a11f7b",
     "final_reconciliation_commit": "a2117c7",
+    "targeted_propagation_repair_record_commit": "4bb04df",
     "emergency_repair_commit": "675d01c",
     "production_runtime_proven": true,
     "customer_accepted": false,
