@@ -10,6 +10,26 @@ This is the single durable Prompt-3 operator plan. Machine-readable issue
 state is maintained in `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`.
 Evidence files are proof records, not competing state trackers.
 
+## Prompt-3 closure lock — 2026-08-15T17:41:46Z
+
+The one-time Prompt-3 handoff reconciliation remains valid after a fresh
+read-only `n8n-local` health/inventory/parity check:
+
+- `PROMPT-3 HANDOFF = RECONCILED_ONCE`.
+- `PROMPT 3 EXECUTION = COMPLETE`.
+- `PROMPT 3 ACCEPTANCE = COMPLETE_BOUNDED_CURRENT_SCOPE`.
+- `CURRENT SUPERVISED TEXT PILOT = ACCEPTED_WITH_BOUNDED_CLAIMS`.
+- `P3-ACT-005 = VERIFIED` and `P1-01 = PRODUCTION_RUNTIME_PROVEN`.
+- Prompt-3 current-scope blockers: `0`.
+- Prompt-3 accepted behavior is inherited from the final post-f63 runtime
+  evidence; no P001, handoff, greeting, or admin-status retest is required.
+- Prompt-3 is not reopened and no new Prompt-3 closure task is created.
+
+The current canonical remediation plan identifies the next issue as
+`P1-11 — Retry budgets + exponential backoff + jitter + Retry-After + DLQ`.
+No separately numbered Prompt-4 canonical artifact is present in the current
+repository plan, so no Prompt-4 scope is invented here.
+
 ## One-time Prompt-2 handoff reconciliation
 
 Completed once at the beginning of Prompt 3; Prompt 2 was not reopened.

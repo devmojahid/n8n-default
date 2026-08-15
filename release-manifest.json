@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-15T17:05:14Z",
-  "last_updated_by": "Codex Prompt 3 final post-f63 P1-01 runtime verification",
+  "last_updated_at": "2026-08-15T17:41:46Z",
+  "last_updated_by": "Codex Prompt 3 closure-lock reconciliation",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
@@ -1026,6 +1026,22 @@
     "prompt3_execution": "COMPLETE",
     "prompt3_acceptance": "COMPLETE_BOUNDED_CURRENT_SCOPE",
     "current_text_pilot": "ACCEPTED_WITH_BOUNDED_CLAIMS",
+    "prompt3_handoff": {
+      "status": "RECONCILED_ONCE",
+      "verified_at": "2026-08-15T17:41:46Z",
+      "p3_act_005": "VERIFIED",
+      "p1_01": "PRODUCTION_RUNTIME_PROVEN",
+      "current_scope_blockers": 0,
+      "inherited_regression_evidence": [
+        "tasks/evidence/PROMPT-3-FINAL-PRODUCTION-ACCEPTANCE-2026-08-15.md",
+        "tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md"
+      ],
+      "customer_retests_required": false,
+      "reopen_prompt3": false,
+      "next_canonical_issue": "P1-11",
+      "next_canonical_title": "Retry budgets + exponential backoff + jitter + Retry-After + DLQ",
+      "separate_prompt4_artifact": "NOT_PRESENT_IN_CURRENT_REPOSITORY_CANONICAL_PLAN"
+    },
     "full_p0_hardening": "NOT_COMPLETE_DEFERRED",
     "full_p1_program": "NOT_COMPLETE; P1-11 onward out of scope",
     "open_human_actions": [],
