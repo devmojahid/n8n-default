@@ -481,3 +481,40 @@ The current WA-04 identity and candidate active states now match the release
 lock. TEST-P1K is inactive, WA-04 `92594fa5…` is the verified saved/published
 state, and the earlier live-drift snapshot remains preserved as history. The
 current bounded supervised text pilot is accepted; full P0 hardening is not.
+
+## Prompt 3 — conditional production promotion checkpoint (2026-08-15)
+
+This is an additive Prompt-3 result for P1-01 through P1-10 only. It does not
+start P1-11 and does not reopen Prompt 1/2.
+
+The owner conditionally approved P3-ACT-004 after the safe inactive/runtime
+tests passed. The following waves are now published and read back on the
+current live instance:
+
+| Wave | Live result | Rollback |
+|---|---|---|
+| WA-03 alert semantics | `Mpjm0J2RnXZV1azn` active version `68bc2079…` | `de151873…` |
+| Async Sheets projection support | `GUK5cNasnlD1OUpS` active version `1ff4350a…` | deactivate support workflow |
+| SUB-1 typed sender/caps | `UauPWBGKfCHRD2SH` active version `f66a13dd…` | `45f21d13…` |
+| WA-04 snapshot + Products | `9nj2rDvOxQkRP0IO` active version `7c69bebf…` | `8610b456…` |
+| WA-01 integrated controls | `xMlUjN9d6G1YGAuj` active version `b16e3dd6…` | `8b585104…` |
+
+Safe isolated Prompt-3 tests passed for snapshot failure/rollback, async
+parent/child timing and failure visibility, bounded customer leases, cap
+boundaries/failure classes, cosmetic/business sender failures, duplicate and
+out-of-order statuses, admin authorization/confirmation/audit, final manual
+ownership veto, handoff lifecycle/fallback, and alert severity/dedupe/
+redaction. The test harness result `17/17` remains `OFFLINE_FIXTURE`; it is
+not production proof.
+
+Fresh live validation has zero material errors for the five core workflows and
+the async support workflow. WA-04 retains two existing `executeOnce` warnings.
+The current live inventory is 20 total / 8 active / 0 archived. All media,
+HMAC-probe, error-test, Product-test, and other Prompt-3 candidate copies are
+inactive; the async logger is the deliberate active support dependency.
+
+The minimum post-promotion real provider/customer batch is tracked once as
+`P3-ACT-005`. Until that approved test identity is used, the changed
+production paths have structural/isolated/runtime publication evidence but no
+new provider-correlated customer result. Do not mark this checkpoint as a
+customer acceptance replacement for the existing Prompt-2 product matrix.

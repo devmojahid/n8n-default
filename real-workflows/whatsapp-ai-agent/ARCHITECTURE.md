@@ -4,6 +4,40 @@
 > `PHASE-0-RESEARCH-2026-07-22.md`. When a later phase changes this document, update the
 > phase tracker in `README.md` and the `CHANGELOG.md`.
 
+## Prompt 3 current-pilot delta (2026-08-15)
+
+The supervised text pilot now includes the following bounded runtime controls
+on the live graphs:
+
+- WA-04 validates and publishes one combined `__config_snapshot` with a
+  checksum-derived `config_version`; WA-01 reads and carries one snapshot
+  identity through a turn. The Data Table operation is not described as a
+  cross-row transaction.
+- Noncritical Conversations projections use the active async support workflow
+  `GUK5cNasnlD1OUpS` through no-wait Execute Sub-workflow nodes. The child
+  execution remains separately observable and uses bounded failure handling;
+  this is not a durable queue.
+- WA-01 has an expiring best-effort customer lease and last-moment manual /
+  handoff / admin ownership veto. P1-03 does not claim transactional FIFO.
+- SUB-1 returns typed cosmetic/business/provider outcomes and observable cap
+  decisions. Counter reservation remains nontransactional and is not claimed
+  exact-once.
+- Status callbacks are captured and timestamp-reconciled into
+  `wa_message_status` by provider message ID; HTTP success is not final
+  delivery proof.
+- Privileged commands use the existing authenticated webhook boundary plus
+  allowlisted actions, actor-bound short-lived confirmation for `#off`, and
+  redacted audit state. Handoff cases use `wa_handoffs` with explicit
+  assignment/acknowledgement/human-active/resolve/resume transitions; no
+  business SLA is configured.
+- WA-03 emits redacted severity/fingerprint/dedupe/channel-state events while
+  retaining WhatsApp admin alerting as a same-domain fallback. No independent
+  external destination has been added.
+
+These controls do not activate media or proactive messaging and do not add
+PostgreSQL, Redis, n8n queue mode, multi-tenant guarantees, independent VPS
+monitoring, or enterprise HA/DR.
+
 ## 1. The one-picture view
 
 ```

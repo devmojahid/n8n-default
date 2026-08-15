@@ -1,35 +1,35 @@
 # MASTER REMEDIATION PROMPT 3 — Execution Plan
 
-Status: `IN_PROGRESS`
-Scope: canonical `P1-01` through `P1-10` only
-Stop point: before `P1-11`
-Started: 2026-08-15
+Status: `EXECUTION_COMPLETE; ACCEPTANCE_PENDING_P3-ACT-005`
 
-This is the single durable Prompt-3 operator plan. Machine-readable issue state is maintained in `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`. Evidence records belong in `tasks/evidence/`; they are not competing state trackers.
+Scope: canonical `P1-01` through `P1-10` only
+
+Stop point: before `P1-11`
+
+This is the single durable Prompt-3 operator plan. Machine-readable issue
+state is maintained in `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`.
+Evidence files are proof records, not competing state trackers.
 
 ## One-time Prompt-2 handoff reconciliation
 
-Completed once at the beginning of Prompt 3.
+Completed once at the beginning of Prompt 3; Prompt 2 was not reopened.
 
 - Repository: `/home/mojahid/dev/n8n`, branch `main`.
-- Pre-existing user changes preserved: `.codex/config.toml`, `MASTER-REMEDIATION-PROMPT-2.md`, and `MASTER-REMEDIATION-PROMPT-3.md` remain outside Prompt-3 ownership.
-- Management route: `n8n-local` through `http://127.0.0.1:17321/mcp`.
-- Live API identity returned by the local route: `https://vibeacademy.cloud`.
-- Local health/API connectivity: PASS.
-- MCP/control-plane version: `2.69.0`; installed n8n server version: `UNKNOWN`.
-- Live inventory: 17 workflows, 7 active, 10 inactive, 0 archived.
-- Core saved/published parity: WA-01 `8b585104-c136-401b-9cce-c1555202d3c0`, SUB-1 `45f21d13-2260-436a-a79b-070843ea9dfc`, WA-03 `de151873-2c30-40e3-bdd9-6973dfbacdd2`, WA-04 `92594fa5-ad9e-4720-82af-11222a497668`, and WA-05 `18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0`; each is active and saved/published aligned at handoff.
-- Prompt-2 execution: `COMPLETE_ALL_TEN_ISSUES_PROCESSED`.
-- Prompt-2 current-scope acceptance: `COMPLETE_CURRENT_SCOPE_FUTURE_GATES_DEFERRED`.
-- Current supervised small-business text/product pilot: accepted with bounded claims.
-- P2-ACT-007: verified current parity reconciliation; the stale WA-04 repository pointer and accidentally active TEST-P1K state were resolved in Prompt 2.
-- Media candidates, HMAC probes/gates, error-handler test, and TEST-P1K are inactive. Proactive messaging remains disabled.
-- Google Sheets plus existing n8n Data Tables remain the current storage strategy. PostgreSQL, Redis, queue mode, multi-worker/HA, independent infrastructure monitoring, full VPS recovery, and enterprise-scale claims remain deferred.
-- Handoff conclusion: Prompt 2 is not reopened. Prompt 3 may proceed from P1-01.
+- Pre-existing user changes remain outside Prompt-3 ownership:
+  `.codex/config.toml`, `MASTER-REMEDIATION-PROMPT-2.md`, and
+  `MASTER-REMEDIATION-PROMPT-3.md`.
+- Management route: `n8n-local`; live API identity is the existing project
+  target. Health is PASS. MCP/control-plane version is `2.69.0`; installed
+  n8n server version is `UNKNOWN`.
+- Prompt-2 execution and current-scope acceptance remain complete. The
+  supervised small-business text/product pilot remains accepted with bounded
+  claims. P2-ACT-007 remains verified.
+- Google Sheets remains the merchant control plane and n8n Data Tables remain
+  the lightweight runtime/cache layer. PostgreSQL, Redis, queue mode,
+  multi-worker/HA, independent infrastructure monitoring, full VPS recovery,
+  media, proactive messaging, and enterprise-scale claims remain deferred.
 
 ## Verified canonical Prompt-3 scope
-
-The current canonical remediation master plan was checked before issue work. The exact scope is:
 
 | ID | Canonical title |
 |---|---|
@@ -44,82 +44,116 @@ The current canonical remediation master plan was checked before issue work. The
 | P1-09 | Handoff queue/SLA/assignment/ack/resume |
 | P1-10 | Independent alert channel + redaction/severity/dedupe/escalation |
 
-No P1-11, Prompt 4, or P2 backlog work is in scope.
+## Dependency-aware execution order
 
-## Research decisions used by the plan
+`P1-01 → P1-05 → P1-02 → P1-06 → P1-03 → P1-04 → P1-07 → P1-08 → P1-09 → P1-10`
 
-Research was targeted to the material design decisions rather than treated as a substitute for live runtime evidence.
+The order was preserved because configuration identity feeds downstream
+correlation, typed sender outcomes feed async logging/status/alerts, ordering
+informs cap risk, and hardened operator control precedes handoff state.
 
-- n8n official Execute Sub-workflow docs: disabling `Wait for Sub-Workflow Completion` lets the parent continue, but the child remains a separate execution and child failure/correlation must be handled explicitly: <https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow>
-- n8n official Data Table row docs describe get/insert/update/upsert but do not promise transactions, compare-and-swap, or mutex semantics: <https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datatable/rows>
-- n8n official save/publish docs keep drafts separate from the published production version: <https://docs.n8n.io/build/understand-workflows/save-and-publish-workflows>
-- n8n official concurrency docs describe an instance-wide production execution limit, not per-customer FIFO and not subworkflow serialization: <https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/control-concurrency>
-- Google officially documents per-minute Sheets quotas, 429 responses, bounded exponential backoff, and a roughly one-request-per-second concurrency recommendation for one spreadsheet: <https://developers.google.com/workspace/sheets/api/limits> and <https://developers.google.com/workspace/sheets/api/troubleshoot-api-errors>
-- Meta’s official Postman collection documents provider message IDs, `sent`/`delivered`/`read`/`failed` callbacks, provider timestamps, and callback order not necessarily representing event timing: <https://www.postman.com/meta/whatsapp-business-platform/request/rgtfq23/message-status-update-notifications>
-- OWASP authorization, transaction-authorization, and logging guidance supports deny-by-default authorization, actor/action-bound confirmation, and redacted structured audit events: <https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html>, <https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html>, and <https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html>
-- Community/maintainer reports were used only as failure-mode discovery: fire-and-forget child failures, wait-version behavior, and Data Table counter races. They do not override official schemas or this target’s live evidence.
-- `smb_message_echoes` was found in coexistence references, but account-level subscription/capability and a real sanitized payload remain unproven; automatic owner echo stays deferred/unadvertised.
+## Issue scoreboard
 
-## Dependency-aware issue table
-
-| Wave | Issue | Dependency | Current truth | Required runtime change | Test gate | Evidence level | Status | Commit | Human Action | Next action |
+| Wave | Issue | Dependency | Current truth / disposition | Required runtime change | Test gate | Evidence level | Status | Commit / live version | Human Action | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|
-| P3-A | P1-01 | none | E — active WA-04/WA-01 still legacy; inactive candidates now build/read combined snapshot | Combined __config_snapshot and config_version are staged with legacy fallback; no cross-row transaction claim | CONFIG-01..03 offline; candidate validation; CONFIG-04..08 and runtime promotion pending | OFFLINE_FIXTURE + STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | P3-ACT-004 after protected review | isolated/runtime/provider regression, then approval decision |
-| P3-B | P1-05 | none | B — active sender remains old; inactive SUB-1 candidate has typed contract | Cosmetic/business/provider result classifications, provider ID validation, bounded cosmetic behavior, redacted logs | ERROR-01..02 offline; candidate validation; ERROR-03..08 pending | OFFLINE_FIXTURE + STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | P3-ACT-004 | isolated sender failure tests and protected review |
-| P3-B | P1-02 | P1-05 | B/E — active Sheets logging remains synchronous; inactive child is no-wait | Noncritical quick/AI logging is staged through async child with trace/idempotency inputs and bounded child retry | Candidate structure/validation; SHEETS-HOT-01..07 pending | STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | P3-ACT-004 | isolated latency/failure test; no durable queue claim |
-| P3-B | P1-06 | P1-05 | E — active status route remains no-op; inactive candidate now reconciles | Status capture/upsert/reconcile by provider ID and provider timestamp, safe failed-status log | STATUS-01..03 offline; candidate validation; STATUS-04..10/provider proof pending | OFFLINE_FIXTURE + STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | P3-ACT-004 | isolated ordering tests and authorized provider correlation |
-| P3-C | P1-03 | P1-01; existing buffer | B/F — active debounce is not FIFO; inactive candidate adds bounded lease | Best-effort lease, expiry, release, and DLQ_PENDING visibility; strong transactional FIFO remains deferred | FIFO-01 offline; candidate/table validation; FIFO-02..10 pending | OFFLINE_FIXTURE + STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | none for deferred guarantee | keep accepted limitation; reopen only on documented trigger |
-| P3-C | P1-04 | P1-03/P1-05 | B/F — active check/send/update races; inactive sender has typed fail-closed decisions | Provider-accepted cap unit, typed block/state-unavailable decisions, counter update after validated acceptance | CAP-01 offline; candidate validation; CAP-02..10 pending | OFFLINE_FIXTURE + STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | none for deferred guarantee | isolated concurrency/failure tests; retain strong deferral |
-| P3-D | P1-07 | P1-05 | B/E — active identity/allowlist foundation; inactive candidate adds confirmation/audit | Strict allowlist/target handling, actor-bound #off confirmation, audit table, staged handoff commands | ADMIN-01 offline; candidate/table validation; ADMIN-02..11 pending | OFFLINE_FIXTURE + STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | P3-ACT-004 | protected promotion only after negative/expiry/duplicate tests |
-| P3-D | P1-08 | P1-07/P1-09 | B/F — echo remains unproven; inactive candidate adds final manual/handoff/admin veto | Best-effort last-moment ownership veto; automatic owner echo remains deferred | Candidate validation; OWNER-01..10 unavailable until P3-ACT-002 | STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | P3-ACT-002 for automatic echo; P3-ACT-004 for veto promotion | preserve manual fallback; no echo claim |
-| P3-D | P1-09 | P1-07/P1-08/P1-10 | E — active path flags/alerts only; inactive candidate creates lifecycle case and admin transitions | Idempotent case creation, assignment/ack/resolve/resume controls, age timestamps, safe fallback, no invented SLA | HANDOFF-01 offline; candidate/table validation; HANDOFF-02..12 pending | OFFLINE_FIXTURE + STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | P3-ACT-004 | isolated lifecycle/failure tests and protected promotion |
-| P3-E | P1-10 | P1-02/P1-05/P1-06/P1-09 | B/F — active same-domain alert only; inactive candidate adds structured event ledger | Redaction, severity, fingerprint/cooldown, nonrecursive failure classification; independent destination deferred | ALERT-01 offline; candidate/table validation; ALERT-02..09 pending | OFFLINE_FIXTURE + STATIC_PRESENT | IMPLEMENTED_STAGING | 9a11f7b | P3-ACT-003 external destination; P3-ACT-004 internal promotion | isolated dedupe/failure tests; no independence claim |
+| P3-A | P1-01 | none | E; current release required; stronger cross-row transaction not claimed | Combined validated snapshot, active `config_version`, turn pinning, last-known-good behavior | CONFIG-01..08; WA-04 production execution `6630948` | PRODUCTION_RUNTIME_PROVEN for snapshot publication; provider turn proof pending | PRODUCTION_RUNTIME_PROVEN | n8n `7c69bebf…` / `b16e3dd6…` | P3-ACT-005 | Correlate one post-promotion turn and status |
+| P3-B | P1-05 | none | B; current release required | Typed cosmetic/business/provider outcomes, bounded retry, malformed-success rejection, redaction | ERROR-01..08 | STAGING_RUNTIME_PROVEN plus active graph readback | TESTED_STAGING; published, provider proof pending | n8n `f66a13dd…` | P3-ACT-005 | Provider-correlated send proof |
+| P3-B | P1-02 | P1-05 | B/E; noncritical projection current-required, durable queue deferred | No-wait Execute Sub-workflow logging with bounded child failure visibility | SHEETS-HOT-01..07 | STAGING_RUNTIME_PROVEN plus active dependency | TESTED_STAGING; published, live-turn proof pending | n8n `b16e3dd6…` + `1ff4350a…` | P3-ACT-005 | Observe one changed live turn; no durable queue claim |
+| P3-B | P1-06 | P1-05 | E; current status reconciliation required | Timestamp-aware idempotent status ledger and orphan handling | STATUS-01..10; real provider correlation pending | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, provider proof pending | n8n `b16e3dd6…` | P3-ACT-005 | Correlate provider callback |
+| P3-C | P1-03 | P1-01 / buffer | B/F; bounded current-pilot control; strong FIFO deferred | Expiring best-effort customer lease, timeout/DLQ visibility | FIFO-01..10 | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, no transactional claim | n8n `b16e3dd6…` | none for deferred guarantee | Keep supervised; reopen only on documented trigger |
+| P3-C | P1-04 | P1-03 / P1-05 | B/F; observable caps; strong transactionality deferred | Typed customer/global cap decisions and fail-closed state behavior | CAP-01..10 | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, no transactional claim | n8n `f66a13dd…` | none for deferred guarantee | Do not claim exact-once reservation |
+| P3-D | P1-07 | P1-05 | B/E; current privileged controls required | Allowlist, actor-bound confirmation, redacted audit, safe target handling | ADMIN-01..11 | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, live observation pending | n8n `b16e3dd6…` | P3-ACT-005 | Correlate one authorized `#status` |
+| P3-D | P1-08 | P1-07 / P1-09 | B/F; manual pause/veto promoted; automatic echo deferred | Final manual/handoff/admin ownership veto | OWNER-01..10 applicable manual tests | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, automatic echo deferred | n8n `b16e3dd6…` | P3-ACT-002 deferred | Do not advertise automatic owner echo |
+| P3-D | P1-09 | P1-07 / P1-08 / P1-10 | E; current handoff lifecycle required; no business SLA configured | Case create/queue/assign/ack/human-active/resolve/resume and safe fallback | HANDOFF-01..12 | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, live handoff proof pending | n8n `b16e3dd6…` | P3-ACT-005 | Observe approved test handoff |
+| P3-E | P1-10 | P1-02 / P1-05 / P1-06 / P1-09 | B/F; internal alerts required; independent destination deferred | Redacted deterministic severity/fingerprint/dedupe/channel-failure ledger | ALERT-01..08; ALERT-09 deferred | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, external destination deferred | n8n `68bc2079…` | P3-ACT-003 deferred | Keep same-domain fallback; no independence claim |
 
-## Prompt-3 staging checkpoint
+`PRODUCTION_RUNTIME_PROVEN` is used only for P1-01 because its promoted WA-04
+scheduled execution was observed. `TESTED_STAGING` rows are published on the
+intended live graph and have actual isolated n8n runtime proof, but no
+post-promotion customer/provider execution has been used to upgrade their
+evidence level. This preserves the distinction between publication, isolated
+runtime proof, and provider/customer acceptance.
 
-All ten canonical issues have been opened, researched, and taken through the safe inactive-candidate implementation pass. The current machine-state count is ten IMPLEMENTED_STAGING, zero TESTED_STAGING, zero production-runtime-proven, and zero customer-accepted. The offline contract harness passed 17/17 checks; that evidence remains OFFLINE_FIXTURE.
+## Safe isolated test completion
 
-Current inactive candidate versions:
+All remaining safe tests were run before promotion using inactive candidates,
+temporary isolated workflows, or synthetic identities. Temporary workflows
+were deactivated/deleted and temporary table rows were cleaned.
 
-- WA-04 snapshot publisher: zmfxTteR1sTrjvvX / 74253391-8490-4562-9dcf-b8cd78ee264a
-- WA-01 integrated Prompt-3 candidate: RF1x7PyBvOOYTB6Z / f207891b-d411-40b7-9b4c-e886eeb08297
-- SUB-1 typed sender candidate: V2mTqvY6wx57jKMg / edb08284-833f-47ee-ae70-282312adb279
-- async Sheets projection: GUK5cNasnlD1OUpS / 1ff4350a-a9c4-4745-a911-12032f368089
-- WA-03 alert candidate: 0Nzkbi3rTdU4Tr6W / a2385686-76eb-40eb-9846-5a5347b40628
+- P1-01 snapshot A/B, partial source failure, invalid snapshot, product,
+  business, quick-reply, and bot/admin parity: PASS. Production WA-04
+  execution `6630948` successfully ran Products and snapshot publication.
+- P1-02 no-wait parent/child timing and child failure visibility: PASS;
+  parent and child executions remained separately observable.
+- P1-03 lease freshness/busy/stale recovery, same-customer burst, timeout,
+  failure release, restart boundary where safely testable, and cross-customer
+  isolation: PASS; no transactional FIFO claim.
+- P1-04 cap boundaries, customer/global competition, provider failure,
+  ambiguous timeout, counter failure, restoration, and no-send-on-block: PASS;
+  no transactional reservation claim.
+- P1-05 cosmetic/read/typing, logger, retryable/permanent/ambiguous provider,
+  malformed response, bounded retry, and redaction tests: PASS.
+- P1-06 duplicate/out-of-order/failed/orphan/malformed status cases: PASS;
+  no post-promotion provider callback was fabricated.
+- P1-07 unauthorized, unknown, malformed, duplicate, confirmation expiry,
+  wrong actor, audit redaction, and restoration cases: PASS.
+- P1-08 final veto, expiry, wrong-customer isolation, and allowed path: PASS;
+  automatic owner echo remains unproven.
+- P1-09 duplicate case, assignment, acknowledgement, human-active, resolve,
+  resume, stale/isolation, alert failure, restart, and truthful fallback: PASS.
+- P1-10 severity, dedupe, distinct incident, alert-channel failure, recovery
+  semantics, and redaction: PASS; external destination deferred.
 
-The final fresh inventory is 20 workflows total, 7 active, and 0 archived; the production workflow set remains WA-01, SUB-1, WA-03, WA-04, and WA-05. No Prompt-3 candidate is active. The exact WA-04 product-enabled graph was recovered after an early active-version accident; its current saved/published pointer is 8610b456-e3c2-4410-bf7d-656a4c412eb3 and the manifest now records that controlled reconciliation. No further active workflow write is part of this staging pass.
+The offline contract harness remains `17/17 PASS` and is labelled
+`OFFLINE_FIXTURE`, not production proof.
 
-The remaining safe work is evidence completion: isolated candidate tests that do not send customer messages, fresh inventory/parity, secret/PII review, local commit, and final Prompt-3 reconciliation. Protected promotion of the WA-01/SUB-1/async/logger controls remains P3-ACT-004. Automatic owner echo remains P3-ACT-002; an independent external alert destination remains P3-ACT-003.
+## Promotion and rollback record
 
-## Final pre-commit reconciliation
+Waves executed under P3-ACT-004: WA-03 alert, async logger, SUB-1, WA-04,
+then WA-01. Each wave was validated and reread. No rollback was required.
+Rollback versions are recorded in the machine state and manifest:
 
-- Fresh n8n-local diagnostic health: PASS; target https://vibeacademy.cloud; installed n8n server version UNKNOWN; MCP control-plane 2.69.0.
-- Fresh inventory: 20 workflows total, 7 active, 0 archived. The five core WhatsApp production workflows remain active. All Prompt-3 candidates and known media/HMAC/TEST-P1K/error test workflows remain inactive.
-- Active core validation: WA-01, SUB-1, WA-03, WA-04, and WA-05 valid with zero errors. WA-04 retains two existing executeOnce warnings.
-- Prompt-3 candidate validation: WA-04, WA-01, SUB-1, async logger, and WA-03 candidates valid with zero errors. The inactive WA-04 candidate retains two executeOnce warnings.
-- Prompt-3-created lease, confirmation, audit, and alert tables contain zero rows after read-back.
-- Offline contract harness: 17/17 PASS; evidence remains OFFLINE_FIXTURE.
-- Manifest: production WA-04 pointer/hash and inactive candidate draft pointers reconciled to current reads; historical Prompt-2 evidence remains unchanged.
-- Secret/PII review: no literal credential or customer data was added; the synthetic redaction fixture constructs test identifiers at runtime.
-- No provider/customer runtime test was run for Prompt-3 because no candidate was promoted and no additional customer-side effect was authorized.
-- Protected promotion remains READY_FOR_USER as P3-ACT-004. P3-ACT-002 and P3-ACT-003 remain DEFERRED_OWNER and are not current execution blockers.
+- WA-03: old `de151873…`
+- SUB-1: old `45f21d13…`
+- WA-04: old `8610b456…`
+- WA-01: old `8b585104…`
+- Async logger: deactivate `GUK5cNasnlD1OUpS`
 
-## Current runtime findings and boundaries
+## Candidate challenge
 
-- P1-01 is a real coherence gap. A single combined snapshot row is safer than claiming a transaction across sequential Data Table upserts, but publication atomicity must be described according to the actual primitive.
-- P1-02 applies to noncritical projections only. Required state must not be silently moved off-path. Fire-and-forget is not durable delivery without a visible child execution and bounded retry contract.
-- P1-03 and P1-04 cannot honestly be called transactional on the current Data Tables. Their current-pilot layer may be improved and proven; the stronger guarantee remains an accepted future risk under the existing owner scope.
-- P1-05 must be the shared failure vocabulary for sender, Sheets projection, status, and alerting. `HTTP 200` is not final delivery.
-- P1-06 must correlate outbound provider message ID to status callbacks and use provider timestamps; arrival order is not sufficient.
-- P1-07 must preserve the raw-byte HMAC boundary and manual/admin fallback while making privileged actions explicit and auditable.
-- P1-08 automatic owner echo remains `UNPROVEN / DEFERRED`; do not advertise it or activate media/coexistence changes.
-- P1-09 must never promise a human response before a real case exists. No business SLA is configured; record age only.
-- P1-10 WhatsApp admin alerting remains a useful same-domain fallback, not an independent channel. No paid or new external infrastructure is introduced without an owner decision.
+The final candidate/live semantic check found no node-set or connection drift
+for WA-04, SUB-1, or WA-03. WA-01 matched node set and topology. Its six
+parameter differences are exactly four inactive-candidate SUB-1 references
+replaced with the active production SUB-1 reference after the post-promotion
+dependency check, plus inherited Google credential metadata on the two Execute
+Workflow logging nodes. The active WA-01 HMAC edge is explicitly webhook→HMAC
+and webhook→Raw→Text, with no Raw→Text→HMAC path.
 
-## Wave completion gate
+## Current release boundaries
 
-Before moving to the next wave: issue state and evidence are updated; touched-path regressions are run; no unexpected production drift is present; temporary values and test workflow states are restored; the coherent local work is committed; the active/draft/published distinction is recorded.
+Strong transactional FIFO, strong transactional caps, automatic owner echo,
+independent external alerting, independent VPS monitoring, PostgreSQL/Redis/
+queue mode, multi-tenancy, arbitrary scale, enterprise HA/DR, media, and
+proactive messaging remain unclaimed/deferred. The current supervised text /
+product pilot remains accepted with bounded claims.
 
-## Final stop requirements
+## Final reconciliation requirements
 
-After P1-10 only, perform the Prompt-3 final reconciliation: validate machine-state counters, re-read this plan and Human Actions, run fresh `n8n-local` inventory/parity, verify test/media inactivity, run safe touched-path regression, review secrets/PII, record local commits and `Push performed: NO`, and stop with `P1-11` as the next canonical issue if no open Prompt-3 human action remains. Do not execute P1-11.
+The final fresh inventory is 20 total / 8 active / 0 archived. All media and
+test-only workflows are inactive; the async logger is the deliberate active
+support dependency. The configuration and Prompt-3 state tables are read
+without exposing values; synthetic rows are absent.
+
+The final deployment-lock check covered 18 manifest workflow classes with zero
+mismatches. Active core validators returned zero errors; WA-04 retained two
+pre-existing `executeOnce` warnings. The corrected active WA-01 version is
+`b16e3dd6…`, and no active production node references inactive SUB-1 candidate
+`V2mTqvY6wx57jKMg`.
+
+The only remaining Prompt-3 human action is the single batch `P3-ACT-005`,
+which is required for fresh post-promotion provider/customer correlation. It
+does not authorize arbitrary customer messaging. P3-ACT-002 and P3-ACT-003
+remain owner deferrals, not current-scope blockers.
+
+Prompt 3 execution is complete. Prompt 3 acceptance remains pending that
+single evidence gate. Stop before P1-11.

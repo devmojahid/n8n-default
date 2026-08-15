@@ -1,5 +1,33 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 3 — 2026-08-15 · Conditional current-scope production promotion
+
+P3-ACT-004 was conditionally approved after the safe inactive/runtime tests
+passed. The minimum current-scope Prompt-3 controls for P1-01 through P1-10
+were promoted in dependency order: WA-03 alert ledger, async noncritical
+Sheets projection support, SUB-1 typed sender, WA-04 snapshot/Products path,
+and WA-01 integrated controls.
+
+Live saved/published versions after readback:
+
+- WA-01 `xMlUjN9d6G1YGAuj` → `b16e3dd6-66de-4a78-ab64-bf80afef192f` (final live dependency-reference correction after promotion)
+- SUB-1 `UauPWBGKfCHRD2SH` → `f66a13dd-c5e8-49ff-967f-81c794408c88`
+- WA-03 `Mpjm0J2RnXZV1azn` → `68bc2079-0702-493c-95c4-476961998fa6`
+- WA-04 `9nj2rDvOxQkRP0IO` → `7c69bebf-0748-4cd8-8529-122c3eba9c7e`
+- Async support `GUK5cNasnlD1OUpS` → `1ff4350a-a9c4-4745-a911-12032f368089`
+
+All safe isolated tests passed and every promotion wave was validated and
+reread. WA-04 production execution `6630948` successfully ran the Products
+and combined snapshot publication path. No rollback was required. The live
+inventory is 20 workflows / 8 active / 0 archived; media and test-only
+workflows remain inactive.
+
+Prompt 3 does not claim transactional FIFO, transactional caps, automatic
+owner echo, independent external alerting, PostgreSQL/Redis/queue mode,
+enterprise HA/DR, media, proactive messaging, or arbitrary scale. Fresh
+post-promotion provider/customer correlation remains one owner-controlled
+batch, `P3-ACT-005`. Push performed: **NO**.
+
 ## Prompt 2 — 2026-08-15 · P2-ACT-007 live-drift reconciliation
 
 - Fresh `n8n-local` parity reconciled WA-04 saved/draft and published version

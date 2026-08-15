@@ -1,0 +1,208 @@
+# Prompt 3 — Final production promotion and acceptance evidence
+
+Date checked: 2026-08-15 (UTC)
+
+This is the final Prompt-3 evidence record for P1-01 through P1-10. It does
+not reopen Prompt 1 or Prompt 2, does not start P1-11, and does not claim the
+full P1 program is complete.
+
+## Scope and approval boundary
+
+P3-ACT-004 was conditionally approved for the minimum current-scope
+promotion after isolated tests passed. The promotion did not authorize media,
+proactive messaging, PostgreSQL, Redis, queue mode, multi-tenant behavior,
+new paid infrastructure, credential rotation, Meta account changes, or Git
+push.
+
+The management route was `n8n-local`; the live API identity was the existing
+project target. MCP/control-plane version was `2.69.0`; installed n8n server
+version remains `UNKNOWN` because no host/container version proof was
+available.
+
+## Fresh live baseline and final state
+
+Fresh health: PASS.
+
+Fresh inventory after promotion: 20 workflows, 8 active, 0 archived. The
+additional active workflow is the Prompt-3 async Sheets projection support
+workflow; it is not a customer-facing trigger and remains bounded to
+noncritical projection work.
+
+| Workflow | ID | Active | Saved/published version | Nodes | Structure connections | Validator |
+|---|---|---:|---|---:|---:|---|
+| WA-01 | `xMlUjN9d6G1YGAuj` | yes | `b16e3dd6-66de-4a78-ab64-bf80afef192f` | 94 | 75 | 0 errors |
+| SUB-1 | `UauPWBGKfCHRD2SH` | yes | `f66a13dd-c5e8-49ff-967f-81c794408c88` | 19 | 14 | 0 errors |
+| WA-03 | `Mpjm0J2RnXZV1azn` | yes | `68bc2079-0702-493c-95c4-476961998fa6` | 14 | 11 | 0 errors |
+| WA-04 | `9nj2rDvOxQkRP0IO` | yes | `7c69bebf-0748-4cd8-8529-122c3eba9c7e` | 16 | 14 | 0 errors; 2 existing warnings |
+| WA-05 | `SFTYrhPr2xQKvFuf` | yes | `18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0` | 5 | 3 | 0 errors |
+| Async Sheets projection | `GUK5cNasnlD1OUpS` | yes | `1ff4350a-a9c4-4745-a911-12032f368089` | 4 | 3 | 0 errors |
+
+The known Prompt-3 candidate copies remain inactive: `zmfxTteR1sTrjvvX`,
+`RF1x7PyBvOOYTB6Z`, `V2mTqvY6wx57jKMg`, and `0Nzkbi3rTdU4Tr6W`. Test-only
+HMAC/error/Product workflows and all media workflows remain inactive.
+
+The live async workflow name retains the historical `(INACTIVE)` suffix, but
+its active state is deliberate and is recorded as production support in the
+manifest. It is no longer listed under inactive candidates.
+
+## Candidate challenge and semantic diff
+
+The current production graphs were compared against their corresponding
+candidate graphs after promotion using node type/version, parameters,
+credential-reference identity, retry/error flags, node set, and connection
+topology.
+
+- WA-04: node set and connections equal. The approved Products path remains
+  present, including safe product packing/upsert and combined snapshot build/
+  publish nodes. No unrelated node or connection was removed.
+- WA-01: node set and connections equal. The two expected logging nodes are
+  Execute Sub-workflow calls with `waitForSubWorkflow=false`. During the
+  post-promotion readback, four customer/admin send nodes were found pointing
+  at the inactive SUB-1 candidate. The affected nodes were corrected in one
+  bounded partial update to the active SUB-1 `UauPWBGKfCHRD2SH`, then saved and
+  published as `b16e3dd6-66de-4a78-ab64-bf80afef192f`. The final live graph
+  therefore intentionally differs from the inactive candidate at those
+  dependency references, plus inherited Google credential metadata on the two
+  Execute Workflow logging nodes; no unrelated node or connection drift was
+  introduced.
+- SUB-1: node set and connections equal; typed cosmetic/business/provider
+  result behavior is the promoted graph.
+- WA-03: node set and connections equal; structured alert ledger behavior is
+  the promoted graph.
+- Async logger: the exact candidate version is the active supporting version.
+
+The raw-byte boundary was explicitly rechecked in active WA-01: the webhook
+feeds both `Raw→Text` and `HMAC (App Secret)`, while `Raw→Text` does not feed
+HMAC. This preserves the accepted exact-byte signature boundary.
+
+## Promotion waves
+
+Each wave had a fresh health check, current workflow identity/version read,
+candidate validation, rollback source, immediate readback, and active-state
+verification.
+
+1. WA-03 alert candidate `0Nzkbi3rTdU4Tr6W` → production version
+   `68bc2079-0702-493c-95c4-476961998fa6`; rollback source
+   `de151873-2c30-40e3-bdd9-6973dfbacdd2`.
+2. Async Sheets projection `GUK5cNasnlD1OUpS` activated at
+   `1ff4350a-a9c4-4745-a911-12032f368089`; rollback is deactivation.
+3. SUB-1 candidate `V2mTqvY6wx57jKMg` → production version
+   `f66a13dd-c5e8-49ff-967f-81c794408c88`; rollback source
+   `45f21d13-2260-436a-a79b-070843ea9dfc`.
+4. WA-04 snapshot/Products candidate `zmfxTteR1sTrjvvX` → production version
+   `7c69bebf-0748-4cd8-8529-122c3eba9c7e`; rollback source
+   `8610b456-e3c2-4410-bf7d-656a4c412eb3`.
+5. WA-01 integrated candidate `RF1x7PyBvOOYTB6Z` → production version
+   `28787c36-42e5-443e-bb9d-0a76ac12a90b`; rollback source
+   `8b585104-c136-401b-9cce-c1555202d3c0`.
+
+   Post-promotion dependency readback found four send nodes still pointing at
+   inactive candidate `V2mTqvY6wx57jKMg`; a four-operation partial update
+   corrected them to active SUB-1 `UauPWBGKfCHRD2SH`. The resulting final
+   active/published WA-01 version is
+   `b16e3dd6-66de-4a78-ab64-bf80afef192f`; rollback remains the pre-promotion
+   `8b585104-c136-401b-9cce-c1555202d3c0` version.
+
+No rollback was required. No customer/provider message was sent by the
+promotion writes.
+
+## Safe isolated/runtime test completion
+
+The tests below used inactive candidates, isolated temporary workflows, or
+synthetic identities. Temporary workflows and test rows were cleaned up;
+temporary test workflows are inactive or deleted.
+
+- P1-01: successive snapshot versions, partial-source failure protection,
+  valid/invalid snapshot parsing, and product/config parity passed. Actual
+  production WA-04 execution `6630948` completed successfully through the
+  product packing/upsert and config snapshot build/publish nodes.
+- P1-02: actual no-wait parent/child runtime passed. Parent completion did not
+  wait for the delayed child; child success and child failure remained
+  separately observable. The official n8n documentation and Context7 mirror
+  were checked for this behavior.
+- P1-03: fresh lease, busy lease, stale lease recovery, same-customer burst,
+  timeout visibility, and different-customer independence passed. This is
+  `BEST_EFFORT_CURRENT_PILOT_SERIALIZATION`, not transactional FIFO.
+- P1-04: cap boundary/block, customer/global typed decisions, fail-closed
+  state handling, provider rejection/timeout/malformed response, and bounded
+  failure behavior passed. Transactional reservation is not claimed.
+- P1-05: cosmetic failure with successful business send, business send
+  failure, logger failure, retryable/permanent/ambiguous provider outcomes,
+  malformed success, and redaction passed.
+- P1-06: sent/delivered/read ordering, duplicates, out-of-order older events,
+  failed status, malformed status, and orphan status passed. No real
+  post-promotion provider callback was fabricated.
+- P1-07: non-admin rejection, unknown/malformed command handling,
+  confirmation creation/acceptance/expiry/wrong-actor rejection, duplicate
+  safety, and redacted audit output passed.
+- P1-08: final manual/handoff/admin ownership veto, expiry, wrong-customer
+  isolation, and AI-allowed paths passed. Automatic owner echo remains
+  unproven and deferred.
+- P1-09: case creation, duplicate-case protection, assignment preservation,
+  acknowledgement, human-active, resolve, bot-resume, wrong-customer
+  isolation, alert failure fallback, and UTC timestamp/null handling passed.
+  No business SLA was invented.
+- P1-10: cosmetic/business/security severity, dedupe, distinct incident
+  dispatch, alert-channel failure without recursion, and redaction passed.
+  No independent external destination exists or was inferred.
+
+Representative sanitized isolated execution references include `6629569`,
+`6629570`, `6629572`, `6629591`, `6629916`–`6629918`, `6629965`–`6629983`,
+`6630007`–`6630017`, `6630341`–`6630382`, and `6630435`–`6630443`.
+
+## State/storage readback
+
+The Prompt-3 lease, confirmation, admin-audit, alert-event, handoff, and
+message-status tables contain zero rows after cleanup. The configuration cache
+contains current non-synthetic source/cache rows, including the active
+snapshot and Products cache; values are intentionally not copied into this
+evidence file.
+
+## Regression and remaining evidence gate
+
+The offline contract harness remains `17/17 PASS` and is labelled
+`OFFLINE_FIXTURE`. Current product-source and supervised text-pilot evidence
+from Prompt 2 is inherited for untouched behavior; it is not relabelled as
+new Prompt-3 provider proof.
+
+The remaining fresh evidence gate is one owner-controlled post-promotion
+test batch (`P3-ACT-005`) using the already approved test identity. It is
+needed to correlate a changed current production turn to WA-01, config
+version, SUB-1 provider message ID, and final status callback without sending
+to an arbitrary customer. No such post-promotion customer/provider test was
+performed automatically.
+
+## Deferred claims
+
+The following remain explicitly unclaimed: strong transactional FIFO,
+transactional cap reservation, automatic owner echo, truly independent
+external alerting, independent VPS monitoring, PostgreSQL/Redis/queue mode,
+multi-tenant guarantees, arbitrary scale, enterprise HA/DR, media activation,
+and proactive messaging.
+
+No secrets, access tokens, raw customer messages, raw media, or full customer
+phone numbers are stored in this evidence record.
+
+## Final readback checkpoint
+
+At the final readback, `n8n-local` health was `ok`, the inventory was 20 total
+/ 8 active / 0 archived, and all 18 manifest deployment-lock classes matched
+live active/draft/published state with zero mismatches. Active WA-01,
+SUB-1, WA-03, WA-04, and WA-05 validation returned zero errors; WA-04
+retained two known `executeOnce` warnings. The async support workflow was
+validated from its full saved graph with zero errors. All six Prompt-3
+candidate/test copies were inactive, and all seven Prompt-3 state tables were
+read back with no synthetic rows; `wa_config_cache` retained 60 current
+non-synthetic rows.
+
+The final WA-01 candidate comparison found no node additions/removals and no
+connection changes. Its six parameter differences are limited to the four
+send/admin dependency references corrected from inactive candidate SUB-1 to
+active SUB-1, plus two inherited logging-node credential-metadata differences;
+the parent logging nodes do not use that credential. This correction produced
+the final live/published version `b16e3dd6-66de-4a78-ab64-bf80afef192f`.
+
+Prompt 3 execution is complete. Prompt 3 acceptance remains pending the
+single owner-controlled evidence gate. Stop before P1-11.
+
+Push performed: NO.
