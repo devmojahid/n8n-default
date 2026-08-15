@@ -2945,7 +2945,7 @@
     "stop_point": "STOP_BEFORE_P1-11",
     "next_canonical_work": "P1-11; STOP_BEFORE_P1-11",
     "implementation_commit": "9a11f7b",
-    "final_reconciliation_commit": "99c968d",
+    "final_reconciliation_commit": "dbaf5f4",
     "targeted_propagation_repair_record_commit": "4bb04df",
     "emergency_repair_commit": "675d01c",
     "production_runtime_proven": true,
