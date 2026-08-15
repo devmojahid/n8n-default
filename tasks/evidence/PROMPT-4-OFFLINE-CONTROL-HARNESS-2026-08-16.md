@@ -15,6 +15,9 @@
 
 - `real-workflows/whatsapp-ai-agent/scripts/prompt4-controls.mjs`
 - `real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs`
+- Inactive n8n candidate `WA · Prompt 4 Contract Canary (INACTIVE)`
+  (`xwa1fKpl0oqvXOKL`), version
+  `21a6fb5f-c9b6-46e4-b3fd-b394bc07953e`, created only for structural review.
 
 Run command:
 
@@ -70,6 +73,11 @@ The local seam provides:
 These are pure helpers. They do not prove that the current active WA-01,
 SUB-1, WA-03, WA-04, WA-05, or async workflows consume them.
 
+The inactive n8n candidate was re-read with two nodes and one connection and
+validated with zero errors and zero warnings. An attempted synthetic webhook
+test was correctly refused by n8n because the workflow is inactive. It was not
+activated, so there is no inactive-candidate runtime execution to claim.
+
 ## Current-source research used for design
 
 Checked 2026-08-16 Asia/Dhaka / 2026-08-15 UTC where the source timestamp is
@@ -118,6 +126,8 @@ it did not override official documentation or current live n8n behavior.
 - no multi-tenant readiness;
 - no production percentage rollout or final Meta-send kill-switch proof;
 - no production canary/shadow execution.
+- no activation of the new inactive contract candidate; its webhook test was
+  intentionally not forced through activation.
 
 ## Fresh read-only n8n checkpoint
 
@@ -125,9 +135,12 @@ The same session performed a fresh read-only check after the fixture work:
 
 - `n8n-local` health connected to `https://vibeacademy.cloud`; installed n8n
   version remains `UNKNOWN`; MCP/control-plane version reported `2.69.0`.
-- Inventory remained 20 workflows, 8 active, 0 archived. WA-01, SUB-1,
-  WA-03, WA-04, WA-05, and async projection retained the Prompt-3 approved
-  identities; media/test candidates remained inactive.
+- The pre-candidate inventory was 20 workflows, 8 active, 0 archived. After
+  the deliberate staging addition, the fresh inventory returned 21 workflows,
+  8 active, 0 archived; the new `xwa1fKpl0oqvXOKL` candidate is inactive.
+  WA-01, SUB-1, WA-03, WA-04, WA-05, and async projection retained the
+  Prompt-3 approved identities; existing media/test candidates remained
+  inactive.
 - Data Table inventory returned 11 existing project-scoped tables. No rows
   were read or mutated by this checkpoint.
 - Partial-update dry validation of WA-01 with zero operations returned valid
@@ -141,6 +154,10 @@ The same session performed a fresh read-only check after the fixture work:
   the active Meta verify utility); they were not silently broadened into this
   Prompt-4 staging change. The built-in audit endpoint itself returned HTTP
   403, so no built-in audit proof is claimed.
+- The new Prompt-4 candidate is a deliberate staging addition outside the
+  production deployment lock: inactive, two nodes, one valid connection, and
+  version-bound structural validation only. Its refused trigger is a safety
+  observation, not a runtime defect.
 
 These live observations confirm the target and boundaries; they do not upgrade
 the local fixture to runtime or production evidence.

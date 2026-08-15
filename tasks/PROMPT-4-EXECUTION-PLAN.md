@@ -104,6 +104,20 @@ INJECT, MEDIA-SEC, RETENTION, SCOPE, FLAG, and CANARY families. It uses only
 synthetic identifiers and no provider calls, customer data, credentials,
 workflow writes, Data Table writes, or n8n executions.
 
+An intentionally inactive n8n contract-canary candidate was also created for
+the P1-19 isolation boundary: `WA · Prompt 4 Contract Canary (INACTIVE)`
+(`xwa1fKpl0oqvXOKL`), version
+`21a6fb5f-c9b6-46e4-b3fd-b394bc07953e`. It has two nodes, one valid
+connection, zero validation errors/warnings, and remains outside the
+production deployment lock. The n8n test trigger correctly refused to run it
+because activation would be required; no activation was performed, so this is
+structural staging evidence only.
+
+A fresh post-creation `n8n-local` inventory returned 21 workflows, 8 active,
+and 0 archived. The added candidate is the only new inventory item; this is an
+approved staging addition outside the production deployment lock, not a
+production behavior change or unexplained functional drift.
+
 ## Evidence inheritance and invalidation map
 
 Inherited without invalidation:
