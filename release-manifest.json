@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-15T11:02:29Z",
-  "last_updated_by": "Codex Prompt 3 final targeted P1-01 correlation check",
+  "last_updated_at": "2026-08-15T17:05:14Z",
+  "last_updated_by": "Codex Prompt 3 final post-f63 P1-01 runtime verification",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
@@ -634,7 +634,7 @@
         "after_version_id": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
         "change": "Propagate source config_version, config_snapshot_status, and trace_id through 🧾 Extract & Clean into AI reply/logging inputs; no unrelated graph replacement",
         "rollback_version_id": "9f327bd7-662a-4420-a868-74cf90f37140",
-        "targeted_post_fix_runtime_proof": "PENDING_P3-ACT-005_P001_AND_HANDOFF"
+        "targeted_post_fix_runtime_proof": "VERIFIED_P3-ACT-005_P001_AND_HANDOFF"
       },
       "product_source_promotion_evidence": "tasks/evidence/PROMPT-1K-P2-product-production-acceptance.md",
       "baseline_sha256_still_rollback_reference": true,
@@ -999,7 +999,7 @@
     }
   ],
   "prompt3_reconciliation": {
-    "captured_at": "2026-08-15T11:02:29Z",
+    "captured_at": "2026-08-15T17:05:14Z",
     "scope": "P1-01 through P1-10 only; stop before P1-11",
     "management_route": "n8n-local",
     "target_api_identity": "https://vibeacademy.cloud",
@@ -1007,7 +1007,7 @@
     "installed_n8n_server_version": "UNKNOWN",
     "fresh_health": "PASS",
     "inventory": "20 workflows total; 8 active; 0 archived",
-    "production_parity": "PASS_CURRENT_VERSION_AND_ACTIVE_STATE; WA-01 latest P1-01 propagation repair and all core/async saved-published states match fresh n8n-local reads; historical repair snapshots remain labelled; targeted post-fix P001/handoff runtime proof is pending",
+    "production_parity": "PASS_CURRENT_VERSION_AND_ACTIVE_STATE; WA-01 latest P1-01 propagation repair and all core/async saved-published states match fresh n8n-local reads; post-fix P001/handoff runtime proof is verified",
     "production_versions": {
       "WA-01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
       "SUB-1": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
@@ -1019,16 +1019,16 @@
     "inactive_prompt3_candidates": ["zmfxTteR1sTrjvvX", "RF1x7PyBvOOYTB6Z", "V2mTqvY6wx57jKMg", "0Nzkbi3rTdU4Tr6W"],
     "active_support_workflow": "GUK5cNasnlD1OUpS",
     "test_media_state": "PASS; known test-only and media workflows inactive",
-    "production_execution_evidence": ["6630948", "6639516", "6639556", "6639574", "6639611", "6639525", "6639562", "6639583", "6639589", "6639612", "6639533", "6639568", "6639588", "6639534", "6639536", "6639569", "6639570", "6639590", "6639591", "6639592", "6639593", "6639615", "6639616"],
+    "production_execution_evidence": ["6630948", "6639516", "6639556", "6639574", "6639611", "6639525", "6639562", "6639583", "6639589", "6639612", "6639533", "6639568", "6639588", "6639534", "6639536", "6639569", "6639570", "6639590", "6639591", "6639592", "6639593", "6639615", "6639616", "6655390", "6655410", "6655398", "6655416", "6655420", "6655402", "6655419", "6655403", "6655404", "6655421", "6655424", "6655425", "6655426"],
     "safe_isolated_tests": "PASS; all applicable Prompt-3 pending groups completed without unapproved customer side effects",
     "candidate_semantic_diff": "PASS after correction; WA-04/SUB-1/WA-03 topology matches candidates; WA-01 has expected live-reference correction from inactive V2 candidate to active SUB-1 plus inherited unused Execute Workflow credential metadata",
     "raw_byte_hmac_boundary": "PASS; webhook feeds HMAC directly and Raw-to-Text separately; no decoded-body-to-HMAC edge",
     "prompt3_execution": "COMPLETE",
-    "prompt3_acceptance": "PENDING_P3-ACT-005_POST_F63_RUNTIME_CORRELATION",
+    "prompt3_acceptance": "COMPLETE_BOUNDED_CURRENT_SCOPE",
     "current_text_pilot": "ACCEPTED_WITH_BOUNDED_CLAIMS",
     "full_p0_hardening": "NOT_COMPLETE_DEFERRED",
     "full_p1_program": "NOT_COMPLETE; P1-11 onward out of scope",
-    "open_human_actions": ["P3-ACT-005"],
+    "open_human_actions": [],
     "deferred_owner_actions": ["P3-ACT-002", "P3-ACT-003"],
     "repository_reconciliation_commit": "99c968d",
     "media_activated": false,
@@ -1037,7 +1037,7 @@
     "push_performed": false,
     "evidence_path": "tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md",
     "customer_reply_regression": {
-      "status": "OWNER_REPORTED_TARGETED_TESTS; NO_POST_F63_LIVE_EXECUTION_CORRELATED",
+      "status": "P3-ACT-005_VERIFIED_POST_F63_P001_AND_HANDOFF_CORRELATED",
       "primary_root_cause_class": "R7_MULTIPLE_PROMPT3_REGRESSIONS",
       "alert_recipient_classification": "ADMIN_ALERT_CORRECT",
       "wa01_before_after": ["b16e3dd6-66de-4a78-ab64-bf80afef192f", "9f327bd7-662a-4420-a868-74cf90f37140", "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e"],
@@ -1053,7 +1053,20 @@
         "customer_visible_result": "GREETING_PRODUCT_HANDOFF_ADMIN_STATUS_OBSERVED",
         "provider_final_state": "FRESH_OUTBOUND_ROWS_RECONCILED_TO_READ",
         "config_identity_gap": "P001_AND_HANDOFF_AI_SUB1_RESULTS_WERE_LEGACY_UNPINNED_BEFORE_LATEST_WA01_FIX",
-        "next_action": "NO_ADDITIONAL_TEST_REQUESTED; POST_F63_RUNTIME_CORRELATION_NOT_PRESENT"
+        "next_action": "NO_FURTHER_PROMPT3_ACTION; STOP_BEFORE_P1-11"
+      },
+      "fresh_post_fix_batch": {
+        "window_utc": "2026-08-15T16:51:10Z/2026-08-15T16:51:51Z",
+        "wa01": ["6655390", "6655410"],
+        "sub1": ["6655398", "6655416", "6655420"],
+        "async": ["6655402", "6655419"],
+        "status_callbacks": ["6655403", "6655404", "6655421", "6655424", "6655425", "6655426"],
+        "config_versions": ["cfg-msum3syd-39fa744d", "cfg-msum5386-39fa744d"],
+        "trace_contract": "ALL_PRESENT_AND_NON_UNKNOWN",
+        "p001_result": "GROUNDED_P001_450_BDT_PROVIDER_ACCEPTED_FINAL_READ",
+        "handoff_result": "QUEUED_CASE_ACK_AND_ADMIN_ALERT_PROVIDER_CORRELATED_FINAL_READ",
+        "admin_alert_routing": "ADMIN_ALERT_CORRECT",
+        "next_action": "NO_FURTHER_PROMPT3_ACTION; STOP_BEFORE_P1-11"
       }
     }
   },

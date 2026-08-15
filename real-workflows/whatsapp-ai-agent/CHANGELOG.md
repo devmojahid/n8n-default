@@ -1,5 +1,22 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 3 — 2026-08-15 · Final post-f63 P1-01 closure
+
+Fresh post-fix owner tests were correlated after WA-01
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`: P001 used WA-01 `6655390` and
+live SUB-1 `6655398` with `cfg-msum3syd-39fa744d`; human handoff used WA-01
+`6655410`, customer SUB-1 `6655416`, and admin alert SUB-1 `6655420` with
+`cfg-msum5386-39fa744d`. Both retained valid non-legacy trace identity through
+the inspected paths. P001 remained grounded at 450 BDT and the handoff case,
+acknowledgement, admin-only notification, provider statuses, and cleanup all
+correlated successfully.
+
+`P1-01 = PRODUCTION_RUNTIME_PROVEN`; `P3-ACT-005 = VERIFIED`; Prompt-3
+acceptance is complete for the bounded current release. No new production
+behavior was changed in this closure. P3-ACT-002 and P3-ACT-003 remain
+legitimate owner deferrals. Next canonical issue is P1-11; it was not started.
+Push performed: **NO**.
+
 ## Prompt 3 — 2026-08-15 · Targeted P1-01 config-identity propagation repair
 
 The fresh owner batch produced normal greeting, active P001, handoff, and

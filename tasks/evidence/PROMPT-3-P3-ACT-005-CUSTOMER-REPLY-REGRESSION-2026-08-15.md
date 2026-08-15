@@ -183,3 +183,31 @@ post-fix checks (P001 price and human handoff). `hi` and `#status` must not be
 repeated. Prompt-3 execution remains complete; Prompt-3 acceptance remains
 open until both affected AI branches show a non-legacy config identity in
 fresh post-fix sender and async logging executions.
+
+## Superseding post-f63 targeted verification — 2026-08-15T17:05:14Z
+
+The two owner-sent targeted tests were found in the fresh
+`2026-08-15T16:51:10Z`–`16:51:51Z` UTC window. This section supersedes the
+pending disposition above and records only sanitized runtime metadata.
+
+- P001 price: WA-01 `6655390` → SUB-1 `6655398`; pinned
+  `cfg-msum3syd-39fa744d`, `ACTIVE_SNAPSHOT`, valid non-unknown trace,
+  approved Products source, grounded `450 BDT`, provider accepted, and final
+  status `read` through callbacks `6655403`/`6655404`.
+- Human handoff: WA-01 `6655410` → customer SUB-1 `6655416` and admin-alert
+  SUB-1 `6655420`; pinned `cfg-msum5386-39fa744d`, valid non-unknown traces,
+  one existing `QUEUED` handoff case, customer acknowledgement, admin
+  notification, no duplicate AI customer reply, and final provider reads via
+  callbacks `6655421`, `6655424`, `6655425`, and `6655426`.
+- Async children `6655402` and `6655419` were independently observable; their
+  projection failures remained visible and did not suppress or redefine the
+  customer sends. Alert routing was `ADMIN_ALERT_CORRECT`.
+- Cleanup left the test identity lease `RELEASED` with `turn_complete`, no
+  active pause, and the queued handoff evidence intact. No rollback or
+  additional production write was required.
+
+Final disposition: `P1-01 = PRODUCTION_RUNTIME_PROVEN`,
+`P3-ACT-005 = VERIFIED`, and Prompt-3 acceptance is complete for the bounded
+current release. Automatic owner echo, independent external alerting, and
+strong transactional infrastructure remain explicitly deferred. Stop before
+P1-11.

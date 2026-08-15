@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-15T11:02:29Z",
-  "last_updated_by": "Codex Prompt 3 final targeted P1-01 correlation check",
+  "last_updated_at": "2026-08-15T17:05:14Z",
+  "last_updated_by": "Codex Prompt 3 final post-f63 P1-01 runtime verification",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -2644,22 +2644,22 @@
     },
     "final_inventory": "20 workflows total; 8 active; 0 archived; five core WhatsApp production workflows plus the deliberate async Sheets support dependency active; Prompt-3 candidate copies, media candidates, HMAC probes/gates, TEST-P1K, and error harness inactive.",
     "active_wa04_recovery": "The approved Products-enabled WA-04 baseline 8610b456-e3c2-4410-bf7d-656a4c412eb3 was preserved as rollback; Prompt-3 snapshot publication is now promoted as 7c69bebf-0748-4cd8-8529-122c3eba9c7e and production execution 6630948 completed successfully.",
-    "emergency_customer_reply_repair": "WA-01 9f327bd7-662a-4420-a868-74cf90f37140 and SUB-1 60c0bc9d-5e08-444a-b102-1b05abf6f185 repaired the customer-reply regression; a subsequent P1-01 caller-contract propagation fix is current in WA-01 f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e; targeted P001/handoff proof remains pending."
+    "emergency_customer_reply_repair": "WA-01 9f327bd7-662a-4420-a868-74cf90f37140 and SUB-1 60c0bc9d-5e08-444a-b102-1b05abf6f185 repaired the customer-reply regression; the P1-01 caller-contract propagation fix is current in WA-01 f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e; targeted post-f63 P001/handoff proof is verified."
   },
   "prompt3_summary": {
     "pending": 0,
     "researched": 0,
-    "in_progress": 1,
+    "in_progress": 0,
     "implemented_staging": 0,
     "tested_staging": 6,
     "ready_for_approval": 0,
-    "production_runtime_proven": 3,
+    "production_runtime_proven": 4,
     "customer_accepted": 0,
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-15T11:02:29Z",
-    "counter_basis": "Reconciled from prompt3_issues after the final targeted correlation check: P1-01 remains IN_PROGRESS because the owner-reported post-fix P001 and handoff actions have no corresponding WA-01/SUB-1/provider records after f63d7e34; P1-02, P1-06, and P1-07 retain specific current production evidence; six issues retain honest isolated-runtime status. P3-ACT-005 is USER_DONE_UNVERIFIED, with no additional test action created."
+    "last_updated_at": "2026-08-15T17:05:14Z",
+    "counter_basis": "Reconciled from prompt3_issues after fresh post-f63 P001 and handoff correlation: P1-01, P1-02, P1-06, and P1-07 are PRODUCTION_RUNTIME_PROVEN; six issues retain their honest isolated-runtime/deferred-boundary status. P3-ACT-005 is VERIFIED. Prompt-3 acceptance is complete for the bounded current release; stronger deferred guarantees remain explicitly unclaimed."
   },
   "prompt3_issues": [
     {
@@ -2667,8 +2667,8 @@
       "canonical_title": "Atomic config snapshot + config_version per turn",
       "current_scope_disposition": "CURRENT_RELEASE_REQUIRED; STRONGER_TRANSACTIONAL_PUBLICATION_LIMITED_BY_CURRENT_DATA_TABLE_SEMANTICS",
       "reality_classification": "E_REAL_CURRENT_RUNTIME_GAP",
-      "process_status": "IN_PROGRESS",
-      "evidence_level": "STAGING_RUNTIME_PROVEN",
+      "process_status": "PRODUCTION_RUNTIME_PROVEN",
+      "evidence_level": "PRODUCTION_RUNTIME_PROVEN",
       "dependencies": [],
       "workflow_targets": ["WA-04 9nj2rDvOxQkRP0IO", "WA-01 xMlUjN9d6G1YGAuj", "wa_config_cache B1fxIalYyWzk4zkk"],
       "observed_behavior": "WA-04 publishes Config, Quick Replies, Knowledge, and Products through sequential cache writes; WA-01 reads the cache without a pinned config_version.",
@@ -2679,16 +2679,18 @@
         "CONFIG-04..CONFIG-08 isolated runtime PASS: valid/invalid snapshot, partial failure, product/business/quick/admin parity, rollback",
         "WA-04 production execution 6630948: product packing/upsert and snapshot build/publish success",
         "Fresh post-promotion batch: WA-01 6639556/6639574 had valid ACTIVE_SNAPSHOT source identity, but live AI sender executions 6639562/6639583 returned legacy-unpinned before the subsequent fix",
-        "WA-01 surgical propagation fix is current as f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e; readback/runtime validation passed with 0 errors; targeted post-fix P001/handoff proof remains pending"
+        "WA-01 surgical propagation fix is current as f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e; readback/runtime validation passed with 0 errors; fresh post-fix P001/handoff proof is correlated below",
+        "Fresh post-f63 P001: WA-01 6655390 → SUB-1 6655398, config_version cfg-msum3syd-39fa744d, active snapshot, valid trace, P001 450 BDT, provider/status final read",
+        "Fresh post-f63 handoff: WA-01 6655410 → SUB-1 6655416 and admin alert 6655420, config_version cfg-msum5386-39fa744d, valid trace, one queued case, provider/status final reads, no duplicate AI reply"
       ],
       "evidence_references": ["tasks/PROMPT-2-EXECUTION-PLAN.md", "tasks/evidence/P2-ACT-007-LIVE-DRIFT-RECONCILIATION-2026-08-15.md", "tasks/evidence/PROMPT-3-STAGING-IMPLEMENTATION-2026-08-15.md", "tasks/evidence/PROMPT-3-FINAL-PRODUCTION-ACCEPTANCE-2026-08-15.md", "tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md"],
       "before_after_versions": {"active_before": "8610b456-e3c2-4410-bf7d-656a4c412eb3", "candidate_wa04": "74253391-8490-4562-9dcf-b8cd78ee264a", "candidate_wa01": "528aa1de-a82b-4bb3-8cbe-a9ccb59c49ca", "active_after_wa04": "7c69bebf-0748-4cd8-8529-122c3eba9c7e", "active_after_wa01": "b16e3dd6-66de-4a78-ab64-bf80afef192f", "post_fix_active_wa01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "rollback_source_after_fix": "9f327bd7-662a-4420-a868-74cf90f37140"},
-      "production_promotion_state": "PROMOTED_P3-ACT-004; EMERGENCY_REPAIR_APPLIED; P1-01_PROPAGATION_FIX_APPLIED; TARGETED_POST_FIX_P3-ACT-005_PENDING",
+      "production_promotion_state": "PROMOTED_P3-ACT-004; EMERGENCY_REPAIR_APPLIED; P1-01_PROPAGATION_FIX_APPLIED; TARGETED_POST_FIX_P3-ACT-005_VERIFIED",
       "rollback": "Preserve current per-domain keys and versioned local export before any candidate write.",
       "human_action": "",
       "commit": "4bb04df",
-      "remaining_risk": "The first live P001 and handoff AI calls did not carry the source config_version into SUB-1; the fix is live and validated structurally, but fresh post-fix P001/handoff executions are required before the one-turn identity invariant can be accepted. Single-row publication does not claim a cross-row transaction or eliminate stale-source risk outside the validated required read set.",
-      "next_action": "No additional test requested; fresh post-f63 WA-01/SUB-1/provider execution evidence is not present in the live instance."
+      "remaining_risk": "Fresh post-fix P001 and handoff turns now carry the pinned identity through the tested paths. Single-row publication does not claim a cross-row transaction or eliminate stale-source risk outside the validated required read set.",
+      "next_action": "Stop Prompt 3; next canonical issue is P1-11 and it must not be executed in this closure."
     },
     {
       "id": "P1-02",
@@ -2761,7 +2763,7 @@
         "Typed cap disposition is not claimed exact-once"
       ],
       "evidence_references": ["tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md", "tasks/evidence/PROMPT-3-STAGING-IMPLEMENTATION-2026-08-15.md", "tasks/evidence/PROMPT-3-FINAL-PRODUCTION-ACCEPTANCE-2026-08-15.md"],
-      "before_after_versions": {"active_sub1_before": "45f21d13-2260-436a-a79b-070843ea9dfc", "candidate_sub1": "c87aaddb-fc80-41aa-9833-6bb43f063650", "active_sub1_after": "f66a13dd-c5e8-49ff-967f-81c794408c88"},
+      "before_after_versions": {"active_sub1_before": "45f21d13-2260-436a-a79b-070843ea9dfc", "candidate_sub1": "c87aaddb-fc80-41aa-9833-6bb43f063650", "active_sub1_after": "f66a13dd-c5e8-49ff-967f-81c794408c88", "post_repair_active_sub1": "60c0bc9d-5e08-444a-b102-1b05abf6f185"},
       "production_promotion_state": "PROMOTED_P3-ACT-004; STRONG_TRANSACTIONAL_CAP_DEFERRED",
       "rollback": "Preserve current cap values and customer-visible block behavior; temporary values require full restore proof.",
       "human_action": "",
@@ -2787,13 +2789,13 @@
         "Read/typing timeout and retry settings re-read as bounded/non-retry"
       ],
       "evidence_references": ["tasks/lessons-2026-07-25-signature-gate-incident.md", "tasks/evidence/PROMPT-3-STAGING-IMPLEMENTATION-2026-08-15.md", "tasks/evidence/PROMPT-3-FINAL-PRODUCTION-ACCEPTANCE-2026-08-15.md"],
-      "before_after_versions": {"active_sub1_before": "45f21d13-2260-436a-a79b-070843ea9dfc", "candidate_sub1": "c87aaddb-fc80-41aa-9833-6bb43f063650", "active_sub1_after": "f66a13dd-c5e8-49ff-967f-81c794408c88"},
-      "production_promotion_state": "PROMOTED_P3-ACT-004; EMERGENCY_REPAIR_APPLIED; POST_REPAIR_P3-ACT-005_PENDING",
+      "before_after_versions": {"active_sub1_before": "45f21d13-2260-436a-a79b-070843ea9dfc", "candidate_sub1": "c87aaddb-fc80-41aa-9833-6bb43f063650", "active_sub1_after": "f66a13dd-c5e8-49ff-967f-81c794408c88", "post_repair_active_sub1": "60c0bc9d-5e08-444a-b102-1b05abf6f185"},
+      "production_promotion_state": "PROMOTED_P3-ACT-004; EMERGENCY_REPAIR_APPLIED; POST_F63_PROVIDER_CORRELATED",
       "rollback": "Preserve existing send route and provider credentials; stage typed return changes before any active promotion.",
       "human_action": "",
       "commit": "9a11f7b",
       "remaining_risk": "HTTP success alone is not final delivery; ambiguous sends still require status reconciliation.",
-      "next_action": "Use the targeted P3-ACT-005 P001/handoff retest to refresh the AI caller contract; retain HTTP-success-is-not-delivery boundary."
+      "next_action": "No further Prompt-3 action; retain the HTTP-success-is-not-delivery boundary and stop before P1-11."
     },
     {
       "id": "P1-06",
@@ -2892,12 +2894,12 @@
       ],
       "evidence_references": ["tasks/CURRENT-RELEASE-CAPABILITY-MATRIX.md", "tasks/evidence/PROMPT-3-STAGING-IMPLEMENTATION-2026-08-15.md", "tasks/evidence/PROMPT-3-FINAL-PRODUCTION-ACCEPTANCE-2026-08-15.md"],
       "before_after_versions": {"active_wa01_before": "8b585104-c136-401b-9cce-c1555202d3c0", "candidate_wa01": "528aa1de-a82b-4bb3-8cbe-a9ccb59c49ca", "active_wa01_after": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "handoff_table": "9XlNfTMvs52yHWPc"},
-      "production_promotion_state": "PROMOTED_P3-ACT-004; REAL_HANDOFF_CORRELATION_PENDING",
+      "production_promotion_state": "PROMOTED_P3-ACT-004; FRESH_POST_F63_REQUEST_QUEUE_ACK_NOTIFICATION_PROVEN; FULL_LIFECYCLE_BOUNDARY_EXPLICIT",
       "rollback": "Do not suppress AI solely because a handoff flag exists; preserve the conservative current fallback until case creation is proven.",
       "human_action": "",
       "commit": "9a11f7b",
-      "remaining_risk": "A post-promotion customer handoff has not yet been correlated; no business SLA or guaranteed operator response is claimed.",
-      "next_action": "Use the targeted P3-ACT-005 handoff message and verify post-fix case, sender config identity, and acknowledgement correlation."
+      "remaining_risk": "The fresh owner turn proves request, queue, acknowledgement, notification, and isolation on the current pilot path; no business SLA or guaranteed operator response is claimed, and the stronger full assignment/resolution guarantee remains bounded by the established pilot scope.",
+      "next_action": "No further Prompt-3 action; preserve the bounded handoff path and stop before P1-11."
     },
     {
       "id": "P1-10",
@@ -2929,19 +2931,19 @@
   "prompt3_final_reconciliation": {
     "completed_at": "2026-08-15T06:37:42Z",
     "execution_status": "COMPLETE_ALL_TEN_ISSUES_PROCESSED_AND_MINIMUM_CURRENT_SCOPE_PROMOTED",
-    "acceptance_status": "NOT_COMPLETE_P3-ACT-005_TARGETED_POST_FIX_CONFIG_PROPAGATION_RETEST_REQUIRED",
-    "p3_act_005_status": "USER_DONE_UNVERIFIED",
-    "p3_act_005_verified_at": null,
-    "p3_act_005_last_correlated_at": "2026-08-15T09:42:24Z",
-    "p3_act_005_verification": "The fresh 09:39–09:43 UTC owner batch correlated to WA-01 6639516/6639556/6639574/6639611, live SUB-1 6639525/6639562/6639583/6639589/6639612, async children 6639533/6639568/6639588, and current status callbacks. Customer-visible greeting, P001, handoff, and #status results passed; provider submissions reconciled to final read rows. The P001 and handoff AI branches nevertheless returned legacy-unpinned config identity before the subsequent WA-01 propagation fix f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e. The owner reports both targeted post-fix actions completed, but a fresh n8n-local inventory at 11:02:29Z found no WA-01/SUB-1/provider records after the fix publication at 10:06:21Z; P3-ACT-005 is USER_DONE_UNVERIFIED and hi/#status must not be repeated.",
-    "open_human_actions": ["P3-ACT-005"],
+    "acceptance_status": "COMPLETE_BOUNDED_CURRENT_SCOPE; FUTURE_STRONG_GUARANTEES_REMAIN_DEFERRED",
+    "p3_act_005_status": "VERIFIED",
+    "p3_act_005_verified_at": "2026-08-15T17:05:14Z",
+    "p3_act_005_last_correlated_at": "2026-08-15T16:51:51Z",
+    "p3_act_005_verification": "Fresh post-f63 P001 and human-handoff turns were correlated in the 16:51:10–16:51:51Z window. P001 used WA-01 6655390 and SUB-1 6655398 with config_version cfg-msum3syd-39fa744d; handoff used WA-01 6655410, customer SUB-1 6655416, and admin-alert SUB-1 6655420 with config_version cfg-msum5386-39fa744d. Both versions were ACTIVE_SNAPSHOT identities, remained stable through the tested WA-01 and sender paths, and every trace_id was present and non-unknown. P001 remained grounded at 450 BDT from Google Sheets:Products; handoff upserted one QUEUED case, sent the acknowledgement and admin notification, and produced no duplicate AI reply. Provider IDs correlated to status callbacks and final read rows. P3-ACT-005 is VERIFIED; no further customer test is required.",
+    "open_human_actions": [],
     "fresh_inventory": "PASS_20_TOTAL_8_ACTIVE_0_ARCHIVED; FOUR_PROMPT3_CANDIDATE_COPIES_INACTIVE; ASYNC_SUPPORT_INTENTIONALLY_ACTIVE; MEDIA_AND_TEST_WORKFLOWS_INACTIVE; WA-01 CURRENT f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
     "manifest_parity": "PASS_18_DEPLOYMENT_LOCK_CLASSES; CURRENT_CORE_AND_ASYNC_SUPPORT_IDS_VERSIONS_STATES_COUNTS_AND_TOPOLOGY_MATCH; STALE_ASYNC_CANDIDATE_METADATA_REMOVED",
-    "regression": "PASS_OFFLINE_CONTRACT_17_OF_17; REPAIR_FIXTURE_3_OF_3; LIVE_VALIDATORS_ZERO_ERRORS_CHANGED_AND_SHARED_PATHS; WA04_RETAINS_TWO_EXISTING_EXECUTEONCE_WARNINGS; FRESH_BATCH_PROVIDER_AND_STATUS_CORRELATED; TARGETED_POST_FIX_P001_HANDOFF_PROOF_PENDING",
+    "regression": "PASS_OFFLINE_CONTRACT_17_OF_17; REPAIR_FIXTURE_3_OF_3; FRESH_POST_F63_P001_HANDOFF_PROVIDER_AND_STATUS_CORRELATED; LIVE_VALIDATORS_ZERO_ERRORS_CHANGED_AND_SHARED_PATHS; WA04_RETAINS_TWO_EXISTING_EXECUTEONCE_WARNINGS; CANDIDATES_MEDIA_AND_TEST_WORKFLOWS_INACTIVE",
     "secret_pii_scan": "PASS_NO_LITERAL_CREDENTIALS_OR_CUSTOMER_DATA_IN_NEW_PROMPT3_ARTIFACTS; CACHE_VALUES_NOT_COPIED; SYNTHETIC_IDENTIFIERS_NOT_PERSISTED",
     "push_performed": false,
     "stop_point": "STOP_BEFORE_P1-11",
-    "next_canonical_work": "P3-ACT-005_CORRELATION_BLOCKED_NO_POST_F63_LIVE_EXECUTION; STOP_BEFORE_P1-11",
+    "next_canonical_work": "P1-11; STOP_BEFORE_P1-11",
     "implementation_commit": "9a11f7b",
     "final_reconciliation_commit": "99c968d",
     "targeted_propagation_repair_record_commit": "4bb04df",
@@ -2951,16 +2953,16 @@
     "deferred_owner_actions": ["P3-ACT-002", "P3-ACT-003"],
     "evidence_path": "tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md",
     "customer_reply_regression": {
-      "status": "OWNER_REPORTED_TARGETED_TESTS; NO_POST_F63_LIVE_EXECUTION_CORRELATED",
+      "status": "P3-ACT-005_VERIFIED_POST_F63_P001_AND_HANDOFF_CORRELATED",
       "primary_root_cause_class": "R7_MULTIPLE_PROMPT3_REGRESSIONS",
       "contributing_classes": ["R3_WA01_LEASE_CONTEXT_CONTRACT", "R3_SUB1_OPTIONAL_RETURN_REFERENCE"],
       "incident_evidence": "tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md",
-      "fresh_execution_ids": {"incident_wa01": ["6636508", "6636537", "6636614"], "incident_sub1": ["6636513", "6636541", "6636623"], "incident_wa03": ["6636517", "6636545", "6636626"], "incident_async": ["6636516", "6636546", "6636627"], "owner_batch_wa01": ["6639516", "6639556", "6639574", "6639611"], "owner_batch_sub1": ["6639525", "6639562", "6639583", "6639589", "6639612"], "owner_batch_async": ["6639533", "6639568", "6639588"], "owner_batch_status_callbacks": ["6639534", "6639536", "6639569", "6639570", "6639590", "6639591", "6639592", "6639593", "6639615", "6639616"]},
+      "fresh_execution_ids": {"incident_wa01": ["6636508", "6636537", "6636614"], "incident_sub1": ["6636513", "6636541", "6636623"], "incident_wa03": ["6636517", "6636545", "6636626"], "incident_async": ["6636516", "6636546", "6636627"], "owner_batch_wa01": ["6639516", "6639556", "6639574", "6639611"], "owner_batch_sub1": ["6639525", "6639562", "6639583", "6639589", "6639612"], "owner_batch_async": ["6639533", "6639568", "6639588"], "owner_batch_status_callbacks": ["6639534", "6639536", "6639569", "6639570", "6639590", "6639591", "6639592", "6639593", "6639615", "6639616"], "post_fix_wa01": ["6655390", "6655410"], "post_fix_sub1": ["6655398", "6655416", "6655420"], "post_fix_async": ["6655402", "6655419"], "post_fix_status_callbacks": ["6655403", "6655404", "6655421", "6655424", "6655425", "6655426"]},
       "before_after_versions": {"wa01_incident_before": "b16e3dd6-66de-4a78-ab64-bf80afef192f", "wa01_repair": "9f327bd7-662a-4420-a868-74cf90f37140", "wa01_latest_propagation_fix": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "sub1_before": "f66a13dd-c5e8-49ff-967f-81c794408c88", "sub1_current": "60c0bc9d-5e08-444a-b102-1b05abf6f185", "wa03_unchanged": "68bc2079-0702-493c-95c4-476961998fa6"},
       "alert_recipient_classification": "ADMIN_ALERT_CORRECT",
       "rollback_performed": false,
-      "machine_tests": ["PROMPT-3-OFFLINE-CONTRACT-TEST 17/17 PASS", "repair fixture 3/3 PASS", "live validators zero errors", "post-fix WA-01 Extract & Clean readback contains config_version/config_snapshot_status/trace_id"],
-      "next_action": "No additional test requested; current blocker is absence of post-f63 WA-01/SUB-1/provider execution evidence."
+      "machine_tests": ["PROMPT-3-OFFLINE-CONTRACT-TEST 17/17 PASS", "repair fixture 3/3 PASS", "live validators zero errors", "post-fix WA-01 Extract & Clean readback contains config_version/config_snapshot_status/trace_id", "fresh post-f63 P001 and handoff sender/status/provider correlation PASS"],
+      "next_action": "No further Prompt-3 action; stop before P1-11."
     },
     "rollback": "Rollback sources are preserved in n8n version history and the manifest: WA-03 de151873…, SUB-1 45f21d13…, WA-04 8610b456…, WA-01 8b585104…; async support rollback is deactivation. No rollback was required."
   }

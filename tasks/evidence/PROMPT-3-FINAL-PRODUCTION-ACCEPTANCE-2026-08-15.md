@@ -312,3 +312,51 @@ the live WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` publication at
 the required post-fix `config_version`/`trace_id` runtime proof cannot be
 established from current live evidence. `P3-ACT-005` is recorded as
 `USER_DONE_UNVERIFIED`; no new manual test action is created.
+
+## Superseding final post-f63 correlation — 2026-08-15T17:05:14Z
+
+The preceding pending conclusion is superseded by fresh post-f63 runtime
+evidence. No old execution was reused as proof, and no raw customer content,
+full phone number, raw webhook payload, secret, or full provider identifier is
+stored here.
+
+### P001 price turn
+
+- WA-01: `6655390`; live SUB-1: `6655398`.
+- The source/config path and downstream AI reply path retained
+  `config_version=cfg-msum3syd-39fa744d` with `ACTIVE_SNAPSHOT` status.
+- The trace contract was present and non-unknown at each inspected contract
+  boundary.
+- Product lookup used the approved `Google Sheets:Products` source. P001
+  remained active and the grounded customer result was `450 BDT`.
+- SUB-1 returned provider-accepted; status callbacks `6655403` and `6655404`
+  correlated to the provider message and final `read` state.
+
+### Human handoff turn
+
+- WA-01: `6655410`; customer SUB-1: `6655416`; admin-alert SUB-1: `6655420`.
+- The handoff path retained `config_version=cfg-msum5386-39fa744d` and a
+  present, non-unknown trace through the inspected sender/alert contracts.
+- One existing handoff case was upserted in `QUEUED` state with source
+  execution `6655410`; the customer acknowledgement and admin notification
+  were both provider-accepted. No duplicate AI customer reply was observed.
+- Status callbacks `6655421`, `6655424`, `6655425`, and `6655426` correlated
+  to the relevant provider messages and final `read` state. Alert routing was
+  `ADMIN_ALERT_CORRECT` by non-secret boolean comparison.
+
+### Cleanup and final gate
+
+Async projection children `6655402` and `6655419` remained independently
+observable; projection failure visibility did not redefine either customer
+send. The approved test identity lease was `RELEASED` with `turn_complete`, no
+active pause remained, and the queued handoff row was preserved as evidence.
+Fresh health, inventory, saved/published parity, validation, candidate/test
+inactivity, media inactivity, proactive-disabled state, stale-reference scan,
+and raw-byte HMAC topology all passed. Inventory was 20 total / 8 active / 0
+archived; validators had zero material errors, with WA-04 retaining two known
+pre-existing `executeOnce` warnings.
+
+Final disposition: `P1-01 = PRODUCTION_RUNTIME_PROVEN`,
+`P3-ACT-005 = VERIFIED`, `PROMPT 3 EXECUTION = COMPLETE`, and
+`PROMPT 3 ACCEPTANCE = COMPLETE` for the bounded current release. P3-ACT-002
+and P3-ACT-003 remain legitimate owner deferrals. Stop before P1-11.

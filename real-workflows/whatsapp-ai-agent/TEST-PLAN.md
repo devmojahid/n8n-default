@@ -568,3 +568,25 @@ The real post-repair provider/customer batch remains required before Prompt-3
 acceptance. Run only the single `P3-ACT-005` batch from the Human Actions
 file; if the first `hi` reply does not arrive, stop and report that one case.
 Do not treat offline or structural checks as provider/customer acceptance.
+
+## Prompt 3 — final post-f63 targeted closure (2026-08-15)
+
+The preceding pending instructions are historical. The two targeted tests
+were physically completed after WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`
+and correlated in the fresh `16:51:10Z`–`16:51:51Z` UTC window:
+
+| Test | Runtime correlation | Result |
+|---|---|---|
+| P001 price | WA-01 `6655390` → SUB-1 `6655398`; `cfg-msum3syd-39fa744d`; provider/status `6655403`/`6655404` | ✅ `P001 = 450 BDT`, final `read`, active snapshot and valid trace |
+| Human handoff | WA-01 `6655410` → customer SUB-1 `6655416` + admin alert `6655420`; `cfg-msum5386-39fa744d`; callbacks `6655421`, `6655424`, `6655425`, `6655426` | ✅ queued case, acknowledgement, admin-only alert, final reads, no duplicate AI reply |
+
+Both turns retained one non-legacy snapshot identity through the inspected
+WA-01/SUB-1 path; every inspected trace was present and non-unknown. Async
+children `6655402`/`6655419` remained independently observable and did not
+change customer send results. The test identity lease was released, no active
+pause remained, and the queued handoff row was preserved as evidence.
+
+`P1-01 = PRODUCTION_RUNTIME_PROVEN`; `P3-ACT-005 = VERIFIED`.
+`PROMPT 3 ACCEPTANCE = COMPLETE` for the bounded current release. This does
+not claim transactional FIFO/caps, automatic owner echo, independent external
+alerting, or deferred infrastructure. Stop before P1-11.
