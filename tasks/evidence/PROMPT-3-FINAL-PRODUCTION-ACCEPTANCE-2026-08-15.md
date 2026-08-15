@@ -246,3 +246,58 @@ reported customer action failed. Prompt 3 acceptance remains
 `NOT_COMPLETE_P3-ACT-005_PROVIDER_CUSTOMER_CORRELATION_PENDING`; no manual
 repeat is requested in this checkpoint, and no pre-promotion execution or
 HTTP success is being treated as provider/customer acceptance.
+
+## Superseding fresh owner batch correlation — 2026-08-15T09:39–09:43Z
+
+The later owner-provided batch was located and correlated. This section
+supersedes only the earlier “not located” conclusion; it does not rewrite the
+historical evidence above.
+
+- WA-01 executions: `6639516` greeting, `6639556` P001, `6639574` handoff,
+  and `6639611` admin status.
+- Live SUB-1 executions: `6639525`, `6639562`, `6639583`, `6639589` (handoff
+  admin alert), and `6639612` (status reply).
+- Async projection children: `6639533`, `6639568`, and `6639588`.
+- Status callbacks: `6639534`/`6639536`, `6639569`/`6639570`,
+  `6639590`–`6639593`, and `6639615`/`6639616`.
+
+The owner-visible results were normal greeting, grounded active P001 price,
+customer handoff acknowledgement plus admin notification, and authorized
+`#status`. All five fresh outbound provider submissions returned provider
+message identifiers and their corresponding status callbacks reconciled to
+final `read` rows. The async Sheets children remained independent and their
+projection failures were visible in `wa_errors` without suppressing the
+customer/provider result.
+
+The handoff case was created in `QUEUED` state with the matching source
+execution, and one redacted admin audit row recorded the low-impact status
+reply. The approved test identity had no active pause after the test, its
+customer lease was `RELEASED` with `turn_complete`, and no confirmation row
+remained. The queued handoff row was preserved as evidence. Alert routing was
+verified `ADMIN_ALERT_CORRECT` by non-secret boolean comparison; the alert
+text contains trace/config metadata but no raw customer message or customer
+phone reference.
+
+## P1-01 propagation gate found after batch — 2026-08-15
+
+Although WA-01’s source/config nodes for the P001 and handoff turns carried a
+valid `ACTIVE_SNAPSHOT` and config identity, the corresponding AI sender
+results contained `config_version=legacy-unpinned` and `trace_id=turn:unknown`.
+This is a real P1-01 caller-contract defect. It does not invalidate the
+customer-visible result, but it prevents the required one-turn identity proof
+from being accepted.
+
+The smallest live fix added `config_version`, `config_snapshot_status`, and a
+deterministic `trace_id` to the WA-01 `🧾 Extract & Clean` output. The current
+WA-01 saved/published/active version is
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; rollback is the immediately previous
+repaired version `9f327bd7-662a-4420-a868-74cf90f37140`. Readback and runtime
+validation passed with zero errors and zero invalid connections. No unrelated
+workflow, credential, Meta, media, proactive, or infrastructure change was
+made.
+
+Therefore `P3-ACT-005` is not marked `VERIFIED` yet. It is narrowed to one
+targeted manual proof: repeat only the P001 question and the human-handoff
+message after the fix. `hi` and `#status` must not be repeated. Prompt-3
+execution remains `COMPLETE`, while Prompt-3 acceptance remains
+`NOT_COMPLETE_P3-ACT-005_TARGETED_POST_FIX_CONFIG_PROPAGATION_RETEST_REQUIRED`.

@@ -1,6 +1,6 @@
 # MASTER REMEDIATION PROMPT 3 — Execution Plan
 
-Status: `EXECUTION_COMPLETE; ACCEPTANCE_PENDING_P3-ACT-005_POST_REPAIR_RETEST`
+Status: `EXECUTION_COMPLETE; ACCEPTANCE_PENDING_P3-ACT-005_TARGETED_POST_FIX_CONFIG_PROPAGATION_RETEST`
 
 Scope: canonical `P1-01` through `P1-10` only
 
@@ -56,23 +56,26 @@ informs cap risk, and hardened operator control precedes handoff state.
 
 | Wave | Issue | Dependency | Current truth / disposition | Required runtime change | Test gate | Evidence level | Status | Commit / live version | Human Action | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|
-| P3-A | P1-01 | none | E; current release required; stronger cross-row transaction not claimed | Combined validated snapshot, active `config_version`, turn pinning, last-known-good behavior | CONFIG-01..08; WA-04 production execution `6630948` | PRODUCTION_RUNTIME_PROVEN for snapshot publication; provider turn proof pending | PRODUCTION_RUNTIME_PROVEN | n8n `7c69bebf…` / `b16e3dd6…` | P3-ACT-005 | Correlate one post-promotion turn and status |
-| P3-B | P1-05 | none | B; current release required | Typed cosmetic/business/provider outcomes, bounded retry, malformed-success rejection, redaction | ERROR-01..08 | STAGING_RUNTIME_PROVEN plus active graph readback | TESTED_STAGING; published, provider proof pending | n8n `f66a13dd…` | P3-ACT-005 | Provider-correlated send proof |
-| P3-B | P1-02 | P1-05 | B/E; noncritical projection current-required, durable queue deferred | No-wait Execute Sub-workflow logging with bounded child failure visibility | SHEETS-HOT-01..07 | STAGING_RUNTIME_PROVEN plus active dependency | TESTED_STAGING; published, live-turn proof pending | n8n `b16e3dd6…` + `1ff4350a…` | P3-ACT-005 | Observe one changed live turn; no durable queue claim |
-| P3-B | P1-06 | P1-05 | E; current status reconciliation required | Timestamp-aware idempotent status ledger and orphan handling | STATUS-01..10; real provider correlation pending | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, provider proof pending | n8n `b16e3dd6…` | P3-ACT-005 | Correlate provider callback |
-| P3-C | P1-03 | P1-01 / buffer | B/F; bounded current-pilot control; strong FIFO deferred | Expiring best-effort customer lease, timeout/DLQ visibility | FIFO-01..10 | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, no transactional claim | n8n `b16e3dd6…` | none for deferred guarantee | Keep supervised; reopen only on documented trigger |
+| P3-A | P1-01 | none | E; current release required; stronger cross-row transaction not claimed; fresh pre-fix AI/handoff turns exposed missing downstream identity propagation | Combined validated snapshot, active `config_version`, turn pinning, last-known-good behavior, and propagation through the AI reply contract | CONFIG-01..08; WA-04 execution `6630948`; fresh batch `6639556`/`6639574` challenged the contract; surgical fix now live as `f63d7e34…` | STAGING_RUNTIME_PROVEN plus pre-fix provider correlation; targeted post-fix P001/handoff proof pending | IN_PROGRESS | n8n `7c69bebf…` / `f63d7e34…` | P3-ACT-005 | Correlate only P001 and handoff after the propagation fix |
+| P3-B | P1-05 | none | B; current release required | Typed cosmetic/business/provider outcomes, bounded retry, malformed-success rejection, redaction | ERROR-01..08; fresh sender executions `6639525`, `6639562`, `6639583`, `6639589`, `6639612` returned provider-accepted envelopes | STAGING_RUNTIME_PROVEN plus current provider-accepted evidence; failure-injection proof remains isolated | TESTED_STAGING | n8n `60c0bc9d…` | P3-ACT-005 | Targeted P001/handoff retest also refreshes the changed AI caller contract |
+| P3-B | P1-02 | P1-05 | B/E; noncritical projection current-required, durable queue deferred | No-wait Execute Sub-workflow logging with bounded child failure visibility | SHEETS-HOT-01..07; fresh parent/child pairs `6639556→6639568` and `6639574→6639588`; child Sheets failures remained observable without suppressing provider sends | PRODUCTION_RUNTIME_PROVEN for no-wait/failure visibility; no durable queue claim | PRODUCTION_RUNTIME_PROVEN | n8n `f63d7e34…` + `1ff4350a…` | none | Preserve bounded projection; acceptance remains gated by P1-01 |
+| P3-B | P1-06 | P1-05 | E; current status reconciliation required | Timestamp-aware idempotent status ledger and orphan handling | STATUS-01..10; fresh status callback pairs `6639534`/`6639536`, `6639569`/`6639570`, `6639590`–`6639593`, `6639615`/`6639616` reconciled to final `read` rows | PROVIDER_CORRELATED; callback evidence is current production evidence, not HTTP-only proof | PRODUCTION_RUNTIME_PROVEN | n8n `f63d7e34…` | none | Preserve timestamp-aware ledger; no resend from status callbacks |
+| P3-C | P1-03 | P1-01 / buffer | B/F; bounded current-pilot control; strong FIFO deferred | Expiring best-effort customer lease, timeout/DLQ visibility | FIFO-01..10 | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, no transactional claim | n8n `f63d7e34…` | none for deferred guarantee | Keep supervised; reopen only on documented trigger |
 | P3-C | P1-04 | P1-03 / P1-05 | B/F; observable caps; strong transactionality deferred | Typed customer/global cap decisions and fail-closed state behavior | CAP-01..10 | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, no transactional claim | n8n `f66a13dd…` | none for deferred guarantee | Do not claim exact-once reservation |
-| P3-D | P1-07 | P1-05 | B/E; current privileged controls required | Allowlist, actor-bound confirmation, redacted audit, safe target handling | ADMIN-01..11 | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, live observation pending | n8n `b16e3dd6…` | P3-ACT-005 | Correlate one authorized `#status` |
-| P3-D | P1-08 | P1-07 / P1-09 | B/F; manual pause/veto promoted; automatic echo deferred | Final manual/handoff/admin ownership veto | OWNER-01..10 applicable manual tests | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, automatic echo deferred | n8n `b16e3dd6…` | P3-ACT-002 deferred | Do not advertise automatic owner echo |
-| P3-D | P1-09 | P1-07 / P1-08 / P1-10 | E; current handoff lifecycle required; no business SLA configured | Case create/queue/assign/ack/human-active/resolve/resume and safe fallback | HANDOFF-01..12 | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, live handoff proof pending | n8n `b16e3dd6…` | P3-ACT-005 | Observe approved test handoff |
+| P3-D | P1-07 | P1-05 | B/E; current privileged controls required | Allowlist, actor-bound confirmation, redacted audit, safe target handling | ADMIN-01..11; fresh `#status` WA-01 `6639611` and one redacted admin-audit row | PRODUCTION_RUNTIME_PROVEN for the authorized low-impact status path; high-impact confirmation remains isolated-tested | PRODUCTION_RUNTIME_PROVEN | n8n `f63d7e34…` | none | Do not repeat `#status`; retain confirmation boundary |
+| P3-D | P1-08 | P1-07 / P1-09 | B/F; manual pause/veto promoted; automatic echo deferred | Final manual/handoff/admin ownership veto | OWNER-01..10 applicable manual tests | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, automatic echo deferred | n8n `f63d7e34…` | P3-ACT-002 deferred | Do not advertise automatic owner echo |
+| P3-D | P1-09 | P1-07 / P1-08 / P1-10 | E; current handoff lifecycle required; no business SLA configured | Case create/queue/assign/ack/human-active/resolve/resume and safe fallback | HANDOFF-01..12; fresh case `6639574` with customer/admin send correlation; targeted post-fix proof pending | STAGING_RUNTIME_PROVEN | TESTED_STAGING; targeted post-fix handoff proof pending | n8n `f63d7e34…` | P3-ACT-005 | Observe only the targeted post-fix handoff |
 | P3-E | P1-10 | P1-02 / P1-05 / P1-06 / P1-09 | B/F; internal alerts required; independent destination deferred | Redacted deterministic severity/fingerprint/dedupe/channel-failure ledger | ALERT-01..08; ALERT-09 deferred | STAGING_RUNTIME_PROVEN | TESTED_STAGING; published, external destination deferred | n8n `68bc2079…` | P3-ACT-003 deferred | Keep same-domain fallback; no independence claim |
 
-`PRODUCTION_RUNTIME_PROVEN` is used only for P1-01 because its promoted WA-04
-scheduled execution was observed. `TESTED_STAGING` rows are published on the
-intended live graph and have actual isolated n8n runtime proof, but no
-post-promotion customer/provider execution has been used to upgrade their
-evidence level. This preserves the distinction between publication, isolated
-runtime proof, and provider/customer acceptance.
+`PRODUCTION_RUNTIME_PROVEN` now records only the specific current paths that
+have fresh post-promotion evidence: async projection no-wait/failure
+visibility, status callback reconciliation, and the authorized low-impact
+admin status path. P1-01 remains `IN_PROGRESS` because the first fresh AI and
+handoff turns exposed a missing config identity in the caller contract and a
+surgical fix was applied after that batch. `TESTED_STAGING` remains for paths
+whose stronger requirement was not exercised by the batch. This preserves the
+distinction between publication, isolated runtime proof, and provider/customer
+acceptance.
 
 ## Safe isolated test completion
 
@@ -178,7 +181,57 @@ single evidence gate. Stop before P1-11.
 
 Repository reconciliation commit: `a2117c7` (local; no push).
 
-## Emergency customer-reply regression repair — 2026-08-15
+## P3-ACT-005 fresh batch and targeted P1-01 repair — 2026-08-15
+
+The owner-provided customer-visible batch was correlated in the fresh
+09:39–09:43 UTC window using only sanitized execution metadata. WA-01
+executions were `6639516` (greeting), `6639556` (P001), `6639574` (handoff),
+and `6639611` (admin status). The corresponding live SUB-1 executions were
+`6639525`, `6639562`, `6639583`, `6639589` (handoff admin alert), and
+`6639612` (status reply). Each provider submission returned an accepted
+message identifier, and the fresh status callbacks reconciled to final
+`read` rows; this is not an HTTP-200-only claim.
+
+The greeting and admin-status paths carried the active config identity into
+their sender result. The P001 and handoff AI sender results instead contained
+`config_version=legacy-unpinned` and `trace_id=turn:unknown`, while their
+WA-01 source/config nodes had a valid `ACTIVE_SNAPSHOT` identity. This is a
+real P1-01 caller-contract defect, not a customer-visible send failure: the
+P001 and handoff replies were visibly delivered, but the required per-turn
+identity was not propagated to the AI sender/logging branches.
+
+The smallest safe live correction was applied to WA-01 `🧾 Extract & Clean`
+through `n8n-local`, adding the existing source/config `config_version`,
+`config_snapshot_status`, and deterministic `trace_id` to its emitted reply
+item. The current saved/published/active WA-01 version is now
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; the immediately previous repaired
+version `9f327bd7-662a-4420-a868-74cf90f37140` remains the actionable rollback
+source in n8n history. Readback and runtime validation returned zero errors,
+zero invalid connections, and 209 checked expressions. No SUB-1, WA-03,
+credential, Meta, media, proactive, or infrastructure change was made.
+
+The same batch proved that async Sheets projection remained off the parent
+reply path: child executions `6639533`, `6639568`, and `6639588` were
+separately observable, including bounded projection failures, while the
+provider send results remained successful. The handoff case was created in
+`QUEUED` state and the authorized `#status` action produced one redacted audit
+row without a state mutation. The approved test identity had no active pause
+after the test (`paused_until` at the epoch), its lease was `RELEASED` with
+`turn_complete`, and no confirmation row remained; the queued handoff row is
+preserved as evidence rather than deleted.
+
+P3-ACT-005 is therefore narrowed to one targeted post-fix manual proof:
+retest only the P001 question and the human-handoff message. Do not repeat
+`hi` or `#status`. Prompt-3 execution remains complete, but acceptance stays
+open until both affected AI branches show the non-legacy config identity in
+fresh post-fix sender and logging executions.
+
+## Earlier emergency customer-reply regression repair — 2026-08-15T08:20–08:23Z
+
+This earlier incident record is shown after the later correlation section only
+because the current targeted gate was appended to this continuity file. The
+later 09:39–09:43Z batch and the current WA-01 version are authoritative for
+the present state.
 
 The owner-provided customer observation at approximately 08:20–08:23 UTC
 was correlated to fresh executions and confirmed a real post-promotion

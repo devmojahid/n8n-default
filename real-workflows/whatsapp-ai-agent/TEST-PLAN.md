@@ -519,6 +519,23 @@ production paths have structural/isolated/runtime publication evidence but no
 new provider-correlated customer result. Do not mark this checkpoint as a
 customer acceptance replacement for the existing Prompt-2 product matrix.
 
+## Prompt 3 — fresh batch correlation and targeted P1-01 gate (2026-08-15)
+
+The approved owner batch was correlated in the 09:39–09:43 UTC window. The
+greeting, active P001 price, customer handoff acknowledgement, and authorized
+`#status` were customer-visible; fresh provider submissions reconciled to
+final `read` status rows. Async Sheets projection children were independent,
+and projection failures remained visible without suppressing the customer
+send.
+
+The P001 and human-handoff AI branches exposed a config identity propagation
+gap: WA-01 had a valid active snapshot, but the pre-fix SUB-1 results used
+`legacy-unpinned`/`turn:unknown`. WA-01 `🧾 Extract & Clean` was surgically
+fixed to carry `config_version`, `config_snapshot_status`, and `trace_id`; the
+current live version is `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`. Runtime
+validation passed with zero errors. P3-ACT-005 now requires only targeted
+post-fix P001 and handoff proof; do not repeat `hi` or `#status`.
+
 ## Prompt 3 — emergency customer-reply regression repair (2026-08-15)
 
 The approved test identity exposed a real post-promotion regression: WA-01

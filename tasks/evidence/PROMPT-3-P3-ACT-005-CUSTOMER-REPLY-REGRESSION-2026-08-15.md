@@ -129,3 +129,57 @@ Until that batch is correlated:
 
 Rollback sources remain available in n8n version history and the existing
 manifest. No rollback was required.
+
+## Fresh owner batch correlation and subsequent P1-01 contract repair — 2026-08-15
+
+The owner-provided batch around 09:39–09:43 UTC was correlated without
+persisting customer text, full phone numbers, raw webhook payloads, or full
+provider identifiers:
+
+| Path | WA-01 execution | Live SUB-1 execution(s) | Result |
+|---|---|---|---|
+| Greeting | `6639516` | `6639525` | Customer-visible normal greeting; provider accepted; final status `read` |
+| P001 price | `6639556` | `6639562` | Customer-visible grounded P001 price; provider accepted; final status `read` |
+| Human handoff | `6639574` | `6639583` and admin alert `6639589` | Customer-visible handoff acknowledgement; case created; admin notification provider-accepted; final statuses `read` |
+| Admin status | `6639611` | `6639612` | Authorized status response and redacted audit row; provider accepted; final status `read` |
+
+Fresh status callback executions were `6639534`/`6639536`,
+`6639569`/`6639570`, `6639590`–`6639593`, and `6639615`/`6639616`.
+The message-status ledger contained seven rows, with the fresh outbound rows
+at final `read`; provider timestamps were used rather than webhook arrival
+order. Async projection children `6639533`, `6639568`, and `6639588`
+remained separately observable. Their Sheets projection failures were logged
+to `wa_errors` and did not change the successful customer/provider result.
+
+The fresh WA-01 source/config nodes for the P001 and handoff turns carried an
+`ACTIVE_SNAPSHOT` and non-legacy `config_version`. However, the downstream
+AI sender outputs from SUB-1 executions `6639562` and `6639583` contained
+`config_version=legacy-unpinned` and `trace_id=turn:unknown`. This is a
+current-scope P1-01 contract defect: the customer response was delivered, but
+the AI reply/logging branch did not preserve the per-turn configuration
+identity. The greeting/quick path and admin alert/status paths did not show
+this loss.
+
+The smallest compatible correction was applied directly to active WA-01
+through `n8n-local`: `🧾 Extract & Clean` now emits the existing source/config
+`config_version`, `config_snapshot_status`, and deterministic `trace_id`.
+The resulting saved/published/active version is
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; the immediately previous repaired
+version `9f327bd7-662a-4420-a868-74cf90f37140` is the rollback source. The
+node and full workflow were re-read, runtime validation returned zero errors,
+and no SUB-1, WA-03, credential, Meta, media, proactive, or infrastructure
+change was made.
+
+Alert routing remains `ADMIN_ALERT_CORRECT`: a non-secret boolean comparison
+matched the alert destination to the configured admin destination. The alert
+text contract contains trace/config metadata but no raw customer message or
+customer phone reference; the business phone-number ID used for the provider
+request is not customer PII. The approved test identity had no active pause
+after the test, its lease was `RELEASED` with `turn_complete`, and the queued
+handoff case was preserved as evidence rather than deleted.
+
+Current disposition: `P3-ACT-005 = READY_FOR_USER` for only two targeted
+post-fix checks (P001 price and human handoff). `hi` and `#status` must not be
+repeated. Prompt-3 execution remains complete; Prompt-3 acceptance remains
+open until both affected AI branches show a non-legacy config identity in
+fresh post-fix sender and async logging executions.

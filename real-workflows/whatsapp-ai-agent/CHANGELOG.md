@@ -1,5 +1,23 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 3 — 2026-08-15 · Targeted P1-01 config-identity propagation repair
+
+The fresh owner batch produced normal greeting, active P001, handoff, and
+authorized status behavior, but correlation found that the P001 and handoff
+AI branches reached SUB-1 with `config_version=legacy-unpinned` and
+`trace_id=turn:unknown`. WA-01’s `🧾 Extract & Clean` now propagates the
+source snapshot identity and trace fields into the AI reply/logging contract.
+The current live WA-01 version is
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; the immediately previous repaired
+version is the rollback source. Runtime validation passed with zero errors.
+
+P3-ACT-005 is narrowed to post-fix P001 and handoff proof only; `hi` and
+`#status` are not repeated. Prompt-3 acceptance remains open until those
+affected branches are correlated after the fix. No unrelated workflow,
+credential, Meta, media, proactive, or infrastructure change was made.
+
+Push performed: **NO**.
+
 ## Prompt 3 — 2026-08-15 · Emergency customer-reply regression repair
 
 Fresh authorized test traffic exposed a real post-promotion reply regression.
