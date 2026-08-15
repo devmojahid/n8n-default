@@ -174,12 +174,14 @@ The same session performed a fresh read-only check after the fixture work:
 - Runtime validation returned zero errors for WA-01 (89 nodes/105
   connections), SUB-1 (18/19), WA-03 (13/12), WA-05 (4/3), and async support
   (4/3). WA-04 returned zero errors and its two known `executeOnce` warnings.
-- The read-only security scan returned 0 critical, 5 high, 13 medium, and 1
-  low finding across 20 workflows. The high findings are pre-existing webhook
-  authentication/hardcoded-test-fixture findings (including active WA-01 and
-  the active Meta verify utility); they were not silently broadened into this
-  Prompt-4 staging change. The built-in audit endpoint itself returned HTTP
-  403, so no built-in audit proof is claimed.
+- The final read-only security scan returned 0 critical, 5 high, 14 medium,
+  and 1 low finding across 21 workflows. The 5 high findings and the
+  pre-existing medium findings are baseline webhook authentication,
+  hardcoded-test-fixture, and error/retention observations; the one additional
+  medium finding is the expected unauthenticated webhook warning on the new
+  inactive Prompt-4 candidate. No finding was auto-fixed or broadened into a
+  production change. The built-in audit endpoint itself returned HTTP 403, so
+  no built-in audit proof is claimed.
 - The new Prompt-4 candidate is a deliberate staging addition outside the
   production deployment lock: inactive, two nodes, one valid connection, and
   version-bound structural validation only. Its refused trigger is a safety
@@ -187,6 +189,32 @@ The same session performed a fresh read-only check after the fixture work:
 
 These live observations confirm the target and boundaries; they do not upgrade
 the local fixture to runtime or production evidence.
+
+## Final Prompt-4 reconciliation
+
+At the final read-only checkpoint, the six approved production/support
+workflows remained active with draft and published IDs equal to the protected
+manifest values: WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`, SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`, WA-03
+`68bc2079-0702-493c-95c4-476961998fa6`, WA-04
+`7c69bebf-0748-4cd8-8529-122c3eba9c7e`, WA-05
+`18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0`, and async support
+`1ff4350a-a9c4-4745-a911-12032f368089`. The Prompt-4 candidate remained
+inactive with draft version `95b38d70-004a-4971-9c36-1f8aaa9f4780` and no
+published version.
+
+The candidate's latest trigger attempt was `P4-CONTRACT-SYNTHETIC-02`; n8n
+returned `Workflow must be active to trigger via this method`. This is not
+counted as a runtime failure or pass. Candidate execution history and
+evaluation runs are empty. No real provider/customer test was sent, no Data
+Table row was mutated, no credential/Meta setting changed, and no active
+workflow was edited.
+
+The protected manifest is intentionally unchanged. The candidate is recorded
+in the Prompt-4 state as `OUTSIDE_LOCK_STAGING_ONLY`. The only remaining
+current-scope gate is protected approval for any live integration and the
+corresponding version-bound provider/customer evidence; owner/legal/host,
+media, and full multi-tenant decisions remain legitimate deferrals.
 
 ## Required next evidence
 

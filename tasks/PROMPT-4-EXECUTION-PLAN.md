@@ -180,3 +180,30 @@ Before leaving staging:
    required.
 
 Do not start P1-21 from this file.
+
+## Final reconciliation — 2026-08-16
+
+The safe Prompt-4 staging execution is complete for this session. All ten
+canonical issues were opened, classified, researched, exercised by the
+140-case offline contract suite, and recorded in the machine state. The
+inactive canary candidate was re-read at
+`95b38d70-004a-4971-9c36-1f8aaa9f4780`, validated with zero errors/warnings,
+and confirmed inactive; its two trigger attempts were refused without
+activation and its execution/evaluation lists are empty.
+
+Fresh `n8n-local` parity reads show the six approved production/support
+workflow IDs and draft/published versions still match the deployment lock;
+the only additional workflow is the deliberate inactive Prompt-4 candidate
+outside that lock. The final audit scanned 21 workflows with 0 critical, 5
+high, 14 medium, and 1 low finding; the candidate's expected unauthenticated
+webhook warning is staging-only and was not auto-fixed.
+
+Therefore:
+
+- `PROMPT 4 EXECUTION = COMPLETE` for safe, bounded staging work;
+- `PROMPT 4 ACCEPTANCE = NOT_COMPLETE` because no protected production
+  integration/provider/customer acceptance was authorized or proven;
+- current human action queue remains `P4-ACT-001` (`READY_FOR_USER`) plus the
+  legitimate owner deferrals `P4-ACT-002` through `P4-ACT-004`;
+- `P1-21` remains the next canonical issue, but must not be executed in this
+  session.
