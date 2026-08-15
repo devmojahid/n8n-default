@@ -214,4 +214,5 @@ known `executeOnce` warnings. There is no post-repair provider/customer proof
 yet; therefore `P3-ACT-005 = READY_FOR_USER` and Prompt-3 acceptance remains
 open. The owner must run the one consolidated post-repair batch already
 listed in the Human Actions file; do not create another action or repeat the
-whole remediation campaign.
+whole remediation campaign. Local incident/reconciliation commit:
+`675d01c`.
