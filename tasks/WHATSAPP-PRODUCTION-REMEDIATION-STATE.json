@@ -3042,7 +3042,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live change; preserve current f63/60c0 versions and existing version history.",
-      "commit": null,
+      "commit": "806a6bb",
       "remaining_limitation": "No current production proof for every Prompt-4 boundary; trace_id must be re-read through the actual changed candidate.",
       "next_action": "Inspect and wire the smallest inactive candidate, then re-read return envelopes and validate before any promotion."
     },
@@ -3065,7 +3065,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "Keep live SUB-1 no-resend behavior until a version-bound candidate proves ambiguity handling; restore prior version from n8n history if promoted candidate regresses.",
-      "commit": null,
+      "commit": "806a6bb",
       "remaining_limitation": "No live retry/Retry-After/DLQ proof and no claim of exactly-once or zero duplicates.",
       "next_action": "Audit all current retry owners and implement only the minimum safe inactive sender path."
     },
@@ -3088,7 +3088,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live breaker state introduced; preserve current last-known-good config and current sender behavior.",
-      "commit": null,
+      "commit": "806a6bb",
       "remaining_limitation": "Data Table atomic/distributed semantics, restart recovery, and safe provider probes are not production-proven.",
       "next_action": "Perform architecture checkpoint and define pilot-bounded state semantics before wiring any live dependency."
     },
@@ -3111,7 +3111,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live gate change; current f63 product/source path remains the rollback baseline.",
-      "commit": null,
+      "commit": "806a6bb",
       "remaining_limitation": "Offline helper is not customer-facing runtime proof; no language/provider acceptance is claimed.",
       "next_action": "Review exact Extract & Clean/Send AI Reply contract and build an inactive candidate gate."
     },
@@ -3134,7 +3134,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No active prompt graph change; preserve current f63 version and inactive media state.",
-      "commit": null,
+      "commit": "806a6bb",
       "remaining_limitation": "Adversarial tests are offline; no claim of perfect prompt-injection resistance.",
       "next_action": "Inspect current prompt field allowlist and deterministic model-output fields before candidate integration."
     },
@@ -3157,7 +3157,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-003",
       "rollback": "Keep all media candidates inactive; remove only the local staging seam if it is rejected.",
-      "commit": null,
+      "commit": "806a6bb",
       "remaining_limitation": "No malware scanner, decoder sandbox, real download, provider, or customer media proof; media is not active.",
       "next_action": "Harden inactive candidate only after schema review; do not activate."
     },
@@ -3180,7 +3180,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-002",
       "rollback": "No live delete; synthetic records only and no real Data Table mutation.",
-      "commit": null,
+      "commit": "806a6bb",
       "remaining_limitation": "No legal retention claim and no host/provider execution or binary deletion proof.",
       "next_action": "Continue read-only inventory; obtain owner policy only if full privacy lifecycle is reopened."
     },
@@ -3203,6 +3203,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-004",
       "rollback": "No live schema migration; preserve current single-business keys and version history.",
+      "commit": "806a6bb",
       "remaining_limitation": "No full multi-tenant readiness claim, migration, or cross-business production proof.",
       "next_action": "Apply only to a touched candidate boundary after architecture checkpoint; do not refactor every historical row."
     },
@@ -3225,6 +3226,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No scheduled/live canary installed; no cleanup required beyond local fixture.",
+      "commit": "806a6bb",
       "remaining_limitation": "Synthetic fixture is not production runtime proof and cannot validate provider health or customer acceptance.",
       "next_action": "Consider a deployment-time inactive/no-side-effect canary only after P1-20 boundary is frozen."
     },
@@ -3247,6 +3249,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live flag or rollout changed; current baseline remains active and media/proactive remain disabled.",
+      "commit": "806a6bb",
       "remaining_limitation": "No version-bound final-veto runtime proof or real percentage rollout; no 0%→100% change made.",
       "next_action": "Define one current-scope feature and integrate the final veto into an inactive candidate before promotion."
     }
