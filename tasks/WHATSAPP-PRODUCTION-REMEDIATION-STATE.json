@@ -3019,7 +3019,7 @@
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       }
     ],
-    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a"]
+    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "8b91698"]
   },
   "prompt4_summary": {
     "pending": 0,
@@ -3241,7 +3241,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "xwa1fKpl0oqvXOKL version 95b38d70-004a-4971-9c36-1f8aaa9f4780 structural readback: inactive, 2 nodes, 1 valid connection, 0 errors/warnings"],
       "human_action": "P4-ACT-001",
       "rollback": "No scheduled/live canary installed; no cleanup required beyond local fixture.",
-      "commit": "806a6bb, 85c3526",
+      "commit": "806a6bb, 85c3526, 8b91698",
       "remaining_limitation": "Synthetic fixture and inactive candidate are not production runtime proof and cannot validate provider health or customer acceptance; the candidate trigger was refused without activation.",
       "next_action": "Consider a deployment-time inactive/no-side-effect canary only after P1-20 boundary is frozen."
     },
