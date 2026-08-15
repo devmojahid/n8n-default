@@ -99,7 +99,7 @@ Added, side-effect-free staging artifacts:
 - `real-workflows/whatsapp-ai-agent/scripts/prompt4-controls.mjs`
 - `real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs`
 
-The fixture currently passes 137 cases across TRACE, RETRY, BREAKER, SEM,
+The fixture currently passes 140 cases across TRACE, RETRY, BREAKER, SEM,
 INJECT, MEDIA-SEC, RETENTION, SCOPE, FLAG, and CANARY families. It uses only
 synthetic identifiers and no provider calls, customer data, credentials,
 workflow writes, Data Table writes, or n8n executions.

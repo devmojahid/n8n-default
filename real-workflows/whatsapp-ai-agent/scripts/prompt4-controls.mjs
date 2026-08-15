@@ -96,6 +96,7 @@ export function isSafeTraceId(value) {
   return typeof value === 'string'
     && /^[A-Za-z][A-Za-z0-9._:-]{7,127}$/.test(value)
     && !/[+/@]/.test(value)
+    && !/\d{7,}/.test(value)
     && value !== 'turn:unknown'
     && value !== 'unknown';
 }
@@ -178,7 +179,9 @@ export function computeBackoff({
   const jitter = exponential * Math.max(0, Math.min(1, jitterRatio)) * (Number(random()) * 2 - 1);
   const calculated = Math.max(0, Math.round(exponential + jitter));
   const retryAfter = asFiniteNumber(retryAfterMs);
-  return Math.min(maxMs, Math.max(calculated, retryAfter === null ? 0 : Math.max(0, retryAfter)));
+  // Retry-After is provider guidance, not another exponential cap. The
+  // elapsed-time budget in decideRetry is the final bound for a retry.
+  return Math.max(calculated, retryAfter === null ? 0 : Math.max(0, retryAfter));
 }
 
 export function decideRetry({

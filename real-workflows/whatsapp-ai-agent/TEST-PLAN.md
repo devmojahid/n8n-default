@@ -9,7 +9,7 @@ side-effect-free controls and synthetic fixtures. Run:
 node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs
 ```
 
-Current result: **137/137 PASS**, evidence level `OFFLINE_FIXTURE`, with no
+Current result: **140/140 PASS**, evidence level `OFFLINE_FIXTURE`, with no
 n8n workflow write, provider call, customer side effect, credential change, or
 Data Table mutation. This is contract evidence only; it does not close any
 Prompt-4 runtime gate. Before promotion, retest only the affected exact paths

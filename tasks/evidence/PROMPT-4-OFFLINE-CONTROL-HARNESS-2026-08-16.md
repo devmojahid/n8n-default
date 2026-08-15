@@ -29,7 +29,7 @@ Result on 2026-08-16 Asia/Dhaka:
 
 ```json
 {
-  "passed": 137,
+  "passed": 140,
   "failed": 0,
   "evidence_level": "OFFLINE_FIXTURE",
   "production_changed": false,
@@ -37,7 +37,7 @@ Result on 2026-08-16 Asia/Dhaka:
 }
 ```
 
-The 137 cases cover the ten Prompt-4 families: trace continuity, retry
+The 140 cases cover the ten Prompt-4 families: trace continuity, retry
 classification/budgets, breaker transitions, semantic assertions, retrieved
 content trust/action validation, media byte/type/size/time checks, scoped
 retention planning, defensive business/customer scope, deterministic flags and
@@ -77,6 +77,30 @@ The inactive n8n candidate was re-read with two nodes and one connection and
 validated with zero errors and zero warnings. An attempted synthetic webhook
 test was correctly refused by n8n because the workflow is inactive. It was not
 activated, so there is no inactive-candidate runtime execution to claim.
+
+## Current live-path findings that constrain implementation
+
+Fresh `n8n-local` filtered reads of the active Prompt-3 workflows found:
+
+- WA-01 `🧩 Config + Parse Events` and `🧾 Extract & Clean` carry a trace field,
+  but the current source derives ingress/status/turn fallbacks from provider
+  message identifiers and still contains an unknown fallback. The new
+  canonical seam is not wired into that active graph.
+- SUB-1 `📤 Send` has a 10-second timeout, `retryOnFail=false`, and stored
+  `maxTries=2`/`waitBetweenTries=7000` metadata. Its provider classifier has
+  status/code branches, but no current `Retry-After` owner, elapsed retry
+  budget, or safe ambiguous-send reconciliation loop. Existing `wa_errors`
+  logging is not by itself a P1-11 DLQ/replay contract.
+- WA-04 reads Sheets, upserts Data Tables, and publishes the existing config
+  snapshot. The active workflow retains its two known `executeOnce` warnings;
+  no Prompt-4 breaker has been wired into the config/projection path.
+- WA-05 runs active hourly cleanup of dedupe, buffer, and error tables. Its
+  current graph has no Prompt-4 dry-run, explicit customer/business scope,
+  legal-hold, or destructive-delete authorization boundary, so P1-16 remains a
+  partial current application control rather than a full privacy lifecycle.
+
+These findings are why the Prompt-4 rows remain staging/offline and why no
+active workflow was modified without the protected promotion gate.
 
 ## Current-source research used for design
 

@@ -4,7 +4,7 @@
 
 Opened canonical P1-11 through P1-20 and recorded the one-time Prompt-3
 handoff in the durable Prompt-4 plan/state. Added pure control primitives and
-a 137-case synthetic fixture for trace continuity, bounded retry/error
+a 140-case synthetic fixture for trace continuity, bounded retry/error
 classification, breaker transitions, semantic assertions, retrieved-content
 trust boundaries, inactive media limits, scoped retention planning,
 single-business scope checks, deterministic rollout/kill-veto decisions, and

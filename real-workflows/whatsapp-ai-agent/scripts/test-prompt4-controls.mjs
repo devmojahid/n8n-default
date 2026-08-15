@@ -51,6 +51,7 @@ run('TRACE-09', () => assert.equal(assertTraceContinuity({ input: { trace_id: tr
 run('TRACE-10', () => assert.equal(trace.trace_id.includes('recipient-synthetic'), false));
 run('TRACE-11', () => assert.notEqual(trace.trace_id, ensureTraceId({ eventKey: 'synthetic-event-b', allowGenerate: true }).trace_id));
 run('TRACE-12', () => assert.equal(ensureTraceId({ traceId: 'turn:customer+identifier' }).ok, false));
+run('TRACE-13', () => assert.equal(ensureTraceId({ traceId: 'turn:1234567890' }).ok, false));
 
 run('RETRY-01', () => assert.equal(classifyFailure({ status: 503 }), FAILURE_CLASSES.RETRYABLE_TRANSIENT));
 run('RETRY-02', () => assert.equal(classifyFailure({ status: 400 }), FAILURE_CLASSES.PERMANENT_FAILURE));
@@ -61,13 +62,15 @@ run('RETRY-06', () => assert.equal(classifyFailure({ status: 401 }), FAILURE_CLA
 run('RETRY-07', () => assert.equal(computeBackoff({ attempt: 1, random: () => 0.5 }), 1000));
 run('RETRY-08', () => assert.ok(computeBackoff({ attempt: 2, random: () => 0.5 }) > computeBackoff({ attempt: 1, random: () => 0.5 })));
 run('RETRY-09', () => assert.equal(computeBackoff({ attempt: 1, random: () => 0.5, retryAfterMs: 5000 }), 5000));
-run('RETRY-10', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 1, startedAtMs: 1000, nowMs: 1000, random: () => 0.5 }).retry, true));
-run('RETRY-11', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.PERMANENT_FAILURE, attempt: 1 }).retry, false));
-run('RETRY-12', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 3, maxAttempts: 3 }).reason, FAILURE_CLASSES.RETRY_EXHAUSTED));
-run('RETRY-13', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 1, startedAtMs: 0, nowMs: 30_000, maxElapsedMs: 1000 }).retry, false));
-run('RETRY-14', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 1, retryOwner: 'n8n-node' }).reason, 'RETRY_OWNER_MISMATCH'));
-run('RETRY-15', () => assert.equal(makeDlqRecord({ operation: 'meta_send', traceId: trace.trace_id, businessScope: 'business-synthetic', attempt: 3, classification: FAILURE_CLASSES.RETRY_EXHAUSTED, reason: 'budget', providerCode: 'E_SYNTHETIC' }).raw_message, undefined));
-run('RETRY-16', () => assert.equal(makeFailureEnvelope({ traceId: trace.trace_id, configVersion: 'cfg-synthetic', classification: FAILURE_CLASSES.AMBIGUOUS_OUTCOME }).provider_message_id, null));
+run('RETRY-10', () => assert.equal(computeBackoff({ attempt: 1, maxMs: 1000, random: () => 0.5, retryAfterMs: 5000 }), 5000));
+run('RETRY-11', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 1, startedAtMs: 1000, nowMs: 1000, random: () => 0.5 }).retry, true));
+run('RETRY-12', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.PERMANENT_FAILURE, attempt: 1 }).retry, false));
+run('RETRY-13', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 3, maxAttempts: 3 }).reason, FAILURE_CLASSES.RETRY_EXHAUSTED));
+run('RETRY-14', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 1, startedAtMs: 0, nowMs: 30_000, maxElapsedMs: 1000 }).retry, false));
+run('RETRY-15', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 1, retryAfterMs: 5000, startedAtMs: 1000, nowMs: 1000, maxElapsedMs: 1000 }).reason, 'ELAPSED_BUDGET_EXHAUSTED'));
+run('RETRY-16', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 1, retryOwner: 'n8n-node' }).reason, 'RETRY_OWNER_MISMATCH'));
+run('RETRY-17', () => assert.equal(makeDlqRecord({ operation: 'meta_send', traceId: trace.trace_id, businessScope: 'business-synthetic', attempt: 3, classification: FAILURE_CLASSES.RETRY_EXHAUSTED, reason: 'budget', providerCode: 'E_SYNTHETIC' }).raw_message, undefined));
+run('RETRY-18', () => assert.equal(makeFailureEnvelope({ traceId: trace.trace_id, configVersion: 'cfg-synthetic', classification: FAILURE_CLASSES.AMBIGUOUS_OUTCOME }).provider_message_id, null));
 
 const breaker = createBreaker({ key: 'meta:send:business-synthetic', failureThreshold: 2, openMs: 1000 });
 run('BREAKER-01', () => assert.equal(breakerAllow(breaker, 100).allowed, true));
