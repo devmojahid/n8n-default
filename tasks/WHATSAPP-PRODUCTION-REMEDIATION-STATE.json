@@ -2572,7 +2572,7 @@
     "superseded_action_ids": ["PROMPT1-TEST1.7-MIRATEST-RESTORE", "PROMPT1-P0.06-OPENING-HOURS-RECONCILIATION"]
   },
   "next_session": {
-    "start_with": "VERIFY_P3-ACT-005_TARGETED_POST_FIX_CONFIG_PROPAGATION_RETEST; STOP_BEFORE_P1-11",
+      "start_with": "PROMPT-3_CLOSED; REVIEW_CURRENT_STATE_THEN_STOP_BEFORE_P1-11",
     "must_read": [
       "AGENTS.md",
       "release-manifest.json",
