@@ -155,6 +155,24 @@ which is required for fresh post-promotion provider/customer correlation. It
 does not authorize arbitrary customer messaging. P3-ACT-002 and P3-ACT-003
 remain owner deferrals, not current-scope blockers.
 
+## P3-ACT-005 verification checkpoint — 2026-08-15T08:08:27Z
+
+The owner reported that the four approved actions were completed: `hi`,
+`What is the price of P001?`, `I need a human`, and one `#status` from the
+approved admin identity. A fresh read-only `n8n-local` correlation check could
+not locate any WA-01 or live SUB-1 execution after the promoted WA-01 version
+`b16e3dd6-66de-4a78-ab64-bf80afef192f` (published at `2026-08-15T06:22:37Z`).
+The newest WA-01/SUB-1 records available were pre-promotion records from
+`2026-08-14T14:14Z` and are not valid Prompt-3 acceptance evidence.
+
+The current `wa_message_status`, `wa_handoffs`, and `wa_admin_audit_p3`
+tables were empty; no post-test handoff/pause/admin state was present, so no
+cleanup mutation was performed. Fresh health, inventory, candidate/test
+state, saved/published versions, validators, HMAC topology, and current
+config-cache integrity remained passing. The owner report is recorded as
+`P3-ACT-005 = USER_DONE_UNVERIFIED`; Prompt-3 acceptance remains pending and
+no manual repeat is requested by this checkpoint.
+
 Prompt 3 execution is complete. Prompt 3 acceptance remains pending that
 single evidence gate. Stop before P1-11.
 

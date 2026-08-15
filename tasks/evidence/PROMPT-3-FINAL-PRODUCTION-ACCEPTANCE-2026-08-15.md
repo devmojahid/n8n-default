@@ -208,3 +208,26 @@ single owner-controlled evidence gate. Stop before P1-11.
 Repository reconciliation commit: `a2117c7` (local; no push).
 
 Push performed: NO.
+
+## P3-ACT-005 verification checkpoint — 2026-08-15T08:08:27Z
+
+The owner reported completion of the approved four-action batch: `hi`,
+`What is the price of P001?`, `I need a human`, and one `#status` from the
+approved admin identity. Fresh read-only correlation against `n8n-local`
+found no WA-01 or live SUB-1 execution after the promoted WA-01 version
+`b16e3dd6-66de-4a78-ab64-bf80afef192f` (published at
+`2026-08-15T06:22:37Z`). The newest available WA-01/SUB-1 records were from
+`2026-08-14T14:14Z`, before promotion, and were not reused.
+
+No current rows existed in `wa_message_status`, `wa_handoffs`, or
+`wa_admin_audit_p3`; therefore there was no post-test handoff/pause/admin
+state to restore and no cleanup mutation was made. The current configuration
+cache contained 60 non-synthetic rows, including a valid active snapshot, and
+the fresh health/inventory/validator/parity checks remained passing.
+
+Disposition: `P3-ACT-005 = USER_DONE_UNVERIFIED`. This is a concrete failure
+to locate the required post-promotion correlation, not proof that any one
+reported customer action failed. Prompt 3 acceptance remains
+`NOT_COMPLETE_P3-ACT-005_PROVIDER_CUSTOMER_CORRELATION_PENDING`; no manual
+repeat is requested in this checkpoint, and no pre-promotion execution or
+HTTP success is being treated as provider/customer acceptance.
