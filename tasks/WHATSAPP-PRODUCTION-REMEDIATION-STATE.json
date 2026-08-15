@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-15T10:38:40Z",
-  "last_updated_by": "Codex Prompt 3 targeted P1-01 propagation repair verification",
+  "last_updated_at": "2026-08-15T11:02:29Z",
+  "last_updated_by": "Codex Prompt 3 final targeted P1-01 correlation check",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -2658,8 +2658,8 @@
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-15T10:38:40Z",
-    "counter_basis": "Reconciled from prompt3_issues after the fresh 09:39–09:43 UTC batch: P1-01 is IN_PROGRESS after a concrete legacy-unpinned AI/handoff propagation gap and a live surgical fix; P1-02, P1-06, and P1-07 have specific current production/no-wait, provider-status, and authorized-status evidence; six issues retain honest isolated-runtime status. P3-ACT-005 remains READY_FOR_USER for only the affected P001 and handoff paths."
+    "last_updated_at": "2026-08-15T11:02:29Z",
+    "counter_basis": "Reconciled from prompt3_issues after the final targeted correlation check: P1-01 remains IN_PROGRESS because the owner-reported post-fix P001 and handoff actions have no corresponding WA-01/SUB-1/provider records after f63d7e34; P1-02, P1-06, and P1-07 retain specific current production evidence; six issues retain honest isolated-runtime status. P3-ACT-005 is USER_DONE_UNVERIFIED, with no additional test action created."
   },
   "prompt3_issues": [
     {
@@ -2688,7 +2688,7 @@
       "human_action": "",
       "commit": "4bb04df",
       "remaining_risk": "The first live P001 and handoff AI calls did not carry the source config_version into SUB-1; the fix is live and validated structurally, but fresh post-fix P001/handoff executions are required before the one-turn identity invariant can be accepted. Single-row publication does not claim a cross-row transaction or eliminate stale-source risk outside the validated required read set.",
-      "next_action": "Run only the targeted P3-ACT-005 P001 and human-handoff retest; do not repeat hi/#status or alter the snapshot architecture."
+      "next_action": "No additional test requested; fresh post-f63 WA-01/SUB-1/provider execution evidence is not present in the live instance."
     },
     {
       "id": "P1-02",
@@ -2930,10 +2930,10 @@
     "completed_at": "2026-08-15T06:37:42Z",
     "execution_status": "COMPLETE_ALL_TEN_ISSUES_PROCESSED_AND_MINIMUM_CURRENT_SCOPE_PROMOTED",
     "acceptance_status": "NOT_COMPLETE_P3-ACT-005_TARGETED_POST_FIX_CONFIG_PROPAGATION_RETEST_REQUIRED",
-    "p3_act_005_status": "READY_FOR_USER",
+    "p3_act_005_status": "USER_DONE_UNVERIFIED",
     "p3_act_005_verified_at": null,
     "p3_act_005_last_correlated_at": "2026-08-15T09:42:24Z",
-    "p3_act_005_verification": "The fresh 09:39–09:43 UTC owner batch correlated to WA-01 6639516/6639556/6639574/6639611, live SUB-1 6639525/6639562/6639583/6639589/6639612, async children 6639533/6639568/6639588, and current status callbacks. Customer-visible greeting, P001, handoff, and #status results passed; provider submissions reconciled to final read rows. The P001 and handoff AI branches nevertheless returned legacy-unpinned config identity before the subsequent WA-01 propagation fix f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e. P3-ACT-005 remains READY_FOR_USER for only those two affected post-fix checks; hi and #status must not be repeated.",
+    "p3_act_005_verification": "The fresh 09:39–09:43 UTC owner batch correlated to WA-01 6639516/6639556/6639574/6639611, live SUB-1 6639525/6639562/6639583/6639589/6639612, async children 6639533/6639568/6639588, and current status callbacks. Customer-visible greeting, P001, handoff, and #status results passed; provider submissions reconciled to final read rows. The P001 and handoff AI branches nevertheless returned legacy-unpinned config identity before the subsequent WA-01 propagation fix f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e. The owner reports both targeted post-fix actions completed, but a fresh n8n-local inventory at 11:02:29Z found no WA-01/SUB-1/provider records after the fix publication at 10:06:21Z; P3-ACT-005 is USER_DONE_UNVERIFIED and hi/#status must not be repeated.",
     "open_human_actions": ["P3-ACT-005"],
     "fresh_inventory": "PASS_20_TOTAL_8_ACTIVE_0_ARCHIVED; FOUR_PROMPT3_CANDIDATE_COPIES_INACTIVE; ASYNC_SUPPORT_INTENTIONALLY_ACTIVE; MEDIA_AND_TEST_WORKFLOWS_INACTIVE; WA-01 CURRENT f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
     "manifest_parity": "PASS_18_DEPLOYMENT_LOCK_CLASSES; CURRENT_CORE_AND_ASYNC_SUPPORT_IDS_VERSIONS_STATES_COUNTS_AND_TOPOLOGY_MATCH; STALE_ASYNC_CANDIDATE_METADATA_REMOVED",
@@ -2941,7 +2941,7 @@
     "secret_pii_scan": "PASS_NO_LITERAL_CREDENTIALS_OR_CUSTOMER_DATA_IN_NEW_PROMPT3_ARTIFACTS; CACHE_VALUES_NOT_COPIED; SYNTHETIC_IDENTIFIERS_NOT_PERSISTED",
     "push_performed": false,
     "stop_point": "STOP_BEFORE_P1-11",
-    "next_canonical_work": "VERIFY_TARGETED_POST_FIX_P3-ACT-005_P001_AND_HANDOFF; THEN_STOP_BEFORE_P1-11",
+    "next_canonical_work": "P3-ACT-005_CORRELATION_BLOCKED_NO_POST_F63_LIVE_EXECUTION; STOP_BEFORE_P1-11",
     "implementation_commit": "9a11f7b",
     "final_reconciliation_commit": "99c968d",
     "targeted_propagation_repair_record_commit": "4bb04df",
@@ -2951,7 +2951,7 @@
     "deferred_owner_actions": ["P3-ACT-002", "P3-ACT-003"],
     "evidence_path": "tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md",
     "customer_reply_regression": {
-      "status": "CUSTOMER_VISIBLE_BATCH_CORRELATED; P1-01_PROPAGATION_FIX_APPLIED; TARGETED_POST_FIX_RETEST_PENDING",
+      "status": "OWNER_REPORTED_TARGETED_TESTS; NO_POST_F63_LIVE_EXECUTION_CORRELATED",
       "primary_root_cause_class": "R7_MULTIPLE_PROMPT3_REGRESSIONS",
       "contributing_classes": ["R3_WA01_LEASE_CONTEXT_CONTRACT", "R3_SUB1_OPTIONAL_RETURN_REFERENCE"],
       "incident_evidence": "tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md",
@@ -2960,7 +2960,7 @@
       "alert_recipient_classification": "ADMIN_ALERT_CORRECT",
       "rollback_performed": false,
       "machine_tests": ["PROMPT-3-OFFLINE-CONTRACT-TEST 17/17 PASS", "repair fixture 3/3 PASS", "live validators zero errors", "post-fix WA-01 Extract & Clean readback contains config_version/config_snapshot_status/trace_id"],
-      "next_action": "Owner runs only the targeted P001 and human-handoff P3-ACT-005 checks; do not repeat hi/#status or the full batch."
+      "next_action": "No additional test requested; current blocker is absence of post-f63 WA-01/SUB-1/provider execution evidence."
     },
     "rollback": "Rollback sources are preserved in n8n version history and the manifest: WA-03 de151873…, SUB-1 45f21d13…, WA-04 8610b456…, WA-01 8b585104…; async support rollback is deactivation. No rollback was required."
   }

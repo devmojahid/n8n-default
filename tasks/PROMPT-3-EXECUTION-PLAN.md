@@ -269,3 +269,15 @@ open. The owner must run the one consolidated post-repair batch already
 listed in the Human Actions file; do not create another action or repeat the
 whole remediation campaign. Local incident/reconciliation commit:
 `675d01c`.
+
+## Final targeted correlation check — 2026-08-15T11:02:29Z
+
+The owner reports that the two targeted post-fix actions were physically
+completed. A fresh `n8n-local` execution inventory and correctly sorted runtime
+table reads found no WA-01, SUB-1, status, or handoff records after the
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` publication at `10:06:21Z`. The latest
+recorded P001/handoff sender executions remain `6639562`/`6639583` from the
+earlier `09:39–09:43Z` batch, which predates the fix and cannot prove its
+caller-contract result. `P3-ACT-005` is therefore `USER_DONE_UNVERIFIED` and
+Prompt-3 acceptance remains pending this exact runtime-correlation gate. No
+additional manual action or unrelated test is created.

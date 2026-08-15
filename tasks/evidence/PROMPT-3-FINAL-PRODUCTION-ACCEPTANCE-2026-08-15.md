@@ -301,3 +301,14 @@ targeted manual proof: repeat only the P001 question and the human-handoff
 message after the fix. `hi` and `#status` must not be repeated. Prompt-3
 execution remains `COMPLETE`, while Prompt-3 acceptance remains
 `NOT_COMPLETE_P3-ACT-005_TARGETED_POST_FIX_CONFIG_PROPAGATION_RETEST_REQUIRED`.
+
+## Final targeted correlation check — 2026-08-15T11:02:29Z
+
+The owner reports completion of the two targeted P001 and human-handoff
+actions. Fresh `n8n-local` reads found no WA-01/SUB-1/provider execution after
+the live WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` publication at
+`10:06:21Z`; the latest recorded sender executions are the earlier
+`6639562`/`6639583` batch. The owner-visible results are not discarded, but
+the required post-fix `config_version`/`trace_id` runtime proof cannot be
+established from current live evidence. `P3-ACT-005` is recorded as
+`USER_DONE_UNVERIFIED`; no new manual test action is created.
