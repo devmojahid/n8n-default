@@ -1009,6 +1009,7 @@
     "full_p1_program": "NOT_COMPLETE; P1-11 onward out of scope",
     "open_human_actions": ["P3-ACT-005"],
     "deferred_owner_actions": ["P3-ACT-002", "P3-ACT-003"],
+    "repository_reconciliation_commit": "a2117c7",
     "media_activated": false,
     "proactive_messaging_enabled": false,
     "postgres_redis_queue_mode_added": false,

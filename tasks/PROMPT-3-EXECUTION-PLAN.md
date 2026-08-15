@@ -157,3 +157,5 @@ remain owner deferrals, not current-scope blockers.
 
 Prompt 3 execution is complete. Prompt 3 acceptance remains pending that
 single evidence gate. Stop before P1-11.
+
+Repository reconciliation commit: `a2117c7` (local; no push).
