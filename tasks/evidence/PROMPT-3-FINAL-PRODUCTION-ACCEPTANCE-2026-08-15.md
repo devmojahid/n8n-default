@@ -207,6 +207,21 @@ single owner-controlled evidence gate. Stop before P1-11.
 
 Repository reconciliation commit: `a2117c7` (local; no push).
 
+## Superseding emergency regression record — 2026-08-15
+
+The earlier checkpoint above is preserved as historical evidence. Subsequent
+owner-provided traffic exposed a real customer-reply regression that was not
+visible during the earlier read-only correlation. Fresh executions, exact
+root cause, minimal repair, and current post-repair gate are recorded in
+`tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md`.
+
+Current active repair versions are WA-01
+`9f327bd7-662a-4420-a868-74cf90f37140` and SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`. Prompt-3 acceptance remains
+`NOT_COMPLETE_P3-ACT-005_POST_REPAIR_REAL_RETEST_REQUIRED`; the earlier
+`USER_DONE_UNVERIFIED` interpretation must not be used as current closure
+evidence.
+
 Push performed: NO.
 
 ## P3-ACT-005 verification checkpoint — 2026-08-15T08:08:27Z

@@ -1,0 +1,131 @@
+# Prompt 3 P3-ACT-005 Customer-Reply Regression Incident
+
+Date: 2026-08-15
+Scope: Prompt 3 only; no P1-11 work
+Evidence handling: sanitized execution metadata only; no raw customer text,
+full phone number, credential, token, or webhook payload is stored here.
+
+## Incident window and observed result
+
+The owner-provided customer/test-chat observation occurred approximately
+2026-08-15 08:20–08:23 UTC (14:20–14:23 Asia/Dhaka). The three inbound
+customer turns did not receive their normal customer reply and instead caused
+same-domain operational alerts. This supersedes the earlier
+`USER_DONE_UNVERIFIED` / ingress-not-observed assumption.
+
+Fresh correlated executions:
+
+| Path | Execution IDs | Result |
+|---|---|---|
+| WA-01 | `6636508`, `6636537`, `6636614` | inbound executions completed, but reply construction lost required turn context |
+| SUB-1 | `6636513`, `6636541`, `6636623` | provider request rejected; execution then errored at `🧾 Return Failed` |
+| WA-03 | `6636517`, `6636545`, `6636626` | alert path ran; one alert event was deduped |
+| Async Sheets projection | `6636516`, `6636546`, `6636627` | child executions ran independently; projection failure was visible and did not block the parent |
+
+## Exact failure path
+
+WA-01 had an active snapshot and `config_version` at the config/parser and
+gatekeeper stages. The lease Data Table upsert returned lease metadata as the
+current item. `⚡ Quick Match` processed that lease-only item without merging
+the preceding `🏁 Winner + Merge` context, so `cfg`, `phone_number_id`,
+`user_text`, and the pinned turn context were lost. Downstream nodes fell back
+to `legacy-unpinned`; the live SUB-1 call therefore received no usable
+`phone_number_id`.
+
+In SUB-1, the actual `📤 Send` node executed and the provider rejected the
+request with HTTP 400 / `ERR_BAD_REQUEST`. No provider message ID was
+returned, so this was not a provider-accepted send. The first workflow failure
+was then `🧾 Return Failed`, whose cosmetic-disposition expression directly
+referenced `🧾 Classify Cosmetic Outcome`. The read/typing branch was not
+executed for these inputs, so that optional node had no execution result.
+The return envelope failed before it could report the typed business-send
+failure to WA-01. WA-01 consequently received an error-shaped child result
+and did not produce the normal customer reply.
+
+The WA-03 classifier saw the optional node name in the error text and
+misclassified the incident as `COSMETIC_OR_OPTIONAL` / `LOW`; the underlying
+provider failure was a business-send rejection and not a cosmetic failure.
+
+Primary root-cause class: **R7 — MULTIPLE PROMPT-3 REGRESSIONS**.
+
+Contributing classes:
+
+- WA-01 lease/context contract loss: R3, with the downstream provider 400 as
+  a symptom rather than a Meta credential/configuration change.
+- SUB-1 optional-node return-envelope defect: R3.
+- WA-03 classification was misleading for this error text, but recipient
+  routing was not the cause.
+
+## Alert routing determination
+
+The fresh WA-03 executions resolved the configured admin destination. A
+non-secret comparison showed the inbound test identity, configured admin
+identity, and alert destination were equal; only masked/boolean comparison
+was used. Classification: `ADMIN_ALERT_CORRECT`.
+
+The alert event fingerprint was deduplicated across the three incidents with
+occurrence count 3. The WhatsApp alert remained same-domain and
+`HTTP_ACCEPTED_NOT_DELIVERED`; it is not claimed as independent alerting.
+No recipient-remapping change was made.
+
+## Minimal production repair
+
+No rollback was used because the old SUB-1 rollback is not contract-compatible
+with the current WA-01 typed sender interface. The smallest compatible repair
+was applied through `n8n-local` partial updates:
+
+1. Active WA-01 `⚡ Quick Match` now merges each lease result with the matching
+   `🏁 Winner + Merge` item before evaluating quick replies, preserving
+   `cfg`, `phone_number_id`, `user_text`, and correlation context.
+2. Active SUB-1 `🧾 Validate Provider Response` safely reads cosmetic output
+   when available and defaults when that optional branch did not execute.
+3. `🧾 Return OK` reads cosmetic disposition from the safe validation node.
+4. `🧾 Return Failed` reads cosmetic disposition from the already-safe provider
+   outcome node.
+
+The repair does not change credentials, Meta settings, alert destination,
+media, proactive messaging, storage architecture, or deferred guarantees.
+
+| Workflow | Before active/published version | After active/published version |
+|---|---|---|
+| WA-01 `xMlUjN9d6G1YGAuj` | `b16e3dd6-66de-4a78-ab64-bf80afef192f` | `9f327bd7-662a-4420-a868-74cf90f37140` |
+| SUB-1 `UauPWBGKfCHRD2SH` | `f66a13dd-c5e8-49ff-967f-81c794408c88` | `60c0bc9d-5e08-444a-b102-1b05abf6f185` |
+| WA-03 `Mpjm0J2RnXZV1azn` | `68bc2079-0702-493c-95c4-476961998fa6` | unchanged |
+
+Both changed workflows were re-read in saved and active representations and
+validated with zero material errors. WA-01 retains all eight Execute Workflow
+references to the live SUB-1/async IDs; no active production node references
+the inactive SUB-1 candidate.
+
+## Machine regression before retest
+
+- `PROMPT-3-OFFLINE-CONTRACT-TEST.mjs`: 17/17 PASS,
+  `OFFLINE_FIXTURE`, no external side effects.
+- Repair-specific context/return-envelope fixture: 3/3 PASS,
+  `OFFLINE_FIXTURE`, no customer data.
+- Current live validation: WA-01, SUB-1, WA-03, WA-04, WA-05, and async
+  support valid with zero errors and zero invalid connections. WA-04 retains
+  two known `executeOnce` warnings.
+- Current live references: customer/admin sends use live SUB-1;
+  noncritical `📊 Log Quick` and `📊 Log AI Chat` use async support with
+  `waitForSubWorkflow=false`.
+- Candidates and test/media workflows remain inactive.
+- No post-repair customer/provider execution has been fabricated or inferred.
+
+## Current disposition
+
+`P3-ACT-005 = READY_FOR_USER` after repair. One consolidated post-repair
+manual batch is required before Prompt-3 acceptance can close. The batch is:
+send `hi`; wait for a normal reply; send `What is the price of P001?`; wait
+for the grounded reply; send `I need a human`; wait for handoff acknowledgement;
+then send `#status` from the already-approved admin identity. If the first
+normal reply does not arrive, stop and report only that first failure.
+
+Until that batch is correlated:
+
+`CURRENT CUSTOMER REPLY PATH = RESTORED BY STRUCTURAL/MACHINE-VALIDATED REPAIR; POST-REPAIR REAL RETEST PENDING`
+
+`PROMPT 3 ACCEPTANCE = NOT COMPLETE`
+
+Rollback sources remain available in n8n version history and the existing
+manifest. No rollback was required.

@@ -1,5 +1,27 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 3 — 2026-08-15 · Emergency customer-reply regression repair
+
+Fresh authorized test traffic exposed a real post-promotion reply regression.
+WA-01 lost `cfg`/recipient/turn context when the lease upsert replaced the
+current item, and SUB-1’s return envelope dereferenced an optional cosmetic
+node on paths where it did not execute. The provider request was therefore
+rejected before a message ID existed, and the error handler’s low cosmetic
+alert was not the true business classification.
+
+The smallest compatible live repair was applied through `n8n-local`: WA-01
+now merges the winner context back after lease acquisition, and SUB-1 safely
+resolves cosmetic disposition through executed/fallback nodes on both return
+paths. Current active versions are WA-01
+`9f327bd7-662a-4420-a868-74cf90f37140` and SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`. No rollback, credential/Meta change,
+media activation, proactive messaging, or new infrastructure was performed.
+
+Offline/structural machine checks pass; one post-repair owner-controlled
+`P3-ACT-005` WhatsApp batch remains required for provider/customer acceptance.
+Incident evidence: `tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md`.
+Push performed: **NO**.
+
 ## Prompt 3 — 2026-08-15 · Conditional current-scope production promotion
 
 P3-ACT-004 was conditionally approved after the safe inactive/runtime tests

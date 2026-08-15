@@ -518,3 +518,36 @@ The minimum post-promotion real provider/customer batch is tracked once as
 production paths have structural/isolated/runtime publication evidence but no
 new provider-correlated customer result. Do not mark this checkpoint as a
 customer acceptance replacement for the existing Prompt-2 product matrix.
+
+## Prompt 3 — emergency customer-reply regression repair (2026-08-15)
+
+The approved test identity exposed a real post-promotion regression: WA-01
+lost turn/config context after lease acquisition, SUB-1 received no usable
+provider phone-number context, and the SUB-1 return envelope failed because it
+referenced an optional cosmetic node that had not executed. The incident is
+recorded in
+`tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md`.
+
+The bounded live repair changed only the active WA-01 `⚡ Quick Match` context
+merge and the SUB-1 cosmetic-disposition return references. WA-01 is now
+`9f327bd7-662a-4420-a868-74cf90f37140`; SUB-1 is now
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`. WA-03, WA-04, WA-05, the async
+projection, HMAC topology, media state, and proactive-messaging boundary were
+not changed.
+
+Machine checks after repair:
+
+- `PROMPT-3-OFFLINE-CONTRACT-TEST.mjs`: 17/17 PASS (`OFFLINE_FIXTURE`).
+- Repair-specific context/return-envelope fixture: 3/3 PASS
+  (`OFFLINE_FIXTURE`).
+- Fresh n8n-local validation: changed/shared workflows have zero errors and
+  zero invalid connections; WA-04 retains two known `executeOnce` warnings.
+- Fresh graph readback: all customer/admin Execute Workflow sends reference
+  live SUB-1, logging uses the active async support workflow with
+  `waitForSubWorkflow=false`, and Prompt-3 candidates/test/media workflows
+  remain inactive.
+
+The real post-repair provider/customer batch remains required before Prompt-3
+acceptance. Run only the single `P3-ACT-005` batch from the Human Actions
+file; if the first `hi` reply does not arrive, stop and report that one case.
+Do not treat offline or structural checks as provider/customer acceptance.

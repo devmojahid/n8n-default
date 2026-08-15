@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-15T08:08:27Z",
-  "last_updated_by": "Codex Prompt 3 P3-ACT-005 verification",
+  "last_updated_at": "2026-08-15T08:49:59Z",
+  "last_updated_by": "Codex Prompt 3 emergency customer-reply regression repair",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -2643,7 +2643,8 @@
       "P1-10_WA03": "0Nzkbi3rTdU4Tr6W@a2385686-76eb-40eb-9846-5a5347b40628"
     },
     "final_inventory": "20 workflows total; 8 active; 0 archived; five core WhatsApp production workflows plus the deliberate async Sheets support dependency active; Prompt-3 candidate copies, media candidates, HMAC probes/gates, TEST-P1K, and error harness inactive.",
-    "active_wa04_recovery": "The approved Products-enabled WA-04 baseline 8610b456-e3c2-4410-bf7d-656a4c412eb3 was preserved as rollback; Prompt-3 snapshot publication is now promoted as 7c69bebf-0748-4cd8-8529-122c3eba9c7e and production execution 6630948 completed successfully."
+    "active_wa04_recovery": "The approved Products-enabled WA-04 baseline 8610b456-e3c2-4410-bf7d-656a4c412eb3 was preserved as rollback; Prompt-3 snapshot publication is now promoted as 7c69bebf-0748-4cd8-8529-122c3eba9c7e and production execution 6630948 completed successfully.",
+    "emergency_customer_reply_repair": "WA-01 9f327bd7-662a-4420-a868-74cf90f37140 and SUB-1 60c0bc9d-5e08-444a-b102-1b05abf6f185 are the current repaired active/saved/published versions; incident evidence records R7 and P3-ACT-005 post-repair retest pending."
   },
   "prompt3_summary": {
     "pending": 0,
@@ -2657,8 +2658,8 @@
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-15T08:08:27Z",
-    "counter_basis": "Reconciled from prompt3_issues after conditional promotion: P1-01 has production scheduled-execution proof; the other nine have safe isolated runtime proof and published live graphs but await the single post-promotion provider/customer correlation batch. The owner reported that batch complete, but fresh n8n-local inspection found no qualifying post-promotion WA-01/SUB-1 execution or status/handoff/admin-audit state, so no issue was upgraded."
+    "last_updated_at": "2026-08-15T08:49:59Z",
+    "counter_basis": "Reconciled from prompt3_issues after conditional promotion and emergency repair: P1-01 has production scheduled-execution proof; the other nine retain their honest isolated-runtime statuses. A real customer-reply regression was found and repaired in WA-01/SUB-1; no post-repair provider/customer evidence is inferred, so P3-ACT-005 remains READY_FOR_USER and Prompt-3 acceptance remains open."
   },
   "prompt3_issues": [
     {
@@ -2681,12 +2682,12 @@
       ],
       "evidence_references": ["tasks/PROMPT-2-EXECUTION-PLAN.md", "tasks/evidence/P2-ACT-007-LIVE-DRIFT-RECONCILIATION-2026-08-15.md", "tasks/evidence/PROMPT-3-STAGING-IMPLEMENTATION-2026-08-15.md", "tasks/evidence/PROMPT-3-FINAL-PRODUCTION-ACCEPTANCE-2026-08-15.md"],
       "before_after_versions": {"active_before": "8610b456-e3c2-4410-bf7d-656a4c412eb3", "candidate_wa04": "74253391-8490-4562-9dcf-b8cd78ee264a", "candidate_wa01": "528aa1de-a82b-4bb3-8cbe-a9ccb59c49ca", "active_after_wa04": "7c69bebf-0748-4cd8-8529-122c3eba9c7e", "active_after_wa01": "b16e3dd6-66de-4a78-ab64-bf80afef192f"},
-      "production_promotion_state": "PROMOTED_P3-ACT-004; PROVIDER_CUSTOMER_CORRELATION_PENDING",
+      "production_promotion_state": "PROMOTED_P3-ACT-004; EMERGENCY_REPAIR_APPLIED; POST_REPAIR_P3-ACT-005_PENDING",
       "rollback": "Preserve current per-domain keys and versioned local export before any candidate write.",
       "human_action": "",
       "commit": "9a11f7b",
       "remaining_risk": "One-turn/provider correlation is pending; single-row publication does not claim a cross-row transaction or eliminate stale-source risk outside the validated required read set.",
-      "next_action": "Run the single approved P3-ACT-005 post-promotion batch; do not alter the snapshot architecture."
+      "next_action": "Run the single approved post-repair P3-ACT-005 batch; do not alter the snapshot architecture."
     },
     {
       "id": "P1-02",
@@ -2785,12 +2786,12 @@
       ],
       "evidence_references": ["tasks/lessons-2026-07-25-signature-gate-incident.md", "tasks/evidence/PROMPT-3-STAGING-IMPLEMENTATION-2026-08-15.md", "tasks/evidence/PROMPT-3-FINAL-PRODUCTION-ACCEPTANCE-2026-08-15.md"],
       "before_after_versions": {"active_sub1_before": "45f21d13-2260-436a-a79b-070843ea9dfc", "candidate_sub1": "c87aaddb-fc80-41aa-9833-6bb43f063650", "active_sub1_after": "f66a13dd-c5e8-49ff-967f-81c794408c88"},
-      "production_promotion_state": "PROMOTED_P3-ACT-004; PROVIDER_CORRELATION_PENDING",
+      "production_promotion_state": "PROMOTED_P3-ACT-004; EMERGENCY_REPAIR_APPLIED; POST_REPAIR_P3-ACT-005_PENDING",
       "rollback": "Preserve existing send route and provider credentials; stage typed return changes before any active promotion.",
       "human_action": "",
       "commit": "9a11f7b",
       "remaining_risk": "HTTP success alone is not final delivery; ambiguous sends still require status reconciliation.",
-      "next_action": "Run P3-ACT-005 to correlate one provider-accepted send; retain HTTP-success-is-not-delivery boundary."
+      "next_action": "Run the single approved post-repair P3-ACT-005 batch; retain HTTP-success-is-not-delivery boundary."
     },
     {
       "id": "P1-06",
@@ -2926,24 +2927,36 @@
   "prompt3_final_reconciliation": {
     "completed_at": "2026-08-15T06:37:42Z",
     "execution_status": "COMPLETE_ALL_TEN_ISSUES_PROCESSED_AND_MINIMUM_CURRENT_SCOPE_PROMOTED",
-    "acceptance_status": "NOT_COMPLETE_P3-ACT-005_PROVIDER_CUSTOMER_CORRELATION_PENDING",
-    "p3_act_005_status": "USER_DONE_UNVERIFIED",
-    "p3_act_005_verified_at": "2026-08-15T08:08:27Z",
-    "p3_act_005_verification": "Owner reported the four approved actions complete. Fresh n8n-local inspection found no WA-01 or live SUB-1 execution after promoted WA-01 version b16e3dd6-66de-4a78-ab64-bf80afef192f; newest available records were pre-promotion. wa_message_status, wa_handoffs, and wa_admin_audit_p3 were empty. No cleanup mutation was performed.",
+    "acceptance_status": "NOT_COMPLETE_P3-ACT-005_POST_REPAIR_REAL_RETEST_REQUIRED",
+    "p3_act_005_status": "READY_FOR_USER",
+    "p3_act_005_verified_at": "2026-08-15T08:49:59Z",
+    "p3_act_005_verification": "A real post-promotion customer-reply regression was correlated in executions 6636508/6636537/6636614 with SUB-1 6636513/6636541/6636623 and WA-03 6636517/6636545/6636626. The smallest compatible repair was applied to active WA-01 and SUB-1; machine validation passed. One consolidated post-repair WhatsApp batch remains required; no customer/provider proof is inferred before that batch.",
     "open_human_actions": ["P3-ACT-005"],
     "fresh_inventory": "PASS_20_TOTAL_8_ACTIVE_0_ARCHIVED; FOUR_PROMPT3_CANDIDATE_COPIES_INACTIVE; ASYNC_SUPPORT_INTENTIONALLY_ACTIVE; MEDIA_AND_TEST_WORKFLOWS_INACTIVE",
     "manifest_parity": "PASS_18_DEPLOYMENT_LOCK_CLASSES; CURRENT_CORE_AND_ASYNC_SUPPORT_IDS_VERSIONS_STATES_COUNTS_AND_TOPOLOGY_MATCH; STALE_ASYNC_CANDIDATE_METADATA_REMOVED",
-    "regression": "PASS_ALL_SAFE_PROMPT3_ISOLATED_GROUPS; OFFLINE_CONTRACT_17_OF_17; LIVE_VALIDATORS_ZERO_MATERIAL_ERRORS; WA04_RETAINS_TWO_EXISTING_EXECUTEONCE_WARNINGS; POST_PROMOTION_PROVIDER_CUSTOMER_BATCH_PENDING",
+    "regression": "PASS_OFFLINE_CONTRACT_17_OF_17; REPAIR_FIXTURE_3_OF_3; LIVE_VALIDATORS_ZERO_ERRORS_CHANGED_AND_SHARED_PATHS; WA04_RETAINS_TWO_EXISTING_EXECUTEONCE_WARNINGS; POST_REPAIR_PROVIDER_CUSTOMER_BATCH_PENDING",
     "secret_pii_scan": "PASS_NO_LITERAL_CREDENTIALS_OR_CUSTOMER_DATA_IN_NEW_PROMPT3_ARTIFACTS; CACHE_VALUES_NOT_COPIED; SYNTHETIC_IDENTIFIERS_NOT_PERSISTED",
     "push_performed": false,
     "stop_point": "STOP_BEFORE_P1-11",
-    "next_canonical_work": "VERIFY_P3-ACT-005; THEN_STOP_BEFORE_P1-11",
+    "next_canonical_work": "VERIFY_POST_REPAIR_P3-ACT-005; THEN_STOP_BEFORE_P1-11",
     "implementation_commit": "9a11f7b",
     "final_reconciliation_commit": "a2117c7",
     "production_runtime_proven": true,
     "customer_accepted": false,
     "deferred_owner_actions": ["P3-ACT-002", "P3-ACT-003"],
-    "evidence_path": "tasks/evidence/PROMPT-3-FINAL-PRODUCTION-ACCEPTANCE-2026-08-15.md",
+    "evidence_path": "tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md",
+    "customer_reply_regression": {
+      "status": "REPAIR_APPLIED_POST_REPAIR_RETEST_PENDING",
+      "primary_root_cause_class": "R7_MULTIPLE_PROMPT3_REGRESSIONS",
+      "contributing_classes": ["R3_WA01_LEASE_CONTEXT_CONTRACT", "R3_SUB1_OPTIONAL_RETURN_REFERENCE"],
+      "incident_evidence": "tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md",
+      "fresh_execution_ids": {"wa01": ["6636508", "6636537", "6636614"], "sub1": ["6636513", "6636541", "6636623"], "wa03": ["6636517", "6636545", "6636626"], "async": ["6636516", "6636546", "6636627"]},
+      "before_after_versions": {"wa01_before": "b16e3dd6-66de-4a78-ab64-bf80afef192f", "wa01_after": "9f327bd7-662a-4420-a868-74cf90f37140", "sub1_before": "f66a13dd-c5e8-49ff-967f-81c794408c88", "sub1_after": "60c0bc9d-5e08-444a-b102-1b05abf6f185", "wa03_unchanged": "68bc2079-0702-493c-95c4-476961998fa6"},
+      "alert_recipient_classification": "ADMIN_ALERT_CORRECT",
+      "rollback_performed": false,
+      "machine_tests": ["PROMPT-3-OFFLINE-CONTRACT-TEST 17/17 PASS", "repair fixture 3/3 PASS", "live validators zero errors"],
+      "next_action": "Owner runs the single consolidated post-repair P3-ACT-005 batch; do not repeat the batch unless one exact case fails or cannot be correlated."
+    },
     "rollback": "Rollback sources are preserved in n8n version history and the manifest: WA-03 de151873…, SUB-1 45f21d13…, WA-04 8610b456…, WA-01 8b585104…; async support rollback is deactivation. No rollback was required."
   }
 }

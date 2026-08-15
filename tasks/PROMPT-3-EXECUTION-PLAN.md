@@ -1,6 +1,6 @@
 # MASTER REMEDIATION PROMPT 3 — Execution Plan
 
-Status: `EXECUTION_COMPLETE; ACCEPTANCE_PENDING_P3-ACT-005`
+Status: `EXECUTION_COMPLETE; ACCEPTANCE_PENDING_P3-ACT-005_POST_REPAIR_RETEST`
 
 Scope: canonical `P1-01` through `P1-10` only
 
@@ -177,3 +177,41 @@ Prompt 3 execution is complete. Prompt 3 acceptance remains pending that
 single evidence gate. Stop before P1-11.
 
 Repository reconciliation commit: `a2117c7` (local; no push).
+
+## Emergency customer-reply regression repair — 2026-08-15
+
+The owner-provided customer observation at approximately 08:20–08:23 UTC
+was correlated to fresh executions and confirmed a real post-promotion
+regression. The earlier `P3-ACT-005 = USER_DONE_UNVERIFIED` interpretation is
+superseded by the incident record
+`tasks/evidence/PROMPT-3-P3-ACT-005-CUSTOMER-REPLY-REGRESSION-2026-08-15.md`.
+
+Root cause: WA-01 `⚡ Quick Match` consumed lease-only Data Table output and
+lost the preceding winner/config context; SUB-1 then received no usable
+`phone_number_id`, and its `🧾 Return Failed`/`🧾 Return OK` envelopes directly
+referenced an optional cosmetic node that was not always executed. The
+primary classification is `R7 — MULTIPLE PROMPT-3 REGRESSIONS` with R3
+context/contract contributors. WA-03 alert destination was independently
+classified `ADMIN_ALERT_CORRECT`; no recipient change was required.
+
+The smallest compatible live repair was applied and read back:
+
+| Workflow | Before | Current active/saved/published |
+|---|---|---|
+| WA-01 `xMlUjN9d6G1YGAuj` | `b16e3dd6-66de-4a78-ab64-bf80afef192f` | `9f327bd7-662a-4420-a868-74cf90f37140` |
+| SUB-1 `UauPWBGKfCHRD2SH` | `f66a13dd-c5e8-49ff-967f-81c794408c88` | `60c0bc9d-5e08-444a-b102-1b05abf6f185` |
+| WA-03 `Mpjm0J2RnXZV1azn` | `68bc2079-0702-493c-95c4-476961998fa6` | unchanged |
+
+WA-01 now restores the original turn context after lease acquisition. SUB-1
+now resolves cosmetic disposition through safe nodes/fallbacks on both
+success and failure paths. No rollback, credential change, Meta setting,
+media activation, proactive messaging, or infrastructure change occurred.
+
+Machine checks after the repair passed: offline contract 17/17, repair
+fixture 3/3, and live validation of WA-01/SUB-1/WA-03/WA-04/WA-05/async
+support with zero errors and zero invalid connections. WA-04 retains two
+known `executeOnce` warnings. There is no post-repair provider/customer proof
+yet; therefore `P3-ACT-005 = READY_FOR_USER` and Prompt-3 acceptance remains
+open. The owner must run the one consolidated post-repair batch already
+listed in the Human Actions file; do not create another action or repeat the
+whole remediation campaign.
