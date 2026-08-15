@@ -17,7 +17,7 @@
 - `real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs`
 - Inactive n8n candidate `WA · Prompt 4 Contract Canary (INACTIVE)`
   (`xwa1fKpl0oqvXOKL`), version
-  `21a6fb5f-c9b6-46e4-b3fd-b394bc07953e`, created only for structural review.
+  `95b38d70-004a-4971-9c36-1f8aaa9f4780`, updated only for structural review.
 
 Run command:
 
@@ -73,10 +73,12 @@ The local seam provides:
 These are pure helpers. They do not prove that the current active WA-01,
 SUB-1, WA-03, WA-04, WA-05, or async workflows consume them.
 
-The inactive n8n candidate was re-read with two nodes and one connection and
-validated with zero errors and zero warnings. An attempted synthetic webhook
-test was correctly refused by n8n because the workflow is inactive. It was not
-activated, so there is no inactive-candidate runtime execution to claim.
+The inactive n8n candidate was re-read at version
+`95b38d70-004a-4971-9c36-1f8aaa9f4780` with two nodes and one connection and
+validated with zero errors and zero warnings. The latest synthetic webhook
+test (`P4-CONTRACT-SYNTHETIC-02`) was correctly refused by n8n because the
+workflow is inactive. It was not activated, so there is no inactive-candidate
+runtime execution to claim.
 
 ## Current live-path findings that constrain implementation
 

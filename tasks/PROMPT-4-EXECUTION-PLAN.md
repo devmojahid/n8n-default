@@ -107,11 +107,13 @@ workflow writes, Data Table writes, or n8n executions.
 An intentionally inactive n8n contract-canary candidate was also created for
 the P1-19 isolation boundary: `WA · Prompt 4 Contract Canary (INACTIVE)`
 (`xwa1fKpl0oqvXOKL`), version
-`21a6fb5f-c9b6-46e4-b3fd-b394bc07953e`. It has two nodes, one valid
+`95b38d70-004a-4971-9c36-1f8aaa9f4780`. It has two nodes, one valid
 connection, zero validation errors/warnings, and remains outside the
 production deployment lock. The n8n test trigger correctly refused to run it
 because activation would be required; no activation was performed, so this is
 structural staging evidence only.
+The candidate also has manual, successful-execution, and error-execution
+payload retention disabled.
 
 A fresh post-creation `n8n-local` inventory returned 21 workflows, 8 active,
 and 0 archived. The added candidate is the only new inventory item; this is an

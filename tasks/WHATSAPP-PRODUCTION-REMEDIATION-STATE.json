@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-15T19:01:14Z",
-  "last_updated_by": "Codex Prompt 4 retry and trace contract hardening",
+  "last_updated_at": "2026-08-15T19:03:10Z",
+  "last_updated_by": "Codex Prompt 4 inactive canary retention and trace re-read",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -3009,12 +3009,13 @@
       {
         "name": "WA · Prompt 4 Contract Canary (INACTIVE)",
         "id": "xwa1fKpl0oqvXOKL",
-        "version": "21a6fb5f-c9b6-46e4-b3fd-b394bc07953e",
+        "version": "95b38d70-004a-4971-9c36-1f8aaa9f4780",
         "active": false,
         "nodes": 2,
         "valid_connections": 1,
         "validation": "0 errors; 0 warnings",
-        "test_result": "REFUSED_INACTIVE_NO_ACTIVATION",
+        "execution_retention": "manual/success/error payloads disabled",
+        "test_result": "P4-CONTRACT-SYNTHETIC-02_REFUSED_INACTIVE_NO_ACTIVATION",
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       }
     ],
@@ -3033,7 +3034,7 @@
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-15T19:01:14Z",
+    "last_updated_at": "2026-08-15T19:03:10Z",
     "counter_basis": "All ten canonical issues are opened and have the side-effect-free Prompt-4 control fixture result. No issue has production-integrated evidence; stronger media, multi-tenant, host-retention, and distributed reliability guarantees remain deferred or unproven."
   },
   "prompt4_issues": [
@@ -3237,7 +3238,7 @@
       "interface_impact": "Canary evidence carries trace/version/input hash and explicit false side-effect fields.",
       "impact_evidence_invalidation": "Only canary/shadow evidence changes; no customer/provider evidence is created or invalidated.",
       "tests": ["CANARY-01..CANARY-12", "140-case Prompt-4 fixture"],
-      "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "xwa1fKpl0oqvXOKL structural readback: inactive, 2 nodes, 1 valid connection, 0 errors/warnings"],
+      "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "xwa1fKpl0oqvXOKL version 95b38d70-004a-4971-9c36-1f8aaa9f4780 structural readback: inactive, 2 nodes, 1 valid connection, 0 errors/warnings"],
       "human_action": "P4-ACT-001",
       "rollback": "No scheduled/live canary installed; no cleanup required beyond local fixture.",
       "commit": "806a6bb, 85c3526",
