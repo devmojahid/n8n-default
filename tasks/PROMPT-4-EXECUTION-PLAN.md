@@ -857,3 +857,5 @@ no Data Table row was changed in this reconciliation.
 - The MCP health call itself exceeded its 120-second tool timeout during one
   retry. The local health endpoint and subsequent list/validation/execution
   calls succeeded; no production write was attempted.
+- Durable reconciliation commit: `d4dc512`
+  (`fix(wa-p4): reconcile protected staging parity`).
