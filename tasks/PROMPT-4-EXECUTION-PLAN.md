@@ -936,3 +936,14 @@ returned the same protected state:
 No workflow write, activation, publication, Data Table mutation, credential
 operation, provider request, or customer test occurred. The stale
 version-bound P4-ACT-001 packet remains invalid.
+
+## Replacement P4-ACT-001 packet prepared — 2026-08-16T19:33:05Z
+
+The existing single `P4-ACT-001` Human Action now has an exact replacement
+packet in the candidate evidence file for current RF1 `797f75ec…`, V2
+`73621ac7…`, and canary `a101495c…`. It explicitly preserves the inactive
+media boundary, current production rollback versions, test-identity-only
+exposure, one 30-minute UTC window, final kill-switch procedure, and required
+provider/status evidence. The approved test identity and window remain
+unconfirmed, so the packet is `READY_FOR_USER`, not `VERIFIED`; no duplicate
+Human Action was created and no protected action was taken.

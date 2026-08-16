@@ -36,3 +36,12 @@ issue a new exact approval packet for the current RF1 `797f75ec…`, V2
 `73621ac7…`, canary `a101495c…`, and inactive SUB-2 `4039e693…` versions.
 No production or provider action is authorized by the stale packet, and no
 repeat test is requested now.
+
+## Replacement packet prepared — 2026-08-16T19:33:05Z
+
+The existing `P4-ACT-001` row remains the single current action. A replacement
+packet for RF1 `797f75ec…`, V2 `73621ac7…`, and canary `a101495c…` is recorded
+in `tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md`. It remains
+`READY_FOR_USER` until the owner confirms the existing approved test identity
+and one 30-minute UTC observation window. No repeat test is requested and no
+production/provider action is authorized yet.

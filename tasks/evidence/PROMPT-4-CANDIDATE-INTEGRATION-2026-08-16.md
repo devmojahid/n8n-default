@@ -666,3 +666,27 @@ validation returned `valid=true` for each candidate. The audit generated at
 This readback made no workflow or data mutation and does not change the
 invalidated P4-ACT-001 authorization or the absence of provider/customer
 acceptance evidence.
+
+## Replacement P4-ACT-001 packet — READY_FOR_USER — 2026-08-16T19:33:05Z
+
+The pasted packet is invalid for the current V2 and canary drafts. The
+following replacement packet is prepared for owner confirmation; it is not an
+approval record until the owner confirms the exact versions, approved test
+identity, and observation window.
+
+| Item | Exact bounded value |
+|---|---|
+| WA-01 candidate | `RF1x7PyBvOOYTB6Z` draft `797f75ec-1504-4afd-b10e-6899f91e48e3` |
+| SUB-1 candidate | `V2mTqvY6wx57jKMg` draft `73621ac7-d1c9-4d24-85b8-1066153fccd7` |
+| Contract canary | `xwa1fKpl0oqvXOKL` draft `a101495c-40e7-49c0-ba9c-c69048a99fc7`, side-effect-free and inactive |
+| Media candidate | `6Ge4MJ3DgB9xKEYo` draft `4039e693-e3ee-434e-a840-6294eb139461`, explicitly not approved for activation |
+| Production rollback | WA-01 `f63d7e34…`; SUB-1 `60c0bc9d…`; support baselines unchanged |
+| Test identity | `APPROVED_TEST_IDENTITY` — owner must confirm the existing authorized identity without exposing its phone number |
+| Observation window | One owner-confirmed 30-minute UTC window, to be set immediately before any protected write |
+| Exposure | Approved test identity only; no broad rollout and no 0%→100% change |
+| Kill procedure | Final veto using the existing `__p4_emergency_kill_switch`; restore every temporary value |
+| Exclusions | Media activation, proactive messaging, new infrastructure, multi-tenant rollout, and P1-21 |
+| Required proof | Candidate/published versions, execution IDs, trace/config/scope/recipient fields, semantic/retry/breaker/kill decisions, provider message ID, status timestamps, final customer result, cleanup, and rollback readiness |
+
+Current packet status is `READY_FOR_USER`, not `VERIFIED`. No production or
+provider/customer action was performed while preparing it.
