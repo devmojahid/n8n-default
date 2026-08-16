@@ -197,3 +197,8 @@ current draft is `82de89e1-1f5f-45c0-a4ea-b05100fa8a60`; no published version
 exists. SUB-2's original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` remains
 the rollback baseline for its inactive-only timeout/redirect change; SUB-2
 has no available version-history entries.
+
+Durable continuation bookkeeping for the breaker seam, inactive media
+hardening, current canary binding, evidence invalidation, and owner packet is
+recorded in local commit `a7cce5d`. No production workflow was staged,
+published, activated, or changed.

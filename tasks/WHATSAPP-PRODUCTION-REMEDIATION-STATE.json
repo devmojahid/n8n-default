@@ -3007,7 +3007,8 @@
     "final_reconciliation": "COMPLETE_ONCE",
     "continuation_started_at": "2026-08-16T10:20:57Z",
     "c0_status": "BASELINE_FROZEN",
-    "next_action": "P1-12 inactive Meta breaker seam integrated and revalidated at draft 82de89e1; reconcile evidence/state and keep P4-ACT-001 READY_FOR_USER for exact promotion/provider/customer approval; preserve P4-ACT-002/P4-ACT-003/P4-ACT-004 owner deferrals; STOP BEFORE P1-21",
+    "continuation_completed_at": "2026-08-16T11:50:24Z",
+    "next_action": "Prompt-4 safe/staging continuation reconciled: P1-12 breaker at 82de89e1, P1-15 inactive media limits at 2f5c253f, and canary binding at 9aa7f0bd; keep P4-ACT-001 READY_FOR_USER for exact promotion/provider/customer approval; preserve P4-ACT-002/P4-ACT-003/P4-ACT-004 owner deferrals; STOP BEFORE P1-21",
     "push_performed": false,
     "staging_workflows": [
       {
@@ -3055,7 +3056,7 @@
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       }
     ],
-    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "6a1085f", "3f929ef", "1318691"],
+    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "6a1085f", "3f929ef", "1318691", "a7cce5d"],
     "commit_reconciliation": {
       "checked_at": "2026-08-16T10:20:57Z",
       "previous_snapshot_omitted": ["6406d9e", "a7ab47a", "355003a", "f5d7b67"],
@@ -3063,7 +3064,7 @@
       "scope": "All four exist on main and modify only this Prompt-4 machine-state file; no history rewritten and no unrelated files staged."
     },
     "final_read_only_inventory": {
-      "checked_at": "2026-08-16T11:31:27Z",
+      "checked_at": "2026-08-16T11:50:24Z",
       "workflow_count": 21,
       "active_count": 8,
       "archived_count": 0,
@@ -3072,7 +3073,7 @@
       "audit_summary": {"critical": 0, "high": 5, "medium": 14, "low": 1, "total": 20},
       "audit_workflows_scanned": 21,
       "built_in_audit": "HTTP_403_NOT_PROVEN",
-      "continuation_candidate_readback_at": "2026-08-16T11:28:15Z",
+      "continuation_candidate_readback_at": "2026-08-16T11:45:07Z",
       "continuation_candidate_versions": {
         "WA-01": "57e18710-24c1-47e8-b091-f2b6c11ec8de",
         "SUB-1": "82de89e1-1f5f-45c0-a4ea-b05100fa8a60",
@@ -3081,15 +3082,17 @@
       },
       "continuation_candidates_active": false,
       "continuation_candidates_published": false,
-      "continuation_candidate_validation": "WA-01 0 errors/0 warnings; SUB-1 0 errors/0 warnings after P1-12 breaker seam; 28 enabled runtime nodes, 30 valid connections, 75 expressions",
+      "continuation_candidate_validation": "WA-01 0 errors/0 warnings; SUB-1 0 errors/0 warnings after P1-12 breaker seam; canary 0 errors/0 warnings; SUB-2 0 errors/0 warnings; active production/support validation 0 errors except two known WA-04 executeOnce warnings",
       "manifest_parity": "PRODUCTION_LOCK_PASS; inactive candidate pointer metadata is stale by deliberate unapproved staging drafts (RF1x7PyBvOOYTB6Z 528aa1de→57e18710; V2mTqvY6wx57jKMg c87aaddb→82de89e1), classified APPROVED_LIVE_STATE_WITH_STALE_REPOSITORY_POINTER; no production workflow drift",
       "audit_at": "2026-08-16T11:11:11Z",
       "audit_summary_current": {"critical": 0, "high": 5, "medium": 14, "low": 1, "total": 20},
       "data_tables": "11 tables listed read-only; no table created or mutated",
-      "temporary_state_cleanup": "PASS; no __p4_emergency_kill_switch row, no __p4_breaker_meta_send_business:current row, rollout, breaker fault fixture, retry fixture, credential, or customer state created"
+      "temporary_state_cleanup": "PASS; no __p4_emergency_kill_switch row, no __p4_breaker_meta_send_business:current row, rollout, breaker fault fixture, retry fixture, credential, or customer state created",
+      "media_workflows_active": false,
+      "proactive_messaging_enabled": false
     },
     "continuation_baseline": {
-      "health_checked_at": "2026-08-16T11:18:28Z",
+      "health_checked_at": "2026-08-16T11:50:24Z",
       "target": "https://vibeacademy.cloud",
       "installed_n8n_version": "UNKNOWN",
       "credential_listing": "NOT_SUPPORTED_HTTP_403_NO_VALUES_EXPOSED",
@@ -3097,7 +3100,7 @@
       "fixture": "140/140 PASS; OFFLINE_FIXTURE",
       "approval": "P4-ACT-001 READY_FOR_USER; no exact candidate/version/test-window approval found",
       "production_behavior_changed": false,
-      "candidate_integration": "INACTIVE_RUNTIME structural/readback validation; WA-01 draft 57e18710-24c1-47e8-b091-f2b6c11ec8de; SUB-1 draft 82de89e1-1f5f-45c0-a4ea-b05100fa8a60 with pilot-bounded Meta breaker gate/state projection; both unpublished and inactive",
+      "candidate_integration": "INACTIVE_RUNTIME structural/readback validation; WA-01 draft 57e18710-24c1-47e8-b091-f2b6c11ec8de; SUB-1 draft 82de89e1-1f5f-45c0-a4ea-b05100fa8a60 with pilot-bounded Meta breaker gate/state projection; canary draft 9aa7f0bd; SUB-2 draft 2f5c253f; all unpublished and inactive",
       "candidate_evidence": "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"
     }
   },
@@ -3114,7 +3117,7 @@
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-16T11:31:27Z",
+    "last_updated_at": "2026-08-16T11:50:24Z",
     "counter_basis": "Derived from prompt4_issues: P1-18/P1-11/P1-12/P1-13/P1-14/P1-20 are IMPLEMENTED_STAGING with inactive candidate readback; P1-15/P1-16/P1-17/P1-19 remain TESTED_STAGING, with P1-19 at INACTIVE_RUNTIME structural readback. No issue has production-integrated evidence; stronger media, multi-tenant, host-retention, and distributed reliability guarantees remain deferred or unproven."
   },
   "prompt4_issues": [
@@ -3137,7 +3140,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live change; preserve current f63/60c0 versions and existing version history.",
-      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef; n8n drafts 57e18710/82de89e1; continuation bookkeeping pending",
+      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d; n8n drafts 57e18710/82de89e1",
       "remaining_limitation": "Candidate readback and validation are not execution/provider/customer proof. Active status/handoff tables do not persist trace/config columns, and production promotion remains gated.",
       "next_action": "Freeze this candidate packet for P4-ACT-001; do not promote or call the provider without exact approval."
     },
@@ -3160,7 +3163,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "Keep live SUB-1 no-resend behavior until a version-bound candidate proves ambiguity handling; restore prior version from n8n history if promoted candidate regresses.",
-      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef; n8n draft 82de89e1; continuation bookkeeping pending",
+      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d; n8n draft 82de89e1",
       "remaining_limitation": "No live retry/Retry-After/provider reconciliation execution proof. Existing wa_errors metadata is a terminal projection, not a replayable durable DLQ; no exactly-once or zero-duplicate claim.",
       "next_action": "Keep one-attempt behavior frozen and include the ambiguity/terminal limitation in the P4-ACT-001 packet."
     },
@@ -3183,7 +3186,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "Candidate-only rollback is the prior n8n draft b6cbb049 (version history entry 693/version 15); active production remains SUB-1 60c0bc9d. No live breaker row was created.",
-      "commit": "continuation bookkeeping pending; n8n draft 82de89e1; prior candidate b6cbb049 retained in version history",
+      "commit": "a7cce5d; n8n draft 82de89e1; prior candidate b6cbb049 retained in version history",
       "remaining_limitation": "The candidate is inactive and unpublished. Data Table compare-and-set/distributed atomicity, concurrent HALF_OPEN exclusion, restart durability, provider fault injection, provider correlation, and safe real-provider probes are not production-proven. Gemini, Sheets, and media-specific breakers remain staging/deferred according to current release scope.",
       "next_action": "Keep the candidate frozen for P4-ACT-001; do not promote or call a provider without exact approval and a version-bound failure/recovery test packet."
     },
@@ -3196,7 +3199,7 @@
       "evidence_level": "INACTIVE_RUNTIME",
       "workflow_targets": ["WA-01 xMlUjN9d6G1YGAuj", "SUB-1 UauPWBGKfCHRD2SH", "Products source via WA-04"],
       "dependencies": ["P1-18", "P1-11"],
-      "before_after_versions": {"live_before": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "live_after": null, "staging_artifact": "prompt4-controls.mjs", "staging_after": {"WA-01": "57e18710-24c1-47e8-b091-f2b6c11ec8de", "SUB-1": "b6cbb049-01ec-41b6-ae48-86f2919c3b8e"}},
+      "before_after_versions": {"live_before": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "live_after": null, "staging_artifact": "prompt4-controls.mjs", "staging_after": {"WA-01": "57e18710-24c1-47e8-b091-f2b6c11ec8de", "SUB-1": "82de89e1-1f5f-45c0-a4ea-b05100fa8a60"}},
       "observed_gap": "Product-specific deterministic extraction exists, but a unified final gate for placeholders, language, internal leakage, unsupported claims, and source conflicts is not live-proven.",
       "root_cause": "Prompt instructions and structured parsing do not themselves assert factual or policy safety before the sender.",
       "implementation": "Added deterministic semantic assertions for source-backed product values, availability, placeholders, language, internal markers, opt-out, handoff, and bounded fallback disposition. The inactive WA-01 candidate now emits a semantic action/failure envelope and replaces unsafe or unsupported output before the candidate sender.",
@@ -3206,7 +3209,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live gate change; current f63 product/source path remains the rollback baseline.",
-      "commit": "806a6bb, 6a1085f, 3f929ef; n8n drafts 57e18710/b6cbb049",
+      "commit": "806a6bb, 6a1085f, 3f929ef, a7cce5d; n8n drafts 57e18710/82de89e1",
       "remaining_limitation": "Candidate validation/readback is not an execution or customer/provider proof; language remains UNVERIFIED when deterministic evidence is insufficient, and production promotion is not approved.",
       "next_action": "Freeze semantic candidate evidence and request only the exact protected acceptance packet if promotion is desired."
     },
@@ -3252,7 +3255,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-003",
       "rollback": "Keep all media candidates inactive; restore SUB-2 original draft d0fcdb01-92a2-4902-984c-15fb94345d1d or remove only the inactive staging seam if it is rejected; no version-history entries were available.",
-      "commit": "continuation bookkeeping pending; n8n draft 2f5c253f-cd41-43e3-8b9c-825e3fa17032",
+      "commit": "a7cce5d; n8n draft 2f5c253f-cd41-43e3-8b9c-825e3fa17032",
       "remaining_limitation": "No native maximum response-byte control, pixel/dimension sandbox, malware scanner, decoder isolation, real download, provider, or customer media proof; media is not active.",
       "next_action": "Keep all media workflows inactive; P4-ACT-003 remains DEFERRED_OWNER and no activation or AV architecture is authorized."
     },
@@ -3321,7 +3324,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md", "xwa1fKpl0oqvXOKL draft 9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab structural readback: inactive, 2 nodes, 1 valid connection, 0 errors/warnings, current WA-01/SUB-1 candidate versions bound in Code node; prior f0b40a8f is historical"],
       "human_action": "P4-ACT-001",
       "rollback": "No scheduled/live canary installed; no cleanup required beyond local fixture.",
-      "commit": "806a6bb, 85c3526, 8b91698, 6a1085f, 3f929ef; continuation bookkeeping pending; n8n draft 9aa7f0bd",
+      "commit": "806a6bb, 85c3526, 8b91698, 6a1085f, 3f929ef, a7cce5d; n8n draft 9aa7f0bd",
       "remaining_limitation": "Synthetic fixture and inactive candidate are not production runtime proof and cannot validate provider health or customer acceptance; the candidate trigger was refused without activation.",
       "next_action": "Keep the version-bound canary inactive; any provider/customer canary remains behind P4-ACT-001."
     },

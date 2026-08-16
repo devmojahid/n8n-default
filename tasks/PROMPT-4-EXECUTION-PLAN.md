@@ -158,14 +158,14 @@ the manifest release ID and all production pointers remain unchanged.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | P4-A | P1-18 | Prompt-3 `trace_id` | B — partial current production | Preserve one ingress trace and prove Data Table/Merge/Execute/no-wait/error/subworkflow continuity in the inactive WA-01/SUB-1 seam | Candidate trace/config/scope/recipient paths; unchanged Prompt-3 content evidence inherited | TRACE-01..13, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 71e729a, 6a1085f; drafts 57e18710/82de89e1 | P4-ACT-001 | Freeze candidate packet; promotion and runtime correlation require exact approval |
 | P4-B | P1-11 | P1-18 | B — partial current production | Keep one Meta attempt, typed classification, bounded terminal metadata, and no blind ambiguous resend in inactive SUB-1 | Candidate sender/failure/terminal paths and directly shared status evidence | RETRY-01..18, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 71e729a, 6a1085f; draft 82de89e1 | P4-ACT-001 | Keep one-attempt behavior frozen; full Retry-After replay/DLQ remains unproven |
-| P4-B | P1-12 | P1-11 | E for text dependencies; D/F for media/Gemini | Inactive SUB-1 Meta gate and scoped state projection using existing `wa_config_cache`; bounded best-effort half-open behavior | Candidate dependency failure/degraded/recovery evidence; normal product/handoff evidence inherited | BREAKER-01..14, schema/node validation, 0-row synthetic-state check; provider fault injection remains protected | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | continuation bookkeeping | P4-ACT-001 | Production breaker/provider proof remains approval-gated; distributed atomicity/restart and media/Gemini guarantees remain unproven |
+| P4-B | P1-12 | P1-11 | E for text dependencies; D/F for media/Gemini | Inactive SUB-1 Meta gate and scoped state projection using existing `wa_config_cache`; bounded best-effort half-open behavior | Candidate dependency failure/degraded/recovery evidence; normal product/handoff evidence inherited | BREAKER-01..14, schema/node validation, 0-row synthetic-state check; provider fault injection remains protected | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | a7cce5d | P4-ACT-001 | Production breaker/provider proof remains approval-gated; distributed atomicity/restart and media/Gemini guarantees remain unproven |
 | P4-C | P1-13 | P1-18, P1-11 | B — partial current production | Deterministic semantic envelope/fallback before the inactive sender; preserve source-backed product truth and handoff/opt-out precedence | Candidate AI output, semantic fallback, and sender intent paths | SEM-01..15, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 6a1085f; drafts 57e18710/82de89e1 | P4-ACT-001 | Freeze semantic candidate evidence; no production/provider proof yet |
 | P4-C | P1-14 | P1-13 | B/C — partial plus offline-only | T0/T1/T2 prompt boundary and bounded output rejection for instruction/secret/privilege leakage in inactive WA-01 | Candidate prompt/output/injection paths only | INJECT-01..16, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 6a1085f; draft 57e18710 | P4-ACT-001 | Keep inactive; adversarial runtime evidence requires approved test packet |
 | P4-D | P1-17 | P1-18 | B/F — defensive single-business scope; full multi-tenant deferred | Reuse current business/phone binding; fail closed on wrong scope for touched reads/writes | Scope-sensitive paths only; no broad historical migration | SCOPE-01..11 plus live candidate scope fixtures | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-004 | Preserve `SINGLE_BUSINESS`; do not claim multi-tenant readiness |
 | P4-D | P1-16 | P1-17 | B/F — cleanup partial; host retention unknown | Synthetic-only dry-run and explicitly scoped deletion contract; preserve protected evidence; document host limits | No runtime evidence invalidated by dry-run-only work | RETENTION-01..12 plus WA-05 read-only audit | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-002 | Owner/legal retention decision and host access remain deferred; no real delete |
-| P4-E | P1-15 | P1-14 | D/F — staging/inactive only | Existing byte/signature, MIME, size, archive-rejection and cleanup controls plus explicit 5s URL/15s download timeouts, three-hop redirect cap, and no cross-origin credential forwarding in inactive SUB-2 | Media candidate download/redirect/timeout evidence only; text pilot inherited | MEDIA-SEC-01..14; four HTTP node validations; inactive SUB-2 workflow validation/readback; candidate remains inactive | INACTIVE_RUNTIME | TESTED_STAGING | continuation bookkeeping | P4-ACT-003 | No native max-response-byte/pixel sandbox/malware/provider proof; no media activation |
+| P4-E | P1-15 | P1-14 | D/F — staging/inactive only | Existing byte/signature, MIME, size, archive-rejection and cleanup controls plus explicit 5s URL/15s download timeouts, three-hop redirect cap, and no cross-origin credential forwarding in inactive SUB-2 | Media candidate download/redirect/timeout evidence only; text pilot inherited | MEDIA-SEC-01..14; four HTTP node validations; inactive SUB-2 workflow validation/readback; candidate remains inactive | INACTIVE_RUNTIME | TESTED_STAGING | a7cce5d | P4-ACT-003 | No native max-response-byte/pixel sandbox/malware/provider proof; no media activation |
 | P4-F | P1-20 | P1-18, P1-17 | B — broad bot/admin controls partial | Carry kill-switch input and perform a final live config-cache read/veto immediately before the inactive sender branch | Candidate final-veto path only; baseline HMAC/product/handoff evidence inherited | FLAG-01..15, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 6a1085f; drafts 57e18710/82de89e1 | P4-ACT-001 | Freeze final-veto packet; no real rollout or provider call without approval |
-| P4-F | P1-19 | P1-20 | C/F — inactive-only; provider/customer canary deferred | Synthetic/no-side-effect shadow envelope with version fingerprint bound to RF1x/V2 and deduped failure signal | Canary/shadow evidence only; superseded binding evidence is historical | CANARY-01..12, syntax parse, inactive readback; no customer/provider side effect | INACTIVE_RUNTIME | TESTED_STAGING | 806a6bb, 85c3526, 8b91698, 6a1085f, continuation bookkeeping; draft 9aa7f0bd | P4-ACT-001 | Keep inactive; any provider/customer canary requires exact approval |
+| P4-F | P1-19 | P1-20 | C/F — inactive-only; provider/customer canary deferred | Synthetic/no-side-effect shadow envelope with version fingerprint bound to RF1x/V2 and deduped failure signal | Canary/shadow evidence only; superseded binding evidence is historical | CANARY-01..12, syntax parse, inactive readback; no customer/provider side effect | INACTIVE_RUNTIME | TESTED_STAGING | 806a6bb, 85c3526, 8b91698, 6a1085f, a7cce5d; draft 9aa7f0bd | P4-ACT-001 | Keep inactive; any provider/customer canary requires exact approval |
 
 The `806a6bb` local commit contains the first control seam and its durable
 evidence. It does not imply any row is production-integrated.
@@ -390,11 +390,13 @@ Before leaving staging:
 
 Do not start P1-21 from this file.
 
-## Final reconciliation — pending continuation work
+## Final reconciliation — 2026-08-16 continuation
 
 The prior safe Prompt-4 staging execution was complete for its earlier
 checkpoint. This continuation added and validated the inactive P1-12 Meta
-breaker seam; final bookkeeping and targeted reconciliation remain pending.
+breaker seam, added bounded inactive SUB-2 media download controls, corrected
+the inactive canary's stale SUB-1 binding, and completed targeted
+reconciliation.
 All ten canonical issues were opened, classified, researched, exercised by
 the 140-case offline contract suite, and recorded in the machine state. The
 inactive canary candidate was re-read at
@@ -422,5 +424,6 @@ Therefore, at the prior checkpoint:
 - `P1-21` remains the next canonical issue, but must not be executed in this
   session.
 
-The current continuation must add its bounded bookkeeping commit after the
-machine-state and evidence reconciliation. Push will not be performed.
+The bounded continuation bookkeeping commit is `a7cce5d`. Push was not
+performed. Prompt-4 acceptance remains approval/provider/customer-evidence
+gated; this file records no production promotion.
