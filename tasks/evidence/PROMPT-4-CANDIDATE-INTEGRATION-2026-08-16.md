@@ -209,9 +209,10 @@ has no available version-history entries.
 
 Durable continuation bookkeeping for the breaker seam, inactive media
 hardening, current canary binding, evidence invalidation, and owner packet is
-recorded in local commit `a7cce5d`. No production workflow was staged,
+recorded in local commits `a7cce5d` and `b477a21`. No production workflow was staged,
 published, activated, or changed.
 
 The final state/plan pointer reconciliation is recorded in local commit
-`572f96f`; it changes bookkeeping only and does not invalidate the inactive
+`572f96f`; the current hardening/evidence binding is `b477a21`. These changes
+are bookkeeping/local control artifacts only and do not invalidate the inactive
 runtime readback above.

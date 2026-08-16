@@ -3,7 +3,7 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-16T12:32:57Z",
+  "last_updated_at": "2026-08-16T12:35:18Z",
   "last_updated_by": "Codex Prompt 4 acceptance continuation: inactive fail-closed hardening and 169-case reconciliation",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
@@ -3007,7 +3007,7 @@
     "final_reconciliation": "COMPLETE_ONCE",
     "continuation_started_at": "2026-08-16T10:20:57Z",
     "c0_status": "BASELINE_FROZEN",
-    "continuation_completed_at": "2026-08-16T12:28:19Z",
+    "continuation_completed_at": "2026-08-16T12:35:18Z",
     "next_action": "Prompt-4 acceptance continuation reconciled: P1-18/P1-11/P1-12/P1-13/P1-14/P1-20 inactive candidates were re-read after fail-closed hardening; P1-15 remains inactive media-only; P4-ACT-001 remains READY_FOR_USER for exact promotion/provider/customer approval; preserve P4-ACT-002/P4-ACT-003/P4-ACT-004 owner deferrals; STOP BEFORE P1-21",
     "push_performed": false,
     "staging_workflows": [
@@ -3056,11 +3056,11 @@
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       }
     ],
-    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "6a1085f", "3f929ef", "1318691", "a7cce5d", "572f96f"],
+    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "6a1085f", "3f929ef", "1318691", "a7cce5d", "572f96f", "b477a21"],
     "continuation_reconciliation": {"status": "COMPLETE", "completed_at": "2026-08-16T11:50:24Z", "commit": "572f96f", "production_behavior_changed": false, "stop_before": "P1-21"},
     "acceptance_continuation": {
       "status": "SAFE_STAGING_RECONCILED_NOT_ACCEPTED",
-      "checked_at": "2026-08-16T12:32:57Z",
+      "checked_at": "2026-08-16T12:35:18Z",
       "fixture": "169/169 PASS; OFFLINE_FIXTURE",
       "candidate_versions": {"WA-01": "d03e94a3-9271-4f9d-925c-5761e33912c0", "SUB-1": "7feb02bf-b2a5-4b9d-ab65-736fe2dc421f", "P1-19_CANARY": "cbe1aa91-db0e-4b00-b613-d059d63b6ea5", "P1-15_SUB2": "2f5c253f-cd41-43e3-8b9c-825e3fa17032"},
       "candidates_active": false,
@@ -3068,7 +3068,7 @@
       "production_behavior_changed": false,
       "provider_customer_evidence": "NONE",
       "approval": "P4-ACT-001 READY_FOR_USER",
-      "commit": "PENDING_LOCAL_COMMIT",
+      "commit": "b477a21",
       "stop_before": "P1-21"
     },
     "commit_reconciliation": {
@@ -3154,7 +3154,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live change; preserve current f63/60c0 versions and existing version history.",
-      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d; n8n drafts 57e18710/82de89e1",
+      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d, b477a21; n8n drafts d03e94a3/7feb02bf",
       "remaining_limitation": "Candidate readback and validation are not execution/provider/customer proof. Active status/handoff tables do not persist trace/config columns, and production promotion remains gated.",
       "next_action": "Freeze this candidate packet for P4-ACT-001; do not promote or call the provider without exact approval."
     },
@@ -3177,7 +3177,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "Keep live SUB-1 no-resend behavior until a version-bound candidate proves ambiguity handling; restore prior version from n8n history if promoted candidate regresses.",
-      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d; n8n draft 82de89e1",
+      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d, b477a21; n8n draft 7feb02bf",
       "remaining_limitation": "No live retry/Retry-After/provider reconciliation execution proof. Existing wa_errors metadata is a terminal projection, not a replayable durable DLQ; no exactly-once or zero-duplicate claim.",
       "next_action": "Keep one-attempt behavior frozen and include the ambiguity/terminal limitation in the P4-ACT-001 packet."
     },
@@ -3200,7 +3200,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "Candidate-only rollback is the prior n8n draft 82de89e1 (version history entry 697/version 17); active production remains SUB-1 60c0bc9d. No live breaker row was created.",
-      "commit": "a7cce5d; n8n draft 82de89e1; prior candidate b6cbb049 retained in version history",
+      "commit": "a7cce5d, b477a21; n8n draft 7feb02bf; prior candidate 82de89e1 retained in version history",
       "remaining_limitation": "The candidate is inactive and unpublished. Data Table compare-and-set/distributed atomicity, concurrent HALF_OPEN exclusion, restart durability, provider fault injection, provider correlation, and safe real-provider probes are not production-proven. Gemini, Sheets, and media-specific breakers remain staging/deferred according to current release scope.",
       "next_action": "Keep the candidate frozen for P4-ACT-001; do not promote or call a provider without exact approval and a version-bound failure/recovery test packet."
     },
@@ -3223,7 +3223,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live gate change; current f63 product/source path remains the rollback baseline.",
-      "commit": "806a6bb, 6a1085f, 3f929ef, a7cce5d; n8n drafts 57e18710/82de89e1",
+      "commit": "806a6bb, 6a1085f, 3f929ef, a7cce5d, b477a21; n8n drafts d03e94a3/7feb02bf",
       "remaining_limitation": "Candidate validation/readback is not an execution or customer/provider proof; language remains UNVERIFIED when deterministic evidence is insufficient, and production promotion is not approved.",
       "next_action": "Freeze semantic candidate evidence and request only the exact protected acceptance packet if promotion is desired."
     },
@@ -3246,7 +3246,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No active prompt graph change; preserve current f63 version and inactive media state.",
-      "commit": "806a6bb, 6a1085f, 3f929ef; n8n draft 57e18710",
+      "commit": "806a6bb, 6a1085f, 3f929ef, b477a21; n8n draft d03e94a3",
       "remaining_limitation": "No inactive adversarial execution or production/provider/customer evidence; no claim of perfect prompt-injection resistance, and no privileged action tool path is currently proven.",
       "next_action": "Keep candidate inactive and include the bounded trust controls and remaining adversarial-runtime gap in the approval packet."
     },
@@ -3269,7 +3269,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-003",
       "rollback": "Keep all media candidates inactive; restore SUB-2 original draft d0fcdb01-92a2-4902-984c-15fb94345d1d or use read-only n8n version-history entry 698/version 1 as the prior inactive snapshot if the staging seam is rejected; no production media rollback is applicable.",
-      "commit": "a7cce5d; n8n draft 2f5c253f-cd41-43e3-8b9c-825e3fa17032",
+      "commit": "a7cce5d, b477a21; n8n draft 2f5c253f-cd41-43e3-8b9c-825e3fa17032",
       "remaining_limitation": "No native maximum response-byte control, pixel/dimension sandbox, malware scanner, decoder isolation, real download, provider, or customer media proof; media is not active.",
       "next_action": "Keep all media workflows inactive; P4-ACT-003 remains DEFERRED_OWNER and no activation or AV architecture is authorized."
     },
@@ -3292,7 +3292,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-002",
       "rollback": "No live delete; synthetic records only and no real Data Table mutation.",
-      "commit": "806a6bb",
+      "commit": "806a6bb, b477a21",
       "remaining_limitation": "No legal retention claim and no host/provider execution or binary deletion proof.",
       "next_action": "Continue read-only inventory; obtain owner policy only if full privacy lifecycle is reopened."
     },
@@ -3315,7 +3315,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md"],
       "human_action": "P4-ACT-004",
       "rollback": "No live schema migration; preserve current single-business keys and version history.",
-      "commit": "806a6bb",
+      "commit": "806a6bb, b477a21",
       "remaining_limitation": "No full multi-tenant readiness claim, migration, or cross-business production proof.",
       "next_action": "Apply only to a touched candidate boundary after architecture checkpoint; do not refactor every historical row."
     },
@@ -3338,7 +3338,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md", "xwa1fKpl0oqvXOKL draft cbe1aa91-db0e-4b00-b613-d059d63b6ea5 structural readback: inactive, 2 nodes, 1 valid connection, 0 errors/warnings, current WA-01/SUB-1 candidate versions bound in Code node; prior 9aa7f0bd is historical"],
       "human_action": "P4-ACT-001",
       "rollback": "No scheduled/live canary installed; no cleanup required beyond local fixture.",
-      "commit": "806a6bb, 85c3526, 8b91698, 6a1085f, 3f929ef, a7cce5d; n8n draft 9aa7f0bd",
+      "commit": "806a6bb, 85c3526, 8b91698, 6a1085f, 3f929ef, a7cce5d, b477a21; n8n draft cbe1aa91",
       "remaining_limitation": "Synthetic fixture and inactive candidate are not production runtime proof and cannot validate provider health or customer acceptance; the candidate trigger was refused without activation.",
       "next_action": "Keep the version-bound canary inactive; any provider/customer canary remains behind P4-ACT-001."
     },
@@ -3361,7 +3361,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live flag or rollout changed; current baseline remains active and media/proactive remain disabled.",
-      "commit": "806a6bb, 6a1085f, 3f929ef; n8n drafts 57e18710/82de89e1",
+      "commit": "806a6bb, 6a1085f, 3f929ef, b477a21; n8n drafts d03e94a3/7feb02bf",
       "remaining_limitation": "Candidate readback is not execution/provider/customer proof. No current feature has an approved real percentage rollout, and no 0%→100% change was made.",
       "next_action": "Freeze the final-veto candidate packet for P4-ACT-001; do not promote or call the provider without exact approval."
     }
