@@ -878,4 +878,5 @@ test, or status correlation was performed. Safe work is complete for this
 continuation; P4-ACT-001 remains the only current actionable Prompt-4 item and
 requires a new exact packet for the current V2/canary versions. P4-ACT-002,
 P4-ACT-003, and P4-ACT-004 remain owner deferrals. P1-21 is outside this
-session and was not started.
+session and was not started. This evidence/state update is committed locally
+as `14de7bf` (`docs(wa-p4): record final approval invalidation`).
