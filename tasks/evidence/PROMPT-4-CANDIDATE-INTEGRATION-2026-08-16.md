@@ -453,6 +453,9 @@ Candidate rollback points are V2 draft
 version, provider call, customer message, credential, Data Table row,
 activation, rollout, or media/proactive behavior changed.
 
+The inactive-only correction and durable evidence/state reconciliation are
+committed locally in `174aef9`.
+
 ## P1-12 provider-scope challenge — 2026-08-16
 
 An independent read-only challenge confirmed that the inactive Meta breaker

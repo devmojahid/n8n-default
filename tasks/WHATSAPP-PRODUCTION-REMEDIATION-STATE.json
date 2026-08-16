@@ -3,7 +3,7 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-16T15:03:00Z",
+  "last_updated_at": "2026-08-16T15:16:08Z",
   "last_updated_by": "Codex Prompt 4 continuation: inactive V2 ambiguity classification corrected, canary rebound, and runtime/strict validation reconciled",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
@@ -3056,7 +3056,7 @@
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       }
     ],
-    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "6a1085f", "3f929ef", "1318691", "a7cce5d", "572f96f", "b477a21", "94df41a", "8189d4d", "f0789a6", "f85cf84", "1c0b500", "69b0f8c", "a159648", "cbf5173", "358e64e"],
+    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "6a1085f", "3f929ef", "1318691", "a7cce5d", "572f96f", "b477a21", "94df41a", "8189d4d", "f0789a6", "f85cf84", "1c0b500", "69b0f8c", "a159648", "cbf5173", "358e64e", "174aef9"],
     "continuation_reconciliation": {"status": "COMPLETE", "completed_at": "2026-08-16T11:50:24Z", "commit": "572f96f", "production_behavior_changed": false, "stop_before": "P1-21"},
     "acceptance_continuation": {
       "status": "SAFE_STAGING_RECONCILED_NOT_ACCEPTED",
@@ -3068,7 +3068,7 @@
       "production_behavior_changed": false,
       "provider_customer_evidence": "NONE",
       "approval": "P4-ACT-001 READY_FOR_USER",
-      "commit": "b477a21, 94df41a, 8189d4d, f0789a6, f85cf84, 1c0b500, 69b0f8c, a159648, 358e64e",
+    "commit": "b477a21, 94df41a, 8189d4d, f0789a6, f85cf84, 1c0b500, 69b0f8c, a159648, 358e64e, 174aef9",
       "latest_inactive_correction": {"checked_at": "2026-08-16T14:12:36Z", "rf1_version": "797f75ec-1504-4afd-b10e-6899f91e48e3", "sub1_version": "4c75e8e3-615b-4bc9-bcef-774a301952f6", "canary_version": "0a235767-91ad-482c-b237-a5a234d649b5", "media_sub2_version": "4039e693-e3ee-434e-a840-6294eb139461", "rf1_validation": "89 enabled; 105 connections; 0 errors; 0 warnings; all 15 Code nodes syntax-compiled; English/Bangla/mixed-language and bare-numeric semantic synthetic cases passed", "sub1_validation": "29 enabled; 31 connections; 0 errors; 0 warnings; all 7 Code nodes syntax-compiled; full-response body/error and Retry-After wrapper checks passed; optional cosmetic branch fallback checked", "canary_validation": "2 nodes; 1 connection; 0 errors; 0 warnings; rebound to current RF1/SUB-1 drafts; canonical business_scope_key valid/missing-field synthetic cases passed", "media_sub2_validation": "64 enabled; 96 connections; 0 errors; 0 warnings; retry URL node has 5s timeout, three-hop redirect cap, and cross-origin credential forwarding disabled", "execution": "NO_EXECUTION; inactive triggers correctly refused without activation", "production_changed": false, "rollback": {"rf1_prior_draft": "96de294e-799d-4d65-a069-06903c460a42", "sub1_prior_draft": "e9b7e99e-817c-4872-9b77-fb87c80a8760", "canary_prior_draft": "940afe8a-44b3-445c-9e95-2429a3c6cf17", "media_sub2_prior_draft": "2f5c253f-cd41-43e3-8b9c-825e3fa17032"}},
       "latest_candidate_reaudit": {"checked_at": "2026-08-16T15:03:00Z", "rf1_version": "797f75ec-1504-4afd-b10e-6899f91e48e3", "sub1_version": "35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee", "canary_version": "a26c9f7b-4326-498f-97c8-fc94b6779f22", "media_sub2_version": "4039e693-e3ee-434e-a840-6294eb139461", "runtime_validation": "RF1/V2/canary/SUB2 runtime profile valid with 0 errors and 0 warnings", "strict_validation": "RF1 and V2 each report one dynamic Wait amount schema-type error; n8n expression documentation and runtime validation support dynamic expressions, so timing was preserved", "v2_classifier_fixture": "504+timeout => AMBIGUOUS_SEND_OUTCOME; 503 => RETRYABLE_PROVIDER_FAILURE; 131056 => RETRYABLE_PROVIDER_FAILURE; 131049 => POLICY_BLOCK; malformed success => AMBIGUOUS_SEND_OUTCOME", "kill_switch_fixture": "absent/false=>ALLOW; true/malformed/duplicate/read-error=>BLOCK with typed reasons; opt-out/handoff precedence preserved", "v2_code_syntax": "PASS", "executions": "ZERO for all candidates", "production_changed": false, "rollback": {"sub1_prior_draft": "dda987bb-b946-46ff-8844-8fc46086c551", "canary_prior_draft": "f1a3585e-1b93-42eb-a875-1d60fb17a9a5"}},
       "deployment_preflight": {"checked_at": "2026-08-16T14:04:17Z", "command": "node real-workflows/whatsapp-ai-agent/scripts/check-prompt2-deployment-lock.mjs --manifest-only", "before": "CRASHED on missing export_file instead of returning a controlled result", "after": "FAIL_CLOSED_STRUCTURED", "underlying_errors": ["GUK5cNasnlD1OUpS manifest classification/active/published mismatch", "missing export_file for GUK5cNasnlD1OUpS", "missing export_file for V2mTqvY6wx57jKMg", "missing export_file for 0Nzkbi3rTdU4Tr6W"], "production_changed": false},
@@ -3136,7 +3136,7 @@
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-16T15:03:00Z",
+    "last_updated_at": "2026-08-16T15:16:08Z",
     "counter_basis": "Derived from prompt4_issues: P1-18/P1-11/P1-12/P1-13/P1-14/P1-20 are IMPLEMENTED_STAGING with current inactive candidate readback; P1-15/P1-16/P1-17/P1-19 remain TESTED_STAGING, with P1-19 at INACTIVE_RUNTIME structural readback. The post-hardening offline suite is 173/173 PASS. No issue has production-integrated evidence; stronger media, multi-tenant, host-retention, and distributed reliability guarantees remain deferred or unproven."
   },
   "prompt4_issues": [
@@ -3159,7 +3159,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live change; preserve current f63/60c0 versions and existing version history.",
-      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d, b477a21; current n8n drafts 797f75ec/35f9c9d2; latest inactive kill-switch correction pending local commit",
+      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d, b477a21; current n8n drafts 797f75ec/35f9c9d2; latest inactive kill-switch correction committed locally in 174aef9",
       "remaining_limitation": "Candidate readback and validation are not execution/provider/customer proof. Active status/handoff tables do not persist trace/config columns, and production promotion remains gated.",
       "next_action": "Freeze this candidate packet for P4-ACT-001; do not promote or call the provider without exact approval."
     },
@@ -3182,7 +3182,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "Keep live SUB-1 no-resend behavior until a version-bound candidate proves ambiguity handling; restore prior version from n8n history if promoted candidate regresses.",
-      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d, b477a21; current n8n draft 35f9c9d2; latest inactive kill-switch correction pending local commit",
+      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d, b477a21; current n8n draft 35f9c9d2; latest inactive kill-switch correction committed locally in 174aef9",
       "remaining_limitation": "No live retry/Retry-After/provider reconciliation execution proof. Existing wa_errors metadata is a terminal projection, not a replayable durable DLQ; no exactly-once or zero-duplicate claim.",
       "next_action": "Keep one-attempt behavior frozen and include the ambiguity/terminal limitation in the P4-ACT-001 packet."
     },
@@ -3205,7 +3205,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "Candidate-only rollback is the immediately prior n8n draft dda987bb (version history entry 718/version 24); active production remains SUB-1 60c0bc9d. No live breaker row was created.",
-      "commit": "a7cce5d, b477a21; current n8n draft 35f9c9d2; prior candidate 4c75e8e3 and pre-correction e9b7e99e retained in version history; latest inactive kill-switch correction pending local commit",
+      "commit": "a7cce5d, b477a21; current n8n draft 35f9c9d2; prior candidate 4c75e8e3 and pre-correction e9b7e99e retained in version history; latest inactive kill-switch correction committed locally in 174aef9",
       "remaining_limitation": "The candidate is inactive and unpublished. Data Table compare-and-set/distributed atomicity, concurrent HALF_OPEN exclusion, restart durability, provider fault injection, provider correlation, and safe real-provider probes are not production-proven. The OpenAI model nodes are nested AI subnodes without an independently bounded breaker boundary in this candidate; Sheets is noncritical config/async projection protected by existing last-known-good/no-wait behavior; Gemini and media remain inactive/deferred. Stronger provider-specific breaker coverage is a current-pilot limitation, not claimed.",
       "next_action": "Keep the candidate frozen for P4-ACT-001; do not promote or call a provider without exact approval and a version-bound failure/recovery test packet."
     },
@@ -3228,7 +3228,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live gate change; current f63 product/source path remains the rollback baseline.",
-      "commit": "806a6bb, 6a1085f, 3f929ef, a7cce5d, b477a21; current n8n drafts 797f75ec/35f9c9d2; latest inactive kill-switch correction pending local commit",
+      "commit": "806a6bb, 6a1085f, 3f929ef, a7cce5d, b477a21; current n8n drafts 797f75ec/35f9c9d2; latest inactive kill-switch correction committed locally in 174aef9",
       "remaining_limitation": "Candidate validation/readback is not an execution or customer/provider proof; an inactive candidate trigger cannot safely exercise the model/provider path, and production promotion is not approved.",
       "next_action": "Freeze semantic candidate evidence and request only the exact protected acceptance packet if promotion is desired."
     },
@@ -3343,7 +3343,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md", "xwa1fKpl0oqvXOKL draft a26c9f7b-4326-498f-97c8-fc94b6779f22 structural readback: inactive, 2 nodes, 1 valid connection, 0 errors, 0 warnings, bound to RF1 797f75ec and V2 35f9c9d2; inactive trigger refusal recorded; prior 0a235767 is the immediate rollback draft"],
       "human_action": "P4-ACT-001",
       "rollback": "No scheduled/live canary installed; no cleanup required beyond local fixture.",
-      "commit": "806a6bb, 85c3526, 8b91698, 6a1085f, 3f929ef, a7cce5d, b477a21; current n8n draft a26c9f7b; latest inactive kill-switch correction pending local commit",
+      "commit": "806a6bb, 85c3526, 8b91698, 6a1085f, 3f929ef, a7cce5d, b477a21; current n8n draft a26c9f7b; latest inactive kill-switch correction committed locally in 174aef9",
       "remaining_limitation": "Synthetic fixture and inactive candidate are not production runtime proof and cannot validate provider health or customer acceptance; the candidate trigger was refused without activation.",
       "next_action": "Keep the version-bound canary inactive; any provider/customer canary remains behind P4-ACT-001."
     },
@@ -3366,7 +3366,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live flag or rollout changed; current baseline remains active and media/proactive remain disabled.",
-      "commit": "806a6bb, 6a1085f, 3f929ef, b477a21; current n8n drafts 797f75ec/35f9c9d2; latest inactive kill-switch correction pending local commit",
+      "commit": "806a6bb, 6a1085f, 3f929ef, b477a21; current n8n drafts 797f75ec/35f9c9d2; latest inactive kill-switch correction committed locally in 174aef9",
       "remaining_limitation": "Candidate readback is not execution/provider/customer proof. No current feature has an approved real percentage rollout, and no 0%→100% change was made.",
       "next_action": "Freeze the final-veto candidate packet for P4-ACT-001; do not promote or call the provider without exact approval."
     }

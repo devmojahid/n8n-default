@@ -724,6 +724,9 @@ changed. Candidate rollback points are V2 draft
 `dda987bb-b946-46ff-8844-8fc46086c551` and canary draft
 `f1a3585e-1b93-42eb-a875-1d60fb17a9a5`.
 
+The inactive-only correction and its durable evidence/state reconciliation are
+committed locally in `174aef9`.
+
 ## P1-12 provider-scope challenge — 2026-08-16
 
 An independent read-only challenge confirmed that the inactive Meta breaker
