@@ -807,4 +807,5 @@ though its proof consisted of offline contracts and inactive RF1/V2 readback.
 The temporary two-node canary does not exercise the full WA-01/SUB-1
 Data-Table/Merge/Execute/no-wait/error boundary. P1-18 is therefore corrected
 to `IMPLEMENTED_STAGING` / `INACTIVE_RUNTIME`. The Prompt-4 summary counts and
-operator table now agree; no runtime artifact changed.
+operator table now agree; no runtime artifact changed. The correction is
+committed locally in `97daecd`.

@@ -545,4 +545,5 @@ The durable issue record was corrected from `TESTED_STAGING` to
 `INACTIVE_RUNTIME`. The full P1-18 cross-workflow path has not executed in the
 candidate; the two-node canary only proves its own synthetic envelope and is
 reported separately under P1-19. This correction makes the issue record,
-Prompt-4 summary, operator table, and evidence layer consistent.
+Prompt-4 summary, operator table, and evidence layer consistent. It is bound
+to local commit `97daecd`.

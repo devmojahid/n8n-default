@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-16T15:55:07Z",
-  "last_updated_by": "Codex Prompt 4 continuation: reconciled P1-18 evidence layer to actual inactive candidate proof",
+  "last_updated_at": "2026-08-16T15:57:32Z",
+  "last_updated_by": "Codex Prompt 4 continuation: bound P1-18 evidence-layer correction to commit 97daecd",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -3138,7 +3138,7 @@
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-16T15:49:48Z",
+    "last_updated_at": "2026-08-16T15:57:32Z",
     "counter_basis": "Derived from prompt4_issues: P1-18/P1-11/P1-12/P1-13/P1-14/P1-20 are IMPLEMENTED_STAGING with current inactive candidate readback; P1-15/P1-16/P1-17/P1-19 remain TESTED_STAGING, with P1-19 upgraded to TESTED_STAGING after two temporary side-effect-free canary webhook responses and restoration to inactive. The post-hardening offline suite is 173/173 PASS. No issue has production-integrated evidence; stronger media, multi-tenant, host-retention, and distributed reliability guarantees remain deferred or unproven."
   },
   "prompt4_issues": [
@@ -3162,7 +3162,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live change; preserve current f63/60c0 versions and existing version history.",
-      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d, b477a21; current n8n drafts 797f75ec/35f9c9d2; latest inactive kill-switch correction committed locally in 174aef9",
+      "commit": "806a6bb, 71e729a, 6a1085f, 3f929ef, a7cce5d, b477a21, 97daecd; current n8n drafts 797f75ec/35f9c9d2; latest inactive kill-switch correction committed locally in 174aef9",
       "remaining_limitation": "Candidate readback and validation are not execution/provider/customer proof. Active status/handoff tables do not persist trace/config columns, and production promotion remains gated.",
       "next_action": "Freeze this candidate packet for P4-ACT-001; do not promote or call the provider without exact approval."
     },
