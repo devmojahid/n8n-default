@@ -55,6 +55,7 @@ required(lock?.protected_write_rules?.fresh_live_parity_required === true, 'fres
 const classifications = lock?.workflow_classifications ?? {};
 const productionIds = (manifest.production_workflows ?? []).map((entry) => entry.workflow_id);
 const candidateIds = (manifest.inactive_candidates ?? []).map((entry) => entry.workflow_id);
+const productionClassifications = new Set(['PRODUCTION', 'PRODUCTION_SUPPORT']);
 for (const id of [...productionIds, ...candidateIds]) {
   const classification = classifications[id];
   required(classification, `missing workflow classification for ${id}`);
@@ -63,21 +64,29 @@ for (const id of [...productionIds, ...candidateIds]) {
   if (!entry || !classification) continue;
   required(entry.active === classification.expected_active, `manifest active state mismatch for ${id}`);
   required(entry.draft_version_id === classification.expected_draft_version_id, `manifest draft version mismatch for ${id}`);
-  if (classification.classification === 'PRODUCTION') {
+  if (productionClassifications.has(classification.classification)) {
     required(entry.active === true, `production workflow ${id} must be active in the manifest`);
     required(entry.published_version_id === classification.expected_published_version_id, `manifest published version mismatch for ${id}`);
   } else {
     required(entry.active === false, `candidate/test workflow ${id} must be inactive in the manifest`);
     required(classification.expected_published_version_id === null, `inactive workflow ${id} cannot have a published version in the lock`);
   }
-  required(['PRODUCTION', 'INACTIVE_CANDIDATE', 'TEST_ONLY'].includes(classification.classification), `invalid classification for ${id}`);
-  required(typeof entry.export_file === 'string' && entry.export_file.length > 0, `export artifact path is required for ${id}`);
-  if (typeof entry.export_file === 'string' && entry.export_file.length > 0) {
-    const exportPath = resolveRepoPath(entry.export_file);
-    required(fs.existsSync(exportPath), `export artifact missing for ${id}: ${entry.export_file}`);
-    if (fs.existsSync(exportPath)) {
-      required(sha256(exportPath) === entry.sha256, `export hash mismatch for ${id}`);
+  required(['PRODUCTION', 'PRODUCTION_SUPPORT', 'INACTIVE_CANDIDATE', 'TEST_ONLY'].includes(classification.classification), `invalid classification for ${id}`);
+  const artifactPathValue = entry.export_file ?? entry.live_snapshot_file;
+  const artifactHashValue = entry.export_file ? entry.sha256 : entry.live_snapshot_sha256;
+  required(typeof artifactPathValue === 'string' && artifactPathValue.length > 0, `export or live snapshot artifact path is required for ${id}`);
+  if (typeof artifactPathValue === 'string' && artifactPathValue.length > 0) {
+    const artifactPath = resolveRepoPath(artifactPathValue);
+    required(fs.existsSync(artifactPath), `artifact missing for ${id}: ${artifactPathValue}`);
+    if (fs.existsSync(artifactPath)) {
+      required(typeof artifactHashValue === 'string' && artifactHashValue.length > 0, `artifact hash is required for ${id}`);
+      required(sha256(artifactPath) === artifactHashValue, `artifact hash mismatch for ${id}`);
     }
+  }
+  if (entry.live_snapshot_file) {
+    const snapshotPath = resolveRepoPath(entry.live_snapshot_file);
+    required(fs.existsSync(snapshotPath), `live snapshot missing for ${id}: ${entry.live_snapshot_file}`);
+    if (fs.existsSync(snapshotPath)) required(sha256(snapshotPath) === entry.live_snapshot_sha256, `live snapshot hash mismatch for ${id}`);
   }
 }
 
@@ -122,8 +131,12 @@ if (!manifestOnly) {
       required((actual.published_version_id ?? null) === expected.expected_published_version_id, `live published version mismatch for ${id}`);
       required((actual.draft_version_id ?? null) === expected.expected_draft_version_id, `live draft version mismatch for ${id}`);
     }
-    required(parity.inventory?.total_workflows === 17, 'live inventory total changed from the recorded parity');
-    required(parity.inventory?.archived_workflows === 0, 'archived workflow count is not zero');
+    const expectedInventory = lock.expected_inventory ?? { total_workflows: 17, active_workflows: null, inactive_workflows: null, archived_workflows: 0 };
+    for (const key of ['total_workflows', 'active_workflows', 'inactive_workflows', 'archived_workflows']) {
+      if (expectedInventory[key] !== null && expectedInventory[key] !== undefined) {
+        required(parity.inventory?.[key] === expectedInventory[key], `live inventory ${key} does not match the recorded parity`);
+      }
+    }
   }
 } else {
   warnings.push('manifest-only mode: no live n8n parity was checked; this is not a protected deployment pass');

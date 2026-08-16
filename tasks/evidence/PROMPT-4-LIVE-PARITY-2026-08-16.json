@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-08-16T17:59:01.677Z",
+  "target_instance": "https://vibeacademy.cloud",
+  "management_route": "n8n-local",
+  "health": {
+    "status": "ok",
+    "checked_at": "2026-08-16T17:59:01.677Z",
+    "installed_n8n_version": "UNKNOWN",
+    "n8n_control_plane_version": "2.69.0",
+    "api_target": "https://vibeacademy.cloud"
+  },
+  "inventory": {
+    "total_workflows": 21,
+    "active_workflows": 8,
+    "inactive_workflows": 13,
+    "archived_workflows": 0
+  },
+  "production_workflows": {
+    "xMlUjN9d6G1YGAuj": {
+      "id": "xMlUjN9d6G1YGAuj",
+      "name": "WA-01 · WhatsApp Gateway + Brain — v1.1.0 (Phase 2)",
+      "active": true,
+      "published_version_id": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+      "draft_version_id": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+      "updated_at": "2026-08-15T10:06:21.975Z",
+      "node_count": 94
+    },
+    "UauPWBGKfCHRD2SH": {
+      "id": "UauPWBGKfCHRD2SH",
+      "name": "WA: Send message (paced) — SUB-1 v1.0.0",
+      "active": true,
+      "published_version_id": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
+      "draft_version_id": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
+      "updated_at": "2026-08-15T08:49:59.639Z",
+      "node_count": 19
+    },
+    "Mpjm0J2RnXZV1azn": {
+      "id": "Mpjm0J2RnXZV1azn",
+      "name": "WA-03 · Error Handler — v1.0.0",
+      "active": true,
+      "published_version_id": "68bc2079-0702-493c-95c4-476961998fa6",
+      "draft_version_id": "68bc2079-0702-493c-95c4-476961998fa6",
+      "updated_at": "2026-08-15T05:47:49.713Z",
+      "node_count": 14
+    },
+    "9nj2rDvOxQkRP0IO": {
+      "id": "9nj2rDvOxQkRP0IO",
+      "name": "WA-04 · Config Sync (Sheets → Cache) — v1.0.0",
+      "active": true,
+      "published_version_id": "7c69bebf-0748-4cd8-8529-122c3eba9c7e",
+      "draft_version_id": "7c69bebf-0748-4cd8-8529-122c3eba9c7e",
+      "updated_at": "2026-08-15T05:49:45.126Z",
+      "node_count": 16
+    },
+    "SFTYrhPr2xQKvFuf": {
+      "id": "SFTYrhPr2xQKvFuf",
+      "name": "WA-05 · Maintenance (Table Cleanup) — v1.0.0",
+      "active": true,
+      "published_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0",
+      "draft_version_id": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0",
+      "updated_at": "2026-07-22T14:17:21.532Z",
+      "node_count": 5
+    },
+    "GUK5cNasnlD1OUpS": {
+      "id": "GUK5cNasnlD1OUpS",
+      "name": "WA: Async Conversations Sheets Projection — Prompt 3 Candidate (INACTIVE)",
+      "active": true,
+      "published_version_id": "1ff4350a-a9c4-4745-a911-12032f368089",
+      "draft_version_id": "1ff4350a-a9c4-4745-a911-12032f368089",
+      "updated_at": "2026-08-15T05:48:13.180Z",
+      "node_count": 4
+    }
+  },
+  "candidate_workflows": {
+    "c4ln9FOjjUP30MsP": {
+      "id": "c4ln9FOjjUP30MsP",
+      "name": "WA-01 · WhatsApp Gateway + Brain — v1.2.0 (Phase 3, INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "2b233383-3dc8-4f65-a4e5-4b0d7b6e1bc5",
+      "updated_at": "2026-08-13T14:04:26.863Z",
+      "node_count": 90
+    },
+    "6Ge4MJ3DgB9xKEYo": {
+      "id": "6Ge4MJ3DgB9xKEYo",
+      "name": "SUB-2 · WA: Understand Media — v1.2.0 (Phase 3, INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "4039e693-e3ee-434e-a840-6294eb139461",
+      "updated_at": "2026-08-16T14:06:37.665Z",
+      "node_count": 65
+    },
+    "zmfxTteR1sTrjvvX": {
+      "id": "zmfxTteR1sTrjvvX",
+      "name": "WA-04 · Config Sync + Products — v1.2.0 (Phase 3, INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "74253391-8490-4562-9dcf-b8cd78ee264a",
+      "updated_at": "2026-08-14T21:46:50.357Z",
+      "node_count": 16
+    },
+    "GRGbbZQ8BNJbZqgt": {
+      "id": "GRGbbZQ8BNJbZqgt",
+      "name": "TEST-03 · Phase 3 Media Providers (INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "ced3a2ec-30a1-425a-a316-0e5f0bd1e794",
+      "updated_at": "2026-08-01T05:37:43.064Z",
+      "node_count": 16
+    },
+    "RF1x7PyBvOOYTB6Z": {
+      "id": "RF1x7PyBvOOYTB6Z",
+      "name": "WA-01 · WhatsApp Gateway + Brain — v1.1.2 (Handoff Queue + Self-Alert Guard, INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "797f75ec-1504-4afd-b10e-6899f91e48e3",
+      "updated_at": "2026-08-16T14:11:42.373Z",
+      "node_count": 94
+    },
+    "V2mTqvY6wx57jKMg": {
+      "id": "V2mTqvY6wx57jKMg",
+      "name": "WA: Send message (paced) — SUB-1 Prompt 3 Candidate (INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "73621ac7-d1c9-4d24-85b8-1066153fccd7",
+      "updated_at": "2026-08-16T17:49:51.264Z",
+      "node_count": 30
+    },
+    "0Nzkbi3rTdU4Tr6W": {
+      "id": "0Nzkbi3rTdU4Tr6W",
+      "name": "WA-03 · Error Handler — Prompt 3 Alert Candidate (INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "a2385686-76eb-40eb-9846-5a5347b40628",
+      "updated_at": "2026-08-15T04:57:41.848Z",
+      "node_count": 14
+    },
+    "PKOZSMwI261FMAlj": {
+      "id": "PKOZSMwI261FMAlj",
+      "name": "TEST-P1D · Raw-byte HMAC probe (INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "36086f3c-5d95-4af0-8711-64e0d3d47c7e",
+      "updated_at": "2026-08-13T20:09:14.475Z",
+      "node_count": 3
+    },
+    "Up6ArQI8ZdUPB2UO": {
+      "id": "Up6ArQI8ZdUPB2UO",
+      "name": "TEST-P1D · Raw-byte HMAC gate (INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "d38b62b0-4288-4227-8d99-0be0a6a26e41",
+      "updated_at": "2026-08-13T14:08:01.412Z",
+      "node_count": 5
+    },
+    "1F4PliSUWox7oY99": {
+      "id": "1F4PliSUWox7oY99",
+      "name": "TEST-P1G · Error Handler Isolated Fault (INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "bc0648c9-65c9-4fdb-a0f5-33a6c4bf3631",
+      "updated_at": "2026-08-13T17:46:37.101Z",
+      "node_count": 2
+    },
+    "6P4XzmzQNgRkcE9H": {
+      "id": "6P4XzmzQNgRkcE9H",
+      "name": "TEST-P1K · Products Source Contract (INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "cd921fb4-0f23-457b-abd8-cbc2e5917c78",
+      "updated_at": "2026-08-14T19:37:16.414Z",
+      "node_count": 5
+    },
+    "xwa1fKpl0oqvXOKL": {
+      "id": "xwa1fKpl0oqvXOKL",
+      "name": "WA · Prompt 4 Contract Canary (INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "a101495c-40e7-49c0-ba9c-c69048a99fc7",
+      "updated_at": "2026-08-16T17:50:35.493Z",
+      "node_count": 2
+    }
+  },
+  "excluded_workflows": {
+    "G7nZckgyM88Y468I": {
+      "id": "G7nZckgyM88Y468I",
+      "name": "Messenger AI Concierge — v1.0.0 (P5 Full)",
+      "active": true,
+      "published_version_id": "5716e542-8fab-4146-bb1e-2370704dc3d9",
+      "draft_version_id": "5716e542-8fab-4146-bb1e-2370704dc3d9",
+      "updated_at": "2026-07-19T15:33:57.216Z",
+      "node_count": 61
+    },
+    "sVFcX9bcvO7x2qRo": {
+      "id": "sVFcX9bcvO7x2qRo",
+      "name": "WA-01 · Signature Gate Probe (INACTIVE)",
+      "active": false,
+      "published_version_id": null,
+      "draft_version_id": "03f9db1b-010b-40f0-8ccf-9ff940fd0de5",
+      "updated_at": "2026-06-29T14:09:56.024Z",
+      "node_count": 9
+    },
+    "N3Yfiqgo6ZvjpS3A": {
+      "id": "N3Yfiqgo6ZvjpS3A",
+      "name": "Meta Webhook Verification Utility",
+      "active": true,
+      "published_version_id": "4e5000d0-bd16-4783-972f-30a93107b5c9",
+      "draft_version_id": "bf79e836-75e2-4589-b37d-eff6bc0efffb",
+      "updated_at": "2026-07-19T11:10:44.570Z",
+      "node_count": 6
+    }
+  },
+  "parity_result": "PASS_CURRENT_TRACKED_WORKFLOWS_AND_CANDIDATE_STATES_MATCH_RELEASE_LOCK",
+  "evidence_scope": "Fresh read-only n8n-local health, inventory, and full workflow reads; no workflow activation, publication, provider call, customer message, or Data Table mutation."
+}

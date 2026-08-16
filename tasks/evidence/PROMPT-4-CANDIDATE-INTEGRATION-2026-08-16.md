@@ -18,8 +18,8 @@ not prove production behavior, provider delivery, or customer acceptance.
 | Candidate | Workflow ID | Draft version | Active | Published version | Validation |
 |---|---|---:|---:|---:|---|
 | WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `797f75ec-1504-4afd-b10e-6899f91e48e3` | `false` | `null` | 0 errors, 0 warnings |
-| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee` | `false` | `null` | 0 runtime-profile errors/warnings; timeout/network 5xx ambiguity and fail-closed kill-state fixtures passed |
-| Contract canary | `xwa1fKpl0oqvXOKL` | `a26c9f7b-4326-498f-97c8-fc94b6779f22` | `false` | `null` | 0 runtime-profile errors/warnings; bound to current RF1/V2 drafts |
+| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `73621ac7-d1c9-4d24-85b8-1066153fccd7` | `false` | `null` | 0 runtime-profile errors/warnings after terminal-envelope correction; current inactive draft |
+| Contract canary | `xwa1fKpl0oqvXOKL` | `a101495c-40e7-49c0-ba9c-c69048a99fc7` | `false` | `null` | 0 runtime-profile errors/warnings; rebound to RF1 `797f75ec…` and V2 `73621ac7…`; current inactive draft |
 | SUB-2 inactive media candidate | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | `false` | `null` | 0 errors, 0 warnings |
 
 ## Implemented candidate seams
@@ -547,3 +547,42 @@ candidate; the two-node canary only proves its own synthetic envelope and is
 reported separately under P1-19. This correction makes the issue record,
 Prompt-4 summary, operator table, and evidence layer consistent. It is bound
 to local commit `97daecd`.
+
+## Superseding current draft readback — 2026-08-16 17:59 UTC
+
+Fresh full `n8n-local` reads supersede the earlier inactive-only candidate
+versions in this historical evidence record:
+
+| Candidate | Current draft | Published | Active | Current evidence |
+|---|---|---|---|---|
+| RF1 WA-01 | `797f75ec-1504-4afd-b10e-6899f91e48e3` | `null` | `false` | full snapshot and runtime validation retained |
+| V2 SUB-1 | `73621ac7-d1c9-4d24-85b8-1066153fccd7` | `null` | `false` | full snapshot and runtime validation retained |
+| P1-19 canary | `a101495c-40e7-49c0-ba9c-c69048a99fc7` | `null` | `false` | full snapshot; previous temporary canary proof is invalidated by rebinding |
+| SUB-2 media | `4039e693-e3ee-434e-a840-6294eb139461` | `null` | `false` | full snapshot and inactive hardening readback retained |
+
+The fresh parity artifact is
+`tasks/evidence/PROMPT-4-LIVE-PARITY-2026-08-16.json` and the repository
+preflight now passes against it. No workflow was activated or published, no
+provider/customer call was made, and no Data Table row was changed. The
+previous canary runtime response evidence is preserved as historical staging
+evidence but is not reused as proof for `a101495c-40e7-49c0-ba9c-c69048a99fc7`.
+
+## Final read-only revalidation — 2026-08-16 18:17 UTC
+
+- Local MCP health endpoint returned `status: ok`, control-plane `2.69.0`,
+  target `https://vibeacademy.cloud`; installed n8n server version remains
+  `UNKNOWN`.
+- Fresh `n8n-local` inventory returned 21 workflows, 8 active, 13 inactive,
+  and 0 archived.
+- Sequential validation passed for active WA-01 and SUB-1 and for RF1, V2,
+  the current canary, and inactive SUB-2; each returned 0 errors and 0
+  warnings.
+- RF1, V2, the current canary, and SUB-2 each returned zero persisted
+  executions. This confirms candidate isolation; it is not a runtime success
+  proof.
+- Offline control suite remained `173/173 PASS`. Secret-pattern and
+  WhatsApp phone-pattern scans passed for Prompt-4 continuation artifacts.
+- A separate `n8n_local` health call exceeded the tool's 120-second timeout;
+  the local health endpoint and all subsequent narrow reads succeeded. No
+  workflow write, activation, publication, provider call, customer message,
+  or Data Table mutation occurred.

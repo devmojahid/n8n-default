@@ -1,0 +1,77 @@
+{
+  "updatedAt": "2026-08-16T17:50:35.493Z",
+  "createdAt": "2026-08-15T18:49:42.963Z",
+  "id": "xwa1fKpl0oqvXOKL",
+  "name": "WA · Prompt 4 Contract Canary (INACTIVE)",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "id": "p4c-0001-4d01-9d01-000000000001",
+      "name": "🧪 Prompt4 Contract Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "prompt4-contract-canary-20260816",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson"
+      },
+      "notes": "Synthetic-only inactive harness. No credentials, provider calls, customer state, Data Table writes, or external side effects.",
+      "webhookId": "83ae7217-2662-4f95-b6c6-895692dddf16"
+    },
+    {
+      "id": "p4c-0002-4d02-9d02-000000000002",
+      "name": "🧪 Evaluate Prompt4 Contract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const input = $input.first()?.json ?? {};\nconst body = input.body && typeof input.body === 'object' ? input.body : input;\nconst traceId = String(body.trace_id ?? '');\nconst configVersion = String(body.config_version ?? '');\nconst businessScope = String(body.business_scope_key ?? body.business_scope ?? '');\nconst recipient = String(body.recipient_key ?? '');\nconst safeTrace = /^[A-Za-z][A-Za-z0-9._-]{1,23}:[A-Za-z0-9][A-Za-z0-9._:-]{5,127}$/.test(traceId)\n  && !/[+/@]/.test(traceId)\n  && !/\\d{7,}/.test(traceId)\n  && traceId !== 'turn:unknown'\n  && traceId !== 'unknown';\nconst candidateVersions = { wa01: '797f75ec-1504-4afd-b10e-6899f91e48e3', sub1: '73621ac7-d1c9-4d24-85b8-1066153fccd7' };\nconst required = { trace_id: safeTrace, config_version: Boolean(configVersion), business_scope: Boolean(businessScope), recipient_key: Boolean(recipient), candidate_versions: true };\nconst failures = Object.entries(required).filter(([, ok]) => !ok).map(([field]) => field + ':invalid_or_missing');\nreturn [{ json: {\n  ok: failures.length === 0,\n  evidence_class: 'INTERNAL_SYNTHETIC_CANARY',\n  test_id: String(body.test_id ?? 'P4-CONTRACT-SYNTHETIC'),\n  candidate_versions: candidateVersions,\n  trace_id: safeTrace ? traceId : null,\n  config_version: configVersion || null,\n  business_scope: businessScope || null,\n  recipient_key: recipient || null,\n  field_continuity: required,\n  failures,\n  provider_side_effect: false,\n  customer_state_mutation: false,\n  cap_consumed: false,\n  handoff_created: false,\n  production_changed: false\n} }];"
+      },
+      "notes": "Deterministic synthetic field/trace contract only. Never connect this harness to live provider or customer state."
+    }
+  ],
+  "connections": {
+    "🧪 Prompt4 Contract Webhook": {
+      "main": [
+        [
+          {
+            "node": "🧪 Evaluate Prompt4 Contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "staticData": null,
+  "meta": null,
+  "nodeGroups": [],
+  "pinData": null,
+  "versionId": "a101495c-40e7-49c0-ba9c-c69048a99fc7",
+  "activeVersionId": null,
+  "versionCounter": 15,
+  "triggerCount": 1,
+  "sourceWorkflowId": null,
+  "tags": [],
+  "snapshot_source": "n8n-local:n8n_get_workflow(full)",
+  "snapshot_captured_at": "2026-08-16T17:52:46.524Z"
+}

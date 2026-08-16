@@ -1,0 +1,243 @@
+{
+  "updatedAt": "2026-08-15T05:48:13.180Z",
+  "createdAt": "2026-08-14T22:02:16.054Z",
+  "id": "GUK5cNasnlD1OUpS",
+  "name": "WA: Async Conversations Sheets Projection — Prompt 3 Candidate (INACTIVE)",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "id": "p3log-0001-4d01-9d01-500000000001",
+      "name": "▶️ Async Log Called",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "trace_id",
+              "type": "string"
+            },
+            {
+              "name": "config_version",
+              "type": "string"
+            },
+            {
+              "name": "sheet_id",
+              "type": "string"
+            },
+            {
+              "name": "sheet_name",
+              "type": "string"
+            },
+            {
+              "name": "timestamp",
+              "type": "string"
+            },
+            {
+              "name": "wa_id",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "direction",
+              "type": "string"
+            },
+            {
+              "name": "kind",
+              "type": "string"
+            },
+            {
+              "name": "content",
+              "type": "string"
+            },
+            {
+              "name": "intent",
+              "type": "string"
+            },
+            {
+              "name": "language",
+              "type": "string"
+            },
+            {
+              "name": "tier",
+              "type": "string"
+            },
+            {
+              "name": "handled_by",
+              "type": "string"
+            },
+            {
+              "name": "idempotency_key",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "notes": "Prompt-3 inactive candidate. Called without waiting from the customer path; no activation or production promotion."
+    },
+    {
+      "id": "p3log-0002-4d02-9d02-500000000002",
+      "name": "🧾 Normalize Async Log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const i = $input.first()?.json || {};\nconst cut = (v, n) => String(v ?? '').slice(0, n);\nreturn [{json:{\n  trace_id:cut(i.trace_id,120),\n  config_version:cut(i.config_version || 'legacy-unpinned',120),\n  sheet_id:cut(i.sheet_id,200),\n  sheet_name:cut(i.sheet_name || 'Conversations_Log',120),\n  timestamp:cut(i.timestamp || $now.toISO(),80),\n  wa_id:cut(i.wa_id,80),\n  name:cut(i.name,160),\n  direction:cut(i.direction || 'both',20),\n  kind:cut(i.kind || 'text',40),\n  content:cut(i.content,1200),\n  intent:cut(i.intent,120),\n  language:cut(i.language,40),\n  tier:cut(i.tier,80),\n  handled_by:cut(i.handled_by,80),\n  idempotency_key:cut(i.idempotency_key,160)\n}}];"
+      }
+    },
+    {
+      "id": "p3log-0003-4d03-9d03-500000000003",
+      "name": "📊 Append Conversations Projection",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $json.sheet_name || 'Conversations_Log' }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.timestamp }}",
+            "wa_id": "={{ $json.wa_id }}",
+            "name": "={{ $json.name }}",
+            "direction": "={{ $json.direction }}",
+            "kind": "={{ $json.kind }}",
+            "content": "={{ $json.content }}",
+            "intent": "={{ $json.intent }}",
+            "language": "={{ $json.language }}",
+            "tier": "={{ $json.tier }}",
+            "handled_by": "={{ $json.handled_by }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "notes": "Projection only: bounded retry/backoff. Customer response does not wait for this candidate."
+    },
+    {
+      "id": "p3log-0004-4d04-9d04-500000000004",
+      "name": "💾 Log Async Sheet Failure",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1080,
+        460
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "l3Nl1jHAhkUGtrdF",
+          "cachedResultName": "wa_errors"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "workflow_name": "Prompt 3 async Sheets projection",
+            "node": "📊 Append Conversations Projection",
+            "error_message": "={{ ('async_sheet_projection_failed code=' + String($json.error?.code || $json.httpCode || '') + ' trace=' + String($('🧾 Normalize Async Log').first().json.trace_id || '') + ' config=' + String($('🧾 Normalize Async Log').first().json.config_version || '')).slice(0, 480) }}",
+            "execution_id": "={{ $execution.id }}",
+            "execution_url": "",
+            "ts": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "▶️ Async Log Called": {
+      "main": [
+        [
+          {
+            "node": "🧾 Normalize Async Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Normalize Async Log": {
+      "main": [
+        [
+          {
+            "node": "📊 Append Conversations Projection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📊 Append Conversations Projection": {
+      "main": [
+        [],
+        [
+          {
+            "node": "💾 Log Async Sheet Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveManualExecutions": true,
+    "errorWorkflow": "Mpjm0J2RnXZV1azn"
+  },
+  "staticData": null,
+  "meta": null,
+  "nodeGroups": [],
+  "pinData": null,
+  "versionId": "1ff4350a-a9c4-4745-a911-12032f368089",
+  "activeVersionId": "1ff4350a-a9c4-4745-a911-12032f368089",
+  "versionCounter": 1,
+  "triggerCount": 0,
+  "sourceWorkflowId": null,
+  "tags": [],
+  "snapshot_source": "n8n-local:n8n_get_workflow(full)",
+  "snapshot_captured_at": "2026-08-16T17:52:46.583Z"
+}
