@@ -247,7 +247,7 @@ the manifest release ID and all production pointers remain unchanged.
 | P4-D | P1-16 | P1-17 | B/F — cleanup partial; host retention unknown | Synthetic-only dry-run and explicitly scoped deletion contract; preserve protected evidence; document host limits | No runtime evidence invalidated by dry-run-only work | RETENTION-01..12 plus WA-05 read-only audit | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-002 | Owner/legal retention decision and host access remain deferred; no real delete |
 | P4-E | P1-15 | P1-14 | D/F — staging/inactive only | Existing byte/signature, MIME, size, archive-rejection and cleanup controls plus explicit 5s URL/15s download timeouts, three-hop redirect cap, and no cross-origin credential forwarding in inactive SUB-2 | Media candidate download/redirect/timeout evidence only; text pilot inherited | MEDIA-SEC-01..14; four HTTP node validations; inactive SUB-2 workflow validation/readback; candidate remains inactive | INACTIVE_RUNTIME | TESTED_STAGING | a7cce5d, b477a21; current draft 4039e693 | P4-ACT-003 | No native max-response-byte/pixel sandbox/malware/provider proof; no media activation |
 | P4-F | P1-20 | P1-18, P1-17 | B — broad bot/admin controls partial | Carry kill-switch input and perform final live config-cache and `wa_state` reads/veto immediately before the inactive sender branch | Candidate final-veto path only; baseline HMAC/product/handoff evidence inherited | FLAG-01..15, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, current RF1 `797f75ec`/V2 `4c75e8e` | P4-ACT-001 | Freeze final-veto packet; no real rollout or provider call without approval |
-| P4-F | P1-19 | P1-20 | C/F — inactive-only; provider/customer canary deferred | Synthetic/no-side-effect shadow envelope with version fingerprint bound to RF1/V2 and deduped failure signal | Canary/shadow evidence only; superseded binding evidence is historical | CANARY-01..12, syntax parse, inactive readback; inactive trigger refusal; no customer/provider side effect | INACTIVE_RUNTIME | TESTED_STAGING | 806a6bb, 85c3526, 8b91698, current canary `0a235767` | P4-ACT-001 | Keep inactive; any provider/customer canary requires exact approval |
+| P4-F | P1-19 | P1-20 | C/F — inactive-only; provider/customer canary deferred | Synthetic/no-side-effect shadow envelope with version fingerprint bound to RF1/V2 and deduped failure signal | Canary/shadow evidence only; superseded binding evidence is historical | CANARY-01..12, syntax parse, temporary active canary readback; no customer/provider side effect | TESTED_STAGING | TESTED_STAGING | 806a6bb, 85c3526, 8b91698, current canary `a26c9f7b` | P4-ACT-001 | Keep inactive after test; any provider/customer canary requires exact approval |
 
 The `806a6bb` local commit contains the first control seam and its durable
 evidence. It does not imply any row is production-integrated.
@@ -397,10 +397,10 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 - [x] version-bound runtime shadow integrated; [x] existing candidate saved/re-read
 - [x] pre-write drift check found the canary still bound to a superseded candidate; only the inactive canary binding was invalidated, with no production evidence affected; the final current canary binds RF1/V2 drafts `797f75ec`/`4c75e8e`
 - [x] static/offline CANARY tests passed in 173/173; [x] candidate remains inactive with no published version
-- [x] side-effect isolation cases passed offline; [ ] version-bound n8n canary execution passed
+- [x] side-effect isolation cases passed offline; [x] version-bound n8n canary execution passed temporarily at current canary `a26c9f7b`
 - [x] rollback is removal/inactive state; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] provider/customer canary or production shadow evidence; [ ] post-integration regression
-- [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
+- [x] evidence reconciled as TESTED_STAGING after temporary synthetic execution; [x] Human Action and restored inactive staging draft recorded
 - [x] final bounded disposition: version-bound no-side-effect canary remains inactive; provider/customer canary requires approval
 
 ## Latest inactive-only correction — 2026-08-16 13:40–13:47 UTC
@@ -695,7 +695,31 @@ The pre-write impact map was recorded before this inactive edit:
 - `UNCHANGED_AND_INHERITED`: active production, Prompt-3, HMAC, product,
   opt-out, handoff, status, and async evidence because no active graph changed;
 - `NOT_APPLICABLE`: production rollout, live kill-switch acceptance, and
-  provider/customer evidence while P4-ACT-001 remains unapproved.
+provider/customer evidence while P4-ACT-001 remains unapproved.
+
+## Temporary synthetic canary runtime proof — 2026-08-16 15:29–15:30 UTC
+
+The current canary `xwa1fKpl0oqvXOKL` was temporarily activated only for two
+side-effect-free webhook tests, then immediately deactivated and re-read.
+The canary draft remained version `a26c9f7b-4326-498f-97c8-fc94b6779f22` and
+was inactive with `activeVersionId = null` after restoration.
+
+- Positive test `P4-CANARY-LIVE-A` returned `ok: true` and preserved the
+  current RF1/V2 fingerprints, non-PII `trace_id`, `config_version`,
+  `business_scope_key`, and synthetic recipient key.
+- Negative test `P4-CANARY-LIVE-BAD` returned `ok: false` and rejected
+  `turn:unknown` as `trace_id:invalid_or_missing`.
+- Both responses explicitly reported `provider_side_effect: false`,
+  `customer_state_mutation: false`, `cap_consumed: false`,
+  `handoff_created: false`, and `production_changed: false`.
+- Runtime workflow validation after restoration: 2 nodes, 1 valid
+  connection, 0 errors, 0 warnings. The canary's success/error execution
+  payload retention is disabled by design, so the n8n execution list remains
+  empty; the HTTP response is the retained sanitized test evidence.
+
+This upgrades P1-19 from structural inactive readback to `TESTED_STAGING`.
+It does not prove a provider/customer canary, production shadow, or Prompt-4
+acceptance. No active production workflow or customer/provider path changed.
 
 Post-write readback and validation:
 

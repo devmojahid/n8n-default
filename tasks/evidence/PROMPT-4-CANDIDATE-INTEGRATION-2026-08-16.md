@@ -495,3 +495,25 @@ values, fail closed on malformed or duplicate matching rows, preserve the
 safe default for an absent row, and emit a typed malformed-state block reason.
 No production path, Data Table row, provider call, activation, or customer
 side effect is in scope.
+
+## Temporary synthetic canary runtime proof — 2026-08-16 15:29–15:30 UTC
+
+The version-bound canary `xwa1fKpl0oqvXOKL` was temporarily activated for two
+synthetic webhook requests and immediately restored to inactive. It used
+current candidate fingerprints RF1 `797f75ec-1504-4afd-b10e-6899f91e48e3` and
+V2 `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee`.
+
+`P4-CANARY-LIVE-A` passed with `ok: true`, preserving `trace_id`,
+`config_version`, `business_scope_key`, and the synthetic recipient key.
+`P4-CANARY-LIVE-BAD` returned `ok: false` and rejected `turn:unknown` with
+`trace_id:invalid_or_missing`.
+
+Both sanitized responses reported no provider side effect, customer-state
+mutation, cap consumption, handoff creation, or production change. The
+canary was then re-read with `active: false`, `activeVersionId: null`, and
+runtime validation at 0 errors/0 warnings. Its success/error execution-data
+retention is intentionally disabled, so no persisted execution ID exists;
+the n8n-local HTTP responses are the exact staging evidence.
+
+Evidence level for P1-19 is now `TESTED_STAGING`. This remains synthetic
+canary evidence, not provider/customer acceptance or production shadow proof.

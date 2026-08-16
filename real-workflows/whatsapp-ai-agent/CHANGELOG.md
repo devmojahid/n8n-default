@@ -1,5 +1,20 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 4 — 2026-08-16 · Synthetic canary runtime proof
+
+The version-bound Prompt-4 contract canary
+`xwa1fKpl0oqvXOKL` at draft `a26c9f7b-4326-498f-97c8-fc94b6779f22` was
+temporarily activated for one positive and one negative synthetic webhook
+request, then restored to `active=false` with `activeVersionId=null` and
+runtime validation at zero errors/warnings. The positive case preserved
+`trace_id`, `config_version`, business scope, recipient key, and current RF1/V2
+fingerprints. The negative case rejected `turn:unknown`. Both responses
+reported no provider, customer-state, cap, handoff, or production side effect.
+Because success/error execution payload retention is disabled, no persisted
+execution ID exists; this is `TESTED_STAGING` evidence only. Provider/customer
+canary and production shadow acceptance remain approval-gated. Push performed:
+**NO**.
+
 ## Prompt 4 — 2026-08-16 · Inactive integration correction and retry-helper hardening
 
 Re-read the inactive RF1, SUB-1, and contract-canary candidates after adding

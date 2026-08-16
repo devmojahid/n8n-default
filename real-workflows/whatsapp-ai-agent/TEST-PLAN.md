@@ -24,8 +24,10 @@ RF1 includes a deterministic final semantic/language gate; SUB-1 exposes
 provider response headers, preserves one-attempt ambiguous-send protection,
 treats timeout/network markers as ambiguous even when the HTTP status is 5xx,
 and fails closed on malformed or duplicate emergency kill-switch rows. The
-canary trigger was not activated and therefore has no runtime execution
-evidence. Dynamic Wait `amount` expressions remain intentional;
+canary was temporarily activated only for positive and negative synthetic
+contract requests, then restored inactive; it returned no provider/customer
+side effects and has no persisted execution ID because success/error execution
+data retention is disabled by design. Dynamic Wait `amount` expressions remain intentional;
 the runtime validation profile accepts them, while strict validation reports
 the schema/profile type mismatch without proving a runtime defect.
 
