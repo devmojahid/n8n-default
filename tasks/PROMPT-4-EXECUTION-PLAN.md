@@ -772,3 +772,29 @@ current Meta seam, with the stronger OpenAI/Sheets/distributed-breaker claim
 recorded as a current-pilot limitation rather than manufactured acceptance.
 This is an explicit bounded disposition, not a claim that every canonical
 provider breaker is production-proven.
+
+## Final continuation re-audit — 2026-08-16 15:49 UTC
+
+The final safe re-audit was completed after the temporary canary restoration.
+
+- `test-prompt4-controls.mjs`: `173/173 PASS`; evidence remains
+  `OFFLINE_FIXTURE` and reports no provider/customer side effect.
+- `n8n-local` health: PASS; target `https://vibeacademy.cloud`; MCP/control
+  plane `2.69.0`; installed n8n server version remains `UNKNOWN`.
+- Fresh inventory: 21 workflows, 8 active, 13 inactive, 0 archived.
+- RF1, V2, the canary, and SUB-2 remain inactive and unpublished; the canary
+  has `activeVersionId = null`. Candidate execution lists remain empty.
+- State JSON parsing and `git diff --check` pass. A duplicate
+  `latest_candidate_reaudit` JSON key was removed so the durable state no
+  longer relies on last-key-wins parser behavior.
+- Strict validation still reports the dynamic Wait `amount` expression as a
+  string-versus-number type mismatch on RF1 and V2. The current local node
+  schema, official n8n documentation, Context7 result, and runtime validation
+  support expression-valued numeric parameters. The dynamic debounce/pacing
+  behavior was intentionally preserved; replacing it with a constant would be
+  a behavioral regression, not a remediation.
+- No `__p4_` temporary rows, rollout, breaker fault fixture, retry fixture,
+  credential, or customer state was created.
+
+This re-audit changes no production behavior and does not change the required
+P4-ACT-001 approval/provider/customer evidence gate.

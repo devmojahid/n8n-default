@@ -13,3 +13,10 @@ customer messages, media, or screenshots with PII belong here.
 There are no Prompt-3 actions duplicated here. P3-ACT-002 and P3-ACT-003
 remain in `tasks/PROMPT-3-HUMAN-ACTIONS.md` as historical/current owner
 deferrals and are not Prompt-4 blockers.
+
+Approval-packet note: strict-profile validation reports the known dynamic
+`Wait.amount` string-versus-number discrepancy on the RF1/V2 candidates.
+Runtime validation and the current n8n Wait schema accept expression-valued
+numeric parameters, and the dynamic debounce/pacing behavior is intentionally
+preserved. This known validator-profile discrepancy must remain visible in any
+promotion review; it is not production acceptance evidence.

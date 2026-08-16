@@ -517,3 +517,24 @@ the n8n-local HTTP responses are the exact staging evidence.
 
 Evidence level for P1-19 is now `TESTED_STAGING`. This remains synthetic
 canary evidence, not provider/customer acceptance or production shadow proof.
+
+## Final re-audit — 2026-08-16 15:49 UTC
+
+- Offline Prompt-4 control suite: `173/173 PASS`.
+- n8n-local health and inventory: PASS; 21 workflows, 8 active, 13 inactive,
+  0 archived; target `https://vibeacademy.cloud`; installed n8n version
+  `UNKNOWN`.
+- RF1, V2, the canary, and SUB-2 remained inactive and unpublished. Persisted
+  execution lists for all four remained empty.
+- State JSON parsing and `git diff --check` passed. The duplicate durable
+  `latest_candidate_reaudit` key was removed.
+- The strict Wait `amount` warning remains explicitly classified as a
+  validator/profile discrepancy. n8n's current node schema and official docs
+  support expression-driven parameters; runtime validation accepts the
+  dynamic numeric result. The configured debounce/pacing expressions were not
+  replaced with constants.
+- No temporary Prompt-4 Data Table row, rollout, breaker fixture, retry
+  fixture, credential, or customer state was created.
+
+This is a bookkeeping and evidence re-audit only. It does not promote any
+candidate or create provider/customer acceptance evidence.
