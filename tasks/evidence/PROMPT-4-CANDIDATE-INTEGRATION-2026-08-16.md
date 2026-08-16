@@ -538,3 +538,11 @@ canary evidence, not provider/customer acceptance or production shadow proof.
 
 This is a bookkeeping and evidence re-audit only. It does not promote any
 candidate or create provider/customer acceptance evidence.
+
+## P1-18 evidence-layer correction — 2026-08-16 15:55 UTC
+
+The durable issue record was corrected from `TESTED_STAGING` to
+`INACTIVE_RUNTIME`. The full P1-18 cross-workflow path has not executed in the
+candidate; the two-node canary only proves its own synthetic envelope and is
+reported separately under P1-19. This correction makes the issue record,
+Prompt-4 summary, operator table, and evidence layer consistent.

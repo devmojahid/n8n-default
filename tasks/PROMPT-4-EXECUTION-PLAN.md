@@ -798,3 +798,13 @@ The final safe re-audit was completed after the temporary canary restoration.
 
 This re-audit changes no production behavior and does not change the required
 P4-ACT-001 approval/provider/customer evidence gate.
+
+## Evidence-layer reconciliation — 2026-08-16 15:55 UTC
+
+A fresh comparison of the issue records, scoreboard, and evidence files found
+that P1-18 had been labeled `TESTED_STAGING` in one machine-state record even
+though its proof consisted of offline contracts and inactive RF1/V2 readback.
+The temporary two-node canary does not exercise the full WA-01/SUB-1
+Data-Table/Merge/Execute/no-wait/error boundary. P1-18 is therefore corrected
+to `IMPLEMENTED_STAGING` / `INACTIVE_RUNTIME`. The Prompt-4 summary counts and
+operator table now agree; no runtime artifact changed.
