@@ -204,8 +204,8 @@ current draft is `7feb02bf-b2a5-4b9d-ab65-736fe2dc421f`; no published version
 exists. The prior WA-01 candidate draft `57e18710-24c1-47e8-b091-f2b6c11ec8de`
 and canary draft `9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab` are historical
 staging references. SUB-2's original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` remains
-the rollback baseline for its inactive-only timeout/redirect change; SUB-2
-has no available version-history entries.
+the rollback baseline for its inactive-only timeout/redirect change; read-only
+n8n history also exposes entry `698`/version 1 for the prior inactive snapshot.
 
 Durable continuation bookkeeping for the breaker seam, inactive media
 hardening, current canary binding, evidence invalidation, and owner packet is
