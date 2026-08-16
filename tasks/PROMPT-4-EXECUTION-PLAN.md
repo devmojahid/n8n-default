@@ -238,7 +238,7 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 - [x] current text-dependency breaker integrated and saved candidate re-read (`7feb02bf`; inactive, unpublished)
 - [x] static/offline BREAKER tests passed in 169/169; [ ] inactive fault-injection runtime test passed
 - [x] policy/permanent exclusions passed offline; [ ] half-open/restart/stale-state runtime test passed
-- [x] rollback baseline recorded as prior n8n draft `b6cbb049`; [x] P4-ACT-001 recorded READY_FOR_USER
+- [x] rollback baseline recorded as prior inactive sender draft `82de89e1` (version history entry 697/version 17); [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production/provider/customer evidence; [ ] post-integration regression
 - [x] evidence reconciled as INACTIVE_RUNTIME with explicit bounded Data Table limitation; [x] Human Action and staging commit pending bookkeeping
 - [x] final bounded disposition: inactive Meta breaker seam is staged; distributed/restart/provider proof remains unproven
@@ -274,7 +274,7 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 - [x] candidate hardening readback and saved candidate re-read completed (`2f5c253f-cd41-43e3-8b9c-825e3fa17032`; inactive, unpublished)
 - [x] static/offline MEDIA tests passed in 169/169; [ ] inactive n8n media runtime test passed
 - [x] malformed/oversize/archive/cleanup cases passed offline; [x] HTTP schema/node/workflow validation passed; [ ] timeout/restart runtime test passed
-- [x] rollback is inactive-only to original SUB-2 draft `d0fcdb01-92a2-4902-984c-15fb94345d1d`; [x] P4-ACT-003 recorded DEFERRED_OWNER
+- [x] rollback is inactive-only to original SUB-2 draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` or read-only version-history entry 698/version 1; [x] P4-ACT-003 recorded DEFERRED_OWNER
 - [ ] promoted media version or production/provider/customer media evidence (out of scope)
 - [x] evidence reconciled as INACTIVE_RUNTIME/DEFERRED_OWNER; [x] Human Action and staging commit pending bookkeeping
 - [x] final bounded disposition: inactive media download limits are staged; activation, decoder/malware, and provider/customer proof remain deferred
