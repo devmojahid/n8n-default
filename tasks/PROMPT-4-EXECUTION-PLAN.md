@@ -880,3 +880,36 @@ requires a new exact packet for the current V2/canary versions. P4-ACT-002,
 P4-ACT-003, and P4-ACT-004 remain owner deferrals. P1-21 is outside this
 session and was not started. This evidence/state update is committed locally
 as `14de7bf` (`docs(wa-p4): record final approval invalidation`).
+
+## Fresh final baseline revalidation — 2026-08-16T18:52:34Z
+
+Fresh `n8n-local` health, inventory, full workflow reads, runtime validation,
+execution listing, Data Table search, audit, protected preflight, and the
+173-case suite were completed read-only. Production remains on the six
+approved active/published versions; RF1 `797f75ec…`, V2 `73621ac7…`, canary
+`a101495c…`, and SUB-2 `4039e693…` remain inactive/unpublished. All candidate
+execution lists are empty, all runtime validations report zero errors, and no
+`__p4_` rows exist in the eleven listed tables.
+
+The pasted P4-ACT-001 packet is still invalid because its V2 and canary
+versions are `35f9c9d2…` and `a26c9f7b…`. The current protected branch remains
+stopped; no provider/customer action is authorized by that stale packet.
+
+## Prompt-4 bookkeeping revalidation — 2026-08-16T19:18:42Z
+
+This is a documentation/state reconciliation only; it is not a runtime
+revalidation and it changes no n8n workflow, Data Table, credential, provider,
+or customer state.
+
+- Git history was checked for the prior Prompt-4 ledger discrepancy. All 20
+  previously omitted SHAs exist on `main`, have Prompt-4 subjects, and touch
+  only Prompt-4 state, plan, evidence, release-manifest, or scoped control
+  scripts. The machine-state ledger is now ordered through all 51 verified
+  Prompt-4 commits, including `a013776`.
+- `TEST-PLAN.md` now points to current inactive RF1 `797f75ec…`, V2
+  `73621ac7…`, canary `a101495c…`, and SUB-2 `4039e693…`; superseded V2
+  `35f9c9d2…` and canary `a26c9f7b…` remain historical only.
+- Current evidence remains `173/173 PASS` offline, inactive/unpublished
+  candidates, no provider/customer evidence, and no production behavior
+  change. P4-ACT-001 remains the single actionable item; P4-ACT-002 through
+  P4-ACT-004 remain owner deferrals.

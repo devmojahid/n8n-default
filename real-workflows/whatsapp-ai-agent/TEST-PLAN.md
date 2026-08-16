@@ -1,4 +1,4 @@
-# Test & Verification Plan — updated 2026-08-15
+# Test & Verification Plan — updated 2026-08-17
 
 ## Prompt 4 control seam — 2026-08-16
 
@@ -17,9 +17,16 @@ after the candidate is version-bound and re-read. Media and proactive behavior
 remain inactive/deferred.
 
 The current inactive integration candidates are RF1 `797f75ec-1504-4afd-b10e-6899f91e48e3`,
-SUB-1 `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee`, contract canary
-`a26c9f7b-4326-498f-97c8-fc94b6779f22`, and inactive media SUB-2
+SUB-1 `73621ac7-d1c9-4d24-85b8-1066153fccd7`, contract canary
+`a101495c-40e7-49c0-ba9c-c69048a99fc7`, and inactive media SUB-2
 `4039e693-e3ee-434e-a840-6294eb139461`. All are unpublished and inactive.
+The earlier SUB-1 `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee` and canary
+`a26c9f7b-4326-498f-97c8-fc94b6779f22` pointers are historical/superseded and
+must not be used for current acceptance. The exact protected P4-ACT-001
+packet is therefore invalidated until a new packet names the current V2 and
+canary drafts, an approved test identity, a UTC observation window, rollback,
+and the required evidence fields. Acceptance remains incomplete; no
+production behavior changed.
 RF1 includes a deterministic final semantic/language gate; SUB-1 exposes
 provider response headers, preserves one-attempt ambiguous-send protection,
 treats timeout/network markers as ambiguous even when the HTTP status is 5xx,

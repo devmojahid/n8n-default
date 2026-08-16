@@ -612,3 +612,42 @@ action is a new exact `P4-ACT-001` approval packet for V2
 rollback versions, test identity, UTC window, kill-switch procedure, and
 evidence requirements re-stated. Until that occurs, this record remains
 `INACTIVE_RUNTIME`/`IMPLEMENTED_STAGING` evidence only.
+
+## Fresh final baseline revalidation — 2026-08-16T18:52:34Z
+
+The protected acceptance gate was rechecked in a new read-only pass:
+
+- `n8n-local` health: `ok`; target `https://vibeacademy.cloud`; MCP/control
+  plane `2.69.0`; installed n8n server version remains `UNKNOWN`.
+- Inventory: `21` workflows, `8` active, `13` inactive, `0` archived.
+- Production active/published versions remain WA-01 `f63d7e34…`, SUB-1
+  `60c0bc9d…`, WA-03 `68bc2079…`, WA-04 `7c69bebf…`, WA-05 `18a9d1d4…`, and
+  async support `1ff4350a…`.
+- Current candidates remain inactive with `activeVersionId = null`: RF1
+  `797f75ec…`, V2 `73621ac7…`, canary `a101495c…`, and SUB-2 `4039e693…`.
+- Runtime validation passed for production WA-01/SUB-1 and all four
+  candidates with zero errors and zero invalid connections.
+- Candidate execution lists returned zero persisted executions.
+- Eleven Data Tables were listed read-only; a `__p4_` search returned zero
+  matching rows in every table.
+- Protected deployment preflight: `PASS_PROTECTED_PREFLIGHT`.
+- Side-effect-free Prompt-4 suite: `173/173 PASS`; no provider/customer side
+  effect.
+- Fresh audit at `2026-08-16T18:52:25.590Z`: `0` critical, `5` high, `14`
+  medium, `1` low; built-in audit still HTTP 403. Existing high-finding
+  mapping remains applicable and no high finding is being silently cleared.
+
+The exact authorization comparison remains unchanged and invalid for current
+V2 `73621ac7…` and canary `a101495c…`. No production write, activation,
+publication, provider request, customer test, or Data Table mutation occurred
+in this revalidation.
+
+## Bookkeeping revalidation — 2026-08-16T19:18:42Z
+
+Git history was independently checked for the Prompt-4 commit-list discrepancy.
+All 20 omitted SHAs exist on `main`, have Prompt-4 subjects, and modify only
+Prompt-4 state, plan, evidence, release-manifest, or scoped control-script
+paths. The durable Prompt-4 ledger now contains all 51 verified Prompt-4
+commits through `a013776`. This record is bookkeeping evidence only: it does
+not upgrade any runtime evidence, authorize promotion, or create
+provider/customer acceptance.
