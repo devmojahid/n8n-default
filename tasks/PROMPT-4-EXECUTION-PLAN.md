@@ -49,7 +49,8 @@ Re-read on 2026-08-16 after the production-integration continuation prompt:
   active state and saved/published version. The Meta verify utility's
   draft/published difference remains the manifest-approved exception.
 - `WA · Prompt 4 Contract Canary (INACTIVE)` remains inactive at draft
-  version `95b38d70-004a-4971-9c36-1f8aaa9f4780` with no published version.
+  version `f0b40a8f-5c39-4623-b9d3-a2ff42b6438e` with no published version;
+  its output is bound to the exact RF1x/V2 candidate versions.
 - Current audit: 0 critical, 5 high, 14 medium, 1 low across 21 workflows;
   built-in audit remains HTTP 403. No autofix was run.
 - Credential and folder listing remain API-permission limited (403); no
@@ -114,20 +115,54 @@ dependency-light so the first staging evidence can cover all ten without
 introducing PostgreSQL, Redis, queue mode, a new Data Table, an AV service, or
 another monitoring platform.
 
+## Prompt-4 inactive candidate integration — C1/C2/C3/C5
+
+The protected production branch remains unchanged. The following inactive
+candidates were built through `n8n-local`, written with validate-only
+previews before each applied update, and re-read after every write:
+
+| Candidate | Workflow ID | Draft version | Published | Active | Validation |
+|---|---|---|---|---|---|
+| WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `57e18710-24c1-47e8-b091-f2b6c11ec8de` | `null` | `false` | 89 enabled nodes, 105 valid connections, 232 expressions, 0 errors, 0 warnings |
+| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `b6cbb049-01ec-41b6-ae48-86f2919c3b8e` | `null` | `false` | 22 enabled nodes, 23 valid connections, 61 expressions, 0 errors, 0 warnings |
+
+The WA-01 candidate carries `trace_id`, `config_version`, business scope, and
+recipient identity through the changed winner/merge and caller mappings. It
+adds bounded semantic/trust envelopes without adding model tools. The SUB-1
+candidate rejects invalid identity, keeps Meta sending single-attempt, records
+redacted typed terminal metadata, and performs a last-moment read of the
+existing `wa_config_cache` kill-switch key before the provider branch. A failed
+final read blocks the side effect. No new Data Table, credential, provider,
+paid service, or production workflow was added.
+
+Every Code-node `jsCode` in both candidates was syntax-checked locally after
+the final graph writes. These are `INACTIVE_RUNTIME` structural/readback
+results only: no candidate execution, provider call, customer message, or
+production acceptance is claimed. Evidence is recorded in
+`tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md`.
+
+The production deployment lock remains parity-clean for the six active
+WhatsApp/support workflows. The manifest's older inactive-candidate draft
+pointers (`528aa1de` for RF1x and `c87aaddb` for V2) are intentionally not
+treated as production drift: they predate this unapproved staging continuation
+and are classified `APPROVED_LIVE_STATE_WITH_STALE_REPOSITORY_POINTER`. The
+current candidate versions are recorded in the Prompt-4 state/evidence, while
+the manifest release ID and all production pointers remain unchanged.
+
 ## Issue scoreboard / operator queue
 
 | Wave | Issue | Dependency | Reality | Required runtime change | Evidence invalidated | Test gate | Evidence level | Status | Commit | Human Action | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| P4-A | P1-18 | Prompt-3 `trace_id` | B — partial current production | Preserve one ingress trace and prove Data Table/Merge/Execute/no-wait/error/subworkflow continuity | P1-18 affected trace paths only; Prompt-3 content evidence inherited | TRACE-01..13 plus exact inactive candidate path | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb, 71e729a | P4-ACT-001 | Wire the smallest inactive candidate and re-read its return envelope |
-| P4-B | P1-11 | P1-18 | B — partial current production | One retry owner, typed classification, bounded attempt/elapsed budgets, Retry-After, ambiguous Meta send reconciliation, terminal ledger | SUB-1 sender/failure evidence and directly shared status paths | RETRY-01..18 plus retry/failure envelope contract | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb, 71e729a | P4-ACT-001 | Integrate only after idempotency/ambiguous-send review; do not enable native resend blindly |
+| P4-A | P1-18 | Prompt-3 `trace_id` | B — partial current production | Preserve one ingress trace and prove Data Table/Merge/Execute/no-wait/error/subworkflow continuity in the inactive WA-01/SUB-1 seam | Candidate trace/config/scope/recipient paths; unchanged Prompt-3 content evidence inherited | TRACE-01..13, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 71e729a; drafts 57e18710/b6cbb049 | P4-ACT-001 | Freeze candidate packet; promotion and runtime correlation require exact approval |
+| P4-B | P1-11 | P1-18 | B — partial current production | Keep one Meta attempt, typed classification, bounded terminal metadata, and no blind ambiguous resend in inactive SUB-1 | Candidate sender/failure/terminal paths and directly shared status evidence | RETRY-01..18, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 71e729a; draft b6cbb049 | P4-ACT-001 | Keep one-attempt behavior frozen; full Retry-After replay/DLQ remains unproven |
 | P4-B | P1-12 | P1-11 | E for text dependencies; D/F for media/Gemini | Provider+operation+business breaker with safe degradation and bounded half-open behavior | Dependency failure evidence only; normal product/handoff evidence inherited | BREAKER-01..14 plus provider-specific staging fault injection | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-001 | Choose current Data Table state contract or record pilot limitation before live wiring |
-| P4-C | P1-13 | P1-18, P1-11 | B — partial current production | Deterministic final semantic gate before SUB-1; source-backed price/stock, placeholder, language, policy, opt-out/handoff checks | Product/language/fallback/send paths if gate is wired | SEM-01..15 plus current product/source regression | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-001 | Add to inactive WA-01 candidate only after exact node contract review |
-| P4-C | P1-14 | P1-13 | B/C — partial plus offline-only | T0/T1/T2 data envelope, deterministic action allowlist, delimited retrieved content, no privileged model control | AI prompt/output and injection paths only | INJECT-01..16 plus inactive media transcript cases | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-001 | Inspect prompt field allowlist and candidate graph before any integration |
+| P4-C | P1-13 | P1-18, P1-11 | B — partial current production | Deterministic semantic envelope/fallback before the inactive sender; preserve source-backed product truth and handoff/opt-out precedence | Candidate AI output, semantic fallback, and sender intent paths | SEM-01..15, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb; drafts 57e18710/b6cbb049 | P4-ACT-001 | Freeze semantic candidate evidence; no production/provider proof yet |
+| P4-C | P1-14 | P1-13 | B/C — partial plus offline-only | T0/T1/T2 prompt boundary and bounded output rejection for instruction/secret/privilege leakage in inactive WA-01 | Candidate prompt/output/injection paths only | INJECT-01..16, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb; draft 57e18710 | P4-ACT-001 | Keep inactive; adversarial runtime evidence requires approved test packet |
 | P4-D | P1-17 | P1-18 | B/F — defensive single-business scope; full multi-tenant deferred | Reuse current business/phone binding; fail closed on wrong scope for touched reads/writes | Scope-sensitive paths only; no broad historical migration | SCOPE-01..11 plus live candidate scope fixtures | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-004 | Preserve `SINGLE_BUSINESS`; do not claim multi-tenant readiness |
 | P4-D | P1-16 | P1-17 | B/F — cleanup partial; host retention unknown | Synthetic-only dry-run and explicitly scoped deletion contract; preserve protected evidence; document host limits | No runtime evidence invalidated by dry-run-only work | RETENTION-01..12 plus WA-05 read-only audit | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-002 | Owner/legal retention decision and host access remain deferred; no real delete |
 | P4-E | P1-15 | P1-14 | D/F — staging/inactive only | Byte/signature, size, archive, timeout, MIME and cleanup controls in inactive media candidate | Media candidate evidence only; text pilot inherited | MEDIA-SEC-01..14; candidate remains inactive | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-003 | Harden candidate only; no media activation or AV purchase |
-| P4-F | P1-20 | P1-18, P1-17 | B — broad bot/admin controls partial | Safe-default feature decision, stable bucket, flag audit, final live kill veto before customer side effect | Only feature-controlled paths | FLAG-01..15 plus candidate final-boundary test | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-001 | Decide exact current feature scope; keep media/proactive flags disabled |
-| P4-F | P1-19 | P1-20 | C/F — offline only; provider/customer canary deferred | Synthetic/no-side-effect shadow envelope with version fingerprint and deduped failure signal | Canary/shadow evidence only | CANARY-01..12; no customer/provider side effect | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb, 85c3526, 8b91698 | P4-ACT-001 | Add only a controlled inactive/deployment-time canary if justified |
+| P4-F | P1-20 | P1-18, P1-17 | B — broad bot/admin controls partial | Carry kill-switch input and perform a final live config-cache read/veto immediately before the inactive sender branch | Candidate final-veto path only; baseline HMAC/product/handoff evidence inherited | FLAG-01..15, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb; drafts 57e18710/b6cbb049 | P4-ACT-001 | Freeze final-veto packet; no real rollout or provider call without approval |
+| P4-F | P1-19 | P1-20 | C/F — inactive-only; provider/customer canary deferred | Synthetic/no-side-effect shadow envelope with version fingerprint bound to RF1x/V2 and deduped failure signal | Canary/shadow evidence only | CANARY-01..12, syntax parse, inactive readback; no customer/provider side effect | INACTIVE_RUNTIME | TESTED_STAGING | 806a6bb, 85c3526, 8b91698; draft f0b40a8f | P4-ACT-001 | Keep inactive; any provider/customer canary requires exact approval |
 
 The `806a6bb` local commit contains the first control seam and its durable
 evidence. It does not imply any row is production-integrated.
@@ -147,13 +182,14 @@ workflow writes, Data Table writes, or n8n executions.
 An intentionally inactive n8n contract-canary candidate was also created for
 the P1-19 isolation boundary: `WA · Prompt 4 Contract Canary (INACTIVE)`
 (`xwa1fKpl0oqvXOKL`), version
-`95b38d70-004a-4971-9c36-1f8aaa9f4780`. It has two nodes, one valid
+`f0b40a8f-5c39-4623-b9d3-a2ff42b6438e`. It has two nodes, one valid
 connection, zero validation errors/warnings, and remains outside the
 production deployment lock. The n8n test trigger correctly refused to run it
 because activation would be required; no activation was performed, so this is
 structural staging evidence only.
-The candidate also has manual, successful-execution, and error-execution
-payload retention disabled.
+The candidate binds its synthetic output to WA-01 `57e18710-24c1-47e8-b091-f2b6c11ec8de`
+and SUB-1 `b6cbb049-01ec-41b6-ae48-86f2919c3b8e`, and has manual,
+successful-execution, and error-execution payload retention disabled.
 
 A fresh post-creation `n8n-local` inventory returned 21 workflows, 8 active,
 and 0 archived. The added candidate is the only new inventory item; this is an
@@ -169,23 +205,23 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 ### P1-18 — Correlation IDs across subworkflows
 
 - [x] baseline/current version, live gap, release disposition, candidate target, impact map, and relevant schemas verified
-- [ ] version-bound WA-01/SUB-1 implementation completed and saved candidate re-read
-- [x] static/offline TRACE tests passed in 140/140; [ ] inactive/runtime contract test passed
+- [x] version-bound WA-01/SUB-1 inactive implementation completed and saved candidate re-read (`57e18710`/`b6cbb049`)
+- [x] static/offline TRACE tests passed in 140/140; [ ] inactive/runtime contract execution not run because the path can reach external side effects
 - [x] negative missing/invalid trace tests passed; [ ] restart/concurrency/stale runtime test passed
 - [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production runtime/provider/customer evidence; [ ] post-integration regression
-- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
 - [ ] final bounded disposition
 
 ### P1-11 — Retry budgets, backoff, Retry-After, and terminal disposition
 
 - [x] baseline/current version, live gap, release disposition, candidate target, impact map, and HTTP/Data Table schemas verified
-- [ ] bounded retry owner integrated and saved candidate re-read
-- [x] static/offline RETRY tests passed in 140/140; [ ] inactive/runtime failure test passed
+- [x] bounded single-attempt/terminal sender contract integrated in inactive candidate and re-read (`b6cbb049`)
+- [x] static/offline RETRY tests passed in 140/140; [ ] inactive/runtime failure test not run because no safe provider stub is attached
 - [x] permanent/ambiguous/exhaustion cases passed offline; [ ] restart/concurrency/duplicate runtime test passed
 - [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production/provider/customer evidence; [ ] post-integration regression
-- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
 - [ ] final bounded disposition
 
 ### P1-12 — Dependency-specific circuit breakers
@@ -202,24 +238,24 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 ### P1-13 — Semantic response assertions
 
 - [x] baseline/current version, active-path gap, release disposition, candidate target, impact map, and AI/parser schemas verified
-- [ ] deterministic final send gate integrated and saved candidate re-read
-- [x] static/offline SEM tests passed in 140/140; [ ] inactive/runtime semantic test passed
+- [x] bounded semantic envelope/fallback integrated into the inactive WA-01 candidate and saved/re-read (`57e18710`)
+- [x] static/offline SEM tests passed in 140/140; [ ] inactive/runtime semantic execution not run because the candidate can call model/provider paths
 - [x] placeholder/unknown/invented-fact cases passed offline; [ ] provider/customer language/fallback evidence
 - [ ] bounded repair/retry and stale-state runtime test passed
 - [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production runtime/provider/customer evidence; [ ] post-integration regression
-- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
 - [ ] final bounded disposition
 
 ### P1-14 — Retrieved-content and prompt-injection boundaries
 
 - [x] baseline/current version, trust gap, release disposition, candidate target, impact map, and AI/tool schemas verified
-- [ ] runtime trust/action boundary integrated and saved candidate re-read
-- [x] static/offline INJECT tests passed in 140/140; [ ] inactive/runtime adversarial test passed
+- [x] T0/T1/T2 prompt boundary and bounded output rejection integrated into inactive WA-01 and saved/re-read (`57e18710`)
+- [x] static/offline INJECT tests passed in 140/140; [ ] inactive/runtime adversarial execution not run because no isolated model stub is attached
 - [x] malicious content/allowlist cases passed offline; [ ] runtime restart/stale-path test passed
 - [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production/provider/customer evidence; [ ] post-integration regression
-- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
 - [ ] final bounded disposition
 
 ### P1-15 — Inactive media hardening
@@ -258,12 +294,12 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 ### P1-20 — Feature flags, deterministic rollout, and kill switch
 
 - [x] baseline/current version, final-veto gap, release disposition, target, impact map, and schemas verified
-- [ ] final veto integrated and saved candidate re-read
-- [x] static/offline FLAG tests passed in 140/140; [ ] inactive n8n final-boundary runtime test passed
+- [x] final veto integrated and saved/re-read in inactive WA-01/SUB-1 (`57e18710`/`b6cbb049`)
+- [x] static/offline FLAG tests passed in 140/140; [ ] inactive n8n final-boundary execution not run because the candidate is intentionally inactive
 - [x] invalid/stable-bucket/precedence cases passed offline; [ ] restart/stale-config runtime test passed
 - [x] rollback/current baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production runtime/provider/customer evidence; [ ] post-integration regression
-- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
 - [ ] final bounded disposition
 
 ### P1-19 — Synthetic canary and shadow isolation
@@ -274,7 +310,7 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 - [x] side-effect isolation cases passed offline; [ ] version-bound n8n canary execution passed
 - [x] rollback is removal/inactive state; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] provider/customer canary or production shadow evidence; [ ] post-integration regression
-- [x] evidence reconciled as OFFLINE_FIXTURE/INACTIVE_RUNTIME; [x] Human Action and staging commits recorded
+- [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
 - [ ] final bounded disposition
 
 ## Evidence inheritance and invalidation map
@@ -344,14 +380,14 @@ The safe Prompt-4 staging execution is complete for this session. All ten
 canonical issues were opened, classified, researched, exercised by the
 140-case offline contract suite, and recorded in the machine state. The
 inactive canary candidate was re-read at
-`95b38d70-004a-4971-9c36-1f8aaa9f4780`, validated with zero errors/warnings,
-and confirmed inactive; its two trigger attempts were refused without
-activation and its execution/evaluation lists are empty.
+`f0b40a8f-5c39-4623-b9d3-a2ff42b6438e`, validated with zero errors/warnings,
+syntax-checked, and confirmed inactive; its prior trigger attempts were
+refused without activation and its execution/evaluation lists remain empty.
 
 Fresh `n8n-local` parity reads show the six approved production/support
 workflow IDs and draft/published versions still match the deployment lock;
-the only additional workflow is the deliberate inactive Prompt-4 candidate
-outside that lock. The final audit scanned 21 workflows with 0 critical, 5
+the additional Prompt-4 integration candidates remain deliberately inactive
+and outside that lock. The final audit scanned 21 workflows with 0 critical, 5
 high, 14 medium, and 1 low finding; the candidate's expected unauthenticated
 webhook warning is staging-only and was not auto-fixed.
 
@@ -362,5 +398,8 @@ Therefore:
   integration/provider/customer acceptance was authorized or proven;
 - current human action queue remains `P4-ACT-001` (`READY_FOR_USER`) plus the
   legitimate owner deferrals `P4-ACT-002` through `P4-ACT-004`;
+- read-only config-cache inspection found no temporary Prompt-4 kill-switch
+  row; no temporary rollout, breaker fault, retry fixture, credential, or
+  customer state was created;
 - `P1-21` remains the next canonical issue, but must not be executed in this
   session.
