@@ -424,6 +424,7 @@ Therefore, at the prior checkpoint:
 - `P1-21` remains the next canonical issue, but must not be executed in this
   session.
 
-The bounded continuation bookkeeping commit is `a7cce5d`. Push was not
-performed. Prompt-4 acceptance remains approval/provider/customer-evidence
-gated; this file records no production promotion.
+The bounded continuation bookkeeping commits are `a7cce5d` and `572f96f`.
+Push was not performed. Prompt-4 acceptance remains
+approval/provider/customer-evidence gated; this file records no production
+promotion.
