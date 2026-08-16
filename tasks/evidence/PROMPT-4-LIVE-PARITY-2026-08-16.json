@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "captured_at": "2026-08-16T17:59:01.677Z",
+  "captured_at": "2026-08-16T20:16:14.273Z",
   "target_instance": "https://vibeacademy.cloud",
   "management_route": "n8n-local",
   "health": {
     "status": "ok",
-    "checked_at": "2026-08-16T17:59:01.677Z",
+    "checked_at": "2026-08-16T20:16:14.273Z",
     "installed_n8n_version": "UNKNOWN",
     "n8n_control_plane_version": "2.69.0",
     "api_target": "https://vibeacademy.cloud"
@@ -23,7 +23,7 @@
       "active": true,
       "published_version_id": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
       "draft_version_id": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
-      "updated_at": "2026-08-15T10:06:21.975Z",
+      "updated_at": "2026-08-16T20:13:44.264Z",
       "node_count": 94
     },
     "UauPWBGKfCHRD2SH": {
@@ -32,7 +32,7 @@
       "active": true,
       "published_version_id": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
       "draft_version_id": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
-      "updated_at": "2026-08-15T08:49:59.639Z",
+      "updated_at": "2026-08-16T20:13:34.983Z",
       "node_count": 19
     },
     "Mpjm0J2RnXZV1azn": {
@@ -115,7 +115,7 @@
       "active": false,
       "published_version_id": null,
       "draft_version_id": "797f75ec-1504-4afd-b10e-6899f91e48e3",
-      "updated_at": "2026-08-16T14:11:42.373Z",
+      "updated_at": "2026-08-16T20:13:12.776Z",
       "node_count": 94
     },
     "V2mTqvY6wx57jKMg": {
@@ -124,7 +124,7 @@
       "active": false,
       "published_version_id": null,
       "draft_version_id": "73621ac7-d1c9-4d24-85b8-1066153fccd7",
-      "updated_at": "2026-08-16T17:49:51.264Z",
+      "updated_at": "2026-08-16T20:13:56.520Z",
       "node_count": 30
     },
     "0Nzkbi3rTdU4Tr6W": {
@@ -212,5 +212,5 @@
     }
   },
   "parity_result": "PASS_CURRENT_TRACKED_WORKFLOWS_AND_CANDIDATE_STATES_MATCH_RELEASE_LOCK",
-  "evidence_scope": "Fresh read-only n8n-local health, inventory, and full workflow reads; no workflow activation, publication, provider call, customer message, or Data Table mutation."
+  "evidence_scope": "Fresh final read-only n8n-local health, inventory, and full workflow reads after the authorized Prompt-4 candidate rollback. RF1/V2 candidates are inactive/unpublished, the pre-Prompt-4 WA-01/SUB-1 baselines are active, media remains inactive, and synthetic acceptance rows were cleaned."
 }

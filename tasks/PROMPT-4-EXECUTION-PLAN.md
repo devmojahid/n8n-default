@@ -947,3 +947,62 @@ exposure, one 30-minute UTC window, final kill-switch procedure, and required
 provider/status evidence. The approved test identity and window remain
 unconfirmed, so the packet is `READY_FOR_USER`, not `VERIFIED`; no duplicate
 Human Action was created and no protected action was taken.
+
+## Protected P4-ACT-001 acceptance window opened — 2026-08-16T19:55:55Z
+
+The owner supplied a replacement approval for the exact current candidate
+versions. Fresh read-only preflight verified the target
+`https://vibeacademy.cloud`, branch `main`, unrelated worktree preservation,
+21 workflows (8 active, 13 inactive, 0 archived), all six current production
+rollback pointers, exact RF1/V2/canary/SUB-2 draft versions, inactive and
+unpublished candidate state, runtime validation with 0 errors/0 warnings,
+173/173 Prompt-4 control fixtures, artifact/secret scan, protected deployment
+preflight, no candidate executions, and zero temporary `__p4_` rows. The
+previous stale authorization is recorded as
+`SUPERSEDED_BY_OWNER_P4_ACT_001_CURRENT_VERSION_APPROVAL`.
+
+The existing accepted status/lease/handoff records resolve exactly one
+`APPROVED_TEST_IDENTITY`; its raw number is intentionally not emitted. The
+authorized UTC window is:
+
+`P4_ACCEPTANCE_WINDOW_START = 2026-08-16T19:55:55Z`
+
+`P4_ACCEPTANCE_WINDOW_END = 2026-08-16T20:25:55Z`
+
+Only the exact RF1/V2 candidates may be promoted. The canary is permitted for
+its no-side-effect test and must return inactive afterward. SUB-2 remains
+inactive. No media, proactive messaging, new infrastructure, broad rollout,
+or P1-21 work is authorized.
+
+## Protected acceptance attempt — blocked and rolled back — 2026-08-16
+
+The owner replacement authorization matched RF1 `797f75ec-1504-4afd-b10e-6899f91e48e3`,
+V2 `73621ac7-d1c9-4d24-85b8-1066153fccd7`, and canary
+`a101495c-40e7-49c0-ba9c-c69048a99fc7`. The authorized window was
+`2026-08-16T19:55:55Z` through `2026-08-16T20:25:55Z`.
+
+The exact RF1/V2 candidates were briefly promoted. The version-bound canary
+positive and negative tests passed with no side effects and the canary was
+restored inactive. A signed acceptance inbound reached RF1 execution `6715482`
+but exposed a mandatory cross-workflow defect: `📥 Buffer Insert` returned a
+replacement Data Table row without the trace/config/scope envelope, and
+`🏁 Winner + Merge` had `config_version` and scope but no `trace_id`. The path
+did not reach SUB-1 or a provider call. This invalidates the frozen candidate
+for current Prompt-4 acceptance; no candidate repair is permitted under the
+current authorization.
+
+The owner-authorized rollback was completed in dependency order. Old SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185` was restored first, old WA-01
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` was then restored, and RF1/V2 were
+deactivated. The synthetic buffer/dedupe marker was dry-run checked and
+deleted; final table search found no marker or temporary `__p4_` state.
+Final runtime readback at `2026-08-16T20:16:14.273Z` was `21 total / 8 active /
+13 inactive / 0 archived`, with media and canary inactive.
+
+Current Prompt-4 acceptance disposition is `NOT_COMPLETE`. The single next
+blocker is:
+
+`NEW_VERSION_APPROVAL_REQUIRED — fix RF1 trace_id preservation across the buffer/Data Table and Winner + Merge boundary, create a new exact candidate version, and obtain fresh P4-ACT-001 approval before any further promotion or provider/customer test.`
+
+Do not repeat the acceptance window or owner test for the unchanged frozen
+candidate. Do not start P1-21.

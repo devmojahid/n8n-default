@@ -25,8 +25,10 @@ The earlier SUB-1 `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee` and canary
 must not be used for current acceptance. The exact protected P4-ACT-001
 packet is therefore invalidated until a new packet names the current V2 and
 canary drafts, an approved test identity, a UTC observation window, rollback,
-and the required evidence fields. Acceptance remains incomplete; no
-production behavior changed.
+and the required evidence fields. Acceptance remains incomplete; the approved
+candidates were temporarily promoted and then rolled back after a mandatory
+trace-continuity defect; the current production state is restored to the prior
+baseline.
 RF1 includes a deterministic final semantic/language gate; SUB-1 exposes
 provider response headers, preserves one-attempt ambiguous-send protection,
 treats timeout/network markers as ambiguous even when the HTTP status is 5xx,
@@ -37,6 +39,20 @@ side effects and has no persisted execution ID because success/error execution
 data retention is disabled by design. Dynamic Wait `amount` expressions remain intentional;
 the runtime validation profile accepts them, while strict validation reports
 the schema/profile type mismatch without proving a runtime defect.
+
+## Prompt 4 protected acceptance attempt — rolled back
+
+The exact owner-approved RF1/V2 candidates were briefly promoted inside the
+authorized window and then rolled back after RF1 execution `6715482` exposed a
+real cross-workflow contract failure. `📥 Buffer Insert` returned a replacement
+row without the required trace/config/scope envelope; `🏁 Winner + Merge`
+retained `config_version` and scope but lost `trace_id`, and no downstream
+sender execution was reached. Old WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`
+and old SUB-1 `60c0bc9d-5e08-444a-b102-1b05abf6f185` are active again. RF1,
+V2, the canary, the HMAC probe, and media SUB-2 are inactive. The synthetic
+buffer/dedupe rows were removed after dry-run confirmation. This is a blocking
+negative runtime result, not Prompt-4 acceptance; fix the candidate and obtain
+fresh version-bound approval before repeating any protected test.
 
 > Rule (from hard experience): `validate_workflow` passing and a green execution prove
 > NOTHING about correctness — most nodes deliberately continue on error so customers

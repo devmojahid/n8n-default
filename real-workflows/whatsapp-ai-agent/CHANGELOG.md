@@ -1,5 +1,20 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 4 — 2026-08-16 · Protected acceptance blocked and rolled back
+
+The owner-approved exact RF1 `797f75ec-1504-4afd-b10e-6899f91e48e3` and V2
+`73621ac7-d1c9-4d24-85b8-1066153fccd7` candidates were promoted only inside
+the recorded 30-minute acceptance window. A signed, approved-identity test
+reached RF1 execution `6715482` and exposed a real trace-continuity defect:
+the buffer/Data Table write and `Winner + Merge` boundary lost `trace_id`, so
+the path did not reach the sender. No provider message or status evidence was
+created. The owner-authorized rollback restored WA-01
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` and SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`; RF1/V2 and all test/media workflows
+are inactive. Synthetic buffer/dedupe rows were removed after dry-run
+confirmation. Prompt-4 acceptance is **NOT_COMPLETE** and requires a minimal
+new RF1 candidate plus fresh P4-ACT-001 approval. Push performed: **NO**.
+
 ## Prompt 4 — 2026-08-16 · Synthetic canary runtime proof
 
 The version-bound Prompt-4 contract canary

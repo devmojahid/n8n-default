@@ -690,3 +690,94 @@ identity, and observation window.
 
 Current packet status is `READY_FOR_USER`, not `VERIFIED`. No production or
 provider/customer action was performed while preparing it.
+
+## Owner replacement approval and protected window — 2026-08-16T19:55:55Z
+
+The owner replaced the stale version-mismatched authorization with an exact
+approval for RF1 `797f75ec-1504-4afd-b10e-6899f91e48e3`, V2
+`73621ac7-d1c9-4d24-85b8-1066153fccd7`, and the no-side-effect canary
+`a101495c-40e7-49c0-ba9c-c69048a99fc7`. SUB-2
+`4039e693-e3ee-434e-a840-6294eb139461` remains explicitly not approved for
+activation or promotion.
+
+Fresh preflight immediately before the protected write verified the exact
+candidate/production version pointers, inactive/unpublished candidate state,
+target `https://vibeacademy.cloud`, 21-workflow inventory (8 active, 13
+inactive), runtime validation with zero errors and warnings, `173/173 PASS`
+offline controls, clean artifact/secret scan, protected deployment preflight,
+zero candidate executions, and no temporary `__p4_` rows. The accepted
+Prompt-3 status/lease/handoff evidence resolves one existing
+`APPROVED_TEST_IDENTITY`; no raw phone value is stored here.
+
+`P4_ACCEPTANCE_WINDOW_START = 2026-08-16T19:55:55Z`
+
+`P4_ACCEPTANCE_WINDOW_END = 2026-08-16T20:25:55Z`
+
+The prior authorization is superseded as
+`SUPERSEDED_BY_OWNER_P4_ACT_001_CURRENT_VERSION_APPROVAL`. This section
+authorizes only the frozen RF1/V2 promotion and bounded acceptance sequence;
+media, proactive messaging, broad rollout, new infrastructure, and P1-21
+remain excluded.
+
+## Protected acceptance attempt and authorized rollback — 2026-08-16
+
+The replacement P4-ACT-001 authorization matched the frozen RF1, V2, and
+canary versions exactly. The one authorized window was recorded as:
+
+`P4_ACCEPTANCE_WINDOW_START = 2026-08-16T19:55:55Z`
+
+`P4_ACCEPTANCE_WINDOW_END = 2026-08-16T20:25:55Z`
+
+The exact RF1 and V2 candidates were activated for the bounded acceptance
+attempt. The canary was temporarily activated for its version-bound positive
+and negative no-side-effect contract requests and was restored inactive. The
+media SUB-2 candidate remained inactive throughout.
+
+The required signed inbound probe used the existing no-persistence P1D HMAC
+harness at version `36086f3c-5d95-4af0-8711-64e0d3d47c7e` only to calculate a
+raw-body signature for `APPROVED_TEST_IDENTITY`; the harness was restored
+inactive immediately. The unsigned probe first produced execution `6715144`
+and HTTP `401` at the RF1 signature gate, proving fail-closed behavior without
+a sender/provider side effect.
+
+The signed probe produced RF1 execution `6715482`
+(`2026-08-16T20:11:49.597Z` to `2026-08-16T20:11:57.801Z`). It exposed a
+genuine mandatory defect in the frozen RF1 candidate:
+
+- `🚦 Route Events` carried a non-unknown `trace_id`, `config_version`, and
+  business scope.
+- `📥 Buffer Insert` returned a replacement Data Table row without the
+  required trace/config/scope envelope.
+- `🏁 Winner + Merge` retained `config_version` and scope but had no
+  `trace_id`.
+- No downstream sender, SUB-1 execution, provider message ID, status callback,
+  or customer-visible result was produced.
+
+This is a real P1-18 field-continuity failure at the buffer/Data Table/Merge
+boundary and is unsafe to promote. The frozen candidate was not repaired under
+the current authorization. The authorized rollback was performed in dependency
+order: old SUB-1 `60c0bc9d-5e08-444a-b102-1b05abf6f185` was restored first, old
+WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` was then restored, and RF1/V2 were
+deactivated. Final readback at `2026-08-16T20:16:14.273Z` showed the old
+production versions active, RF1/V2 inactive and unpublished, the canary
+inactive, SUB-2 inactive, and inventory `21 total / 8 active / 13 inactive / 0
+archived`.
+
+The synthetic inbound marker left by the failed candidate path was removed from
+the exact `wa_buffer` and `wa_dedupe` rows after dry-run confirmation. A fresh
+read-only search across all 11 Data Tables found no remaining marker and no
+temporary `__p4_` state. No provider/customer acceptance evidence exists: the
+only signed request stopped before sender execution, and HTTP `200` from the
+webhook is not delivery proof.
+
+Targeted regressions after rollback passed: raw-byte HMAC `12/12`, product
+source contract `9/9`, prompt-injection corpus `18` runtime/offline cases,
+single-business isolation `9/9`, consent contract `12/12`, Prompt-3 offline
+contract `17/17`, and Prompt-4 control suite `173/173`. These do not repair or
+accept the frozen candidate. P4-ACT-001 is therefore exhausted for these
+versions and the exact next gate is `NEW_VERSION_APPROVAL_REQUIRED` after a
+minimal RF1 trace-continuity correction and fresh version-bound approval.
+
+`PROMPT 4 ACCEPTANCE = NOT_COMPLETE`
+
+`P1-21 EXECUTED = NO`

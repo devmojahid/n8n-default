@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-16T17:59:01.677Z",
-  "last_updated_by": "Codex Prompt 4 continuation: fresh n8n-local parity reconciliation",
+  "last_updated_at": "2026-08-16T20:16:14.273Z",
+  "last_updated_by": "Codex Prompt 4 protected acceptance: exact candidate rollback after trace continuity defect",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
@@ -612,7 +612,7 @@
       "active": true,
       "published_version_id": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
       "draft_version_id": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
-      "last_modified_at": "2026-08-15T10:06:21.975Z",
+      "last_modified_at": "2026-08-16T20:13:44.264Z",
       "node_count": 94,
       "connection_count": 75,
       "prompt3_promotion": {"candidate_workflow_id": "RF1x7PyBvOOYTB6Z", "candidate_version_id": "528aa1de-a82b-4bb3-8cbe-a9ccb59c49ca", "rollback_version_id": "8b585104-c136-401b-9cce-c1555202d3c0"},
@@ -671,7 +671,7 @@
       "active": true,
       "published_version_id": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
       "draft_version_id": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
-      "last_modified_at": "2026-08-15T08:49:59.639Z",
+      "last_modified_at": "2026-08-16T20:13:34.983Z",
       "node_count": 19,
       "connection_count": 14,
       "prompt3_promotion": {"candidate_workflow_id": "V2mTqvY6wx57jKMg", "candidate_version_id": "c87aaddb-fc80-41aa-9833-6bb43f063650", "rollback_version_id": "45f21d13-2260-436a-a79b-070843ea9dfc"},
@@ -1405,6 +1405,48 @@
       "scope": "non-customer media/provider and fallback evidence; not real WhatsApp acceptance"
     }
   ],
+  "prompt4_acceptance_attempt": {
+    "authorization": "OWNER_P4_ACT_001_CURRENT_VERSION_APPROVAL",
+    "approved_candidates": {
+      "WA-01": {
+        "workflow_id": "RF1x7PyBvOOYTB6Z",
+        "version_id": "797f75ec-1504-4afd-b10e-6899f91e48e3"
+      },
+      "SUB-1": {
+        "workflow_id": "V2mTqvY6wx57jKMg",
+        "version_id": "73621ac7-d1c9-4d24-85b8-1066153fccd7"
+      },
+      "contract_canary": {
+        "workflow_id": "xwa1fKpl0oqvXOKL",
+        "version_id": "a101495c-40e7-49c0-ba9c-c69048a99fc7"
+      }
+    },
+    "window": {
+      "start_utc": "2026-08-16T19:55:55Z",
+      "end_utc": "2026-08-16T20:25:55Z"
+    },
+    "promotion": {
+      "performed": true,
+      "rf1_active_version": "797f75ec-1504-4afd-b10e-6899f91e48e3",
+      "v2_active_version": "73621ac7-d1c9-4d24-85b8-1066153fccd7",
+      "provider_customer_evidence": "NOT_CORRELATED",
+      "blocking_execution_id": "6715482",
+      "blocking_defect": "RF1 lost trace_id after the wa_buffer Data Table write and Winner + Merge boundary; no downstream sender execution was reached."
+    },
+    "rollback": {
+      "performed": true,
+      "wa01_active_version": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+      "sub1_active_version": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
+      "rf1_active": false,
+      "v2_active": false,
+      "media_active": false,
+      "synthetic_rows_cleaned": true,
+      "current_release_restored": true
+    },
+    "status": "NEW_VERSION_APPROVAL_REQUIRED",
+    "p1_21_executed": false,
+    "push_performed": false
+  },
   "rollback": {
     "primary_artifact": "real-workflows/whatsapp-ai-agent/v1.1.1/",
     "immutable_baseline": "real-workflows/whatsapp-ai-agent/live-baseline-2026-07-31T17-20-33Z/",
