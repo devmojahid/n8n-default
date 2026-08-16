@@ -3138,7 +3138,7 @@
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-16T15:30:23Z",
+    "last_updated_at": "2026-08-16T15:49:48Z",
     "counter_basis": "Derived from prompt4_issues: P1-18/P1-11/P1-12/P1-13/P1-14/P1-20 are IMPLEMENTED_STAGING with current inactive candidate readback; P1-15/P1-16/P1-17/P1-19 remain TESTED_STAGING, with P1-19 upgraded to TESTED_STAGING after two temporary side-effect-free canary webhook responses and restoration to inactive. The post-hardening offline suite is 173/173 PASS. No issue has production-integrated evidence; stronger media, multi-tenant, host-retention, and distributed reliability guarantees remain deferred or unproven."
   },
   "prompt4_issues": [
