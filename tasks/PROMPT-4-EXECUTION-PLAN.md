@@ -519,7 +519,8 @@ Fresh `n8n-local` reads after the last candidate correction confirm:
 
 This is the final staging/readback evidence for the continuation. It does not
 replace P4-ACT-001, provider/status correlation, customer-visible acceptance,
-or production Prompt-4 acceptance.
+or production Prompt-4 acceptance. The bounded candidate/state/checker
+reconciliation was committed locally as `358e64e`; no push was performed.
 
 ## Evidence inheritance and invalidation map
 

@@ -260,7 +260,8 @@ have zero execution and evaluation runs. The instance audit found 0 critical,
 5 high, 14 medium, and 1 low findings; built-in audit and credential reads
 remain HTTP 403. Eleven Data Tables were listed read-only and no row/table was
 mutated. This remains `INACTIVE_RUNTIME` evidence, not provider/customer or
-production acceptance.
+production acceptance. The final candidate/state/checker reconciliation is in
+local commit `358e64e`; no push was performed.
 
 ## Manifest/parity note
 
