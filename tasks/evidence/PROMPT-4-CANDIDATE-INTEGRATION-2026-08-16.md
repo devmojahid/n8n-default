@@ -129,3 +129,6 @@ approval. The active production versions remain the rollback baseline:
 
 No production promotion, provider correlation, customer-visible acceptance,
 or full Prompt-4 acceptance is claimed by this evidence.
+
+Durable local record: `6a1085f`
+(`docs(wa-p4): record inactive candidate integration checkpoint`).

@@ -3,7 +3,7 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-16T11:08:12Z",
+  "last_updated_at": "2026-08-16T11:12:28Z",
   "last_updated_by": "Codex Prompt 4 production-integration continuation C5 staging readback",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
@@ -3043,7 +3043,7 @@
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       }
     ],
-    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67"],
+    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "6a1085f"],
     "commit_reconciliation": {
       "checked_at": "2026-08-16T10:20:57Z",
       "previous_snapshot_omitted": ["6406d9e", "a7ab47a", "355003a", "f5d7b67"],
@@ -3124,7 +3124,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live change; preserve current f63/60c0 versions and existing version history.",
-      "commit": "806a6bb, 71e729a; n8n drafts 57e18710/b6cbb049",
+      "commit": "806a6bb, 71e729a, 6a1085f; n8n drafts 57e18710/b6cbb049",
       "remaining_limitation": "Candidate readback and validation are not execution/provider/customer proof. Active status/handoff tables do not persist trace/config columns, and production promotion remains gated.",
       "next_action": "Freeze this candidate packet for P4-ACT-001; do not promote or call the provider without exact approval."
     },
@@ -3147,7 +3147,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "Keep live SUB-1 no-resend behavior until a version-bound candidate proves ambiguity handling; restore prior version from n8n history if promoted candidate regresses.",
-      "commit": "806a6bb, 71e729a; n8n draft b6cbb049",
+      "commit": "806a6bb, 71e729a, 6a1085f; n8n draft b6cbb049",
       "remaining_limitation": "No live retry/Retry-After/provider reconciliation execution proof. Existing wa_errors metadata is a terminal projection, not a replayable durable DLQ; no exactly-once or zero-duplicate claim.",
       "next_action": "Keep one-attempt behavior frozen and include the ambiguity/terminal limitation in the P4-ACT-001 packet."
     },
@@ -3193,7 +3193,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live gate change; current f63 product/source path remains the rollback baseline.",
-      "commit": "806a6bb; n8n drafts 57e18710/b6cbb049",
+      "commit": "806a6bb, 6a1085f; n8n drafts 57e18710/b6cbb049",
       "remaining_limitation": "Candidate validation/readback is not an execution or customer/provider proof; language remains UNVERIFIED when deterministic evidence is insufficient, and production promotion is not approved.",
       "next_action": "Freeze semantic candidate evidence and request only the exact protected acceptance packet if promotion is desired."
     },
@@ -3216,7 +3216,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No active prompt graph change; preserve current f63 version and inactive media state.",
-      "commit": "806a6bb; n8n draft 57e18710",
+      "commit": "806a6bb, 6a1085f; n8n draft 57e18710",
       "remaining_limitation": "No inactive adversarial execution or production/provider/customer evidence; no claim of perfect prompt-injection resistance, and no privileged action tool path is currently proven.",
       "next_action": "Keep candidate inactive and include the bounded trust controls and remaining adversarial-runtime gap in the approval packet."
     },
@@ -3308,7 +3308,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md", "xwa1fKpl0oqvXOKL version f0b40a8f-5c39-4623-b9d3-a2ff42b6438e structural readback: inactive, 2 nodes, 1 valid connection, 0 errors/warnings, candidate versions bound in Code node"],
       "human_action": "P4-ACT-001",
       "rollback": "No scheduled/live canary installed; no cleanup required beyond local fixture.",
-      "commit": "806a6bb, 85c3526, 8b91698; n8n draft f0b40a8f",
+      "commit": "806a6bb, 85c3526, 8b91698, 6a1085f; n8n draft f0b40a8f",
       "remaining_limitation": "Synthetic fixture and inactive candidate are not production runtime proof and cannot validate provider health or customer acceptance; the candidate trigger was refused without activation.",
       "next_action": "Keep the version-bound canary inactive; any provider/customer canary remains behind P4-ACT-001."
     },
@@ -3331,7 +3331,7 @@
       "evidence": ["tasks/evidence/PROMPT-4-OFFLINE-CONTROL-HARNESS-2026-08-16.md", "tasks/evidence/PROMPT-4-CANDIDATE-INTEGRATION-2026-08-16.md"],
       "human_action": "P4-ACT-001",
       "rollback": "No live flag or rollout changed; current baseline remains active and media/proactive remain disabled.",
-      "commit": "806a6bb; n8n drafts 57e18710/b6cbb049",
+      "commit": "806a6bb, 6a1085f; n8n drafts 57e18710/b6cbb049",
       "remaining_limitation": "Candidate readback is not execution/provider/customer proof. No current feature has an approved real percentage rollout, and no 0%→100% change was made.",
       "next_action": "Freeze the final-veto candidate packet for P4-ACT-001; do not promote or call the provider without exact approval."
     }
