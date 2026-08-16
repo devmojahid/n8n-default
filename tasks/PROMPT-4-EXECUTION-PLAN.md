@@ -74,8 +74,9 @@ current Git history and are direct Prompt-4 state/bookkeeping commits:
 | `f5d7b67` | Corrected the Prompt-3 handoff pointer and finalized state pointers |
 
 They changed only `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`; no
-unrelated work is being staged. The machine-state commit list will be
-reconciled additively in the next bounded local state commit.
+unrelated work is being staged. The continuation candidate/evidence record is
+now committed locally in `6a1085f`, with pointer reconciliation in `3f929ef`
+and final machine-state pointer bookkeeping in `1318691`.
 
 ## Canonical scope
 
@@ -403,3 +404,6 @@ Therefore:
   customer state was created;
 - `P1-21` remains the next canonical issue, but must not be executed in this
   session.
+
+Durable continuation commits: `6a1085f`, `3f929ef`, `1318691`. Push was not
+performed.
