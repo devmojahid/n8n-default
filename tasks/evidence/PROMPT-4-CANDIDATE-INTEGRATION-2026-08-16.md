@@ -263,6 +263,17 @@ mutated. This remains `INACTIVE_RUNTIME` evidence, not provider/customer or
 production acceptance. The final candidate/state/checker reconciliation is in
 local commit `358e64e`; no push was performed.
 
+## Fresh read-only re-audit — 2026-08-16 14:38 UTC
+
+No runtime write occurred after the recorded candidate versions. Fresh
+`n8n-local` health and inventory remain `ok`, 21 workflows total, 8 active,
+13 inactive, and 0 archived. RF1, V2, the canary, and SUB-2 remain inactive
+and unpublished; all four validate with zero errors/warnings and have zero
+executions and evaluation runs. The audit remains 0 critical, 5 high, 14
+medium, and 1 low; 11 Data Tables were listed read-only and no `__p4_`
+temporary rows were found. P4-ACT-001 is still `READY_FOR_USER`, so this is
+still staging evidence rather than production acceptance.
+
 ## Manifest/parity note
 
 The production deployment lock remains unchanged and matches the six active

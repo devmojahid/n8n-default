@@ -522,6 +522,18 @@ replace P4-ACT-001, provider/status correlation, customer-visible acceptance,
 or production Prompt-4 acceptance. The bounded candidate/state/checker
 reconciliation was committed locally as `358e64e`; no push was performed.
 
+## Fresh read-only re-audit — 2026-08-16 14:38 UTC
+
+No production or candidate write occurred after the prior checkpoint. A fresh
+`n8n-local` health/inventory read remains `ok` at `https://vibeacademy.cloud`
+with 21 workflows, 8 active, 13 inactive, and 0 archived. RF1, V2, the
+contract canary, and SUB-2 remain inactive/unpublished at the recorded current
+draft versions and all four validate with zero errors/warnings. Their execution
+and evaluation lists remain empty. The instance audit remains 0 critical, 5
+high, 14 medium, and 1 low; 11 Data Tables were listed read-only and the
+`__p4_` temporary-row search returned zero rows. P4-ACT-001 remains
+`READY_FOR_USER`; no new provider/customer evidence exists.
+
 ## Evidence inheritance and invalidation map
 
 Inherited without invalidation:
