@@ -22,7 +22,7 @@ manifest comparison.
   handoff paths. It is not reused as proof for a changed Prompt-4 path.
 - Current n8n target is the approved `n8n-local` route to
   `https://vibeacademy.cloud`; installed n8n server version is `UNKNOWN`.
-- Fresh inventory is 20 workflows, 8 active, 0 archived. Media and test
+- Fresh inventory is 21 workflows, 8 active, 0 archived. Media and test
   candidates remain inactive. The async Sheets support workflow is active as
   an intentional noncritical dependency despite stale inactive wording in its
   name; that is recorded as a metadata discrepancy, not silently changed.
@@ -35,6 +35,46 @@ manifest comparison.
 - No Prompt-4 production write, activation, customer/provider test,
   credential change, Data Table mutation, or external side effect has been
   performed by this plan so far.
+
+## Prompt-4 continuation baseline — C0
+
+Re-read on 2026-08-16 after the production-integration continuation prompt:
+
+- `C0 = BASELINE_FROZEN` for the protected production branch.
+- `n8n-local` is connected to `https://vibeacademy.cloud`; the installed n8n
+  server version remains `UNKNOWN` and is not inferred from MCP `2.69.0`.
+- Fresh inventory is **21 workflows, 8 active, 13 inactive, 0 archived**.
+  The previous count of 20 is stale bookkeeping, not functional drift.
+- The six WhatsApp production/support workflows match the deployment lock in
+  active state and saved/published version. The Meta verify utility's
+  draft/published difference remains the manifest-approved exception.
+- `WA · Prompt 4 Contract Canary (INACTIVE)` remains inactive at draft
+  version `95b38d70-004a-4971-9c36-1f8aaa9f4780` with no published version.
+- Current audit: 0 critical, 5 high, 14 medium, 1 low across 21 workflows;
+  built-in audit remains HTTP 403. No autofix was run.
+- Credential and folder listing remain API-permission limited (403); no
+  credential value was exposed. Data Table inspection was read-only.
+- The 140/140 Prompt-4 fixture passed again. It remains `OFFLINE_FIXTURE`,
+  not runtime/provider/customer acceptance.
+- No exact P4-ACT-001 approval packet covering named candidate versions,
+  rollout/test window, rollback, and evidence fields was found. Protected
+  production integration remains gated.
+
+## Prompt-4 commit reconciliation
+
+The four SHAs omitted by the previous machine-state snapshot were verified in
+current Git history and are direct Prompt-4 state/bookkeeping commits:
+
+| Commit | Verified scope |
+|---|---|
+| `6406d9e` | Reconciled Prompt-4 state, 140-case references, and issue commit pointers |
+| `a7ab47a` | Linked the Prompt-4 canary guard commit in state |
+| `355003a` | Recorded Prompt-4 execution/final-reconciliation state |
+| `f5d7b67` | Corrected the Prompt-3 handoff pointer and finalized state pointers |
+
+They changed only `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`; no
+unrelated work is being staged. The machine-state commit list will be
+reconciled additively in the next bounded local state commit.
 
 ## Canonical scope
 
@@ -119,6 +159,123 @@ A fresh post-creation `n8n-local` inventory returned 21 workflows, 8 active,
 and 0 archived. The added candidate is the only new inventory item; this is an
 approved staging addition outside the production deployment lock, not a
 production behavior change or unexplained functional drift.
+
+## Prompt-4 Acceptance Continuation Checklist
+
+This checklist is version/evidence-aware. A checked offline or staging item is
+not production acceptance. `P4-ACT-001` remains the protected promotion gate;
+P4-ACT-002/003/004 remain legitimate owner deferrals.
+
+### P1-18 — Correlation IDs across subworkflows
+
+- [x] baseline/current version, live gap, release disposition, candidate target, impact map, and relevant schemas verified
+- [ ] version-bound WA-01/SUB-1 implementation completed and saved candidate re-read
+- [x] static/offline TRACE tests passed in 140/140; [ ] inactive/runtime contract test passed
+- [x] negative missing/invalid trace tests passed; [ ] restart/concurrency/stale runtime test passed
+- [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
+- [ ] promoted version; [ ] production runtime/provider/customer evidence; [ ] post-integration regression
+- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [ ] final bounded disposition
+
+### P1-11 — Retry budgets, backoff, Retry-After, and terminal disposition
+
+- [x] baseline/current version, live gap, release disposition, candidate target, impact map, and HTTP/Data Table schemas verified
+- [ ] bounded retry owner integrated and saved candidate re-read
+- [x] static/offline RETRY tests passed in 140/140; [ ] inactive/runtime failure test passed
+- [x] permanent/ambiguous/exhaustion cases passed offline; [ ] restart/concurrency/duplicate runtime test passed
+- [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
+- [ ] promoted version; [ ] production/provider/customer evidence; [ ] post-integration regression
+- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [ ] final bounded disposition
+
+### P1-12 — Dependency-specific circuit breakers
+
+- [x] baseline/current version, live gap, release disposition, candidate targets, impact map, and schemas verified
+- [ ] current text-dependency breaker integrated and saved candidate re-read
+- [x] static/offline BREAKER tests passed in 140/140; [ ] inactive fault-injection runtime test passed
+- [x] policy/permanent exclusions passed offline; [ ] half-open/restart/stale-state runtime test passed
+- [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
+- [ ] promoted version; [ ] production/provider/customer evidence; [ ] post-integration regression
+- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [ ] final bounded disposition
+
+### P1-13 — Semantic response assertions
+
+- [x] baseline/current version, active-path gap, release disposition, candidate target, impact map, and AI/parser schemas verified
+- [ ] deterministic final send gate integrated and saved candidate re-read
+- [x] static/offline SEM tests passed in 140/140; [ ] inactive/runtime semantic test passed
+- [x] placeholder/unknown/invented-fact cases passed offline; [ ] provider/customer language/fallback evidence
+- [ ] bounded repair/retry and stale-state runtime test passed
+- [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
+- [ ] promoted version; [ ] production runtime/provider/customer evidence; [ ] post-integration regression
+- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [ ] final bounded disposition
+
+### P1-14 — Retrieved-content and prompt-injection boundaries
+
+- [x] baseline/current version, trust gap, release disposition, candidate target, impact map, and AI/tool schemas verified
+- [ ] runtime trust/action boundary integrated and saved candidate re-read
+- [x] static/offline INJECT tests passed in 140/140; [ ] inactive/runtime adversarial test passed
+- [x] malicious content/allowlist cases passed offline; [ ] runtime restart/stale-path test passed
+- [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
+- [ ] promoted version; [ ] production/provider/customer evidence; [ ] post-integration regression
+- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [ ] final bounded disposition
+
+### P1-15 — Inactive media hardening
+
+- [x] baseline/current version, media inactive state, current gap, release disposition, target, impact map, and binary/media schemas verified
+- [ ] candidate hardening readback and saved candidate re-read completed
+- [x] static/offline MEDIA tests passed in 140/140; [ ] inactive n8n media runtime test passed
+- [x] malformed/oversize/archive/cleanup cases passed offline; [ ] timeout/restart runtime test passed
+- [x] rollback is inactive-only; [x] P4-ACT-003 recorded DEFERRED_OWNER
+- [ ] promoted media version or production/provider/customer media evidence (out of scope)
+- [x] evidence reconciled as OFFLINE_FIXTURE/DEFERRED_OWNER; [x] Human Action and staging commit recorded
+- [ ] final bounded disposition
+
+### P1-16 — Retention/deletion controls
+
+- [x] baseline/current version, application/host gap, release disposition, targets, impact map, and storage paths verified
+- [ ] destructive runtime workflow integrated (not currently authorized) or candidate readback after change
+- [x] static dry-run/retention tests passed in 140/140; [ ] inactive n8n deletion runtime test passed
+- [x] wildcard/legal-hold/protected-row cases passed offline; [ ] restart/recovery runtime test passed
+- [x] rollback/no-live-delete recorded; [x] P4-ACT-002 recorded DEFERRED_OWNER
+- [ ] production deletion/provider/customer evidence without explicit approval
+- [x] evidence reconciled as OFFLINE_FIXTURE/DEFERRED_OWNER; [x] Human Action and staging commit recorded
+- [ ] final bounded disposition
+
+### P1-17 — Defensive single-business scope
+
+- [x] baseline/current version, current-scope gap, release disposition, targets, impact map, and Data Table schemas verified
+- [ ] touched-boundary checks integrated and saved candidate re-read
+- [x] static SCOPE tests passed in 140/140; [ ] inactive n8n wrong-scope runtime test passed
+- [x] wrong-scope read/write cases passed offline; [ ] restart/stale scope runtime test passed
+- [x] rollback/no-migration recorded; [x] P4-ACT-004 recorded DEFERRED_OWNER
+- [ ] cross-business production/provider/customer evidence (full multi-tenant is deferred)
+- [x] evidence reconciled as OFFLINE_FIXTURE/DEFERRED_OWNER; [x] Human Action and staging commit recorded
+- [ ] final bounded disposition
+
+### P1-20 — Feature flags, deterministic rollout, and kill switch
+
+- [x] baseline/current version, final-veto gap, release disposition, target, impact map, and schemas verified
+- [ ] final veto integrated and saved candidate re-read
+- [x] static/offline FLAG tests passed in 140/140; [ ] inactive n8n final-boundary runtime test passed
+- [x] invalid/stable-bucket/precedence cases passed offline; [ ] restart/stale-config runtime test passed
+- [x] rollback/current baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
+- [ ] promoted version; [ ] production runtime/provider/customer evidence; [ ] post-integration regression
+- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
+- [ ] final bounded disposition
+
+### P1-19 — Synthetic canary and shadow isolation
+
+- [x] baseline/current version, runtime gap, release disposition, inactive target, impact map, and schemas verified
+- [ ] version-bound runtime shadow integrated; [x] existing candidate saved/re-read
+- [x] static/offline CANARY tests passed in 140/140; [x] candidate remains inactive with no published version
+- [x] side-effect isolation cases passed offline; [ ] version-bound n8n canary execution passed
+- [x] rollback is removal/inactive state; [x] P4-ACT-001 recorded READY_FOR_USER
+- [ ] provider/customer canary or production shadow evidence; [ ] post-integration regression
+- [x] evidence reconciled as OFFLINE_FIXTURE/INACTIVE_RUNTIME; [x] Human Action and staging commits recorded
+- [ ] final bounded disposition
 
 ## Evidence inheritance and invalidation map
 
