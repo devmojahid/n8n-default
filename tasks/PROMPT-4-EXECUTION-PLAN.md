@@ -913,3 +913,26 @@ or customer state.
   candidates, no provider/customer evidence, and no production behavior
   change. P4-ACT-001 remains the single actionable item; P4-ACT-002 through
   P4-ACT-004 remain owner deferrals.
+
+## Current runtime readback after bookkeeping — 2026-08-16T19:27:01Z
+
+The final read-only `n8n-local` readback after the documentation commit
+returned the same protected state:
+
+- Health was `ok` for `https://vibeacademy.cloud`; MCP/control-plane version is
+  `2.69.0`, installed n8n server version remains `UNKNOWN`, and the available
+  MCP update was not applied.
+- Inventory is 21 workflows, 8 active, 13 inactive, and 0 archived. The six
+  production/support workflows retain the approved active versions; RF1,
+  V2, the current canary, and SUB-2 retain their current inactive drafts.
+- Full readback confirms RF1 `797f75ec…`, V2 `73621ac7…`, canary
+  `a101495c…`, and SUB-2 `4039e693…`, all inactive/unpublished with
+  `activeVersionId = null`. Runtime validation returned `valid=true` for all
+  four candidates.
+- The current audit generated at `2026-08-16T19:27:01.340Z` remains 0
+  critical, 5 high, 14 medium, and 1 low; built-in audit remains HTTP 403.
+  No high finding was silently cleared or auto-fixed.
+
+No workflow write, activation, publication, Data Table mutation, credential
+operation, provider request, or customer test occurred. The stale
+version-bound P4-ACT-001 packet remains invalid.

@@ -651,3 +651,18 @@ paths. The durable Prompt-4 ledger now contains all 51 verified Prompt-4
 commits through `a013776`. This record is bookkeeping evidence only: it does
 not upgrade any runtime evidence, authorize promotion, or create
 provider/customer acceptance.
+
+## Current runtime readback after bookkeeping — 2026-08-16T19:27:01Z
+
+The final read-only `n8n-local` readback returned health `ok` for
+`https://vibeacademy.cloud`, inventory `21` workflows (`8` active, `13`
+inactive, `0` archived), and unchanged production/support pointers. RF1
+`797f75ec…`, V2 `73621ac7…`, canary `a101495c…`, and SUB-2 `4039e693…` were
+read back inactive/unpublished with `activeVersionId = null`; runtime
+validation returned `valid=true` for each candidate. The audit generated at
+`2026-08-16T19:27:01.340Z` remains `0` critical, `5` high, `14` medium, and
+`1` low, with built-in audit HTTP 403. No high finding was auto-fixed.
+
+This readback made no workflow or data mutation and does not change the
+invalidated P4-ACT-001 authorization or the absence of provider/customer
+acceptance evidence.
