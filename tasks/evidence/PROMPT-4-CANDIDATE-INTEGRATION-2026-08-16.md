@@ -781,3 +781,6 @@ minimal RF1 trace-continuity correction and fresh version-bound approval.
 `PROMPT 4 ACCEPTANCE = NOT_COMPLETE`
 
 `P1-21 EXECUTED = NO`
+
+Durable acceptance-attempt and rollback evidence was committed locally in
+`85e4930` (`docs(wa-p4): record blocked acceptance rollback`).

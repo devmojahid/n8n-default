@@ -1006,3 +1006,10 @@ blocker is:
 
 Do not repeat the acceptance window or owner test for the unchanged frozen
 candidate. Do not start P1-21.
+
+## Durable reconciliation commit
+
+The scoped acceptance evidence, rollback/parity records, machine state, and
+Human Action update were committed locally in `85e4930`
+(`docs(wa-p4): record blocked acceptance rollback`). Unrelated worktree
+changes remain unstaged and untouched. No push was performed.
