@@ -71,10 +71,13 @@ for (const id of [...productionIds, ...candidateIds]) {
     required(classification.expected_published_version_id === null, `inactive workflow ${id} cannot have a published version in the lock`);
   }
   required(['PRODUCTION', 'INACTIVE_CANDIDATE', 'TEST_ONLY'].includes(classification.classification), `invalid classification for ${id}`);
-  const exportPath = resolveRepoPath(entry.export_file);
-  required(fs.existsSync(exportPath), `export artifact missing for ${id}: ${entry.export_file}`);
-  if (fs.existsSync(exportPath)) {
-    required(sha256(exportPath) === entry.sha256, `export hash mismatch for ${id}`);
+  required(typeof entry.export_file === 'string' && entry.export_file.length > 0, `export artifact path is required for ${id}`);
+  if (typeof entry.export_file === 'string' && entry.export_file.length > 0) {
+    const exportPath = resolveRepoPath(entry.export_file);
+    required(fs.existsSync(exportPath), `export artifact missing for ${id}: ${entry.export_file}`);
+    if (fs.existsSync(exportPath)) {
+      required(sha256(exportPath) === entry.sha256, `export hash mismatch for ${id}`);
+    }
   }
 }
 

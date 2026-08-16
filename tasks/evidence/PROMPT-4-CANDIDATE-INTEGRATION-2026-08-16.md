@@ -17,10 +17,10 @@ not prove production behavior, provider delivery, or customer acceptance.
 
 | Candidate | Workflow ID | Draft version | Active | Published version | Validation |
 |---|---|---:|---:|---:|---|
-| WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `96de294e-799d-4d65-a069-06903c460a42` | `false` | `null` | 0 errors, 0 warnings |
-| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `e9b7e99e-817c-4872-9b77-fb87c80a8760` | `false` | `null` | 0 errors, 0 warnings |
-| Contract canary | `xwa1fKpl0oqvXOKL` | `b51b53ca-281b-46ed-909a-c91331d4e91d` | `false` | `null` | 0 errors, 0 warnings |
-| SUB-2 inactive media candidate | `6Ge4MJ3DgB9xKEYo` | `2f5c253f-cd41-43e3-8b9c-825e3fa17032` | `false` | `null` | 0 errors, 0 warnings |
+| WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `797f75ec-1504-4afd-b10e-6899f91e48e3` | `false` | `null` | 0 errors, 0 warnings |
+| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `4c75e8e3-615b-4bc9-bcef-774a301952f6` | `false` | `null` | 0 errors, 0 warnings |
+| Contract canary | `xwa1fKpl0oqvXOKL` | `0a235767-91ad-482c-b237-a5a234d649b5` | `false` | `null` | 0 errors, 0 warnings |
+| SUB-2 inactive media candidate | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | `false` | `null` | 0 errors, 0 warnings |
 
 ## Implemented candidate seams
 
@@ -111,11 +111,12 @@ not prove production behavior, provider delivery, or customer acceptance.
 - the current HTTP Request schema exposes no native maximum response-byte
   option, so post-download byte validation remains necessary and memory
   exhaustion before validation is an unresolved inactive-candidate limitation;
-- the candidate was re-read after the write at draft version
-  `2f5c253f-cd41-43e3-8b9c-825e3fa17032`, remains inactive and unpublished, and
-  its original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` is the local
-  rollback baseline; read-only n8n history also exposes entry `698`/version 1
-  for the prior inactive snapshot;
+- the candidate was re-read after the retry-node correction at draft version
+  `4039e693-e3ee-434e-a840-6294eb139461`, remains inactive and unpublished;
+  prior candidate draft `2f5c253f-cd41-43e3-8b9c-825e3fa17032` is the immediate
+  candidate rollback point, while original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d`
+  remains the broader rollback baseline; read-only n8n history exposes entry
+  `714`/version 2 and prior entry `698`/version 1;
 - no archive processor, pixel/dimension sandbox, malware scanner, real media
   download, provider call, or customer-visible media test was introduced.
 
@@ -128,10 +129,10 @@ not prove production behavior, provider delivery, or customer acceptance.
     0 warnings.
   - SUB-1: 29 enabled runtime nodes, 31 valid connections, 80 expressions,
     0 errors, 0 warnings at current draft
-    `e9b7e99e-817c-4872-9b77-fb87c80a8760`.
+  `4c75e8e3-615b-4bc9-bcef-774a301952f6`.
 - `n8n_validate_workflow` runtime profile passed for inactive SUB-2:
   64 enabled nodes, 96 valid connections, 39 expressions, 0 errors, and 0
-  warnings at draft `2f5c253f-cd41-43e3-8b9c-825e3fa17032`.
+  warnings at draft `4039e693-e3ee-434e-a840-6294eb139461`.
 - all four changed SUB-2 HTTP Request node configurations passed current
   `n8n-local` runtime node validation; filtered readback confirmed the exact
   timeout, redirect, and credential-forwarding settings.
@@ -155,20 +156,111 @@ not prove production behavior, provider delivery, or customer acceptance.
   reach Meta, OpenAI, Sheets, or customer state; activation/provider testing
   requires the protected P4-ACT-001 packet.
 
-The inactive canary now emits the exact WA-01 candidate version
-`96de294e-799d-4d65-a069-06903c460a42` and SUB-1 candidate version
-`e9b7e99e-817c-4872-9b77-fb87c80a8760` as its binding. Its Code node was
-re-read after the patch, contains no literal backslash-newline escaping, and
-passes `node --check`; the binding correction is saved as canary draft
-`b51b53ca-281b-46ed-909a-c91331d4e91d`. The canary remains inactive. Its
-webhook trigger was refused without activation, so no execution was created.
-The prior canary drafts are historical staging evidence only.
+## Latest inactive-only correction — 2026-08-16 13:40–13:47 UTC
+
+The prior SUB-1/canary pointers in this record are superseded by this
+correction wave. Official n8n HTTP Request documentation states that
+“Include Response Headers and Status” returns the response body together with
+headers and status; the body is therefore not guaranteed to be at the
+top-level node item. Source:
+[n8n HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest).
+
+- Before: SUB-1 draft `e9b7e99e-817c-4872-9b77-fb87c80a8760`, where
+  `🧾 Validate Provider Response` read `messages` only from the top-level
+  item despite `📤 Send` requesting the full response envelope.
+- After: SUB-1 draft `4c75e8e3-615b-4bc9-bcef-774a301952f6`, where the
+  validator safely unwraps direct and nested error bodies, extracts the
+  provider message ID/status/code, normalizes `Retry-After`, and emits only
+  bounded non-secret response metadata.
+- The same correction made both success and terminal failure envelopes safe
+  when the optional `🧾 Classify Cosmetic Outcome` node is skipped. Success
+  reads the already-executed provider validator; terminal failure reads its
+  current input envelope and falls back to `COSMETIC_NOT_RUN`.
+- The inactive canary was rebound from SUB-1 `e9b7e99e…` to
+  `4c75e8e3-615b-4bc9-bcef-774a301952f6`; its current draft is
+  `940afe8a-44b3-445c-9e95-2429a3c6cf17` and it remains inactive/unpublished.
+- Isolated synthetic checks compiled the corrected Code node and exercised
+  full-response success (`body.messages[0].id`), malformed success, and
+  HTTP 429/error-body responses with `Retry-After`; no provider, customer,
+  Data Table, or workflow execution side effect occurred.
+- The correction invalidates only the superseded inactive SUB-1/canary
+  structural readback. Active production evidence remains inherited because
+  no active graph, published version, credential, or provider path changed.
+- Candidate-only rollback is SUB-1 draft
+  `e9b7e99e-817c-4872-9b77-fb87c80a8760`; canary draft
+  `b51b53ca-281b-46ed-909a-c91331d4e91d`. No rollback was needed.
+
+At that intermediate 13:47 checkpoint, the canary emitted the then-current
+WA-01 candidate version `96de294e-799d-4d65-a069-06903c460a42` and SUB-1
+candidate version `4c75e8e3-615b-4bc9-bcef-774a301952f6` as its binding. Its
+Code node was re-read, syntax-checked, and validated with zero
+errors/warnings. The webhook trigger remained correctly refused while
+inactive; no execution was created. The later 14:12 semantic/canary
+correction below supersedes that binding.
 
 A read-only `wa_config_cache` key inventory found no temporary
 `__p4_emergency_kill_switch` row and zero rows for
 `__p4_breaker_meta_send_business:current`; values were suppressed. No temporary
 rollout, breaker fault, retry fixture, credential, or customer state was
 created by this continuation.
+
+## Latest inactive semantic/canary correction — 2026-08-16 14:12 UTC
+
+The inactive RF1 semantic gate was re-read against the current gap audit. Its
+previous language assertion only failed for Bangla input and its unsupported
+price check focused on currency-marked values. The candidate-only correction
+adds deterministic Latin-script mismatch handling for English responses,
+preserves mixed-language handling, blocks unsupported bare numeric price/stock
+claims, and selects the language-appropriate safe fallback.
+
+RF1 current draft: `797f75ec-1504-4afd-b10e-6899f91e48e3` (history entry
+715/version 30), inactive/unpublished; 89 enabled nodes, 105 valid
+connections, 241 expressions, 0 validation errors/warnings. Synthetic
+execution covered unknown numeric price, English→Bangla mismatch,
+Bangla→English mismatch, and mixed-language cases. No provider, customer,
+Data Table, or workflow execution side effect occurred.
+
+The inactive canary was rebound from `940afe8a-44b3-445c-9e95-2429a3c6cf17`
+to `0a235767-91ad-482c-b237-a5a234d649b5` (history entry 716/version 11).
+It now accepts canonical `business_scope_key` with a safe backward-compatible
+`business_scope` fallback and binds RF1 `797f75ec…` plus SUB-1 `4c75e8e3…`.
+Valid and missing-field synthetic runs proved the canary envelope and its
+false side-effect fields. Both workflows remain inactive/unpublished. The
+previous RF1 `96de294e…` and canary `940afe8a…` are immediate candidate
+rollback points; production versions are unchanged.
+
+## Latest inactive media retry correction — 2026-08-16 14:06 UTC
+
+Read-only inspection found that `🔗 Resolve Media URL Retry` had an empty HTTP
+Request `options` object while the primary media URL resolver already carried
+the intended limits. Using the current `n8n-local` HTTP Request schema, the
+retry node was updated only in inactive SUB-2 workflow
+`6Ge4MJ3DgB9xKEYo` with a 5-second timeout, a three-hop redirect cap, and
+`sendCredentialsOnCrossOriginRedirect=false`.
+
+The new draft is
+`4039e693-e3ee-434e-a840-6294eb139461` (history entry 714/version 2),
+unpublished and inactive. The workflow re-read has 64 enabled nodes, 96 valid
+connections, 39 expressions, and 0 validation errors/warnings. This
+invalidates only the prior inactive media retry-node readback; the previous
+candidate draft `2f5c253f-cd41-43e3-8b9c-825e3fa17032` remains the immediate
+candidate rollback point. Media was not activated and no provider/customer
+request was made.
+
+## Final read-only acceptance-continuation readback — 2026-08-16 14:23 UTC
+
+Fresh `n8n-local` reads after the final candidate corrections confirm health
+`ok` for `https://vibeacademy.cloud`, 21 workflows, 8 active, 13 inactive,
+and 0 archived. The approved active production/support versions are unchanged
+(WA-01 `f63d7e34…`, SUB-1 `60c0bc9d…`, WA-03 `68bc2079…`, WA-04 `7c69bebf…`,
+WA-05 `18a9d1d4…`, and async support `1ff4350a…`). The final RF1/V2/canary/SUB-2
+drafts remain inactive and unpublished at `797f75ec…`, `4c75e8e3…`,
+`0a235767…`, and `4039e693…`; all four validate with zero errors/warnings and
+have zero execution and evaluation runs. The instance audit found 0 critical,
+5 high, 14 medium, and 1 low findings; built-in audit and credential reads
+remain HTTP 403. Eleven Data Tables were listed read-only and no row/table was
+mutated. This remains `INACTIVE_RUNTIME` evidence, not provider/customer or
+production acceptance.
 
 ## Manifest/parity note
 
@@ -181,6 +273,14 @@ production pointers, this is classified as
 `STAGING_CANDIDATE_POINTER_STALE`, not production functional drift. The
 current draft IDs are recorded above and in the Prompt-4 machine state; the
 manifest was not rewritten as a production release artifact.
+
+The repository-side checker was also exercised in `--manifest-only` mode. It
+previously crashed on missing `export_file` values; the scoped checker fix now
+fails closed with structured errors for the pre-existing GUK5cNasnlD1OUpS
+classification/published mismatch and missing export paths on
+GUK5cNasnlD1OUpS, V2mTqvY6wx57jKMg, and 0Nzkbi3rTdU4Tr6W. This improves
+diagnostic behavior but does not make the manifest pass and does not alter any
+workflow or production release pointer.
 
 ## Invalidation and rollback
 
@@ -198,14 +298,17 @@ approval. The active production versions remain the rollback baseline:
 No production promotion, provider correlation, customer-visible acceptance,
 or full Prompt-4 acceptance is claimed by this evidence.
 
-The prior SUB-1 candidate draft `82de89e1-1f5f-45c0-a4ea-b05100fa8a60` remains in
-n8n version history as the rollback point for this inactive-only change. The
-current draft is `e9b7e99e-817c-4872-9b77-fb87c80a8760`; no published version
-exists. The prior WA-01 candidate draft `57e18710-24c1-47e8-b091-f2b6c11ec8de`
-and canary draft `9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab` are historical
-staging references. SUB-2's original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` remains
-the rollback baseline for its inactive-only timeout/redirect change; read-only
-n8n history also exposes entry `698`/version 1 for the prior inactive snapshot.
+The final current inactive drafts are RF1 `797f75ec-1504-4afd-b10e-6899f91e48e3`,
+SUB-1 `4c75e8e3-615b-4bc9-bcef-774a301952f6`, and canary
+`0a235767-91ad-482c-b237-a5a234d649b5`; none has a published version. The
+immediate candidate rollback points are RF1 `96de294e-799d-4d65-a069-06903c460a42`,
+SUB-1 `e9b7e99e-817c-4872-9b77-fb87c80a8760`, canary
+`940afe8a-44b3-445c-9e95-2429a3c6cf17`, and SUB-2
+`2f5c253f-cd41-43e3-8b9c-825e3fa17032`; earlier drafts remain in n8n version
+history. SUB-2's original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d`
+remains the broader rollback baseline for its inactive-only timeout/redirect
+change; read-only n8n history also exposes entry `698`/version 1 for the prior
+inactive snapshot.
 
 Durable continuation bookkeeping for the breaker seam, inactive media
 hardening, current canary binding, evidence invalidation, and owner packet is
