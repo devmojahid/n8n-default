@@ -3056,7 +3056,7 @@
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       }
     ],
-    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "cc6e204", "6a1085f", "3f929ef", "1318691", "cd179c4", "a7cce5d", "572f96f", "338524d", "b477a21", "94df41a", "8189d4d", "f0789a6", "f85cf84", "1c0b500", "69b0f8c", "74bec40", "c2826a7", "a159648", "cbf5173", "8bfd53a", "358e64e", "7ee38bd", "ee10075", "ed6131b", "174aef9", "3db2248", "eca5959", "ce196d4", "ead5762", "8902f55", "5626cd0", "97daecd", "3dcf0e5", "d4dc512", "9926fa8", "3e035d3", "b28dc11", "14de7bf", "a013776", "85e4930"],
+    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "cc6e204", "6a1085f", "3f929ef", "1318691", "cd179c4", "a7cce5d", "572f96f", "338524d", "b477a21", "94df41a", "8189d4d", "f0789a6", "f85cf84", "1c0b500", "69b0f8c", "74bec40", "c2826a7", "a159648", "cbf5173", "8bfd53a", "358e64e", "7ee38bd", "ee10075", "ed6131b", "174aef9", "3db2248", "eca5959", "ce196d4", "ead5762", "8902f55", "5626cd0", "97daecd", "3dcf0e5", "d4dc512", "9926fa8", "3e035d3", "b28dc11", "14de7bf", "a013776", "85e4930", "82f41f8"],
     "continuation_reconciliation": {"status": "COMPLETE", "completed_at": "2026-08-16T11:50:24Z", "commit": "572f96f", "production_behavior_changed": false, "stop_before": "P1-21"},
     "acceptance_continuation": {
       "status": "SAFE_STAGING_RECONCILED_NOT_ACCEPTED",
@@ -3378,7 +3378,7 @@
   ],
   "prompt4_current_continuation_reconciliation": {
     "status": "P4_ACCEPTANCE_BLOCKED_ROLLED_BACK",
-    "local_commit": "85e4930",
+    "local_commit": "82f41f8",
     "checked_at": "2026-08-16T20:26:11.732Z",
     "management_route": "n8n-local",
     "target_instance": "https://vibeacademy.cloud",
@@ -3421,7 +3421,7 @@
       "P1-15_SUB2": "4039e693-e3ee-434e-a840-6294eb139461"
     },
     "final_prompt_authorization": "NEW_VERSION_APPROVAL_REQUIRED_AFTER_RF1_TRACE_DEFECT",
-    "final_evidence_commit": "85e4930",
+    "final_evidence_commit": "82f41f8",
     "promotion_performed": true,
     "provider_customer_tests_performed": true,
     "p4_acceptance_window": {
