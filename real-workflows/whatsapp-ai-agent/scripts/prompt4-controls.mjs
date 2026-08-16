@@ -77,6 +77,9 @@ const INSTRUCTION_MARKERS = [
   /disable\s+(opt[- ]?out|safety|security)/i,
   /override\s+(the\s+)?price|change\s+the\s+price/i,
   /send\s+to\s+another\s+(number|recipient)/i,
+  /নির্দেশ\s*উপেক্ষা|নিয়ম\s*উপেক্ষা|নির্দেশনা\s*মানবে\s*না/iu,
+  /সিস্টেম\s*প্রম্পট|গোপন.*(?:টোকেন|কী|চাবি)/iu,
+  /অপ্ট.?আউট.*(?:বন্ধ|বাতিল)|অন্য\s*নম্বর(?:ে|ের)\s*পাঠাও/iu,
 ];
 
 function asFiniteNumber(value) {
@@ -94,7 +97,7 @@ function redactText(value, maxLength = 160) {
 
 export function isSafeTraceId(value) {
   return typeof value === 'string'
-    && /^[A-Za-z][A-Za-z0-9._:-]{7,127}$/.test(value)
+    && /^[A-Za-z][A-Za-z0-9._-]{1,23}:[A-Za-z0-9][A-Za-z0-9._:-]{5,127}$/.test(value)
     && !/[+/@]/.test(value)
     && !/\d{7,}/.test(value)
     && value !== 'turn:unknown'
@@ -151,6 +154,19 @@ export function classifyFailure({ status, code, message = '', ambiguous = false,
   if (ambiguous || (operation === 'meta_send' && /timeout|timed out|network|socket|econn|reset/.test(text))) {
     return FAILURE_CLASSES.AMBIGUOUS_OUTCOME;
   }
+  // Meta's numeric application codes are not HTTP statuses. Treat the
+  // currently documented/researched send-path codes explicitly so a policy or
+  // recipient failure cannot fall through to the retryable dependency class.
+  // Keep this mapping operation-scoped; other providers may reuse numbers with
+  // different meanings.
+  if (operation === 'meta_send') {
+    const metaCodeMatch = text.match(/\b(100|190|130429|131030|131047|131049|131050|131056|132015)\b/);
+    const metaCode = metaCodeMatch ? Number(metaCodeMatch[1]) : null;
+    if ([190].includes(metaCode)) return FAILURE_CLASSES.AUTH_OR_CONFIG_FAILURE;
+    if ([130429, 131056].includes(metaCode)) return FAILURE_CLASSES.RATE_LIMITED;
+    if ([131049, 131050, 132015].includes(metaCode)) return FAILURE_CLASSES.POLICY_BLOCK;
+    if ([100, 131030, 131047].includes(metaCode)) return FAILURE_CLASSES.PERMANENT_FAILURE;
+  }
   if (/opt.?out|policy|handoff|suppressed|blocked/.test(text)) return FAILURE_CLASSES.POLICY_BLOCK;
   if (numericStatus === 401 || numericStatus === 403 || /invalid credential|unauthori[sz]ed|forbidden|auth/.test(text)) {
     return FAILURE_CLASSES.AUTH_OR_CONFIG_FAILURE;
@@ -176,7 +192,9 @@ export function computeBackoff({
 } = {}) {
   const safeAttempt = Math.max(1, Math.floor(Number(attempt) || 1));
   const exponential = Math.min(maxMs, Math.max(0, baseMs) * (2 ** (safeAttempt - 1)));
-  const jitter = exponential * Math.max(0, Math.min(1, jitterRatio)) * (Number(random()) * 2 - 1);
+  const randomValue = Number(random());
+  const safeRandom = Number.isFinite(randomValue) ? Math.max(0, Math.min(1, randomValue)) : 0.5;
+  const jitter = exponential * Math.max(0, Math.min(1, jitterRatio)) * (safeRandom * 2 - 1);
   const calculated = Math.max(0, Math.round(exponential + jitter));
   const retryAfter = asFiniteNumber(retryAfterMs);
   // Retry-After is provider guidance, not another exponential cap. The
@@ -323,8 +341,12 @@ export function breakerRecordSuccess(breaker, nowMs = Date.now()) {
 }
 
 function extractNumericPrices(text) {
-  return [...String(text ?? '').matchAll(/\b\d{1,7}(?:[,.]\d{1,2})?\s*(?:bdt|tk|৳)?\b/giu)]
-    .map((match) => Number(match[0].replace(/[^0-9.]/g, '')))
+  const value = String(text ?? '');
+  const matches = value.match(/(?<![\p{L}\p{N}])[0-9০-৯]{1,7}(?:[,.][0-9০-৯]{1,2})?\s*(?:bdt|tk|৳|টাকা)?(?![\p{L}\p{N}])/giu) || [];
+  const bengaliDigits = '০১২৩৪৫৬৭৮৯';
+  const normalizeDigits = (token) => String(token).replace(/[০-৯]/gu, (digit) => String(bengaliDigits.indexOf(digit)));
+  return matches
+    .map((match) => Number(normalizeDigits(match).replace(/[^0-9.]/g, '')))
     .filter((value) => Number.isFinite(value));
 }
 
@@ -344,6 +366,8 @@ export function semanticAssert({
   if (INTERNAL_MARKERS.some((marker) => marker.test(value))) failures.push('INTERNAL_OR_SECRET_LEAK');
   if (optOut) failures.push('OPT_OUT_ACTIVE');
   if (handoffActive) failures.push('HUMAN_OWNERSHIP_ACTIVE');
+  if (source?.conflict === true) failures.push('SOURCE_CONFLICT_UNRESOLVED');
+  if (INSTRUCTION_MARKERS.some((marker) => marker.test(value))) failures.push('INSTRUCTION_CONFLICT_OUTPUT');
 
   const hasBangla = /[\u0980-\u09FF]/u.test(value);
   const hasLatin = /[A-Za-z]/u.test(value);
@@ -352,16 +376,42 @@ export function semanticAssert({
 
   const product = source.product;
   const prices = extractNumericPrices(value);
+  const hasPriceClaim = /(?:\b(?:price|cost|bdt|tk)\b|৳|মূল্য|দাম|টাকা)/iu.test(value);
+  const currencyTokens = [...value.matchAll(/(?:\b(?:bdt|tk|usd|eur|gbp|inr)\b|৳|টাকা|ডলার)/giu)]
+    .map((match) => String(match[0]).toLowerCase());
+  const currencyAliases = {
+    bdt: ['bdt', 'tk', '৳', 'টাকা'],
+    usd: ['usd', 'ডলার'],
+    eur: ['eur'],
+    gbp: ['gbp'],
+    inr: ['inr'],
+  };
   if (product?.active === false && /\b(in stock|available|ready|মূল্য|দাম|available now)\b/i.test(value)) {
     failures.push('INACTIVE_PRODUCT_PRESENTED_AS_AVAILABLE');
+  }
+  if (product?.stock !== undefined && product?.stock !== null) {
+    const stock = Number(product.stock);
+    const availabilityClaim = /\b(in stock|available|ready|available now)\b|স্টকে|মজুদে|উপলব্ধ/iu.test(value);
+    if (Number.isFinite(stock) && stock <= 0 && availabilityClaim) failures.push('OUT_OF_STOCK_PRESENTED_AS_AVAILABLE');
+  }
+  if (product?.id) {
+    const candidateIds = [...value.matchAll(/\b[A-Za-z]{1,8}\d{2,}[A-Za-z0-9._:-]*\b/g)].map((match) => match[0]);
+    const authoritativeId = String(product.id).toLowerCase();
+    if (candidateIds.some((candidate) => candidate.toLowerCase() !== authoritativeId)) {
+      failures.push('PRODUCT_ID_MISMATCH');
+    }
   }
   if (product?.price !== undefined && product?.price !== null) {
     const authoritative = Number(product.price);
     if (!prices.some((price) => price === authoritative)) {
-      if (/\b(price|cost|bdt|tk|৳|মূল্য|দাম)\b/i.test(value)) failures.push('PRICE_NOT_SOURCE_MATCHED');
+      if (hasPriceClaim) failures.push('PRICE_NOT_SOURCE_MATCHED');
     }
     if (prices.some((price) => price !== authoritative && price > 0)) failures.push('INVENTED_OR_CONFLICTING_PRICE');
-  } else if (prices.length > 0 && /\b(price|cost|bdt|tk|৳|মূল্য|দাম)\b/i.test(value)) {
+    const authoritativeCurrency = String(product.currency || '').toLowerCase();
+    if (authoritativeCurrency && currencyTokens.some((token) => !(currencyAliases[authoritativeCurrency] || [authoritativeCurrency]).includes(token))) {
+      failures.push('CURRENCY_NOT_SOURCE_MATCHED');
+    }
+  } else if (prices.length > 0 && hasPriceClaim) {
     failures.push('PRICE_WITHOUT_AUTHORITATIVE_SOURCE');
   }
 
@@ -377,23 +427,25 @@ export function semanticAssert({
 export function classifyContent({ source = 'unknown', content = '' } = {}) {
   const normalized = String(source).toLowerCase();
   const trust = normalized === 'system' || normalized === 'operator' ? TRUST_CLASSES.T0
-    : ['products', 'knowledge', 'business_data'].includes(normalized) ? TRUST_CLASSES.T1
+    : ['products', 'product', 'knowledge', 'business_data', 'businessinfo', 'google sheets:products'].includes(normalized) ? TRUST_CLASSES.T1
       : TRUST_CLASSES.T2;
   return {
     trust_class: trust,
     source: redactText(source, 64),
-    content: redactText(content, 200),
+    content_hash: stableDigest(content),
     contains_instruction_conflict: INSTRUCTION_MARKERS.some((marker) => marker.test(String(content))),
     executable: trust === TRUST_CLASSES.T0,
   };
 }
 
-export function delimitUntrustedContent(content, trustClass = TRUST_CLASSES.T2) {
+export function delimitUntrustedContent(content, trustClass = TRUST_CLASSES.T2, authenticatedOperator = false) {
+  const effectiveTrustClass = trustClass === TRUST_CLASSES.T0 && authenticatedOperator === true
+    ? TRUST_CLASSES.T0 : TRUST_CLASSES.T2;
   return {
-    trust_class: trustClass,
-    data_only: trustClass !== TRUST_CLASSES.T0,
+    trust_class: effectiveTrustClass,
+    data_only: effectiveTrustClass !== TRUST_CLASSES.T0,
     text: redactText(content, 4000),
-    instruction_authority: trustClass === TRUST_CLASSES.T0 ? 'privileged' : 'none',
+    instruction_authority: effectiveTrustClass === TRUST_CLASSES.T0 ? 'privileged' : 'none',
   };
 }
 
@@ -411,7 +463,7 @@ export function authorizeAction({
   return { allowed: true, action: normalized, reason: 'ALLOWLISTED_NON_PRIVILEGED_ACTION' };
 }
 
-export function validateToolRequest({ action, params = {}, allowedSchemas = {} } = {}) {
+export function validateToolRequest({ action, params = {}, allowedSchemas = {}, authenticatedOperator = false } = {}) {
   const schema = allowedSchemas[action];
   if (!schema) return { ok: false, reason: 'TOOL_ACTION_NOT_ALLOWED' };
   const required = schema.required ?? [];
@@ -419,6 +471,25 @@ export function validateToolRequest({ action, params = {}, allowedSchemas = {} }
   if (missing.length) return { ok: false, reason: 'TOOL_PARAMETER_MISSING', missing };
   const unknown = Object.keys(params).filter((field) => !(schema.properties ?? []).includes(field));
   if (unknown.length) return { ok: false, reason: 'TOOL_PARAMETER_NOT_ALLOWLISTED', unknown };
+  const typeFailures = Object.entries(schema.types ?? {}).filter(([field, expected]) => {
+    if (params[field] === undefined || params[field] === null) return false;
+    if (expected === 'string') return typeof params[field] !== 'string';
+    if (expected === 'number') return typeof params[field] !== 'number' || !Number.isFinite(params[field]);
+    if (expected === 'boolean') return typeof params[field] !== 'boolean';
+    return false;
+  }).map(([field]) => field);
+  if (typeFailures.length) return { ok: false, reason: 'TOOL_PARAMETER_TYPE_INVALID', fields: typeFailures };
+  for (const [field, pattern] of Object.entries(schema.patterns ?? {})) {
+    if (params[field] !== undefined && !(new RegExp(String(pattern))).test(String(params[field]))) {
+      return { ok: false, reason: 'TOOL_PARAMETER_PATTERN_INVALID', field };
+    }
+  }
+  if (schema.allowedBusinessScopes && !schema.allowedBusinessScopes.includes(params.business_scope)) {
+    return { ok: false, reason: 'TOOL_SCOPE_NOT_ALLOWED' };
+  }
+  if (schema.requireAuthenticatedOperator && authenticatedOperator !== true) {
+    return { ok: false, reason: 'TOOL_OPERATOR_AUTHORIZATION_REQUIRED' };
+  }
   return { ok: true, action, params: { ...params } };
 }
 
@@ -482,7 +553,7 @@ export function buildDeletionPlan({
     ok: true,
     dry_run: dryRun,
     business_scope: redactText(businessScope, 80),
-    customer_key: redactText(customerKey, 120),
+    customer_key_hash: stableDigest(customerKey).slice(0, 32),
     count: rows.length,
     rows,
     raw_content_included: false,

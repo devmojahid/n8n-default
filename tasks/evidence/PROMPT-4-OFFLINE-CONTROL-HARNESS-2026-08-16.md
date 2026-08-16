@@ -16,8 +16,8 @@
 - `real-workflows/whatsapp-ai-agent/scripts/prompt4-controls.mjs`
 - `real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs`
 - Inactive n8n candidate `WA · Prompt 4 Contract Canary (INACTIVE)`
-  (`xwa1fKpl0oqvXOKL`), version
-  `95b38d70-004a-4971-9c36-1f8aaa9f4780`, updated only for structural review.
+  (`xwa1fKpl0oqvXOKL`), current draft
+  `cbe1aa91-db0e-4b00-b613-d059d63b6ea5`, updated only for structural review.
 
 Run command:
 
@@ -29,7 +29,7 @@ Result on 2026-08-16 Asia/Dhaka:
 
 ```json
 {
-  "passed": 140,
+  "passed": 169,
   "failed": 0,
   "evidence_level": "OFFLINE_FIXTURE",
   "production_changed": false,
@@ -37,7 +37,7 @@ Result on 2026-08-16 Asia/Dhaka:
 }
 ```
 
-The 140 cases cover the ten Prompt-4 families: trace continuity, retry
+The 169 cases cover the ten Prompt-4 families: trace continuity, retry
 classification/budgets, breaker transitions, semantic assertions, retrieved
 content trust/action validation, media byte/type/size/time checks, scoped
 retention planning, defensive business/customer scope, deterministic flags and
@@ -74,7 +74,7 @@ These are pure helpers. They do not prove that the current active WA-01,
 SUB-1, WA-03, WA-04, WA-05, or async workflows consume them.
 
 The inactive n8n candidate was re-read at version
-`95b38d70-004a-4971-9c36-1f8aaa9f4780` with two nodes and one connection and
+`cbe1aa91-db0e-4b00-b613-d059d63b6ea5` with two nodes and one connection and
 validated with zero errors and zero warnings. The latest synthetic webhook
 test (`P4-CONTRACT-SYNTHETIC-02`) was correctly refused by n8n because the
 workflow is inactive. It was not activated, so there is no inactive-candidate
@@ -199,9 +199,11 @@ manifest values: WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`, SUB-1
 `68bc2079-0702-493c-95c4-476961998fa6`, WA-04
 `7c69bebf-0748-4cd8-8529-122c3eba9c7e`, WA-05
 `18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0`, and async support
-`1ff4350a-a9c4-4745-a911-12032f368089`. The Prompt-4 candidate remained
-inactive with draft version `95b38d70-004a-4971-9c36-1f8aaa9f4780` and no
-published version.
+`1ff4350a-a9c4-4745-a911-12032f368089`. The Prompt-4 contract canary remained
+inactive with draft version `cbe1aa91-db0e-4b00-b613-d059d63b6ea5` and no
+published version; the RF1/V2 integration candidates were also inactive and
+unpublished at `d03e94a3-9271-4f9d-925c-5761e33912c0` and
+`7feb02bf-b2a5-4b9d-ab65-736fe2dc421f`.
 
 The candidate's latest trigger attempt was `P4-CONTRACT-SYNTHETIC-02`; n8n
 returned `Workflow must be active to trigger via this method`. This is not

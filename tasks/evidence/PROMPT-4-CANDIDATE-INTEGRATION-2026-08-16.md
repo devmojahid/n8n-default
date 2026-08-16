@@ -17,9 +17,9 @@ not prove production behavior, provider delivery, or customer acceptance.
 
 | Candidate | Workflow ID | Draft version | Active | Published version | Validation |
 |---|---|---:|---:|---:|---|
-| WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `57e18710-24c1-47e8-b091-f2b6c11ec8de` | `false` | `null` | 0 errors, 0 warnings |
-| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `82de89e1-1f5f-45c0-a4ea-b05100fa8a60` | `false` | `null` | 0 errors, 0 warnings |
-| Contract canary | `xwa1fKpl0oqvXOKL` | `9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab` | `false` | `null` | 0 errors, 0 warnings |
+| WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `d03e94a3-9271-4f9d-925c-5761e33912c0` | `false` | `null` | 0 errors, 0 warnings |
+| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `7feb02bf-b2a5-4b9d-ab65-736fe2dc421f` | `false` | `null` | 0 errors, 0 warnings |
+| Contract canary | `xwa1fKpl0oqvXOKL` | `cbe1aa91-db0e-4b00-b613-d059d63b6ea5` | `false` | `null` | 0 errors, 0 warnings |
 | SUB-2 inactive media candidate | `6Ge4MJ3DgB9xKEYo` | `2f5c253f-cd41-43e3-8b9c-825e3fa17032` | `false` | `null` | 0 errors, 0 warnings |
 
 ## Implemented candidate seams
@@ -33,6 +33,10 @@ not prove production behavior, provider delivery, or customer acceptance.
   `turn:unknown` fallbacks in the changed candidate paths.
 - SUB-1 candidate rejects missing/invalid trace identity and rejects the
   legacy-unpinned config identity before the external-send branch.
+- WA-01 event parsing skips message/status events with no usable provider ID;
+  the old `inbound:` and `turn:unknown` fallbacks are not used in the changed
+  candidate paths. The candidate carries explicit policy state into sender
+  envelopes instead of relying on an absent optional branch.
 - the active status table schema still does not persist trace/config columns;
   this remains a known limitation rather than an invented proof.
 
@@ -67,9 +71,11 @@ not prove production behavior, provider delivery, or customer acceptance.
 ### P1-20 — last-moment emergency veto foundation
 
 - the candidate carries an emergency kill-switch input into SUB-1.
-- SUB-1 re-reads the existing config cache immediately before the send branch
-  and returns a typed policy block without touching the provider when enabled
-  (or when that final read fails).
+- SUB-1 re-reads the existing config cache and the current `wa_state` policy
+  row immediately before the send branch and returns a typed policy block
+  without touching the provider when the emergency switch is enabled, the
+  live customer is opted out, handoff owns the conversation, or either final
+  read fails.
 - invalid/missing trace/config/recipient identity also fails closed.
 - stable percentage bucketing remains offline-only because no current release
   feature has been approved for percentage rollout.
@@ -108,7 +114,8 @@ not prove production behavior, provider delivery, or customer acceptance.
 - the candidate was re-read after the write at draft version
   `2f5c253f-cd41-43e3-8b9c-825e3fa17032`, remains inactive and unpublished, and
   its original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` is the local
-  rollback baseline; no version-history entries were available for SUB-2;
+  rollback baseline; read-only n8n history also exposes entry `698`/version 1
+  for the prior inactive snapshot;
 - no archive processor, pixel/dimension sandbox, malware scanner, real media
   download, provider call, or customer-visible media test was introduced.
 
@@ -117,11 +124,11 @@ not prove production behavior, provider delivery, or customer acceptance.
 - both candidate workflows were re-read after every write.
 - draft version IDs, inactive state, and null published version were re-read.
 - `n8n_validate_workflow` runtime profile passed for both candidates:
-  - WA-01: 89 enabled nodes, 105 valid connections, 232 expressions, 0 errors,
+  - WA-01: 89 enabled nodes, 105 valid connections, 241 expressions, 0 errors,
     0 warnings.
-  - SUB-1: 28 enabled runtime nodes (29 graph nodes including the note), 30
-  valid connections, 75 expressions, 0 errors, 0 warnings at draft
-  `82de89e1-1f5f-45c0-a4ea-b05100fa8a60`.
+  - SUB-1: 29 enabled runtime nodes, 31 valid connections, 76 expressions,
+    0 errors, 0 warnings at draft
+    `7feb02bf-b2a5-4b9d-ab65-736fe2dc421f`.
 - `n8n_validate_workflow` runtime profile passed for inactive SUB-2:
   64 enabled nodes, 96 valid connections, 39 expressions, 0 errors, and 0
   warnings at draft `2f5c253f-cd41-43e3-8b9c-825e3fa17032`.
@@ -142,20 +149,20 @@ not prove production behavior, provider delivery, or customer acceptance.
   `new Function` syntax compilation check.
 - every Code-node `jsCode` in both candidates parsed successfully through a
   local syntax check.
-- the 140-case side-effect-free Prompt-4 suite remains `140/140 PASS` at
-  `OFFLINE_FIXTURE`.
+- the post-hardening 169-case side-effect-free Prompt-4 suite passed
+  `169/169 PASS` at `OFFLINE_FIXTURE`; this is not provider/customer proof.
 - no inactive candidate execution was forced because the candidate paths can
   reach Meta, OpenAI, Sheets, or customer state; activation/provider testing
   requires the protected P4-ACT-001 packet.
 
 The inactive canary now emits the exact WA-01 candidate version
-`57e18710-24c1-47e8-b091-f2b6c11ec8de` and SUB-1 candidate version
-`82de89e1-1f5f-45c0-a4ea-b05100fa8a60` as its binding. Its Code node was
-re-read after the patch, contained no literal backslash-newline escaping, and
-passed `node --check`; the binding correction was saved as canary draft
-`9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab`; the canary remains inactive and no
-execution was forced. The prior canary draft `f0b40a8f-5c39-4623-b9d3-a2ff42b6438e`
-is historical staging evidence only.
+`d03e94a3-9271-4f9d-925c-5761e33912c0` and SUB-1 candidate version
+`7feb02bf-b2a5-4b9d-ab65-736fe2dc421f` as its binding. Its Code node was
+re-read after the patch, contains no literal backslash-newline escaping, and
+passes `node --check`; the binding correction is saved as canary draft
+`cbe1aa91-db0e-4b00-b613-d059d63b6ea5`. The canary remains inactive and no
+execution was forced. The prior canary drafts are historical staging evidence
+only.
 
 A read-only `wa_config_cache` key inventory found no temporary
 `__p4_emergency_kill_switch` row and zero rows for
@@ -191,10 +198,12 @@ approval. The active production versions remain the rollback baseline:
 No production promotion, provider correlation, customer-visible acceptance,
 or full Prompt-4 acceptance is claimed by this evidence.
 
-The prior SUB-1 candidate draft `b6cbb049-01ec-41b6-ae48-86f2919c3b8e` remains in
+The prior SUB-1 candidate draft `82de89e1-1f5f-45c0-a4ea-b05100fa8a60` remains in
 n8n version history as the rollback point for this inactive-only change. The
-current draft is `82de89e1-1f5f-45c0-a4ea-b05100fa8a60`; no published version
-exists. SUB-2's original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` remains
+current draft is `7feb02bf-b2a5-4b9d-ab65-736fe2dc421f`; no published version
+exists. The prior WA-01 candidate draft `57e18710-24c1-47e8-b091-f2b6c11ec8de`
+and canary draft `9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab` are historical
+staging references. SUB-2's original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` remains
 the rollback baseline for its inactive-only timeout/redirect change; SUB-2
 has no available version-history entries.
 
