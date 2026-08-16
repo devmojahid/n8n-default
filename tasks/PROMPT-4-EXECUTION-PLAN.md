@@ -859,3 +859,23 @@ no Data Table row was changed in this reconciliation.
   calls succeeded; no production write was attempted.
 - Durable reconciliation commit: `d4dc512`
   (`fix(wa-p4): reconcile protected staging parity`).
+
+## Final P4-ACT-001 authorization audit — 2026-08-16T18:36:27Z
+
+Fresh read-only workflow/version comparison invalidated the pasted protected
+approval for the current drafts:
+
+| Candidate | Authorized version | Current draft | Result |
+|---|---|---|---|
+| RF1 WA-01 `RF1x7PyBvOOYTB6Z` | `797f75ec…` | `797f75ec…` | Match |
+| V2 SUB-1 `V2mTqvY6wx57jKMg` | `35f9c9d2…` | `73621ac7…` | Mismatch; invalidates packet |
+| P1-19 canary `xwa1fKpl0oqvXOKL` | `a26c9f7b…` | `a101495c…` | Mismatch; invalidates packet |
+| SUB-2 media `6Ge4MJ3DgB9xKEYo` | `4039e693…` | `4039e693…` | Match; remains inactive-only |
+
+The current production versions and rollback pointers remain unchanged. The
+protected branch is stopped: no promotion, activation, provider/customer
+test, or status correlation was performed. Safe work is complete for this
+continuation; P4-ACT-001 remains the only current actionable Prompt-4 item and
+requires a new exact packet for the current V2/canary versions. P4-ACT-002,
+P4-ACT-003, and P4-ACT-004 remain owner deferrals. P1-21 is outside this
+session and was not started.

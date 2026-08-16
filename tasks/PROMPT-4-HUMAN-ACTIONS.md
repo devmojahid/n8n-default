@@ -20,3 +20,19 @@ Runtime validation and the current n8n Wait schema accept expression-valued
 numeric parameters, and the dynamic debounce/pacing behavior is intentionally
 preserved. This known validator-profile discrepancy must remain visible in any
 promotion review; it is not production acceptance evidence.
+
+## Latest P4-ACT-001 authorization revalidation — 2026-08-16T18:36:27Z
+
+The continuation authorization was checked against fresh `n8n-local` drafts.
+It is invalidated for the complete protected packet because it named the
+superseded V2 draft `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee` while the current
+V2 draft is `73621ac7-d1c9-4d24-85b8-1066153fccd7`, and it named superseded
+canary draft `a26c9f7b-4326-498f-97c8-fc94b6779f22` while the current canary
+draft is `a101495c-40e7-49c0-ba9c-c69048a99fc7`. The existing single action row
+therefore remains `READY_FOR_USER`; it is not marked verified.
+
+Before any promotion, provider request, or customer/provider acceptance test,
+issue a new exact approval packet for the current RF1 `797f75ec…`, V2
+`73621ac7…`, canary `a101495c…`, and inactive SUB-2 `4039e693…` versions.
+No production or provider action is authorized by the stale packet, and no
+repeat test is requested now.

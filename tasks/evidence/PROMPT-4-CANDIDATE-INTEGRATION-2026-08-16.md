@@ -586,3 +586,29 @@ evidence but is not reused as proof for `a101495c-40e7-49c0-ba9c-c69048a99fc7`.
   the local health endpoint and all subsequent narrow reads succeeded. No
   workflow write, activation, publication, provider call, customer message,
   or Data Table mutation occurred.
+
+## Final P4-ACT-001 authorization comparison — 2026-08-16T18:36:27Z
+
+The authorization pasted for this continuation was compared with fresh
+`n8n-local` workflow readback before any protected action:
+
+| Candidate | Version named by pasted authorization | Fresh current draft | Match |
+|---|---|---|---|
+| RF1 WA-01 `RF1x7PyBvOOYTB6Z` | `797f75ec-1504-4afd-b10e-6899f91e48e3` | `797f75ec-1504-4afd-b10e-6899f91e48e3` | Yes |
+| V2 SUB-1 `V2mTqvY6wx57jKMg` | `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee` | `73621ac7-d1c9-4d24-85b8-1066153fccd7` | **No** |
+| P1-19 canary `xwa1fKpl0oqvXOKL` | `a26c9f7b-4326-498f-97c8-fc94b6779f22` | `a101495c-40e7-49c0-ba9c-c69048a99fc7` | **No** |
+| SUB-2 media `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | `4039e693-e3ee-434e-a840-6294eb139461` | Yes |
+
+Because the approval is version-bound, the two mismatches invalidate the
+protected authorization. The older V2 `35f9c9d2…` and canary `a26c9f7b…`
+records remain historical/superseded evidence and are not reused for current
+acceptance. RF1 and SUB-2 matching does not make the complete packet valid.
+
+No production workflow was promoted, no candidate was activated, and no
+provider/customer test or status correlation was performed. The sole current
+action is a new exact `P4-ACT-001` approval packet for V2
+`73621ac7-d1c9-4d24-85b8-1066153fccd7` and canary
+`a101495c-40e7-49c0-ba9c-c69048a99fc7`, with the existing RF1/SUB-2 values,
+rollback versions, test identity, UTC window, kill-switch procedure, and
+evidence requirements re-stated. Until that occurs, this record remains
+`INACTIVE_RUNTIME`/`IMPLEMENTED_STAGING` evidence only.
