@@ -507,7 +507,8 @@ Therefore, at the prior checkpoint:
   session.
 
 The bounded continuation bookkeeping commits are `a7cce5d`, `572f96f`, and
-`b477a21` (the current inactive fail-closed hardening/evidence wave).
+`b477a21` (the current inactive fail-closed hardening/evidence wave), with the
+latest helper/evidence reconciliation committed locally as `a159648`.
 Push was not performed. Prompt-4 acceptance remains
 approval/provider/customer-evidence gated; this file records no production
 promotion.
