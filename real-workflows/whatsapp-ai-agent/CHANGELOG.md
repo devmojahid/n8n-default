@@ -5,14 +5,17 @@
 Re-read the inactive RF1, SUB-1, and contract-canary candidates after adding
 the versioned buffer/status correlation envelope and final deterministic
 semantic/language gate. The current unpublished drafts are RF1
-`96de294e-799d-4d65-a069-06903c460a42`, SUB-1
-`e9b7e99e-817c-4872-9b77-fb87c80a8760`, and canary
-`b51b53ca-281b-46ed-909a-c91331d4e91d`; all remain inactive. SUB-1 exposes
-provider response headers for `Retry-After` classification but intentionally
-does not add an automatic Meta resend. The local side-effect-free suite now
-passes `173/173`. A local syntax pass also corrected the inactive RF1
-winner/merge Code node and re-read RF1 at version-history entry 709/version
-29; all 15 RF1 Code nodes compile, and the canary was rebound at entry 710.
+`797f75ec-1504-4afd-b10e-6899f91e48e3`, SUB-1
+`35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee`, canary
+`a26c9f7b-4326-498f-97c8-fc94b6779f22`, and inactive media SUB-2
+`4039e693-e3ee-434e-a840-6294eb139461`; all remain inactive. SUB-1 exposes
+provider response headers for `Retry-After` classification, preserves
+one-attempt ambiguous-send protection, and gives timeout/network markers
+precedence over numeric 5xx retry classification. Its final veto also fails
+closed on malformed or duplicate emergency kill-switch rows. The local
+side-effect-free suite now passes `173/173`. Dynamic Wait expressions remain unchanged because
+the runtime validation profile accepts them; strict-profile type warnings are
+recorded as a validator/schema discrepancy rather than a timing rewrite.
 No production workflow, provider/customer request, Data Table row, credential,
 media activation, or rollout changed. Prompt-4 acceptance remains
 approval/provider-evidence gated. Push performed: **NO**.

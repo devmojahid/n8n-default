@@ -18,8 +18,8 @@ not prove production behavior, provider delivery, or customer acceptance.
 | Candidate | Workflow ID | Draft version | Active | Published version | Validation |
 |---|---|---:|---:|---:|---|
 | WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `797f75ec-1504-4afd-b10e-6899f91e48e3` | `false` | `null` | 0 errors, 0 warnings |
-| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `4c75e8e3-615b-4bc9-bcef-774a301952f6` | `false` | `null` | 0 errors, 0 warnings |
-| Contract canary | `xwa1fKpl0oqvXOKL` | `0a235767-91ad-482c-b237-a5a234d649b5` | `false` | `null` | 0 errors, 0 warnings |
+| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee` | `false` | `null` | 0 runtime-profile errors/warnings; timeout/network 5xx ambiguity and fail-closed kill-state fixtures passed |
+| Contract canary | `xwa1fKpl0oqvXOKL` | `a26c9f7b-4326-498f-97c8-fc94b6779f22` | `false` | `null` | 0 runtime-profile errors/warnings; bound to current RF1/V2 drafts |
 | SUB-2 inactive media candidate | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | `false` | `null` | 0 errors, 0 warnings |
 
 ## Implemented candidate seams
@@ -376,3 +376,119 @@ network words. These helper tests remain `OFFLINE_FIXTURE` evidence.
 
 No production workflow, published version, Data Table row, credential,
 provider, customer, media activation, proactive message, or rollout changed.
+
+## Fresh strict-profile audit and bounded inactive correction — 2026-08-16
+
+The runtime validation profile still passes RF1, V2, the canary, and SUB-2
+with zero errors and zero warnings. Strict validation reports one error on the
+dynamic Wait `amount` expression in RF1 and one in V2 because the schema type
+is numeric while the configured value is an n8n expression string. Current n8n
+expression guidance supports dynamic node parameters, and the runtime profile
+accepts these values. The dynamic debounce/pacing expressions are therefore
+preserved; no constant-value workaround is being promoted.
+
+Read-only review also found that the inactive V2 provider classifier could
+classify an HTTP 5xx response containing a timeout/network marker as merely
+retryable. That can obscure an ambiguous Meta send and incorrectly feed the
+breaker. Before the inactive-only correction, the evidence invalidation map is:
+
+- `INVALIDATED_RETEST_REQUIRED`: V2 P1-11/P1-12 provider classification,
+  terminal disposition, breaker projection, and the version-bound canary;
+- `UNCHANGED_AND_INHERITED`: all active production and Prompt-3 evidence;
+- `NOT_APPLICABLE`: provider/customer acceptance and production rollout while
+  P4-ACT-001 remains unapproved.
+
+The correction is limited to marker precedence in the inactive V2 Code node:
+timeout/network markers remain `AMBIGUOUS_SEND_OUTCOME` even when the numeric
+HTTP status is 5xx. No automatic resend, Data Table mutation, provider call,
+activation, or customer side effect is authorized by this correction.
+
+## Latest inactive-only kill-switch correction — 2026-08-16 15:02–15:03 UTC
+
+The previously identified fail-open case was corrected only in the inactive
+SUB-1 candidate. The final veto now treats an absent
+`__p4_emergency_kill_switch` row as the safe normal state, accepts only one
+explicit boolean/string `true` or `false` row, and fails closed with a typed
+`EMERGENCY_KILL_SWITCH_MALFORMED` reason for malformed or duplicate rows.
+Data Table read failure remains a fail-closed
+`EMERGENCY_KILL_SWITCH_READ_FAILED` result. The final veto still re-reads live
+policy state so opt-out and human ownership remain stronger than the feature
+path.
+
+The pre-write evidence invalidation map was:
+
+- `INVALIDATED_RETEST_REQUIRED`: V2 P1-20 final-veto behavior and its
+  version-bound canary binding;
+- `UNCHANGED_AND_INHERITED`: active production, Prompt-3, HMAC, product,
+  opt-out, handoff, status, and async evidence because no active graph changed;
+- `NOT_APPLICABLE`: production rollout, live kill-switch acceptance, and
+  provider/customer evidence while P4-ACT-001 remains unapproved.
+
+Post-write evidence:
+
+- V2 `V2mTqvY6wx57jKMg` current draft is
+  `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee`, version-history entry 720/version
+  25, unpublished and inactive. Runtime validation reports 29 enabled nodes,
+  31 valid connections, 80 expressions, 0 errors, and 0 warnings.
+- The exact V2 Code node was read back and syntax-compiled. In-memory node
+  fixtures passed for absent row (allow), single false (allow), single true
+  (block), malformed value (block), duplicate rows (block), read failure
+  (block), opt-out (block), and handoff (block). No Data Table row was
+  written.
+- Canary `xwa1fKpl0oqvXOKL` is now bound to RF1
+  `797f75ec-1504-4afd-b10e-6899f91e48e3` and V2
+  `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee`. Its current draft is
+  `a26c9f7b-4326-498f-97c8-fc94b6779f22`, version-history entry 721/version
+  13, unpublished and inactive. Runtime and strict validation report 0
+  errors; strict has only the existing three non-blocking webhook/code
+  warnings.
+- V2 strict validation still reports the known dynamic `Wait.amount` schema
+  type mismatch. Runtime validation accepts the n8n expression and the
+  configured pacing behavior was preserved; no constant timing workaround was
+  introduced.
+
+Candidate rollback points are V2 draft
+`dda987bb-b946-46ff-8844-8fc46086c551` and canary draft
+`f1a3585e-1b93-42eb-a875-1d60fb17a9a5`. No production workflow, published
+version, provider call, customer message, credential, Data Table row,
+activation, rollout, or media/proactive behavior changed.
+
+## P1-12 provider-scope challenge — 2026-08-16
+
+An independent read-only challenge confirmed that the inactive Meta breaker
+seam is bounded staging evidence, not a strong distributed breaker guarantee.
+Its HALF_OPEN allowance is best-effort because the existing Data Table state
+does not prove an atomic compare-and-set claim; concurrent probes, restart
+durability, and real provider fault injection remain unproven.
+
+No independently bounded breaker surrounds the current OpenAI LangChain model
+subnodes. Adding one would require restructuring the AI-agent call boundary,
+not a safe local node toggle. Google Sheets is either config synchronization
+with existing last-known-good behavior or a noncritical asynchronous
+projection kept off the customer hot path; no Sheets breaker was added without
+a separate approved boundary/failure contract. Gemini and media remain
+inactive/deferred.
+
+Therefore the honest evidence label remains `IMPLEMENTED_STAGING` /
+`INACTIVE_RUNTIME` for the current Meta seam only. Stronger OpenAI, Sheets,
+distributed, restart, and all-provider breaker claims are current-pilot
+limitations, not production acceptance.
+
+## Superseded pending inactive kill-switch hardening — 2026-08-16
+
+The current V2 final-veto readback shows that a present but malformed
+`__p4_emergency_kill_switch` value is treated as false. Before the next
+inactive-only correction, the evidence map is:
+
+- `INVALIDATED_RETEST_REQUIRED`: V2 P1-20 final-veto and its version-bound
+  canary evidence;
+- `UNCHANGED_AND_INHERITED`: all active production, Prompt-3, product, HMAC,
+  opt-out, handoff, and status evidence;
+- `NOT_APPLICABLE`: production rollout, live kill-switch acceptance, and
+  provider/customer evidence while P4-ACT-001 remains unapproved.
+
+The minimum correction is to accept only explicit boolean `true`/`false`
+values, fail closed on malformed or duplicate matching rows, preserve the
+safe default for an absent row, and emit a typed malformed-state block reason.
+No production path, Data Table row, provider call, activation, or customer
+side effect is in scope.

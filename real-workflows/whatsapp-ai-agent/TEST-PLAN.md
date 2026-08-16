@@ -16,16 +16,18 @@ Prompt-4 runtime gate. Before promotion, retest only the affected exact paths
 after the candidate is version-bound and re-read. Media and proactive behavior
 remain inactive/deferred.
 
-The current inactive integration candidates are RF1 `96de294e-799d-4d65-a069-06903c460a42`,
-SUB-1 `e9b7e99e-817c-4872-9b77-fb87c80a8760`, and the version-bound contract
-canary `b51b53ca-281b-46ed-909a-c91331d4e91d`. All are unpublished and
-inactive. RF1 includes a deterministic final semantic/language gate; SUB-1
-exposes provider response headers for later Retry-After classification while
-retaining one-attempt ambiguous-send protection. The canary trigger was not
-activated and therefore has no runtime execution evidence. After a local
-syntax pass corrected the RF1 winner/merge Code node, all 15 RF1 Code nodes
-compiled and the current draft was re-read at version-history entry 709;
-the canary was rebound and re-read at entry 710.
+The current inactive integration candidates are RF1 `797f75ec-1504-4afd-b10e-6899f91e48e3`,
+SUB-1 `35f9c9d2-9b33-4112-aa2e-e9ff9f8ff9ee`, contract canary
+`a26c9f7b-4326-498f-97c8-fc94b6779f22`, and inactive media SUB-2
+`4039e693-e3ee-434e-a840-6294eb139461`. All are unpublished and inactive.
+RF1 includes a deterministic final semantic/language gate; SUB-1 exposes
+provider response headers, preserves one-attempt ambiguous-send protection,
+treats timeout/network markers as ambiguous even when the HTTP status is 5xx,
+and fails closed on malformed or duplicate emergency kill-switch rows. The
+canary trigger was not activated and therefore has no runtime execution
+evidence. Dynamic Wait `amount` expressions remain intentional;
+the runtime validation profile accepts them, while strict validation reports
+the schema/profile type mismatch without proving a runtime defect.
 
 > Rule (from hard experience): `validate_workflow` passing and a green execution prove
 > NOTHING about correctness — most nodes deliberately continue on error so customers
