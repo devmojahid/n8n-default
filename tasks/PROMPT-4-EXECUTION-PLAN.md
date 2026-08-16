@@ -49,7 +49,7 @@ Re-read on 2026-08-16 after the production-integration continuation prompt:
   active state and saved/published version. The Meta verify utility's
   draft/published difference remains the manifest-approved exception.
 - `WA · Prompt 4 Contract Canary (INACTIVE)` remains inactive at draft
-  version `f0b40a8f-5c39-4623-b9d3-a2ff42b6438e` with no published version;
+  version `9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab` with no published version;
   its output is bound to the exact RF1x/V2 candidate versions.
 - Current audit: 0 critical, 5 high, 14 medium, 1 low across 21 workflows;
   built-in audit remains HTTP 403. No autofix was run.
@@ -125,7 +125,9 @@ previews before each applied update, and re-read after every write:
 | Candidate | Workflow ID | Draft version | Published | Active | Validation |
 |---|---|---|---|---|---|
 | WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `57e18710-24c1-47e8-b091-f2b6c11ec8de` | `null` | `false` | 89 enabled nodes, 105 valid connections, 232 expressions, 0 errors, 0 warnings |
-| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `b6cbb049-01ec-41b6-ae48-86f2919c3b8e` | `null` | `false` | 22 enabled nodes, 23 valid connections, 61 expressions, 0 errors, 0 warnings |
+| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `82de89e1-1f5f-45c0-a4ea-b05100fa8a60` | `null` | `false` | 28 enabled runtime nodes (29 graph nodes including note), 30 valid connections, 75 expressions, 0 errors, 0 warnings |
+| Contract canary | `xwa1fKpl0oqvXOKL` | `9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab` | `null` | `false` | 2 nodes, 1 valid connection, 0 errors, 0 warnings; bound to current RF1x/V2 drafts |
+| SUB-2 inactive media candidate | `6Ge4MJ3DgB9xKEYo` | `2f5c253f-cd41-43e3-8b9c-825e3fa17032` | `null` | `false` | 64 enabled runtime nodes, 96 valid connections, 39 expressions, 0 errors, 0 warnings |
 
 The WA-01 candidate carries `trace_id`, `config_version`, business scope, and
 recipient identity through the changed winner/merge and caller mappings. It
@@ -154,16 +156,16 @@ the manifest release ID and all production pointers remain unchanged.
 
 | Wave | Issue | Dependency | Reality | Required runtime change | Evidence invalidated | Test gate | Evidence level | Status | Commit | Human Action | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| P4-A | P1-18 | Prompt-3 `trace_id` | B — partial current production | Preserve one ingress trace and prove Data Table/Merge/Execute/no-wait/error/subworkflow continuity in the inactive WA-01/SUB-1 seam | Candidate trace/config/scope/recipient paths; unchanged Prompt-3 content evidence inherited | TRACE-01..13, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 71e729a, 6a1085f; drafts 57e18710/b6cbb049 | P4-ACT-001 | Freeze candidate packet; promotion and runtime correlation require exact approval |
-| P4-B | P1-11 | P1-18 | B — partial current production | Keep one Meta attempt, typed classification, bounded terminal metadata, and no blind ambiguous resend in inactive SUB-1 | Candidate sender/failure/terminal paths and directly shared status evidence | RETRY-01..18, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 71e729a, 6a1085f; draft b6cbb049 | P4-ACT-001 | Keep one-attempt behavior frozen; full Retry-After replay/DLQ remains unproven |
-| P4-B | P1-12 | P1-11 | E for text dependencies; D/F for media/Gemini | Provider+operation+business breaker with safe degradation and bounded half-open behavior | Dependency failure evidence only; normal product/handoff evidence inherited | BREAKER-01..14 plus provider-specific staging fault injection | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-001 | Choose current Data Table state contract or record pilot limitation before live wiring |
-| P4-C | P1-13 | P1-18, P1-11 | B — partial current production | Deterministic semantic envelope/fallback before the inactive sender; preserve source-backed product truth and handoff/opt-out precedence | Candidate AI output, semantic fallback, and sender intent paths | SEM-01..15, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 6a1085f; drafts 57e18710/b6cbb049 | P4-ACT-001 | Freeze semantic candidate evidence; no production/provider proof yet |
+| P4-A | P1-18 | Prompt-3 `trace_id` | B — partial current production | Preserve one ingress trace and prove Data Table/Merge/Execute/no-wait/error/subworkflow continuity in the inactive WA-01/SUB-1 seam | Candidate trace/config/scope/recipient paths; unchanged Prompt-3 content evidence inherited | TRACE-01..13, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 71e729a, 6a1085f; drafts 57e18710/82de89e1 | P4-ACT-001 | Freeze candidate packet; promotion and runtime correlation require exact approval |
+| P4-B | P1-11 | P1-18 | B — partial current production | Keep one Meta attempt, typed classification, bounded terminal metadata, and no blind ambiguous resend in inactive SUB-1 | Candidate sender/failure/terminal paths and directly shared status evidence | RETRY-01..18, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 71e729a, 6a1085f; draft 82de89e1 | P4-ACT-001 | Keep one-attempt behavior frozen; full Retry-After replay/DLQ remains unproven |
+| P4-B | P1-12 | P1-11 | E for text dependencies; D/F for media/Gemini | Inactive SUB-1 Meta gate and scoped state projection using existing `wa_config_cache`; bounded best-effort half-open behavior | Candidate dependency failure/degraded/recovery evidence; normal product/handoff evidence inherited | BREAKER-01..14, schema/node validation, 0-row synthetic-state check; provider fault injection remains protected | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | continuation bookkeeping | P4-ACT-001 | Production breaker/provider proof remains approval-gated; distributed atomicity/restart and media/Gemini guarantees remain unproven |
+| P4-C | P1-13 | P1-18, P1-11 | B — partial current production | Deterministic semantic envelope/fallback before the inactive sender; preserve source-backed product truth and handoff/opt-out precedence | Candidate AI output, semantic fallback, and sender intent paths | SEM-01..15, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 6a1085f; drafts 57e18710/82de89e1 | P4-ACT-001 | Freeze semantic candidate evidence; no production/provider proof yet |
 | P4-C | P1-14 | P1-13 | B/C — partial plus offline-only | T0/T1/T2 prompt boundary and bounded output rejection for instruction/secret/privilege leakage in inactive WA-01 | Candidate prompt/output/injection paths only | INJECT-01..16, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 6a1085f; draft 57e18710 | P4-ACT-001 | Keep inactive; adversarial runtime evidence requires approved test packet |
 | P4-D | P1-17 | P1-18 | B/F — defensive single-business scope; full multi-tenant deferred | Reuse current business/phone binding; fail closed on wrong scope for touched reads/writes | Scope-sensitive paths only; no broad historical migration | SCOPE-01..11 plus live candidate scope fixtures | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-004 | Preserve `SINGLE_BUSINESS`; do not claim multi-tenant readiness |
 | P4-D | P1-16 | P1-17 | B/F — cleanup partial; host retention unknown | Synthetic-only dry-run and explicitly scoped deletion contract; preserve protected evidence; document host limits | No runtime evidence invalidated by dry-run-only work | RETENTION-01..12 plus WA-05 read-only audit | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-002 | Owner/legal retention decision and host access remain deferred; no real delete |
-| P4-E | P1-15 | P1-14 | D/F — staging/inactive only | Byte/signature, size, archive, timeout, MIME and cleanup controls in inactive media candidate | Media candidate evidence only; text pilot inherited | MEDIA-SEC-01..14; candidate remains inactive | OFFLINE_FIXTURE | TESTED_STAGING | 806a6bb | P4-ACT-003 | Harden candidate only; no media activation or AV purchase |
-| P4-F | P1-20 | P1-18, P1-17 | B — broad bot/admin controls partial | Carry kill-switch input and perform a final live config-cache read/veto immediately before the inactive sender branch | Candidate final-veto path only; baseline HMAC/product/handoff evidence inherited | FLAG-01..15, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 6a1085f; drafts 57e18710/b6cbb049 | P4-ACT-001 | Freeze final-veto packet; no real rollout or provider call without approval |
-| P4-F | P1-19 | P1-20 | C/F — inactive-only; provider/customer canary deferred | Synthetic/no-side-effect shadow envelope with version fingerprint bound to RF1x/V2 and deduped failure signal | Canary/shadow evidence only | CANARY-01..12, syntax parse, inactive readback; no customer/provider side effect | INACTIVE_RUNTIME | TESTED_STAGING | 806a6bb, 85c3526, 8b91698, 6a1085f; draft f0b40a8f | P4-ACT-001 | Keep inactive; any provider/customer canary requires exact approval |
+| P4-E | P1-15 | P1-14 | D/F — staging/inactive only | Existing byte/signature, MIME, size, archive-rejection and cleanup controls plus explicit 5s URL/15s download timeouts, three-hop redirect cap, and no cross-origin credential forwarding in inactive SUB-2 | Media candidate download/redirect/timeout evidence only; text pilot inherited | MEDIA-SEC-01..14; four HTTP node validations; inactive SUB-2 workflow validation/readback; candidate remains inactive | INACTIVE_RUNTIME | TESTED_STAGING | continuation bookkeeping | P4-ACT-003 | No native max-response-byte/pixel sandbox/malware/provider proof; no media activation |
+| P4-F | P1-20 | P1-18, P1-17 | B — broad bot/admin controls partial | Carry kill-switch input and perform a final live config-cache read/veto immediately before the inactive sender branch | Candidate final-veto path only; baseline HMAC/product/handoff evidence inherited | FLAG-01..15, syntax parse, candidate readback | INACTIVE_RUNTIME | IMPLEMENTED_STAGING | 806a6bb, 6a1085f; drafts 57e18710/82de89e1 | P4-ACT-001 | Freeze final-veto packet; no real rollout or provider call without approval |
+| P4-F | P1-19 | P1-20 | C/F — inactive-only; provider/customer canary deferred | Synthetic/no-side-effect shadow envelope with version fingerprint bound to RF1x/V2 and deduped failure signal | Canary/shadow evidence only; superseded binding evidence is historical | CANARY-01..12, syntax parse, inactive readback; no customer/provider side effect | INACTIVE_RUNTIME | TESTED_STAGING | 806a6bb, 85c3526, 8b91698, 6a1085f, continuation bookkeeping; draft 9aa7f0bd | P4-ACT-001 | Keep inactive; any provider/customer canary requires exact approval |
 
 The `806a6bb` local commit contains the first control seam and its durable
 evidence. It does not imply any row is production-integrated.
@@ -183,13 +185,13 @@ workflow writes, Data Table writes, or n8n executions.
 An intentionally inactive n8n contract-canary candidate was also created for
 the P1-19 isolation boundary: `WA · Prompt 4 Contract Canary (INACTIVE)`
 (`xwa1fKpl0oqvXOKL`), version
-`f0b40a8f-5c39-4623-b9d3-a2ff42b6438e`. It has two nodes, one valid
+`9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab`. It has two nodes, one valid
 connection, zero validation errors/warnings, and remains outside the
 production deployment lock. The n8n test trigger correctly refused to run it
 because activation would be required; no activation was performed, so this is
 structural staging evidence only.
 The candidate binds its synthetic output to WA-01 `57e18710-24c1-47e8-b091-f2b6c11ec8de`
-and SUB-1 `b6cbb049-01ec-41b6-ae48-86f2919c3b8e`, and has manual,
+and SUB-1 `82de89e1-1f5f-45c0-a4ea-b05100fa8a60`, and has manual,
 successful-execution, and error-execution payload retention disabled.
 
 A fresh post-creation `n8n-local` inventory returned 21 workflows, 8 active,
@@ -206,35 +208,37 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 ### P1-18 — Correlation IDs across subworkflows
 
 - [x] baseline/current version, live gap, release disposition, candidate target, impact map, and relevant schemas verified
-- [x] version-bound WA-01/SUB-1 inactive implementation completed and saved candidate re-read (`57e18710`/`b6cbb049`)
+- [x] version-bound WA-01/SUB-1 inactive implementation completed and saved candidate re-read (`57e18710`/`82de89e1`)
 - [x] static/offline TRACE tests passed in 140/140; [ ] inactive/runtime contract execution not run because the path can reach external side effects
 - [x] negative missing/invalid trace tests passed; [ ] restart/concurrency/stale runtime test passed
 - [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production runtime/provider/customer evidence; [ ] post-integration regression
 - [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
-- [ ] final bounded disposition
+- [x] final bounded disposition: inactive correlation contract is staged; production proof remains approval-gated
 
 ### P1-11 — Retry budgets, backoff, Retry-After, and terminal disposition
 
 - [x] baseline/current version, live gap, release disposition, candidate target, impact map, and HTTP/Data Table schemas verified
-- [x] bounded single-attempt/terminal sender contract integrated in inactive candidate and re-read (`b6cbb049`)
+- [x] bounded single-attempt/terminal sender contract integrated in inactive candidate and re-read (`82de89e1`)
 - [x] static/offline RETRY tests passed in 140/140; [ ] inactive/runtime failure test not run because no safe provider stub is attached
 - [x] permanent/ambiguous/exhaustion cases passed offline; [ ] restart/concurrency/duplicate runtime test passed
 - [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production/provider/customer evidence; [ ] post-integration regression
 - [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
-- [ ] final bounded disposition
+- [x] final bounded disposition: one-attempt ambiguous-send protection is staged; Retry-After-aware replay/DLQ and provider proof remain unproven
 
 ### P1-12 — Dependency-specific circuit breakers
 
 - [x] baseline/current version, live gap, release disposition, candidate targets, impact map, and schemas verified
-- [ ] current text-dependency breaker integrated and saved candidate re-read
+- [x] architecture checkpoint recorded: reuse the existing `wa_config_cache` only in the inactive SUB-1 candidate; add no table/infrastructure; claim only bounded best-effort single-business state because Data Table atomicity/distributed restart semantics are not proven
+- [x] impact map recorded before the candidate edit: P1-12 dependency-failure/degraded-send evidence is invalidated and must be re-read; inherited product, HMAC, opt-out, handoff, status, and async evidence remains unchanged because the active graphs are untouched
+- [x] current text-dependency breaker integrated and saved candidate re-read (`82de89e1`; inactive, unpublished)
 - [x] static/offline BREAKER tests passed in 140/140; [ ] inactive fault-injection runtime test passed
 - [x] policy/permanent exclusions passed offline; [ ] half-open/restart/stale-state runtime test passed
-- [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
+- [x] rollback baseline recorded as prior n8n draft `b6cbb049`; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production/provider/customer evidence; [ ] post-integration regression
-- [x] evidence reconciled as OFFLINE_FIXTURE; [x] Human Action and staging commit recorded
-- [ ] final bounded disposition
+- [x] evidence reconciled as INACTIVE_RUNTIME with explicit bounded Data Table limitation; [x] Human Action and staging commit pending bookkeeping
+- [x] final bounded disposition: inactive Meta breaker seam is staged; distributed/restart/provider proof remains unproven
 
 ### P1-13 — Semantic response assertions
 
@@ -246,7 +250,7 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 - [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production runtime/provider/customer evidence; [ ] post-integration regression
 - [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
-- [ ] final bounded disposition
+- [x] final bounded disposition: deterministic semantic fallback is staged; provider/customer acceptance remains unproven
 
 ### P1-14 — Retrieved-content and prompt-injection boundaries
 
@@ -257,18 +261,20 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 - [x] rollback baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production/provider/customer evidence; [ ] post-integration regression
 - [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
-- [ ] final bounded disposition
+- [x] final bounded disposition: T0/T1/T2 trust boundary and bounded rejection are staged; isolated runtime adversarial proof remains unproven
 
 ### P1-15 — Inactive media hardening
 
 - [x] baseline/current version, media inactive state, current gap, release disposition, target, impact map, and binary/media schemas verified
-- [ ] candidate hardening readback and saved candidate re-read completed
+- [x] architecture checkpoint recorded: use the existing inactive SUB-2 candidate and native HTTP Request limits only; no activation, archive processor, AV service, or new infrastructure
+- [x] impact map recorded before the candidate edit: only inactive media download/redirect/timeout evidence is invalidated; active text/product, consent, handoff, and provider evidence remains inherited
+- [x] candidate hardening readback and saved candidate re-read completed (`2f5c253f-cd41-43e3-8b9c-825e3fa17032`; inactive, unpublished)
 - [x] static/offline MEDIA tests passed in 140/140; [ ] inactive n8n media runtime test passed
-- [x] malformed/oversize/archive/cleanup cases passed offline; [ ] timeout/restart runtime test passed
-- [x] rollback is inactive-only; [x] P4-ACT-003 recorded DEFERRED_OWNER
+- [x] malformed/oversize/archive/cleanup cases passed offline; [x] HTTP schema/node/workflow validation passed; [ ] timeout/restart runtime test passed
+- [x] rollback is inactive-only to original SUB-2 draft `d0fcdb01-92a2-4902-984c-15fb94345d1d`; [x] P4-ACT-003 recorded DEFERRED_OWNER
 - [ ] promoted media version or production/provider/customer media evidence (out of scope)
-- [x] evidence reconciled as OFFLINE_FIXTURE/DEFERRED_OWNER; [x] Human Action and staging commit recorded
-- [ ] final bounded disposition
+- [x] evidence reconciled as INACTIVE_RUNTIME/DEFERRED_OWNER; [x] Human Action and staging commit pending bookkeeping
+- [x] final bounded disposition: inactive media download limits are staged; activation, decoder/malware, and provider/customer proof remain deferred
 
 ### P1-16 — Retention/deletion controls
 
@@ -278,8 +284,8 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 - [x] wildcard/legal-hold/protected-row cases passed offline; [ ] restart/recovery runtime test passed
 - [x] rollback/no-live-delete recorded; [x] P4-ACT-002 recorded DEFERRED_OWNER
 - [ ] production deletion/provider/customer evidence without explicit approval
-- [x] evidence reconciled as OFFLINE_FIXTURE/DEFERRED_OWNER; [x] Human Action and staging commit recorded
-- [ ] final bounded disposition
+- [x] active WA-05 cleanup re-read and runtime-validated at `18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0`; [x] evidence reconciled as OFFLINE_FIXTURE/DEFERRED_OWNER; [x] Human Action recorded
+- [x] final bounded disposition: application cleanup remains current bounded behavior; legal, host, backup, provider, and destructive customer deletion remain owner-deferred
 
 ### P1-17 — Defensive single-business scope
 
@@ -289,30 +295,31 @@ P4-ACT-002/003/004 remain legitimate owner deferrals.
 - [x] wrong-scope read/write cases passed offline; [ ] restart/stale scope runtime test passed
 - [x] rollback/no-migration recorded; [x] P4-ACT-004 recorded DEFERRED_OWNER
 - [ ] cross-business production/provider/customer evidence (full multi-tenant is deferred)
-- [x] evidence reconciled as OFFLINE_FIXTURE/DEFERRED_OWNER; [x] Human Action and staging commit recorded
-- [ ] final bounded disposition
+- [x] active WA-01/WA-04 scope/state/status/handoff surfaces re-inventoried read-only; [x] evidence reconciled as OFFLINE_FIXTURE/DEFERRED_OWNER; [x] Human Action recorded
+- [x] final bounded disposition: defensive single-business scoping only; full multi-tenant access/isolation remains deferred
 
 ### P1-20 — Feature flags, deterministic rollout, and kill switch
 
 - [x] baseline/current version, final-veto gap, release disposition, target, impact map, and schemas verified
-- [x] final veto integrated and saved/re-read in inactive WA-01/SUB-1 (`57e18710`/`b6cbb049`)
+- [x] final veto integrated and saved/re-read in inactive WA-01/SUB-1 (`57e18710`/`82de89e1`)
 - [x] static/offline FLAG tests passed in 140/140; [ ] inactive n8n final-boundary execution not run because the candidate is intentionally inactive
 - [x] invalid/stable-bucket/precedence cases passed offline; [ ] restart/stale-config runtime test passed
 - [x] rollback/current baseline recorded; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] promoted version; [ ] production runtime/provider/customer evidence; [ ] post-integration regression
 - [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
-- [ ] final bounded disposition
+- [x] final bounded disposition: final emergency veto is staging-only and percentage rollout remains unapproved
 
 ### P1-19 — Synthetic canary and shadow isolation
 
 - [x] baseline/current version, runtime gap, release disposition, inactive target, impact map, and schemas verified
-- [ ] version-bound runtime shadow integrated; [x] existing candidate saved/re-read
+- [x] version-bound runtime shadow integrated; [x] existing candidate saved/re-read
+- [x] pre-write drift check found the canary still bound to superseded SUB-1 draft `b6cbb049`; only the inactive canary binding is invalidated, with no production evidence affected; update it to the current inactive SUB-1 draft `82de89e1`
 - [x] static/offline CANARY tests passed in 140/140; [x] candidate remains inactive with no published version
 - [x] side-effect isolation cases passed offline; [ ] version-bound n8n canary execution passed
 - [x] rollback is removal/inactive state; [x] P4-ACT-001 recorded READY_FOR_USER
 - [ ] provider/customer canary or production shadow evidence; [ ] post-integration regression
 - [x] evidence reconciled as INACTIVE_RUNTIME; [x] Human Action and staging draft recorded
-- [ ] final bounded disposition
+- [x] final bounded disposition: version-bound no-side-effect canary remains inactive; provider/customer canary requires approval
 
 ## Evidence inheritance and invalidation map
 
@@ -357,6 +364,14 @@ narrowed to exact workflow versions, nodes, interfaces, and retests.
   `Retry-After` behavior or safe ambiguous Meta resend semantics; any live
   integration must make the retry owner explicit.
 - Installed n8n server version is still `UNKNOWN`.
+- P1-12 staging now has a real inactive Meta breaker gate/state projection in
+  SUB-1. It reuses `wa_config_cache` and does not claim Data Table atomicity,
+  distributed concurrency, restart durability, or safe real-provider probes.
+- P1-15 staging now has explicit native HTTP timeout/redirect controls in the
+  inactive SUB-2 media candidate. The current HTTP node exposes no native
+  maximum response-byte option; actual-byte validation, decoder limits,
+  process-time limits, malware scanning, and media activation remain
+  unproven/deferred.
 - The stale async-support workflow name is a metadata parity item; its active
   state is intentional in the release manifest and was not changed.
 
@@ -375,13 +390,15 @@ Before leaving staging:
 
 Do not start P1-21 from this file.
 
-## Final reconciliation — 2026-08-16
+## Final reconciliation — pending continuation work
 
-The safe Prompt-4 staging execution is complete for this session. All ten
-canonical issues were opened, classified, researched, exercised by the
-140-case offline contract suite, and recorded in the machine state. The
+The prior safe Prompt-4 staging execution was complete for its earlier
+checkpoint. This continuation added and validated the inactive P1-12 Meta
+breaker seam; final bookkeeping and targeted reconciliation remain pending.
+All ten canonical issues were opened, classified, researched, exercised by
+the 140-case offline contract suite, and recorded in the machine state. The
 inactive canary candidate was re-read at
-`f0b40a8f-5c39-4623-b9d3-a2ff42b6438e`, validated with zero errors/warnings,
+`9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab`, validated with zero errors/warnings,
 syntax-checked, and confirmed inactive; its prior trigger attempts were
 refused without activation and its execution/evaluation lists remain empty.
 
@@ -392,7 +409,7 @@ and outside that lock. The final audit scanned 21 workflows with 0 critical, 5
 high, 14 medium, and 1 low finding; the candidate's expected unauthenticated
 webhook warning is staging-only and was not auto-fixed.
 
-Therefore:
+Therefore, at the prior checkpoint:
 
 - `PROMPT 4 EXECUTION = COMPLETE` for safe, bounded staging work;
 - `PROMPT 4 ACCEPTANCE = NOT_COMPLETE` because no protected production
@@ -405,5 +422,5 @@ Therefore:
 - `P1-21` remains the next canonical issue, but must not be executed in this
   session.
 
-Durable continuation commits: `6a1085f`, `3f929ef`, `1318691`. Push was not
-performed.
+The current continuation must add its bounded bookkeeping commit after the
+machine-state and evidence reconciliation. Push will not be performed.

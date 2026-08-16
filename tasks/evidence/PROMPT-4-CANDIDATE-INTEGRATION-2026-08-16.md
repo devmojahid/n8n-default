@@ -18,8 +18,9 @@ not prove production behavior, provider delivery, or customer acceptance.
 | Candidate | Workflow ID | Draft version | Active | Published version | Validation |
 |---|---|---:|---:|---:|---|
 | WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `57e18710-24c1-47e8-b091-f2b6c11ec8de` | `false` | `null` | 0 errors, 0 warnings |
-| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `b6cbb049-01ec-41b6-ae48-86f2919c3b8e` | `false` | `null` | 0 errors, 0 warnings |
-| Contract canary | `xwa1fKpl0oqvXOKL` | `f0b40a8f-5c39-4623-b9d3-a2ff42b6438e` | `false` | `null` | 0 errors, 0 warnings |
+| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `82de89e1-1f5f-45c0-a4ea-b05100fa8a60` | `false` | `null` | 0 errors, 0 warnings |
+| Contract canary | `xwa1fKpl0oqvXOKL` | `9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab` | `false` | `null` | 0 errors, 0 warnings |
+| SUB-2 inactive media candidate | `6Ge4MJ3DgB9xKEYo` | `2f5c253f-cd41-43e3-8b9c-825e3fa17032` | `false` | `null` | 0 errors, 0 warnings |
 
 ## Implemented candidate seams
 
@@ -73,6 +74,44 @@ not prove production behavior, provider delivery, or customer acceptance.
 - stable percentage bucketing remains offline-only because no current release
   feature has been approved for percentage rollout.
 
+### P1-12 — pilot-bounded Meta circuit-breaker seam
+
+- the inactive SUB-1 candidate now reads a scoped breaker row from the existing
+  `wa_config_cache` immediately after the human delay and before the final
+  kill-switch read/provider branch;
+- missing state defaults to `CLOSED`, `OPEN` suppresses the Meta call, expired
+  `OPEN` becomes a bounded `HALF_OPEN` probe decision, and malformed/read-error
+  state fails closed with a typed `DEPENDENCY_UNAVAILABLE` result;
+- successful provider acceptance closes the scoped breaker; retryable/rate-limit
+  dependency failures accumulate in a bounded window and open it at three
+  failures; policy, permanent, semantic, and ambiguous outcomes do not trip it;
+- the state projection is an isolated best-effort branch using the existing
+  three-column cache (`key`, `value`, `updated_at`). It has no automatic resend,
+  no new table/infrastructure, and makes no distributed atomicity/restart or
+  exactly-once claim;
+- `wa_config_cache` was read-only inspected after the write and contains zero
+  rows for the synthetic current-business breaker key; no fixture state was
+  created and the candidate remained inactive.
+
+### P1-15 — inactive media download hardening
+
+- the existing inactive SUB-2 candidate retains actual-byte/signature, MIME,
+  size, codec, archive-rejection, and transcript-untrusted-data controls;
+- all four media URL/download HTTP nodes now have explicit bounded timeouts:
+  5 seconds for Graph media-URL resolution and 15 seconds for binary
+  downloads/reacquisition;
+- redirects are explicitly enabled only up to three hops and credentials are
+  not forwarded across cross-origin redirects;
+- the current HTTP Request schema exposes no native maximum response-byte
+  option, so post-download byte validation remains necessary and memory
+  exhaustion before validation is an unresolved inactive-candidate limitation;
+- the candidate was re-read after the write at draft version
+  `2f5c253f-cd41-43e3-8b9c-825e3fa17032`, remains inactive and unpublished, and
+  its original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` is the local
+  rollback baseline; no version-history entries were available for SUB-2;
+- no archive processor, pixel/dimension sandbox, malware scanner, real media
+  download, provider call, or customer-visible media test was introduced.
+
 ## Verification performed
 
 - both candidate workflows were re-read after every write.
@@ -80,8 +119,27 @@ not prove production behavior, provider delivery, or customer acceptance.
 - `n8n_validate_workflow` runtime profile passed for both candidates:
   - WA-01: 89 enabled nodes, 105 valid connections, 232 expressions, 0 errors,
     0 warnings.
-  - SUB-1: 22 enabled nodes, 23 valid connections, 61 expressions, 0 errors,
-    0 warnings.
+  - SUB-1: 28 enabled runtime nodes (29 graph nodes including the note), 30
+  valid connections, 75 expressions, 0 errors, 0 warnings at draft
+  `82de89e1-1f5f-45c0-a4ea-b05100fa8a60`.
+- `n8n_validate_workflow` runtime profile passed for inactive SUB-2:
+  64 enabled nodes, 96 valid connections, 39 expressions, 0 errors, and 0
+  warnings at draft `2f5c253f-cd41-43e3-8b9c-825e3fa17032`.
+- all four changed SUB-2 HTTP Request node configurations passed current
+  `n8n-local` runtime node validation; filtered readback confirmed the exact
+  timeout, redirect, and credential-forwarding settings.
+- the active WA-05 maintenance workflow was independently re-read at version
+  `18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0` and validated with 4 enabled runtime
+  nodes, 3 valid connections, 3 expressions, and 0 errors/warnings. Its
+  existing cleanup is limited to old dedupe rows, processed buffer rows, and
+  old error rows; it is not a legal/host/provider retention proof and was not
+  changed.
+- active WA-01/WA-04 scope/state/status/handoff surfaces were re-inventoried
+  read-only. The current release remains one business; no live cross-business
+  tenant migration or destructive scope change was made.
+- the six new/changed P1-12 nodes each passed `validate_node` runtime
+  validation; all seven SUB-1 Code nodes parsed successfully through a local
+  `new Function` syntax compilation check.
 - every Code-node `jsCode` in both candidates parsed successfully through a
   local syntax check.
 - the 140-case side-effect-free Prompt-4 suite remains `140/140 PASS` at
@@ -92,15 +150,18 @@ not prove production behavior, provider delivery, or customer acceptance.
 
 The inactive canary now emits the exact WA-01 candidate version
 `57e18710-24c1-47e8-b091-f2b6c11ec8de` and SUB-1 candidate version
-`b6cbb049-01ec-41b6-ae48-86f2919c3b8e` as its binding. Its Code node was
+`82de89e1-1f5f-45c0-a4ea-b05100fa8a60` as its binding. Its Code node was
 re-read after the patch, contained no literal backslash-newline escaping, and
-passed `node --check`; the canary remains inactive and no execution was
-forced.
+passed `node --check`; the binding correction was saved as canary draft
+`9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab`; the canary remains inactive and no
+execution was forced. The prior canary draft `f0b40a8f-5c39-4623-b9d3-a2ff42b6438e`
+is historical staging evidence only.
 
 A read-only `wa_config_cache` key inventory found no temporary
-`__p4_emergency_kill_switch` row; values were suppressed. No temporary rollout,
-breaker fault, retry fixture, credential, or customer state was created by
-this continuation.
+`__p4_emergency_kill_switch` row and zero rows for
+`__p4_breaker_meta_send_business:current`; values were suppressed. No temporary
+rollout, breaker fault, retry fixture, credential, or customer state was
+created by this continuation.
 
 ## Manifest/parity note
 
@@ -130,4 +191,9 @@ approval. The active production versions remain the rollback baseline:
 No production promotion, provider correlation, customer-visible acceptance,
 or full Prompt-4 acceptance is claimed by this evidence.
 
-Durable local records: `6a1085f`, `3f929ef`, and `1318691`.
+The prior SUB-1 candidate draft `b6cbb049-01ec-41b6-ae48-86f2919c3b8e` remains in
+n8n version history as the rollback point for this inactive-only change. The
+current draft is `82de89e1-1f5f-45c0-a4ea-b05100fa8a60`; no published version
+exists. SUB-2's original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` remains
+the rollback baseline for its inactive-only timeout/redirect change; SUB-2
+has no available version-history entries.
