@@ -1,10 +1,27 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 4 — 2026-08-16 · Inactive integration correction and retry-helper hardening
+
+Re-read the inactive RF1, SUB-1, and contract-canary candidates after adding
+the versioned buffer/status correlation envelope and final deterministic
+semantic/language gate. The current unpublished drafts are RF1
+`96de294e-799d-4d65-a069-06903c460a42`, SUB-1
+`e9b7e99e-817c-4872-9b77-fb87c80a8760`, and canary
+`b51b53ca-281b-46ed-909a-c91331d4e91d`; all remain inactive. SUB-1 exposes
+provider response headers for `Retry-After` classification but intentionally
+does not add an automatic Meta resend. The local side-effect-free suite now
+passes `173/173`. A local syntax pass also corrected the inactive RF1
+winner/merge Code node and re-read RF1 at version-history entry 709/version
+29; all 15 RF1 Code nodes compile, and the canary was rebound at entry 710.
+No production workflow, provider/customer request, Data Table row, credential,
+media activation, or rollout changed. Prompt-4 acceptance remains
+approval/provider-evidence gated. Push performed: **NO**.
+
 ## Prompt 4 — 2026-08-16 · side-effect-free control seam
 
 Opened canonical P1-11 through P1-20 and recorded the one-time Prompt-3
 handoff in the durable Prompt-4 plan/state. Added pure control primitives and
-a 140-case synthetic fixture for trace continuity, bounded retry/error
+a 173-case synthetic fixture for trace continuity, bounded retry/error
 classification, breaker transitions, semantic assertions, retrieved-content
 trust boundaries, inactive media limits, scoped retention planning,
 single-business scope checks, deterministic rollout/kill-veto decisions, and

@@ -17,9 +17,9 @@ not prove production behavior, provider delivery, or customer acceptance.
 
 | Candidate | Workflow ID | Draft version | Active | Published version | Validation |
 |---|---|---:|---:|---:|---|
-| WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `d03e94a3-9271-4f9d-925c-5761e33912c0` | `false` | `null` | 0 errors, 0 warnings |
-| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `7feb02bf-b2a5-4b9d-ab65-736fe2dc421f` | `false` | `null` | 0 errors, 0 warnings |
-| Contract canary | `xwa1fKpl0oqvXOKL` | `cbe1aa91-db0e-4b00-b613-d059d63b6ea5` | `false` | `null` | 0 errors, 0 warnings |
+| WA-01 Prompt-4 integration candidate | `RF1x7PyBvOOYTB6Z` | `96de294e-799d-4d65-a069-06903c460a42` | `false` | `null` | 0 errors, 0 warnings |
+| SUB-1 Prompt-4 sender candidate | `V2mTqvY6wx57jKMg` | `e9b7e99e-817c-4872-9b77-fb87c80a8760` | `false` | `null` | 0 errors, 0 warnings |
+| Contract canary | `xwa1fKpl0oqvXOKL` | `b51b53ca-281b-46ed-909a-c91331d4e91d` | `false` | `null` | 0 errors, 0 warnings |
 | SUB-2 inactive media candidate | `6Ge4MJ3DgB9xKEYo` | `2f5c253f-cd41-43e3-8b9c-825e3fa17032` | `false` | `null` | 0 errors, 0 warnings |
 
 ## Implemented candidate seams
@@ -126,9 +126,9 @@ not prove production behavior, provider delivery, or customer acceptance.
 - `n8n_validate_workflow` runtime profile passed for both candidates:
   - WA-01: 89 enabled nodes, 105 valid connections, 241 expressions, 0 errors,
     0 warnings.
-  - SUB-1: 29 enabled runtime nodes, 31 valid connections, 76 expressions,
-    0 errors, 0 warnings at draft
-    `7feb02bf-b2a5-4b9d-ab65-736fe2dc421f`.
+  - SUB-1: 29 enabled runtime nodes, 31 valid connections, 80 expressions,
+    0 errors, 0 warnings at current draft
+    `e9b7e99e-817c-4872-9b77-fb87c80a8760`.
 - `n8n_validate_workflow` runtime profile passed for inactive SUB-2:
   64 enabled nodes, 96 valid connections, 39 expressions, 0 errors, and 0
   warnings at draft `2f5c253f-cd41-43e3-8b9c-825e3fa17032`.
@@ -149,20 +149,20 @@ not prove production behavior, provider delivery, or customer acceptance.
   `new Function` syntax compilation check.
 - every Code-node `jsCode` in both candidates parsed successfully through a
   local syntax check.
-- the post-hardening 169-case side-effect-free Prompt-4 suite passed
-  `169/169 PASS` at `OFFLINE_FIXTURE`; this is not provider/customer proof.
+- the post-hardening 173-case side-effect-free Prompt-4 suite passed
+  `173/173 PASS` at `OFFLINE_FIXTURE`; this is not provider/customer proof.
 - no inactive candidate execution was forced because the candidate paths can
   reach Meta, OpenAI, Sheets, or customer state; activation/provider testing
   requires the protected P4-ACT-001 packet.
 
 The inactive canary now emits the exact WA-01 candidate version
-`d03e94a3-9271-4f9d-925c-5761e33912c0` and SUB-1 candidate version
-`7feb02bf-b2a5-4b9d-ab65-736fe2dc421f` as its binding. Its Code node was
+`96de294e-799d-4d65-a069-06903c460a42` and SUB-1 candidate version
+`e9b7e99e-817c-4872-9b77-fb87c80a8760` as its binding. Its Code node was
 re-read after the patch, contains no literal backslash-newline escaping, and
 passes `node --check`; the binding correction is saved as canary draft
-`cbe1aa91-db0e-4b00-b613-d059d63b6ea5`. The canary remains inactive and no
-execution was forced. The prior canary drafts are historical staging evidence
-only.
+`b51b53ca-281b-46ed-909a-c91331d4e91d`. The canary remains inactive. Its
+webhook trigger was refused without activation, so no execution was created.
+The prior canary drafts are historical staging evidence only.
 
 A read-only `wa_config_cache` key inventory found no temporary
 `__p4_emergency_kill_switch` row and zero rows for
@@ -178,9 +178,9 @@ The manifest still points at the older inactive-candidate drafts (`528aa1de`
 for RF1x and `c87aaddb` for V2). Because this continuation intentionally
 created newer unpublished/inactive drafts without changing the release ID or
 production pointers, this is classified as
-`APPROVED_LIVE_STATE_WITH_STALE_REPOSITORY_POINTER`, not production functional
-drift. The current draft IDs are recorded above and in the Prompt-4 machine
-state; the manifest was not rewritten as a production release artifact.
+`STAGING_CANDIDATE_POINTER_STALE`, not production functional drift. The
+current draft IDs are recorded above and in the Prompt-4 machine state; the
+manifest was not rewritten as a production release artifact.
 
 ## Invalidation and rollback
 
@@ -200,7 +200,7 @@ or full Prompt-4 acceptance is claimed by this evidence.
 
 The prior SUB-1 candidate draft `82de89e1-1f5f-45c0-a4ea-b05100fa8a60` remains in
 n8n version history as the rollback point for this inactive-only change. The
-current draft is `7feb02bf-b2a5-4b9d-ab65-736fe2dc421f`; no published version
+current draft is `e9b7e99e-817c-4872-9b77-fb87c80a8760`; no published version
 exists. The prior WA-01 candidate draft `57e18710-24c1-47e8-b091-f2b6c11ec8de`
 and canary draft `9aa7f0bd-b2a5-40ea-b69e-174aeb7a5bab` are historical
 staging references. SUB-2's original draft `d0fcdb01-92a2-4902-984c-15fb94345d1d` remains
@@ -216,3 +216,48 @@ The final state/plan pointer reconciliation is recorded in local commit
 `572f96f`; the current hardening/evidence binding is `b477a21`. These changes
 are bookkeeping/local control artifacts only and do not invalidate the inactive
 runtime readback above.
+
+## Continuation readback supersession — 2026-08-16 13:18 UTC
+
+The earlier candidate pointers in this record were superseded by a second
+inactive-only correction wave. The current n8n draft identities are:
+
+| Candidate | Workflow ID | Current draft | Published | Active | Version-history entry |
+|---|---|---|---|---|---|
+| WA-01/RF1 | `RF1x7PyBvOOYTB6Z` | `96de294e-799d-4d65-a069-06903c460a42` | `null` | `false` | 709 / version 29 |
+| SUB-1/V2 | `V2mTqvY6wx57jKMg` | `e9b7e99e-817c-4872-9b77-fb87c80a8760` | `null` | `false` | 707 / version 20 |
+| Contract canary | `xwa1fKpl0oqvXOKL` | `b51b53ca-281b-46ed-909a-c91331d4e91d` | `null` | `false` | 710 / version 9 |
+
+The RF1 candidate now persists correlation metadata through its existing
+buffer JSON envelope and redacted status metadata, restores that metadata in
+the winner/status path, and performs a deterministic final semantic gate for
+language mismatch, placeholder/internal/instruction output, unsupported
+product pricing, and incomplete product facts. The V2 candidate now requires
+the explicit current single-business scope key, preserves scope/recipient in
+both success and blocked return envelopes, classifies the researched Meta
+application-code families, and exposes full provider response headers so
+`Retry-After` can be read when a protected test is eventually authorized.
+It still makes one Meta attempt and never blindly resends an ambiguous send.
+
+The canary was rebound after the V2 write. A no-side-effect webhook trigger
+attempt was intentionally refused by n8n because the canary is inactive; no
+activation was performed. Therefore the current evidence remains
+`INACTIVE_RUNTIME`, not an execution or provider/customer acceptance claim.
+
+After the readback, a local syntax compile caught an actual JavaScript string
+literal defect in the RF1 winner/merge Code node. The inactive node was
+replaced with the equivalent field-preserving implementation, then re-read at
+RF1 draft `96de294e-799d-4d65-a069-06903c460a42` (version-history entry 709,
+version 29). All 15 RF1 Code nodes compile locally, and the workflow again
+validates with zero errors/warnings. The canary was rebound once more to this
+latest RF1 draft and re-read at version-history entry 710. This correction
+invalidated only the superseded inactive candidate/canary readback; no active
+production evidence was affected.
+
+The local side-effect-free control suite now passes `173/173` after adding
+negative/oversized Retry-After handling, numeric-string elapsed-time support,
+direct retry-delay clamping, and known-HTTP-4xx precedence over incidental
+network words. These helper tests remain `OFFLINE_FIXTURE` evidence.
+
+No production workflow, published version, Data Table row, credential,
+provider, customer, media activation, proactive message, or rollout changed.

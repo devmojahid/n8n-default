@@ -17,7 +17,7 @@
 - `real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs`
 - Inactive n8n candidate `WA · Prompt 4 Contract Canary (INACTIVE)`
   (`xwa1fKpl0oqvXOKL`), current draft
-  `cbe1aa91-db0e-4b00-b613-d059d63b6ea5`, updated only for structural review.
+  `b51b53ca-281b-46ed-909a-c91331d4e91d`, updated only for structural review.
 
 Run command:
 
@@ -25,11 +25,11 @@ Run command:
 node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs
 ```
 
-Result on 2026-08-16 Asia/Dhaka:
+Result on 2026-08-16 Asia/Dhaka after the local retry-helper hardening:
 
 ```json
 {
-  "passed": 169,
+  "passed": 173,
   "failed": 0,
   "evidence_level": "OFFLINE_FIXTURE",
   "production_changed": false,
@@ -37,7 +37,7 @@ Result on 2026-08-16 Asia/Dhaka:
 }
 ```
 
-The 169 cases cover the ten Prompt-4 families: trace continuity, retry
+The 173 cases cover the ten Prompt-4 families: trace continuity, retry
 classification/budgets, breaker transitions, semantic assertions, retrieved
 content trust/action validation, media byte/type/size/time checks, scoped
 retention planning, defensive business/customer scope, deterministic flags and
@@ -74,7 +74,7 @@ These are pure helpers. They do not prove that the current active WA-01,
 SUB-1, WA-03, WA-04, WA-05, or async workflows consume them.
 
 The inactive n8n candidate was re-read at version
-`cbe1aa91-db0e-4b00-b613-d059d63b6ea5` with two nodes and one connection and
+`b51b53ca-281b-46ed-909a-c91331d4e91d` with two nodes and one connection and
 validated with zero errors and zero warnings. The latest synthetic webhook
 test (`P4-CONTRACT-SYNTHETIC-02`) was correctly refused by n8n because the
 workflow is inactive. It was not activated, so there is no inactive-candidate
@@ -157,7 +157,8 @@ it did not override official documentation or current live n8n behavior.
 
 ## Fresh read-only n8n checkpoint
 
-The same session performed a fresh read-only check after the fixture work:
+The same session performed a fresh read-only check after the fixture work and
+inactive candidate correction:
 
 - `n8n-local` health connected to `https://vibeacademy.cloud`; installed n8n
   version remains `UNKNOWN`; MCP/control-plane version reported `2.69.0`.
@@ -200,10 +201,10 @@ manifest values: WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`, SUB-1
 `7c69bebf-0748-4cd8-8529-122c3eba9c7e`, WA-05
 `18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0`, and async support
 `1ff4350a-a9c4-4745-a911-12032f368089`. The Prompt-4 contract canary remained
-inactive with draft version `cbe1aa91-db0e-4b00-b613-d059d63b6ea5` and no
+inactive with draft version `b51b53ca-281b-46ed-909a-c91331d4e91d` and no
 published version; the RF1/V2 integration candidates were also inactive and
-unpublished at `d03e94a3-9271-4f9d-925c-5761e33912c0` and
-`7feb02bf-b2a5-4b9d-ab65-736fe2dc421f`.
+unpublished at `96de294e-799d-4d65-a069-06903c460a42` and
+`e9b7e99e-817c-4872-9b77-fb87c80a8760`.
 
 The candidate's latest trigger attempt was `P4-CONTRACT-SYNTHETIC-02`; n8n
 returned `Workflow must be active to trigger via this method`. This is not

@@ -71,7 +71,9 @@ run('RETRY-10A', () => assert.equal(parseRetryAfter('5', 1_000), 5_000));
 run('RETRY-10B', () => assert.equal(parseRetryAfter('Wed, 21 Oct 2015 07:28:00 GMT', Date.parse('Wed, 21 Oct 2015 07:27:55 GMT')), 5_000));
 run('RETRY-10C', () => assert.equal(parseRetryAfter('not-a-retry-after', 1_000), null));
 run('RETRY-10D', () => assert.equal(parseRetryAfter('999999', 1_000), 86_400_000));
+run('RETRY-10F', () => assert.equal(parseRetryAfter('-1', 1_000), null));
 run('RETRY-10E', () => assert.equal(Number.isFinite(computeBackoff({ attempt: 1, random: () => Number.NaN })), true));
+run('RETRY-10G', () => assert.equal(computeBackoff({ attempt: 1, retryAfterMs: 999999999 }), 86_400_000));
 run('RETRY-11', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 1, startedAtMs: 1000, nowMs: 1000, random: () => 0.5 }).retry, true));
 run('RETRY-12', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.PERMANENT_FAILURE, attempt: 1 }).retry, false));
 run('RETRY-13', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 3, maxAttempts: 3 }).reason, FAILURE_CLASSES.RETRY_EXHAUSTED));
@@ -87,6 +89,8 @@ run('RETRY-22', () => assert.equal(classifyFailure({ operation: 'meta_send', cod
 run('RETRY-23', () => assert.equal(classifyFailure({ operation: 'meta_send', code: 190 }), FAILURE_CLASSES.AUTH_OR_CONFIG_FAILURE));
 run('RETRY-24', () => assert.equal(classifyFailure({ operation: 'meta_send', code: 987654 }), FAILURE_CLASSES.DEPENDENCY_UNAVAILABLE));
 run('RETRY-25', () => assert.equal(classifyFailure({ operation: 'meta_send', code: 131047, message: 'network timeout' }), FAILURE_CLASSES.AMBIGUOUS_OUTCOME));
+run('RETRY-26', () => assert.equal(classifyFailure({ status: 400, message: 'network timeout' }), FAILURE_CLASSES.PERMANENT_FAILURE));
+run('RETRY-27', () => assert.equal(decideRetry({ classification: FAILURE_CLASSES.RETRYABLE_TRANSIENT, attempt: 1, startedAtMs: '1000', nowMs: '1000' }).retry, true));
 
 const breaker = createBreaker({ key: 'meta:send:business-synthetic', failureThreshold: 2, openMs: 1000 });
 run('BREAKER-01', () => assert.equal(breakerAllow(breaker, 100).allowed, true));

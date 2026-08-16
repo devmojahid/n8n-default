@@ -142,7 +142,10 @@ export function assertTraceContinuity({ input, output, required = ['trace_id'] }
 export function parseRetryAfter(value, nowMs = Date.now()) {
   if (value === undefined || value === null || value === '') return null;
   const numeric = Number(value);
-  if (Number.isFinite(numeric) && numeric >= 0) return Math.min(Math.round(numeric * 1000), 86_400_000);
+  if (Number.isFinite(numeric)) {
+    if (numeric < 0) return null;
+    return Math.min(Math.round(numeric * 1000), 86_400_000);
+  }
   const dateMs = Date.parse(String(value));
   if (!Number.isFinite(dateMs)) return null;
   return Math.max(0, Math.min(dateMs - nowMs, 86_400_000));
@@ -151,7 +154,8 @@ export function parseRetryAfter(value, nowMs = Date.now()) {
 export function classifyFailure({ status, code, message = '', ambiguous = false, operation = '' } = {}) {
   const numericStatus = asFiniteNumber(status);
   const text = `${code ?? ''} ${message ?? ''}`.toLowerCase();
-  if (ambiguous || (operation === 'meta_send' && /timeout|timed out|network|socket|econn|reset/.test(text))) {
+  const explicitHttp4xx = numericStatus !== null && numericStatus >= 400 && numericStatus < 500;
+  if (ambiguous || (operation === 'meta_send' && !explicitHttp4xx && /timeout|timed out|network|socket|econn|reset/.test(text))) {
     return FAILURE_CLASSES.AMBIGUOUS_OUTCOME;
   }
   // Meta's numeric application codes are not HTTP statuses. Treat the
@@ -168,10 +172,20 @@ export function classifyFailure({ status, code, message = '', ambiguous = false,
     if ([100, 131030, 131047].includes(metaCode)) return FAILURE_CLASSES.PERMANENT_FAILURE;
   }
   if (/opt.?out|policy|handoff|suppressed|blocked/.test(text)) return FAILURE_CLASSES.POLICY_BLOCK;
-  if (numericStatus === 401 || numericStatus === 403 || /invalid credential|unauthori[sz]ed|forbidden|auth/.test(text)) {
+  if (numericStatus === 401 || numericStatus === 403) {
     return FAILURE_CLASSES.AUTH_OR_CONFIG_FAILURE;
   }
-  if (numericStatus === 429 || /rate.?limit|resource.?exhausted|too many requests/.test(text)) {
+  if (numericStatus === 429) {
+    return FAILURE_CLASSES.RATE_LIMITED;
+  }
+  // A known HTTP 4xx is a definitive request/configuration outcome. Do not
+  // let incidental words such as "network" or "timeout" in its message
+  // turn it into a retryable dependency failure.
+  if (explicitHttp4xx) return FAILURE_CLASSES.PERMANENT_FAILURE;
+  if (/invalid credential|unauthori[sz]ed|forbidden|auth/.test(text)) {
+    return FAILURE_CLASSES.AUTH_OR_CONFIG_FAILURE;
+  }
+  if (/rate.?limit|resource.?exhausted|too many requests/.test(text)) {
     return FAILURE_CLASSES.RATE_LIMITED;
   }
   if (numericStatus === 408 || numericStatus === 425 || (numericStatus !== null && numericStatus >= 500)
@@ -199,7 +213,7 @@ export function computeBackoff({
   const retryAfter = asFiniteNumber(retryAfterMs);
   // Retry-After is provider guidance, not another exponential cap. The
   // elapsed-time budget in decideRetry is the final bound for a retry.
-  return Math.max(calculated, retryAfter === null ? 0 : Math.max(0, retryAfter));
+  return Math.max(calculated, retryAfter === null ? 0 : Math.min(86_400_000, Math.max(0, retryAfter)));
 }
 
 export function decideRetry({
@@ -212,7 +226,9 @@ export function decideRetry({
   retryAfterMs = null,
   retryOwner = 'prompt4-control-plane',
 } = {}) {
-  const elapsed = Math.max(0, nowMs - (Number.isFinite(startedAtMs) ? startedAtMs : nowMs));
+  const safeNow = asFiniteNumber(nowMs) ?? Date.now();
+  const safeStartedAt = asFiniteNumber(startedAtMs);
+  const elapsed = Math.max(0, safeNow - (safeStartedAt === null ? safeNow : safeStartedAt));
   const eligible = new Set([
     FAILURE_CLASSES.RETRYABLE_TRANSIENT,
     FAILURE_CLASSES.RATE_LIMITED,

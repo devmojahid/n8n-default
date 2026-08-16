@@ -2,19 +2,30 @@
 
 ## Prompt 4 control seam — 2026-08-16
 
-The first Prompt-4 staging seam covers P1-11 through P1-20 with pure,
+The current Prompt-4 staging seam covers P1-11 through P1-20 with pure,
 side-effect-free controls and synthetic fixtures. Run:
 
 ```text
 node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs
 ```
 
-Current result: **140/140 PASS**, evidence level `OFFLINE_FIXTURE`, with no
+Current result: **173/173 PASS**, evidence level `OFFLINE_FIXTURE`, with no
 n8n workflow write, provider call, customer side effect, credential change, or
 Data Table mutation. This is contract evidence only; it does not close any
 Prompt-4 runtime gate. Before promotion, retest only the affected exact paths
 after the candidate is version-bound and re-read. Media and proactive behavior
 remain inactive/deferred.
+
+The current inactive integration candidates are RF1 `96de294e-799d-4d65-a069-06903c460a42`,
+SUB-1 `e9b7e99e-817c-4872-9b77-fb87c80a8760`, and the version-bound contract
+canary `b51b53ca-281b-46ed-909a-c91331d4e91d`. All are unpublished and
+inactive. RF1 includes a deterministic final semantic/language gate; SUB-1
+exposes provider response headers for later Retry-After classification while
+retaining one-attempt ambiguous-send protection. The canary trigger was not
+activated and therefore has no runtime execution evidence. After a local
+syntax pass corrected the RF1 winner/merge Code node, all 15 RF1 Code nodes
+compiled and the current draft was re-read at version-history entry 709;
+the canary was rebound and re-read at entry 710.
 
 > Rule (from hard experience): `validate_workflow` passing and a green execution prove
 > NOTHING about correctness — most nodes deliberately continue on error so customers
