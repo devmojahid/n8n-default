@@ -3056,7 +3056,7 @@
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       }
     ],
-    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "6a1085f", "3f929ef", "1318691", "a7cce5d", "572f96f", "b477a21", "94df41a", "f0789a6", "f85cf84"],
+    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "6a1085f", "3f929ef", "1318691", "a7cce5d", "572f96f", "b477a21", "94df41a", "f0789a6", "f85cf84", "1c0b500", "69b0f8c"],
     "continuation_reconciliation": {"status": "COMPLETE", "completed_at": "2026-08-16T11:50:24Z", "commit": "572f96f", "production_behavior_changed": false, "stop_before": "P1-21"},
     "acceptance_continuation": {
       "status": "SAFE_STAGING_RECONCILED_NOT_ACCEPTED",
@@ -3068,7 +3068,7 @@
       "production_behavior_changed": false,
       "provider_customer_evidence": "NONE",
       "approval": "P4-ACT-001 READY_FOR_USER",
-      "commit": "b477a21, 94df41a, f0789a6, f85cf84",
+      "commit": "b477a21, 94df41a, f0789a6, f85cf84, 1c0b500, 69b0f8c",
       "stop_before": "P1-21"
     },
     "commit_reconciliation": {
