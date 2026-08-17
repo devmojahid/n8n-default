@@ -129,7 +129,7 @@ export function simulateBufferWinner({ event, priorMode = '' } = {}) {
 }
 
 export function buildHandoffSurface({ mode, businessScope = 'business:current', traceId, adminId, customerKey, existingActive = false }) {
-  let hash = 2166136261;
+  let hash = 0x811c9dc5;
   for (const ch of `${businessScope}|${traceId}`) { hash ^= ch.charCodeAt(0); hash = Math.imul(hash, 16777619); }
   const caseRef = `HND-${(hash >>> 0).toString(16).padStart(8, '0')}`;
   const collision = Boolean(adminId && customerKey && String(adminId) === String(customerKey));
