@@ -1398,3 +1398,137 @@ Any future protected promotion must approve and activate the support route
 first (`WA-03 → V2 → RF1`), then run the canary and customer matrix. The old
 approval for `b1b76232…`/`792caef6…`/`652d1333…` does not cover this family.
 Do not open another window or start P1-21 in this candidate-repair step.
+
+## P4-REPAIR-E — Trace/provider decoupling and error-channel isolation — 2026-08-17
+
+This section is the current overlay for the earlier P4-REPAIR-D candidate
+records. Historical candidate versions and the failed acceptance evidence are
+preserved above; the exact versions below are the only versions eligible for a
+future fresh approval packet.
+
+### Root cause and invariant
+
+The live failures `6731334`/`6731387` proved that a provider WAMID-derived
+value was being treated as the internal trace grammar. The value was rejected
+at `🏁 Winner + Merge`, and WA-03 then misclassified the failure from the RF1
+display name. The approved test identity was also the configured operator
+destination, so the resulting operational alert entered the customer chat.
+
+The current candidate contract is:
+
+| Field class | Fields | Rule |
+|---|---|---|
+| Internal required turn context | `trace_id`, `context_contract_version`, `config_version`, `config_snapshot_status`, `config_snapshot_id`, `business_scope_key`, `recipient_key`, `customer_key`, `phone_number_id`, `inbound_message_id`, `current_turn_id`, `language_mode` | Generated once at ingress, carried unchanged, and validated against `P4-TURN-CONTEXT-1`; missing/mismatched fields fail closed before side effects |
+| Internal optional context | `language_confidence`, `language_source`, `handoff_case_id`, `handoff_active`, `opt_out_active`, `ownership_veto`, `provider_message_id`, `status_message_id` | Preserved when present; never used to replace a required field |
+| External opaque identifiers | `inbound_message_id`, `provider_message_id`, `status_message_id`, `wamid` | Exact provider value retained separately; only type/length/control-character bounds apply; no decode, re-encode, or business grammar |
+
+The application-controlled internal trace format is
+`trc_<base36-stamp>_<bounded-entropy>_<stable-token>`. Current inline n8n
+validators use the same canonical expression because Code nodes cannot safely
+import a repository module; the side-effect-free repository contract module
+and lint tests are the source of that exact rule. Historical `inbound:<wamid>`
+records remain readable as historical data and are not migrated or allowed to
+overwrite a new canonical trace.
+
+### Current boundary inventory
+
+The current RF1 candidate graph and its caller/callee seams were re-read after
+the final generator correction. The examined classes are:
+
+| Boundary class | Current path coverage | Result |
+|---|---|---|
+| ingress/config parse and external-ID capture | `🧩 Config + Parse Events` | repaired: internal trace generated; WAMID preserved separately |
+| signature/routing/dedupe/gatekeeper | `🚻 Gatekeeper`, dedupe, policy gates | safe under contract checks; no provider grammar |
+| buffer insert/read/drain and Winner + Merge | `📥 Buffer Insert`, `🏁 Winner + Merge` | repaired and canary/runtime harness tested |
+| lease/state read/write/reconstruction | acquire lease, state recheck, ownership veto | explicit source-envelope restoration; fail closed on mismatch |
+| Code/Set/branch/fan-in boundaries | quick path, prompt path, semantic/fallback path | required context equality checked before send intent |
+| handoff persistence/reload | prepare/upsert/restore handoff seam | envelope restored around a table without a trace column; no schema migration |
+| RF1 → V2 Execute Sub-workflow | caller mapping and `🧮 Prepare Send` | contract/version/scope/recipient checks preserved |
+| provider/status/error envelopes | V2 outcome/status and WA-03 typed error path | provider IDs opaque; typed error retained; no name-derived class |
+| customer/operator/system surfaces | customer response, handoff alert, global operational alert | separate; collision/unverified destination suppresses WhatsApp alert |
+
+No known current-candidate replacement boundary remains unclassified. The
+remaining limitation is evidence layer, not a hidden candidate boundary:
+production/provider/customer acceptance remains unproven until a fresh exact
+P4-ACT-001 approval.
+
+### Candidate implementation and versions
+
+| Component | Workflow ID | Exact draft | Active/published | Change |
+|---|---|---|---|---|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `ec2f484e-0b69-4328-b23b-9219d436d159` | no / none | internal trace generator, canonical context, typed Winner error, opaque provider IDs |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `a8109ab2-9693-41b7-a5e0-a537f25b2091` | no / none | version-bound sender envelope and final operator-side-effect veto |
+| WA-03 support | `0Nzkbi3rTdU4Tr6W` | `9b031685-784e-4af4-ade9-a96a41743513` | no / none | typed error routing, unknown fallback, redacted/suppressed alerts |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `a56fb1fe-84bf-4635-9bcc-7b8fc967aaea` | no / none | rebound to exact RF1/V2/WA-03 family and canonical trace validation |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | no / none | unchanged; media remains deferred |
+
+### Evidence invalidation and tests
+
+The P4-D trace/language/handoff candidate evidence was invalidated for the
+new shared trace/error contract and retested. Prompt-3 HMAC/product/source,
+opt-out, and accepted baseline evidence remains inherited because production
+graphs were not changed. Historical WAMID-derived trace tests are historical
+only, not current acceptance proof.
+
+Current candidate-only results:
+
+- Prompt-4 controls: `176/176 PASS`.
+- Candidate stabilization: `31/31 PASS`.
+- Context continuity: `21/21 PASS`.
+- P4-REPAIR-E systemic contract (`TRACE-ARCH`, `ERROR-ENVELOPE`,
+  `PROVIDER-ID-OPAQUE`, `ALERT-ISOLATION`, `LINT`): `28/28 PASS`.
+- Inactive canary webhook: padded opaque-provider positive `PASS`; invalid
+  provider-derived trace negative `PASS`; no provider/customer/cap/handoff
+  side effect. The canary was restored inactive.
+- Disposable real n8n Data Table replacement/error harness: valid context
+  reconstruction `PASS`; typed error plus customer/operator collision
+  suppression `PASS`; invalid internal trace fail-closed `PASS`; empty
+  external provider ID fail-closed without trace fallback `PASS`. The temporary
+  workflow/table were deleted after readback.
+- RF1/V2/WA-03/canary runtime validation: zero errors and zero warnings.
+
+Evidence level is `TESTED_STAGING` for the inactive n8n harness/canary and
+`OFFLINE_FIXTURE` for local suites. No customer/provider acceptance is
+claimed. Production remains WA-01
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` and SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`.
+
+### P4-REPAIR-E disposition
+
+`P4-REPAIR-E = VERIFIED_CANDIDATE`.
+
+`PROMPT 4 EXECUTION = COMPLETE` remains the safe/staging execution state.
+`PROMPT 4 ACCEPTANCE = NOT_COMPLETE` remains required because the new exact
+functional family needs fresh owner approval before any protected promotion.
+`P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`. Media is inactive,
+proactive messaging is disabled, P1-21 was not executed, and push performed is
+`NO`.
+
+## P4-REPAIR-E final downstream contract closure — 2026-08-17T10:06:24Z
+
+The final current-path readback completed the P4-REPAIR-E repair without a
+production write. The exact inactive family is now frozen for a new approval:
+
+| Component | Workflow ID | Exact draft | Active/published |
+|---|---|---|---|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `abfbc908-3970-4802-87ee-6225b5e7d59d` | no / none |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `12c9511d-e8eb-46d2-974b-cf269b190ff7` | no / none |
+| WA-03 support | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` | no / none |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `efcb7de2-f295-449c-9a73-bd59fae1d87f` | no / none |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | no / none |
+
+The final RF1 boundary inventory covers 96 nodes (91 enabled) and the
+current RF1→V2→WA-03 seams. Critical stateful/replacement/branch boundaries
+require the same application-controlled internal trace and turn-context
+contract; provider IDs remain separate opaque fields. Typed error routing and
+the three-surface customer/operator/system alert separation remain in force.
+
+Final evidence is `176/176` Prompt-4 controls, `31/31` stabilization,
+`21/21` context continuity, and `31/31` P4-REPAIR-E systemic contract. The
+inactive n8n canary positive/negative checks and disposable Data Table/error
+harness passed and were cleaned up. Candidate validation is zero errors and
+zero warnings. This remains staging/offline evidence; production is still on
+the rollback baselines and no acceptance window is open.
+
+Next action: obtain one fresh exact P4-ACT-001 approval for this family. Do not
+promote, activate, or begin P1-21 under the current repair-only authorization.

@@ -799,3 +799,37 @@ destination. New exact inactive drafts and sanitized evidence are recorded in
 
 Production remains on the accepted baseline; Prompt-4 acceptance is not
 complete and a fresh exact P4-ACT-001 approval is required.
+
+## Prompt 4 — 2026-08-17 · P4-REPAIR-E systemic contract freeze
+
+The inactive Prompt-4 candidate family was repaired to decouple the
+application-controlled internal `trace_id` from Meta/provider message IDs.
+New turns generate the canonical `trc_...` trace once; `inbound_message_id`,
+`provider_message_id`, `status_message_id`, and `wamid` remain exact opaque
+external correlation values. WA-03 now consumes typed error envelopes rather
+than inferring classes from workflow names, and customer, handoff-operator,
+and system-operational surfaces have separate collision-safe routing.
+
+The exact inactive drafts are RF1 `ec2f484e-0b69-4328-b23b-9219d436d159`, V2
+`a8109ab2-9693-41b7-a5e0-a537f25b2091`, WA-03
+`9b031685-784e-4af4-ade9-a96a41743513`, and canary
+`a56fb1fe-84bf-4635-9bcc-7b8fc967aaea`. Local suites pass `176/176`,
+`31/31`, `21/21`, and `28/28`; the inactive canary and disposable real
+n8n Data Table replacement/error harness passed their synthetic checks and
+were cleaned up. Production remains on the rollback baseline and no
+provider/customer acceptance is claimed. Fresh exact P4-ACT-001 approval is
+required before promotion. P1-21 was not started. Push performed: **NO**.
+
+## Prompt 4 — final P4-REPAIR-E candidate closure (2026-08-17)
+
+Final inactive candidate versions are RF1
+`abfbc908-3970-4802-87ee-6225b5e7d59d`, V2
+`12c9511d-e8eb-46d2-974b-cf269b190ff7`, WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary
+`efcb7de2-f295-449c-9a73-bd59fae1d87f`. The repair uses one
+application-controlled internal trace contract, preserves provider IDs as
+opaque external values, routes typed errors without workflow-name inference,
+and suppresses operator WhatsApp alerts when the destination is unverified or
+collides with the customer. Controls pass `176/176`, stabilization `31/31`,
+context `21/21`, and systemic contract `31/31`. Production remains on the
+rollback baseline; no acceptance window is open and no push was performed.

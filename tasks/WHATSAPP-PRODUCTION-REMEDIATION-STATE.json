@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-17T04:23:50Z",
-  "last_updated_by": "Codex Prompt-4 mandatory acceptance rollback and inactive candidate repair",
+  "last_updated_at": "2026-08-17T10:06:24Z",
+  "last_updated_by": "Codex P4-REPAIR-E systemic candidate freeze",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -3008,13 +3008,13 @@
     "continuation_started_at": "2026-08-16T10:20:57Z",
     "c0_status": "BASELINE_FROZEN",
     "continuation_completed_at": "2026-08-16T15:03:00Z",
-    "next_action": "P4-REPAIR-D candidate is frozen at RF1 2c21de61, V2 10f768d0, WA-03 support 498be2b3, and canary 953a378c; obtain fresh exact P4-ACT-001 approval and stop before P1-21",
+    "next_action": "P4-REPAIR-E candidate is frozen at RF1 ec2f484e, V2 a8109ab2, WA-03 support 9b031685, and canary a56fb1fe; obtain fresh exact P4-ACT-001 approval and stop before P1-21",
     "current_frozen_candidate_family": {
       "note": "Authoritative current overlay; older staging_workflows and acceptance_continuation snapshots are historical and preserved.",
-      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "version": "2c21de61-570f-4c17-a6e1-0b62cc2c1d4a", "active": false, "published": false},
-      "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "10f768d0-c511-416f-a128-811cee458830", "active": false, "published": false},
-      "WA03_SUPPORT": {"workflow_id": "0Nzkbi3rTdU4Tr6W", "version": "498be2b3-3a1d-4ada-93ab-4c3a84f85dd5", "active": false, "published": false},
-      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "953a378c-ec40-4952-935d-d53f80f1388f", "active": false, "published": false},
+      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "version": "ec2f484e-0b69-4328-b23b-9219d436d159", "active": false, "published": false},
+      "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "a8109ab2-9693-41b7-a5e0-a537f25b2091", "active": false, "published": false},
+      "WA03_SUPPORT": {"workflow_id": "0Nzkbi3rTdU4Tr6W", "version": "9b031685-784e-4af4-ade9-a96a41743513", "active": false, "published": false},
+      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "a56fb1fe-84bf-4635-9bcc-7b8fc967aaea", "active": false, "published": false, "bound_rf1": "ec2f484e-0b69-4328-b23b-9219d436d159", "bound_v2": "a8109ab2-9693-41b7-a5e0-a537f25b2091", "bound_wa03": "9b031685-784e-4af4-ade9-a96a41743513"},
       "SUB2_MEDIA": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "active": false, "published": false, "promotion": "NOT_APPROVED"},
       "rollback": {"WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185"},
       "evidence": "tasks/evidence/PROMPT-4-LIVE-ACCEPTANCE-FAILURE-2026-08-17.md",
@@ -3819,5 +3819,77 @@
       "derived_counts": {"ready_for_approval": 6, "tested_staging": 4, "production_runtime_proven": 0, "provider_correlated": 0, "customer_accepted": 0, "blocked": 0, "deferred": 0},
       "next_gate": "fresh P4-ACT-001 exact version approval"
     }
+  },
+  "prompt4_repair_e_trace_error_isolation": {
+    "repair_id": "P4-REPAIR-E",
+    "title": "TRACE_ID_PROVIDER_DECOUPLING_AND_ERROR_CHANNEL_ISOLATION",
+    "status": "VERIFIED_CANDIDATE",
+    "reality_classification": "E_REAL_CURRENT_RUNTIME_GAP",
+    "release_disposition": "CURRENT_RELEASE_CANDIDATE_ONLY",
+    "production_changed": false,
+    "acceptance_status": "PROMPT 4 ACCEPTANCE = NOT_COMPLETE",
+    "approval_status": "P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL",
+    "captured_at_utc": "2026-08-17T10:06:24Z",
+    "parent_repair_id": "P4-REPAIR-D",
+    "failure_provenance": {
+      "failed_rf1_execution_ids": ["6731334", "6731387"],
+      "related_wa03_execution_ids": ["6731343", "6731389"],
+      "first_failing_node": "🏁 Winner + Merge",
+      "error_code": "P4_TURN_CONTEXT_INVALID_AT_WINNER",
+      "root_cause": "Provider WAMID grammar was used as internal trace grammar; WA-03 then classified an untyped context failure from the RF1 display name and the operator/customer destinations collided.",
+      "operator_destination_collision": true
+    },
+    "canonical_contract": {
+      "version": "P4-TURN-CONTEXT-1",
+      "internal_trace_format": "trc_<base36-stamp>_<bounded-entropy>_<stable-token>",
+      "required_fields": ["trace_id", "context_contract_version", "config_version", "config_snapshot_status", "config_snapshot_id", "business_scope_key", "recipient_key", "customer_key", "phone_number_id", "inbound_message_id", "current_turn_id", "language_mode"],
+      "optional_fields": ["language_confidence", "language_source", "handoff_case_id", "handoff_active", "opt_out_active", "ownership_veto", "provider_message_id", "status_message_id"],
+      "provider_ids": "opaque_exact_external_values; defensive type/length/control bounds only",
+      "legacy_values": "readable historical evidence; no rewrite or overwrite of new canonical traces"
+    },
+    "boundary_inventory": {
+      "rf1_nodes_reexamined": 96,
+      "rf1_enabled_nodes_reexamined": 91,
+      "v2_nodes_reexamined": 30,
+      "wa03_nodes_reexamined": 14,
+      "canary_nodes_reexamined": 2,
+      "classes": ["ingress", "routing", "dedupe", "config", "lease", "state", "buffer", "winner_merge", "code_branches", "handoff_storage", "execute_subworkflow", "sender", "status", "error", "customer_operator_surfaces"],
+      "known_unclassified_current_candidate_boundaries": 0,
+      "production_proof": "NOT_DONE_BY_SCOPE"
+    },
+    "candidate_family": {
+      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "version": "abfbc908-3970-4802-87ee-6225b5e7d59d", "active": false, "published": false},
+      "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "12c9511d-e8eb-46d2-974b-cf269b190ff7", "active": false, "published": false},
+      "WA03_SUPPORT": {"workflow_id": "0Nzkbi3rTdU4Tr6W", "version": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false, "published": false},
+      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "efcb7de2-f295-449c-9a73-bd59fae1d87f", "active": false, "published": false},
+      "SUB2_MEDIA": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "active": false, "published": false}
+    },
+    "tests": {
+      "prompt4_controls": "176/176 PASS",
+      "candidate_stabilization": "31/31 PASS",
+      "context_continuity": "21/21 PASS",
+      "systemic_contract": "31/31 PASS",
+      "canary_positive": "PASS; padded opaque provider ID, exact fingerprints, no side effects",
+      "canary_negative": "PASS; provider-derived trace rejected, no side effects",
+      "datatable_error_harness": "PASS; 4 synthetic cases across replacement, typed error, collision, invalid internal trace, and empty external ID",
+      "candidate_validation": "RF1/V2/WA03/CANARY 0 errors and 0 warnings",
+      "obsolete_validator_scan": "PASS on current candidate source readback",
+      "final_canary_runtime": {"positive": "PASS", "negative": "PASS", "active_after_cleanup": false}
+    },
+    "runtime_harness": {
+      "canary_workflow_id": "xwa1fKpl0oqvXOKL",
+      "temporary_workflow_id": "8bs1XIvSu9csP6NX",
+      "temporary_table_id": "qVZrGiqsDVvlzzQ4",
+      "evidence_level": "TESTED_STAGING",
+      "provider_side_effect": false,
+      "customer_state_mutation": false,
+      "cleanup": "TEMPORARY_WORKFLOW_AND_TABLE_DELETED; CANARY_RESTORED_INACTIVE"
+    },
+    "rollback": {"WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185", "WA03": "68bc2079-0702-493c-95c4-476961998fa6", "media_inactive": true, "proactive_disabled": true},
+    "evidence_file": "tasks/evidence/PROMPT-4-TRACE-ERROR-ISOLATION-2026-08-17.md",
+    "human_action": "P4-ACT-001",
+    "commit": "186b782",
+    "next_action": "Obtain fresh exact P4-ACT-001 approval for RF1 abfbc908-3970-4802-87ee-6225b5e7d59d, V2 12c9511d-e8eb-46d2-974b-cf269b190ff7, WA-03 09153e30-73fc-4e6f-8caf-a8858b084bad, and canary efcb7de2-f295-449c-9a73-bd59fae1d87f; do not promote or start P1-21",
+    "p1_21_executed": false
   }
 }

@@ -770,3 +770,60 @@ the colliding destination was suppressed, a distinct explicitly verified
 operator destination was eligible without a provider call, and an invalid
 trace failed closed. The harness was deleted after the test. These results are
 staging evidence, not customer/provider acceptance.
+
+## 2026-08-17 — P4-REPAIR-E trace/provider decoupling and alert isolation
+
+Run the local contract suites:
+
+```text
+node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-context-continuity.mjs
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-candidate-stabilization.mjs
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-systemic-contract.mjs
+```
+
+Current results are `176/176`, `21/21`, `31/31`, and `28/28` respectively.
+The new systemic suite covers the application-controlled `trc_...` contract,
+opaque provider-ID corpus including padded identifiers, typed errors,
+workflow-name independence, operator/customer collision suppression, and the
+obsolete-validator lint seam. All are `OFFLINE_FIXTURE` with no provider or
+customer side effects.
+
+The inactive n8n canary was temporarily activated only to trigger its
+side-effect-free webhook: the padded opaque-provider positive case passed with
+the exact RF1/V2/WA-03 fingerprints, and the provider-derived trace negative
+case failed closed. It was immediately restored inactive. A disposable n8n
+Data Table harness crossed a real persisted-row replacement boundary and
+passed valid reconstruction, typed-error/collision suppression, invalid
+internal trace, and empty external provider-ID cases. The temporary workflow
+and Data Table were deleted and verified cleaned up. This is `TESTED_STAGING`,
+not production acceptance.
+
+Frozen inactive candidate family:
+
+- RF1 `ec2f484e-0b69-4328-b23b-9219d436d159`
+- V2 `a8109ab2-9693-41b7-a5e0-a537f25b2091`
+- WA-03 `9b031685-784e-4af4-ade9-a96a41743513`
+- canary `a56fb1fe-84bf-4635-9bcc-7b8fc967aaea`
+- SUB-2 media `4039e693-e3ee-434e-a840-6294eb139461` remains inactive
+
+Production remains on the rollback baselines. Do not promote this family
+under an old approval; obtain a fresh exact P4-ACT-001 packet first.
+
+### P4-REPAIR-E final candidate closure (2026-08-17)
+
+The final frozen inactive candidate family is RF1
+`abfbc908-3970-4802-87ee-6225b5e7d59d`, V2
+`12c9511d-e8eb-46d2-974b-cf269b190ff7`, WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary
+`efcb7de2-f295-449c-9a73-bd59fae1d87f`. SUB-2 remains
+`4039e693-e3ee-434e-a840-6294eb139461` and inactive.
+
+The final candidate-only suite results are `176/176` Prompt-4 controls,
+`31/31` stabilization, `21/21` context continuity, and `31/31` systemic
+trace/provider/error-channel contract. Candidate validation reports zero
+errors and zero warnings. The canary positive/negative checks and disposable
+Data Table replacement/error harness passed with no provider, customer, cap,
+or handoff side effect; temporary state was removed and the canary restored
+inactive. This is not production acceptance; a fresh exact P4-ACT-001 approval
+is required.
