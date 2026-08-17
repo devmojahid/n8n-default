@@ -10,6 +10,10 @@
  */
 
 import { createHash } from 'node:crypto';
+import {
+  createInternalTraceId,
+  isCanonicalInternalTraceId,
+} from './prompt4-systemic-contract.mjs';
 
 export const FAILURE_CLASSES = Object.freeze({
   RETRYABLE_TRANSIENT: 'RETRYABLE_TRANSIENT',
@@ -96,24 +100,14 @@ function redactText(value, maxLength = 160) {
 }
 
 export function isSafeTraceId(value) {
-  return typeof value === 'string'
-    // Meta WAMID-derived trace values may contain base64 padding at the end.
-    // Permit only one or two trailing '=' characters; keep the existing
-    // character, phone-like, and identity-label protections unchanged.
-    && /^[A-Za-z][A-Za-z0-9._-]{1,23}:[A-Za-z0-9][A-Za-z0-9._:-]{5,127}={0,2}$/.test(value)
-    && !/[+/@]/.test(value)
-    // Timestamp-like 7–9 digit fragments are allowed. Reject phone-like
-    // 10–15 digit runs and explicit identity labels instead of treating every
-    // long numeric fragment as PII.
-    && !/(?:^|[^0-9])\d{10,15}(?:$|[^0-9])/.test(value)
-    && !/(?:^|[:._-])(?:phone|wa_id|recipient)(?:[:._-]|$)/i.test(value)
-    && value !== 'turn:unknown'
-    && value !== 'unknown';
+  return isCanonicalInternalTraceId(value);
 }
 
 export function createTraceId({ prefix = 'turn', eventKey = 'synthetic-event' } = {}) {
-  const safePrefix = String(prefix).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'turn';
-  return `${safePrefix}:${stableDigest(`${safePrefix}:${eventKey}`).slice(0, 24)}`;
+  // Keep the historical helper name for callers, but generate only the one
+  // application-controlled internal trace format. `prefix` is intentionally
+  // ignored so callers cannot create provider-derived trace namespaces.
+  return createInternalTraceId({ eventKey: `${prefix}:${eventKey}` });
 }
 
 /**

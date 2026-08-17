@@ -34,7 +34,7 @@ import {
   validateToolRequest,
 } from './prompt4-controls.mjs';
 
-const syntheticPhoneLikeTrace = `inbound:${'9'.repeat(13)}`;
+const syntheticPhoneLikeTrace = `trc_${'9'.repeat(13)}_abcdef_abcdef123456`;
 
 const results = [];
 function run(id, fn) {
@@ -57,10 +57,10 @@ run('TRACE-11', () => assert.notEqual(trace.trace_id, ensureTraceId({ eventKey: 
 run('TRACE-12', () => assert.equal(ensureTraceId({ traceId: 'turn:customer+identifier' }).ok, false));
 run('TRACE-13', () => assert.equal(ensureTraceId({ traceId: `turn:${'9'.repeat(10)}` }).ok, false));
 run('TRACE-14', () => assert.equal(isSafeTraceId('inbound:'), false));
-run('TRACE-15', () => assert.equal(isSafeTraceId('status:wamid.synthetic:delivered'), true));
-run('TRACE-16', () => assert.equal(isSafeTraceId('inbound:p4-acceptance-signed-hi-20260816'), true));
+run('TRACE-15', () => assert.equal(isSafeTraceId('status:wamid.synthetic:delivered'), false));
+run('TRACE-16', () => assert.equal(isSafeTraceId('trc_p4acceptance_20260816_abcdef123456'), true));
 run('TRACE-17', () => assert.equal(isSafeTraceId(syntheticPhoneLikeTrace), false));
-run('TRACE-18', () => assert.equal(isSafeTraceId('inbound:wamid.syntheticABC123=='), true));
+run('TRACE-18', () => assert.equal(isSafeTraceId('wamid.syntheticABC123=='), false));
 
 run('RETRY-01', () => assert.equal(classifyFailure({ status: 503 }), FAILURE_CLASSES.RETRYABLE_TRANSIENT));
 run('RETRY-02', () => assert.equal(classifyFailure({ status: 400 }), FAILURE_CLASSES.PERMANENT_FAILURE));

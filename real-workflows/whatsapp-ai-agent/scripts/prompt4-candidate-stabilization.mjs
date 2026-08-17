@@ -1,19 +1,14 @@
 import assert from 'node:assert/strict';
+import { isCanonicalInternalTraceId } from './prompt4-systemic-contract.mjs';
 
 const LANGUAGE_MODES = new Set([
   'ENGLISH', 'BANGLA_SCRIPT', 'BANGLISH_LATIN', 'HINDI_SCRIPT',
   'HINDI_LATIN', 'MIXED', 'OTHER_SUPPORTED', 'UNKNOWN',
 ]);
-const syntheticPhoneLikeTrace = `inbound:${'9'.repeat(13)}`;
+const syntheticPhoneLikeTrace = `trc_${'9'.repeat(13)}_abcdef_abcdef123456`;
 
 export function isSafeCandidateTrace(value) {
-  const trace = String(value || '').trim();
-  return /^[A-Za-z][A-Za-z0-9._:-]{7,127}={0,2}$/.test(trace)
-    && !/[+/@]/.test(trace)
-    && !/(?:^|[^0-9])\d{10,15}(?:$|[^0-9])/.test(trace)
-    && !/(?:^|[:._-])(?:phone|wa_id|recipient)(?:[:._-]|$)/i.test(trace)
-    && trace !== 'turn:unknown'
-    && trace !== 'unknown';
+  return isCanonicalInternalTraceId(String(value || '').trim());
 }
 
 const isBangla = (value) => /[\u0980-\u09FF]/u.test(String(value || ''));
@@ -173,7 +168,7 @@ export function runCandidateStabilizationTests() {
   const run = (id, fn) => { fn(); results.push(id); };
   const event = {
     wa_id: 'synthetic-customer-a',
-    trace_id: 'inbound:p4-acceptance-signed-hi-20260816',
+    trace_id: 'trc_p4acceptance_20260816_abcdef123456',
     config_version: 'cfg-synthetic-20260817',
     business_scope_key: 'business:current',
     recipient_key: 'wa:synthetic-customer-a',
@@ -187,8 +182,8 @@ export function runCandidateStabilizationTests() {
   run('TRACE-A-05', () => assert.equal(simulateBufferWinner({ event }).business_scope_key, event.business_scope_key));
   run('TRACE-A-06', () => assert.equal(simulateBufferWinner({ event }).recipient_key, event.recipient_key));
   run('TRACE-A-07', () => assert.throws(() => simulateBufferWinner({ event: { ...event, trace_id: '' } }), /P4_TRACE_CONTRACT_INVALID/));
-  run('TRACE-A-08', () => assert.notEqual(simulateBufferWinner({ event }).trace_id, simulateBufferWinner({ event: { ...event, trace_id: 'inbound:other-event-20260817', recipient_key: 'wa:synthetic-customer-b' } }).trace_id));
-  run('TRACE-A-09', () => assert.equal(isSafeCandidateTrace('inbound:wamid.syntheticABC123=='), true));
+  run('TRACE-A-08', () => assert.notEqual(simulateBufferWinner({ event }).trace_id, simulateBufferWinner({ event: { ...event, trace_id: 'trc_otherevent_20260817_abcdef654321', recipient_key: 'wa:synthetic-customer-b' } }).trace_id));
+  run('TRACE-A-09', () => assert.equal(isSafeCandidateTrace('wamid.syntheticABC123=='), false));
 
   run('LANG-B-01', () => assert.equal(detectLanguageMode('Who are you?').mode, 'ENGLISH'));
   run('LANG-B-02', () => assert.equal(detectLanguageMode('আপনি কে?').mode, 'BANGLA_SCRIPT'));
