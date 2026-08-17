@@ -1071,6 +1071,9 @@ async support `1ff4350a…`.
   `activeVersionId=null`.
 - No production workflow, credential, provider, customer, media, proactive,
   or rollout state changed. No provider/customer acceptance evidence exists.
+- Bounded stabilization files and evidence were committed locally in
+  `0fc5a2a` (`fix(wa-p4): freeze stabilized trace language handoff
+  candidates`).
 
 ### Fresh approval gate
 
