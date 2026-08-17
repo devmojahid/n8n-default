@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-16T19:33:05Z",
-  "last_updated_by": "Codex Prompt 4 continuation: final read-only revalidation and local commit binding",
+  "last_updated_at": "2026-08-17T00:28:02Z",
+  "last_updated_by": "Codex Prompt 4 bounded candidate stabilization: trace/language/handoff freeze",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -3008,25 +3008,25 @@
     "continuation_started_at": "2026-08-16T10:20:57Z",
     "c0_status": "BASELINE_FROZEN",
     "continuation_completed_at": "2026-08-16T15:03:00Z",
-    "next_action": "Prompt-4 protected acceptance was attempted and rolled back after RF1 execution 6715482 lost trace_id at the buffer/Data Table and Winner + Merge boundary; create a minimal corrected RF1 candidate, obtain fresh P4-ACT-001 approval, and STOP BEFORE P1-21",
+    "next_action": "Candidate stabilization is frozen at RF1 8d8da90b, V2 73621ac7, and canary 7cac3926; obtain fresh exact P4-ACT-001 approval and STOP BEFORE P1-21",
     "push_performed": false,
     "staging_workflows": [
       {
         "name": "WA · Prompt 4 Contract Canary (INACTIVE)",
         "id": "xwa1fKpl0oqvXOKL",
-        "version": "a101495c-40e7-49c0-ba9c-c69048a99fc7",
+        "version": "7cac3926-576b-49df-a74e-fcbbc143aea6",
         "active": false,
         "nodes": 2,
         "valid_connections": 1,
         "validation": "0 errors; 0 warnings",
         "execution_retention": "manual/success/error payloads disabled",
-        "test_result": "CURRENT_VERSION_NOT_EXECUTED; prior a26c9f7b responses are historical and invalidated by rebinding; current draft remains inactive/unpublished",
+        "test_result": "CURRENT_VERSION_TESTED_SYNTHETICALLY; positive and negative no-side-effect checks passed after rebinding to RF1 8d8da90b; restored inactive/unpublished",
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       },
       {
         "name": "WA-01 · WhatsApp Gateway + Brain — Prompt 4 Integration Candidate (INACTIVE)",
         "id": "RF1x7PyBvOOYTB6Z",
-        "version": "797f75ec-1504-4afd-b10e-6899f91e48e3",
+        "version": "8d8da90b-b44a-46d4-b273-ee029509fae6",
         "active": false,
         "published_version": null,
         "validation": "0 errors; 0 warnings",
@@ -3501,6 +3501,71 @@
       "runtime_change": false,
       "production_behavior_changed": false,
       "next_action": "Keep the current exact P4-ACT-001 approval mismatch as the protected-branch blocker; do not promote, activate, test a provider/customer, or start P1-21."
+    },
+    "candidate_stabilization": {
+      "checked_at": "2026-08-17T00:28:02Z",
+      "status": "VERIFIED_CANDIDATE",
+      "production_changed": false,
+      "provider_customer_evidence": "NONE",
+      "scope": "P4-REPAIR-A trace continuity; P4-REPAIR-B customer language fidelity; P4-REPAIR-C handoff customer/operator surface integrity",
+      "repairs": {
+        "P4-REPAIR-A": {
+          "label": "P1-18_TRACE_CONTINUITY_REPAIR",
+          "status": "VERIFIED_CANDIDATE",
+          "root_cause": "RF1 execution 6715482 showed the Data Table replacement row omitted top-level envelope fields; the serialized content retained the trace, but Winner + Merge rejected the date-bearing trace with the prior over-broad numeric validator.",
+          "before": "RF1 797f75ec-1504-4afd-b10e-6899f91e48e3",
+          "after": "RF1 8d8da90b-b44a-46d4-b273-ee029509fae6",
+          "changed_nodes": ["🏁 Winner + Merge", "📥 Buffer Insert envelope contract"],
+          "tests": ["TRACE-16/17 offline", "temporary real n8n Data Table Insert/Get/Winner happy path", "temporary invalid-trace fail-safe path", "exact synthetic row cleanup"],
+          "runtime_evidence": "Temporary harness draft c19b5fd9-f664-4c62-9bd0-354b292a006f preserved trace/config/scope/recipient on the happy path and stopped the BADTRACE path with no winner output.",
+          "evidence_level": "TESTED_STAGING",
+          "rollback": "Inactive RF1 797f75ec-1504-4afd-b10e-6899f91e48e3; active production baseline f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+          "limitation": "No production/provider/customer sender proof under this candidate-only goal."
+        },
+        "P4-REPAIR-B": {
+          "label": "P1-13_LANGUAGE_FIDELITY_REPAIR",
+          "status": "VERIFIED_CANDIDATE",
+          "root_cause": "Prompt-only same-language guidance could be overridden by historical state and hard-coded English/Bangla fallbacks; Banglish had no deterministic mode.",
+          "before": "RF1 797f75ec-1504-4afd-b10e-6899f91e48e3",
+          "after": "RF1 8d8da90b-b44a-46d4-b273-ee029509fae6",
+          "changed_nodes": ["🏁 Winner + Merge", "⚡ Quick Match", "🧠 Build Prompt", "🧾 Extract & Clean", "🧾 Restore Handoff Context", "🧾 Handoff Fallback Reply"],
+          "tests": ["28-case candidate stabilization harness", "175-case Prompt-4 controls"],
+          "evidence_level": "OFFLINE_FIXTURE",
+          "rollback": "Inactive RF1 797f75ec-1504-4afd-b10e-6899f91e48e3; active production baseline f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+          "limitation": "No customer-visible language/provider evidence; unsupported language/media claims remain out of scope."
+        },
+        "P4-REPAIR-C": {
+          "label": "HANDOFF_SURFACE_REGRESSION",
+          "status": "VERIFIED_CANDIDATE",
+          "root_cause": "Technical alert text was placed on the admin alert surface, and the approved test identity currently collides with the configured admin destination; this is TEST_IDENTITY_COLLISION plus unsafe surface text.",
+          "before": "RF1 797f75ec-1504-4afd-b10e-6899f91e48e3",
+          "after": "RF1 8d8da90b-b44a-46d4-b273-ee029509fae6",
+          "changed_nodes": ["🧾 Extract & Clean", "🧾 Prepare Handoff Case", "🧾 Restore Handoff Context", "📣 Admin Configured?", "📣 Alert Admin", "📨 Admin Reply"],
+          "tests": ["handoff redaction", "customer/operator recipient-key separation", "collision suppression", "active-case dedupe", "English/Bangla/Banglish acknowledgement selection"],
+          "evidence_level": "OFFLINE_FIXTURE",
+          "collision": "TEST_IDENTITY_COLLISION=true; no owner admin configuration was changed",
+          "rollback": "Inactive RF1 797f75ec-1504-4afd-b10e-6899f91e48e3; active production baseline f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+          "limitation": "No real operator alert/provider delivery was sent or proven."
+        }
+      },
+      "frozen_candidates": {
+        "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "version": "8d8da90b-b44a-46d4-b273-ee029509fae6", "active": false, "published": false, "changed": true},
+        "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "73621ac7-d1c9-4d24-85b8-1066153fccd7", "active": false, "published": false, "changed": false},
+        "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "7cac3926-576b-49df-a74e-fcbbc143aea6", "active": false, "published": false, "changed": true, "rebound_to_rf1": "8d8da90b-b44a-46d4-b273-ee029509fae6"},
+        "SUB2_MEDIA": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "active": false, "published": false, "changed": false, "promotion": "NOT_APPROVED"}
+      },
+      "offline_suite": "175/175 PASS; OFFLINE_FIXTURE; no provider/customer side effects",
+      "candidate_suite": "28/28 PASS; OFFLINE_FIXTURE; no provider/customer side effects",
+      "canary_runtime": "Positive ok=true and negative trace_id:invalid_or_missing against canary 7cac3926; restored inactive with activeVersionId=null",
+      "temporary_state_cleanup": "PASS; two synthetic wa_buffer rows deleted and verified absent; temporary harness deactivated and deleted; no rollout, breaker, kill-switch, media, proactive, credential, or customer state left",
+      "approval": "P4-ACT-001 READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL",
+      "previous_authorization": "SUPERSEDED_BY_NEW_RF1_CANDIDATE_VERSION",
+      "human_action": "P4-ACT-001",
+      "owner_deferrals": ["P4-ACT-002", "P4-ACT-003", "P4-ACT-004"],
+      "execution_status": "PROMPT 4 EXECUTION = COMPLETE",
+      "acceptance_status": "PROMPT 4 ACCEPTANCE = NOT_COMPLETE",
+      "next_action": "Obtain one fresh exact P4-ACT-001 approval for this frozen candidate family; do not promote under the old authorization and do not start P1-21.",
+      "commit": "PENDING_FINAL_LOCAL_COMMIT"
     }
   }
 }

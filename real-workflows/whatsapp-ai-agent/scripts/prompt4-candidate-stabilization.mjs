@@ -1,0 +1,203 @@
+import assert from 'node:assert/strict';
+
+const LANGUAGE_MODES = new Set([
+  'ENGLISH', 'BANGLA_SCRIPT', 'BANGLISH_LATIN', 'HINDI_SCRIPT',
+  'HINDI_LATIN', 'MIXED', 'OTHER_SUPPORTED', 'UNKNOWN',
+]);
+const syntheticPhoneLikeTrace = `inbound:${'9'.repeat(13)}`;
+
+export function isSafeCandidateTrace(value) {
+  const trace = String(value || '').trim();
+  return /^[A-Za-z][A-Za-z0-9._:-]{7,127}$/.test(trace)
+    && !/[+/@]/.test(trace)
+    && !/(?:^|[^0-9])\d{10,15}(?:$|[^0-9])/.test(trace)
+    && !/(?:^|[:._-])(?:phone|wa_id|recipient)(?:[:._-]|$)/i.test(trace)
+    && trace !== 'turn:unknown'
+    && trace !== 'unknown';
+}
+
+const isBangla = (value) => /[\u0980-\u09FF]/u.test(String(value || ''));
+const isDevanagari = (value) => /[\u0900-\u097F]/u.test(String(value || ''));
+const isLatin = (value) => /[A-Za-z]/.test(String(value || ''));
+const banglishMarkers = new Set([
+  'ami', 'amar', 'apni', 'tumi', 'kothay', 'koto', 'kivabe', 'ki', 'ta', 'er',
+  'e', 'ache', 'nei', 'lagbe', 'chai', 'den', 'diben', 'korben', 'bolben',
+  'order', 'bishoy', 'jonno', 'manush', 'dorkar', 'hobe', 'jacche', 'jabe',
+  'parbo', 'parben', 'team-er', 'request-ta',
+]);
+const englishMarkers = new Set([
+  'i', 'me', 'my', 'you', 'your', 'who', 'what', 'where', 'when', 'why', 'how',
+  'are', 'is', 'am', 'can', 'could', 'would', 'please', 'need', 'want', 'help',
+  'human', 'person', 'price', 'cost', 'stock', 'available', 'the', 'a', 'an',
+  'our',
+]);
+
+export function detectLanguageMode(value, priorMode = '') {
+  const text = String(value || '').normalize('NFC').trim();
+  const lower = text.toLowerCase();
+  const banglaCount = (text.match(/[\u0980-\u09FF]/gu) || []).length;
+  const devanagariCount = (text.match(/[\u0900-\u097F]/gu) || []).length;
+  const latinCount = (text.match(/[A-Za-z]/g) || []).length;
+  const tokens = lower.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  const prior = LANGUAGE_MODES.has(String(priorMode || '').toUpperCase())
+    ? String(priorMode).toUpperCase() : '';
+
+  if (/\b(?:reply|answer|respond)\s+(?:in\s+)?(?:bangla|bengali)\b/i.test(text)
+    || /বাংলা.*(?:উত্তর|বল|লিখ)/u.test(text)) {
+    return { mode: 'BANGLA_SCRIPT', confidence: 1, source: 'explicit_current_turn' };
+  }
+  if (/\b(?:reply|answer|respond)\s+in\s+english\b/i.test(text)
+    || /ইংরেজি.*(?:উত্তর|বল|লিখ)/u.test(text)) {
+    return { mode: 'ENGLISH', confidence: 1, source: 'explicit_current_turn' };
+  }
+  if (!text || (tokens.length <= 2 && /^(?:ok|okay|k|yes|no|thanks|thx|👍|👌|🙂)$/iu.test(text))) {
+    return prior
+      ? { mode: prior, confidence: 0.25, source: 'recent_language_tiebreaker' }
+      : { mode: 'UNKNOWN', confidence: 0.1, source: 'undetermined' };
+  }
+  if (banglaCount > 0 && latinCount > 0 && latinCount >= 8 && banglaCount >= 3) {
+    return { mode: 'MIXED', confidence: 0.85, source: 'current_turn_script' };
+  }
+  if (banglaCount > 0) return { mode: 'BANGLA_SCRIPT', confidence: 0.98, source: 'current_turn_script' };
+  if (devanagariCount > 0) return { mode: 'HINDI_SCRIPT', confidence: 0.98, source: 'current_turn_script' };
+
+  const banglishScore = tokens.filter((token) => banglishMarkers.has(token)).length;
+  const englishScore = tokens.filter((token) => englishMarkers.has(token)).length;
+  if (banglishScore > 0 && banglishScore >= englishScore) {
+    return { mode: 'BANGLISH_LATIN', confidence: 0.88, source: 'current_turn_lexicon' };
+  }
+  if (latinCount > 0) {
+    return { mode: 'ENGLISH', confidence: Math.min(0.95, 0.55 + englishScore * 0.08), source: 'current_turn_lexicon' };
+  }
+  return { mode: 'OTHER_SUPPORTED', confidence: 0.5, source: 'current_turn_script' };
+}
+
+export function customerFallback(mode, kind = 'semantic') {
+  const normalized = String(mode || 'UNKNOWN').toUpperCase();
+  if (kind === 'handoff_unavailable') {
+    if (normalized === 'BANGLA_SCRIPT' || normalized === 'MIXED') {
+      return 'দুঃখিত, এখনই আমাদের টিমের সঙ্গে সংযোগ করা যাচ্ছে না। অনুগ্রহ করে আবার চেষ্টা করুন।';
+    }
+    if (normalized === 'BANGLISH_LATIN') {
+      return 'Dukkhito, ekhoni amader team-er shathe jogajog kora jacche na. Doya kore abar chesta korun.';
+    }
+    return 'I could not connect you with our team right now. Please try again.';
+  }
+  if (normalized === 'BANGLA_SCRIPT' || normalized === 'MIXED') {
+    return 'এই বিষয়টি নিশ্চিত করার জন্য আমাদের একজন প্রতিনিধি আপনার অনুরোধটি যাচাই করবেন।';
+  }
+  if (normalized === 'BANGLISH_LATIN') {
+    return 'Ei bishoyti confirm korar jonno amader ekjon representative apnar request-ta check korben.';
+  }
+  return 'I will have our team confirm that for you.';
+}
+
+export function assertLanguageOutput(mode, output) {
+  const normalized = String(mode || 'UNKNOWN').toUpperCase();
+  const text = String(output || '');
+  if (normalized === 'ENGLISH') return isLatin(text) && !isBangla(text) && !isDevanagari(text);
+  if (normalized === 'BANGLA_SCRIPT') return isBangla(text);
+  if (normalized === 'BANGLISH_LATIN') {
+    return isLatin(text) && !isBangla(text) && !isDevanagari(text)
+      && /\b(?:ami|amar|apni|kivabe|ache|nei|jonno|team-er|request-ta|korte|korben|check|confirm)\b/i.test(text);
+  }
+  if (normalized === 'MIXED') return isBangla(text) && isLatin(text);
+  if (normalized === 'HINDI_SCRIPT') return isDevanagari(text);
+  if (normalized === 'HINDI_LATIN') return isLatin(text) && !isBangla(text) && !isDevanagari(text);
+  return true;
+}
+
+export function simulateBufferWinner({ event, priorMode = '' } = {}) {
+  const source = { ...event };
+  const row = {
+    id: 1,
+    wa_id: source.wa_id,
+    content: JSON.stringify({ v: 1, ...source }),
+  };
+  const parsed = JSON.parse(row.content);
+  const trace = isSafeCandidateTrace(parsed.trace_id) ? parsed.trace_id : '';
+  if (!trace || !parsed.config_version || !parsed.business_scope_key || !parsed.recipient_key) {
+    throw new Error('P4_TRACE_CONTRACT_INVALID');
+  }
+  return {
+    trace_id: trace,
+    config_version: parsed.config_version,
+    business_scope_key: parsed.business_scope_key,
+    recipient_key: parsed.recipient_key,
+    language: detectLanguageMode(parsed.text, priorMode),
+  };
+}
+
+export function buildHandoffSurface({ mode, businessScope = 'business:current', traceId, adminId, customerKey, existingActive = false }) {
+  let hash = 2166136261;
+  for (const ch of `${businessScope}|${traceId}`) { hash ^= ch.charCodeAt(0); hash = Math.imul(hash, 16777619); }
+  const caseRef = `HND-${(hash >>> 0).toString(16).padStart(8, '0')}`;
+  const collision = Boolean(adminId && customerKey && String(adminId) === String(customerKey));
+  const ackNeeded = !existingActive;
+  const operatorAlertAllowed = Boolean(adminId && !collision && ackNeeded);
+  const customerText = ackNeeded ? customerFallback(mode) : '';
+  const operatorText = operatorAlertAllowed
+    ? `Human support requested | Case: ${caseRef} | Reason: CUSTOMER_REQUESTED_HUMAN | Customer language: ${mode} | Status: Waiting for human | Action: Review the handoff queue.`
+    : '';
+  return {
+    caseRef,
+    collision,
+    ackNeeded,
+    operatorAlertAllowed,
+    customerText,
+    operatorText,
+    customerRecipient: customerKey,
+    operatorRecipient: operatorAlertAllowed ? `admin:${businessScope}` : null,
+  };
+}
+
+export function runCandidateStabilizationTests() {
+  const results = [];
+  const run = (id, fn) => { fn(); results.push(id); };
+  const event = {
+    wa_id: 'synthetic-customer-a',
+    trace_id: 'inbound:p4-acceptance-signed-hi-20260816',
+    config_version: 'cfg-synthetic-20260817',
+    business_scope_key: 'business:current',
+    recipient_key: 'wa:synthetic-customer-a',
+    text: 'Who are you?',
+  };
+
+  run('TRACE-A-01', () => assert.equal(isSafeCandidateTrace(event.trace_id), true));
+  run('TRACE-A-02', () => assert.equal(isSafeCandidateTrace(syntheticPhoneLikeTrace), false));
+  run('TRACE-A-03', () => assert.deepEqual(simulateBufferWinner({ event }).trace_id, event.trace_id));
+  run('TRACE-A-04', () => assert.equal(simulateBufferWinner({ event }).config_version, event.config_version));
+  run('TRACE-A-05', () => assert.equal(simulateBufferWinner({ event }).business_scope_key, event.business_scope_key));
+  run('TRACE-A-06', () => assert.equal(simulateBufferWinner({ event }).recipient_key, event.recipient_key));
+  run('TRACE-A-07', () => assert.throws(() => simulateBufferWinner({ event: { ...event, trace_id: '' } }), /P4_TRACE_CONTRACT_INVALID/));
+  run('TRACE-A-08', () => assert.notEqual(simulateBufferWinner({ event }).trace_id, simulateBufferWinner({ event: { ...event, trace_id: 'inbound:other-event-20260817', recipient_key: 'wa:synthetic-customer-b' } }).trace_id));
+
+  run('LANG-B-01', () => assert.equal(detectLanguageMode('Who are you?').mode, 'ENGLISH'));
+  run('LANG-B-02', () => assert.equal(detectLanguageMode('আপনি কে?').mode, 'BANGLA_SCRIPT'));
+  run('LANG-B-03', () => assert.equal(detectLanguageMode('amar order kothay?').mode, 'BANGLISH_LATIN'));
+  run('LANG-B-04', () => assert.equal(detectLanguageMode('price ta koto?').mode, 'BANGLISH_LATIN'));
+  run('LANG-B-05', () => assert.equal(detectLanguageMode('Reply in Bangla').mode, 'BANGLA_SCRIPT'));
+  run('LANG-B-06', () => assert.equal(detectLanguageMode('ok', 'BANGLA_SCRIPT').source, 'recent_language_tiebreaker'));
+  run('LANG-B-07', () => assert.equal(assertLanguageOutput('ENGLISH', 'আমি সাহায্য করতে পারি।'), false));
+  run('LANG-B-08', () => assert.equal(assertLanguageOutput('BANGLA_SCRIPT', customerFallback('BANGLA_SCRIPT')), true));
+  run('LANG-B-09', () => assert.equal(assertLanguageOutput('BANGLISH_LATIN', customerFallback('BANGLISH_LATIN')), true));
+  run('LANG-B-10', () => assert.equal(customerFallback('ENGLISH').includes('trace'), false));
+
+  const collision = buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-customer-a', customerKey: 'synthetic-customer-a' });
+  run('HANDOFF-C-01', () => assert.equal(collision.collision, true));
+  run('HANDOFF-C-02', () => assert.equal(collision.operatorAlertAllowed, false));
+  run('HANDOFF-C-03', () => assert.equal(collision.customerText.includes('intent='), false));
+  run('HANDOFF-C-04', () => assert.equal(collision.customerText.includes('trace='), false));
+  run('HANDOFF-C-05', () => assert.equal(collision.operatorText, ''));
+  run('HANDOFF-C-06', () => assert.equal(buildHandoffSurface({ mode: 'BANGLA_SCRIPT', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a' }).customerText.includes('প্রতিনিধি'), true));
+  run('HANDOFF-C-07', () => assert.equal(buildHandoffSurface({ mode: 'BANGLISH_LATIN', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a' }).customerText.includes('representative'), true));
+  run('HANDOFF-C-08', () => assert.equal(buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a' }).operatorRecipient, 'admin:business:current'));
+  run('HANDOFF-C-09', () => assert.equal(buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a', existingActive: true }).ackNeeded, false));
+  run('HANDOFF-C-10', () => assert.equal(buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a', existingActive: true }).operatorAlertAllowed, false));
+
+  return { test: 'Prompt-4 bounded candidate stabilization', passed: results.length, failed: 0, tests: results, evidence_level: 'OFFLINE_FIXTURE', side_effects: false };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  console.log(JSON.stringify(runCandidateStabilizationTests(), null, 2));
+}

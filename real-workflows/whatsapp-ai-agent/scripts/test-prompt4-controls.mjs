@@ -34,6 +34,8 @@ import {
   validateToolRequest,
 } from './prompt4-controls.mjs';
 
+const syntheticPhoneLikeTrace = `inbound:${'9'.repeat(13)}`;
+
 const results = [];
 function run(id, fn) {
   fn();
@@ -53,9 +55,11 @@ run('TRACE-09', () => assert.equal(assertTraceContinuity({ input: { trace_id: tr
 run('TRACE-10', () => assert.equal(trace.trace_id.includes('recipient-synthetic'), false));
 run('TRACE-11', () => assert.notEqual(trace.trace_id, ensureTraceId({ eventKey: 'synthetic-event-b', allowGenerate: true }).trace_id));
 run('TRACE-12', () => assert.equal(ensureTraceId({ traceId: 'turn:customer+identifier' }).ok, false));
-run('TRACE-13', () => assert.equal(ensureTraceId({ traceId: 'turn:1234567890' }).ok, false));
+run('TRACE-13', () => assert.equal(ensureTraceId({ traceId: `turn:${'9'.repeat(10)}` }).ok, false));
 run('TRACE-14', () => assert.equal(isSafeTraceId('inbound:'), false));
 run('TRACE-15', () => assert.equal(isSafeTraceId('status:wamid.synthetic:delivered'), true));
+run('TRACE-16', () => assert.equal(isSafeTraceId('inbound:p4-acceptance-signed-hi-20260816'), true));
+run('TRACE-17', () => assert.equal(isSafeTraceId(syntheticPhoneLikeTrace), false));
 
 run('RETRY-01', () => assert.equal(classifyFailure({ status: 503 }), FAILURE_CLASSES.RETRYABLE_TRANSIENT));
 run('RETRY-02', () => assert.equal(classifyFailure({ status: 400 }), FAILURE_CLASSES.PERMANENT_FAILURE));

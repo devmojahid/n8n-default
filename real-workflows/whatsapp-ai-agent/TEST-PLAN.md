@@ -644,3 +644,34 @@ pause remained, and the queued handoff row was preserved as evidence.
 `PROMPT 3 ACCEPTANCE = COMPLETE` for the bounded current release. This does
 not claim transactional FIFO/caps, automatic owner echo, independent external
 alerting, or deferred infrastructure. Stop before P1-11.
+
+## Prompt-4 candidate stabilization — 2026-08-17
+
+The following tests are the current evidence for the inactive Prompt-4 repair
+candidate. They do not replace protected provider/customer acceptance:
+
+```sh
+node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-candidate-stabilization.mjs
+```
+
+Current results: `175/175 PASS` for the full side-effect-free Prompt-4 control
+suite and `28/28 PASS` for trace continuity, current-turn language fidelity,
+language-aware fallbacks, and handoff customer/operator surface separation.
+
+The trace contract also crossed an isolated n8n runtime harness through the
+real `wa_buffer` Data Table Insert/Get and Winner/Merge path. The valid case
+preserved trace/config/scope/recipient; an invalid trace stopped safely at the
+candidate contract gate. The temporary rows and harness were removed.
+
+Frozen inactive candidate family:
+
+| Candidate | Workflow ID | Draft version | Active |
+|---|---|---|---:|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `8d8da90b-b44a-46d4-b273-ee029509fae6` | no |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `73621ac7-d1c9-4d24-85b8-1066153fccd7` | no |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `7cac3926-576b-49df-a74e-fcbbc143aea6` | no |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | no |
+
+P4-ACT-001 remains required for any promotion or provider/customer test.
+Media and proactive messaging remain disabled; P1-21 is not started.

@@ -1013,3 +1013,72 @@ The scoped acceptance evidence, rollback/parity records, machine state, and
 Human Action update were committed locally in `85e4930`
 (`docs(wa-p4): record blocked acceptance rollback`). Unrelated worktree
 changes remain unstaged and untouched. No push was performed.
+
+## Prompt-4 bounded candidate stabilization — 2026-08-17
+
+This is a candidate-only continuation of the blocked protected acceptance. It
+does not reopen Prompt 1/2/3, does not promote a workflow, and does not start
+P1-21. The active production baseline remains WA-01 `f63d7e34…`, SUB-1
+`60c0bc9d…`, WA-03 `68bc2079…`, WA-04 `7c69bebf…`, WA-05 `18a9d1d4…`, and
+async support `1ff4350a…`.
+
+### Evidence-backed defects and minimum repairs
+
+| Repair | Evidence-backed root cause | Candidate-only repair | Evidence / disposition |
+|---|---|---|---|
+| `P4-REPAIR-A` — trace continuity | RF1 execution `6715482` showed the Data Table insert returned a replacement row; the serialized envelope still contained the trace, but `🏁 Winner + Merge` rejected the signed trace because its validator rejected a date-bearing numeric fragment. | Keep the existing `wa_buffer` schema; preserve the envelope and apply a non-PII trace validator that rejects phone-like/explicit recipient values while allowing bounded timestamp fragments. Require trace/config/scope/recipient before the winner returns. | Real temporary n8n runtime crossed Insert → Get → Winner/Merge: happy trace/config/scope/recipient survived; `BADTRACE` run stopped with `P4_TRACE_CONTRACT_INVALID`. Rows were deleted and harness removed. `VERIFIED_CANDIDATE`; production unchanged. |
+| `P4-REPAIR-B` — language fidelity | The candidate prompt said “same language”, but final extraction/fallbacks were Bangla/English hard-coded and had no explicit current-turn mode or Banglish contract. | Detect current-turn mode before model output; give explicit switch/current script priority; use prior mode only for short neutral input; apply mode-aware quick, product, semantic, injection, and handoff fallback text plus a final output assertion. | Candidate harness `28/28 PASS`; 175-case Prompt-4 suite also passes. This is inactive candidate evidence, not customer acceptance. |
+| `P4-REPAIR-C` — handoff surface integrity | `📣 Alert Admin` used a technical diagnostic string. The approved test identity also resolves to the configured admin destination, so the observed screenshot is a `TEST_IDENTITY_COLLISION` plus a surface-separation defect, not evidence for an unproven production customer-routing mismatch. | Separate customer acknowledgement from operator alert; redact operator text; use `admin:<business_scope>` as operator recipient key; suppress operator alert on test-identity collision; dedupe active handoff acknowledgement/alert; preserve handoff case/ownership state. | Offline handoff tests pass; customer surface has no intent/config/trace/debug fields; collision is fail-closed. No owner configuration was changed. `VERIFIED_CANDIDATE`; production unchanged. |
+
+### Stabilized candidate field-survival contract
+
+| Boundary | Required input | Required output | Failure behavior |
+|---|---|---|---|
+| Gatekeeper → Buffer Insert | `trace_id`, `config_version`, `business_scope_key`, `recipient_key`, event identity | Same fields serialized in existing `content` envelope | Do not write a competing table schema; missing trace is rejected at the winner |
+| Buffer Insert → Drain Buffer | Existing `wa_buffer` row plus serialized envelope | Data Table replacement row is decoded from `content` | Invalid/missing envelope fields cannot silently become `turn:unknown` |
+| Drain Buffer → Winner/Merge | One or more buffered rows | One winner with one canonical trace and preserved config/scope/recipient | `P4_TRACE_CONTRACT_INVALID` stops the path safely |
+| Winner/Merge → RF1/V2 | Customer-visible intent plus trace/config/scope/recipient | Same fields in the sender envelope | No sender/provider call is claimed by this candidate-only run |
+| Handoff case → customer/operator surfaces | Case state, language mode, collision flag | Customer ack and operator alert are separate message classes/recipient keys | Customer ack is safe and same-language; operator alert is redacted or suppressed |
+
+### Current candidate freeze
+
+| Candidate | Workflow ID | Exact draft version | Active / published | Changed in this stabilization |
+|---|---|---|---|---|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `8d8da90b-b44a-46d4-b273-ee029509fae6` | `false / null` | Yes — trace, language, semantic/fallback, and handoff surfaces |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `73621ac7-d1c9-4d24-85b8-1066153fccd7` | `false / null` | No — retained as the compatible sender candidate |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `7cac3926-576b-49df-a74e-fcbbc143aea6` | `false / null` | Yes — rebound to RF1 `8d8da90b…`; V2 remains `73621ac7…` |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | `false / null` | No; media remains inactive and unapproved |
+
+### Stabilization verification
+
+- `node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs`:
+  **175/175 PASS**, `OFFLINE_FIXTURE`, no provider/customer side effects.
+- `node real-workflows/whatsapp-ai-agent/scripts/prompt4-candidate-stabilization.mjs`:
+  **28/28 PASS**, `OFFLINE_FIXTURE`, no side effects.
+- RF1 runtime validation after final write: 89 enabled nodes, 105 valid
+  connections, 241 expressions, 0 errors, 0 warnings; inactive/unpublished.
+- Canary runtime validation after rebinding: 2 nodes, 1 valid connection,
+  0 errors, 0 warnings; inactive/unpublished.
+- Temporary Data Table harness version
+  `c19b5fd9-f664-4c62-9bd0-354b292a006f` crossed the actual `wa_buffer`
+  Insert/Get/Winner path. Happy output retained all required identity fields;
+  invalid trace stopped with `P4_TRACE_CONTRACT_INVALID`. Two exact synthetic
+  rows were dry-run checked, deleted, and verified absent; the temporary
+  harness was deactivated and deleted.
+- Rebound canary runtime test: positive `ok=true` with RF1 `8d8da90b…` and
+  V2 `73621ac7…`; negative `turn:unknown` returned `ok=false` with
+  `trace_id:invalid_or_missing`; canary restored inactive with
+  `activeVersionId=null`.
+- No production workflow, credential, provider, customer, media, proactive,
+  or rollout state changed. No provider/customer acceptance evidence exists.
+
+### Fresh approval gate
+
+The candidate family is frozen. Functional editing stops here. The existing
+P4-ACT-001 row remains the single action and is updated to
+`READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`. The fresh packet must name the
+exact RF1 `8d8da90b…`, V2 `73621ac7…`, canary `7cac3926…`, inactive SUB-2
+`4039e693…`, the active rollback baselines, the approved test identity
+placeholder, the protected test scope, and the requirement that media and
+proactive messaging remain disabled. Do not promote under the superseded
+approval and do not run P1-21.

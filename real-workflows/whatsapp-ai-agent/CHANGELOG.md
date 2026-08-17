@@ -1,5 +1,26 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 4 — 2026-08-17 · Candidate stabilization freeze
+
+The inactive RF1 Prompt-4 candidate was minimally stabilized for three
+observed regressions: trace continuity through the `wa_buffer` Data Table and
+Winner/Merge boundary, current-turn English/Bangla/Banglish response fidelity,
+and separation of customer handoff acknowledgement from redacted operator
+alert surfaces. The accepted production baseline was not changed.
+
+The full side-effect-free Prompt-4 suite passed `175/175`; the focused
+stabilization harness passed `28/28`. An isolated n8n runtime harness crossed
+the real Data Table Insert/Get/Winner path, preserved the valid identity
+envelope, rejected an invalid trace, and was cleaned up. The inactive canary
+was rebound to the new RF1 version and verified positive/negative with no
+side effects. Frozen candidates are RF1 `8d8da90b…`, V2 `73621ac7…`, canary
+`7cac3926…`, and inactive media SUB-2 `4039e693…`.
+
+This is `VERIFIED_CANDIDATE` evidence, not production/provider/customer
+acceptance. A fresh exact P4-ACT-001 approval is required before promotion;
+media, proactive messaging, and P1-21 remain out of scope. Push performed:
+**NO**.
+
 ## Prompt 4 — 2026-08-16 · Protected acceptance blocked and rolled back
 
 The owner-approved exact RF1 `797f75ec-1504-4afd-b10e-6899f91e48e3` and V2

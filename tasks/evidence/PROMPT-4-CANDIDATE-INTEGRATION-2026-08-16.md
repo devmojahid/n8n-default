@@ -784,3 +784,115 @@ minimal RF1 trace-continuity correction and fresh version-bound approval.
 
 Durable acceptance-attempt and rollback evidence was committed locally in
 `85e4930` (`docs(wa-p4): record blocked acceptance rollback`).
+
+## Bounded candidate stabilization — 2026-08-17
+
+This section supersedes only the inactive candidate pointers for the three
+bounded repairs. It does not change the active production baseline and does
+not authorize promotion, provider/customer traffic, media activation, or
+P1-21.
+
+### P4-REPAIR-A — trace continuity
+
+Execution `6715482` was reconstructed before editing. The ingress/winner
+failure was more specific than “Data Table erased the trace”: `📥 Buffer
+Insert` returned a replacement row, while the original event envelope in
+`content` still carried the trace. `🏁 Winner + Merge` then rejected the
+date-bearing trace because its prior validator rejected a seven-or-more-digit
+numeric fragment. Config identity and business scope survived; trace output
+became empty and the sender was not reached.
+
+The inactive RF1 candidate keeps the existing `wa_buffer` schema and decodes
+the serialized envelope. Its new validator rejects phone-like 10–15 digit
+runs and explicit phone/recipient labels, rejects `turn:unknown`, and allows
+bounded timestamp-like fragments. It requires a valid `trace_id`,
+`config_version`, business scope, and recipient before producing the winner
+envelope.
+
+Safe runtime evidence used a temporary inactive harness whose final draft
+version was `c19b5fd9-f664-4c62-9bd0-354b292a006f`. The harness crossed actual
+n8n Data Table Insert → Get → Winner/Merge nodes against `wa_buffer`:
+
+- happy input returned a winner with trace/config/scope/recipient continuity
+  and `language_mode=ENGLISH`;
+- the `BADTRACE` input produced a workflow error at the repaired trace gate and
+  no winner output (`success=false` from the test wrapper), matching the
+  candidate’s `P4_TRACE_CONTRACT_INVALID` fail-safe path;
+- two exact synthetic rows were dry-run checked, deleted, and verified absent;
+- the temporary harness was deactivated and deleted.
+
+This is `VERIFIED_CANDIDATE` evidence only. No RF1 production version changed.
+
+### P4-REPAIR-B — customer language fidelity
+
+The previous candidate relied on a generic same-language prompt and hard-coded
+fallbacks. The repaired RF1 candidate now determines a current-turn mode with
+explicit current-turn language/switch priority, uses recent mode only for
+short neutral input, and applies the mode at quick, AI/product, unknown/fact,
+semantic, injection, handoff, and safe-failure customer surfaces. A final
+assertion blocks a clear mismatch and selects a bounded same-mode fallback.
+
+The side-effect-free candidate stabilization harness returned **28/28 PASS**.
+The language cases cover English, Bangla script, Banglish Latin script,
+explicit language switches, mixed content, ambiguous short input with a
+tie-breaker, and same-language fallback behavior. The existing Prompt-4
+control suite returned **175/175 PASS**. These are offline/candidate tests,
+not customer acceptance and not a claim for unsupported languages or media.
+
+### P4-REPAIR-C — handoff surface integrity
+
+The candidate’s prior `📣 Alert Admin` message was technical and could appear
+in the same WhatsApp conversation during the approved test because the
+approved test identity is also the configured admin destination. Runtime
+configuration comparison classifies this as `TEST_IDENTITY_COLLISION`; it is
+not sufficient evidence of a production recipient-routing defect. The
+technical message surface was nevertheless unsafe and required correction.
+
+The repaired candidate now:
+
+- creates/retains the handoff case before acknowledging the customer;
+- sends a concise same-language customer acknowledgement with no internal
+  intent/config/trace/debug/provider fields;
+- builds a separate redacted operator alert with a pseudonymous case reference,
+  safe reason category, language mode, waiting status, timestamp, and current
+  supported operator action;
+- uses `admin:<business_scope>` as the operator recipient key;
+- suppresses the operator alert on the test-identity collision rather than
+  sending internal text to the customer identity;
+- deduplicates acknowledgement/alert work while an active handoff case exists;
+- preserves the existing manual ownership/handoff state machine.
+
+Offline handoff tests in the 28-case stabilization harness pass, including
+technical-field exclusion, recipient-key separation, collision suppression,
+repeat-handoff dedupe, and English/Bangla/Banglish acknowledgement selection.
+The operator destination was not changed and no real alert was sent; therefore
+operator-provider delivery remains unproven and must not be claimed.
+
+### Final inactive candidate family
+
+| Candidate | Workflow ID | Exact draft version | Active | Published | Rollback |
+|---|---|---|---:|---:|---|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `8d8da90b-b44a-46d4-b273-ee029509fae6` | no | no | prior inactive RF1 `797f75ec-1504-4afd-b10e-6899f91e48e3`; production `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `73621ac7-d1c9-4d24-85b8-1066153fccd7` | no | no | production `60c0bc9d-5e08-444a-b102-1b05abf6f185` |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `7cac3926-576b-49df-a74e-fcbbc143aea6` | no | no | prior canary `a101495c-40e7-49c0-ba9c-c69048a99fc7` |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | no | no | inactive media baseline; never promoted |
+
+The canary was temporarily activated only for a no-side-effect synthetic
+version-bound check, then restored inactive with `activeVersionId=null`:
+
+- positive: `ok=true`, embedded RF1 `8d8da90b…`, V2 `73621ac7…`, all side-effect
+  fields false;
+- negative: `ok=false`, `trace_id:invalid_or_missing`;
+- canary workflow remained inactive after cleanup.
+
+### Freeze / approval state
+
+Functional editing is complete for this bounded stabilization. The active
+production workflows remain on the accepted Prompt-3 rollback baseline; no
+provider/customer acceptance evidence exists. The single durable action is
+now `P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`. The previous
+authorization is superseded by the new RF1 version. Fresh approval must name
+the exact RF1/V2/canary/SUB-2 versions above, preserve the approved test
+identity placeholder without raw PII, define any protected test window, and
+keep media, proactive messaging, broad rollout, new infrastructure, and P1-21
+out of scope.

@@ -99,7 +99,11 @@ export function isSafeTraceId(value) {
   return typeof value === 'string'
     && /^[A-Za-z][A-Za-z0-9._-]{1,23}:[A-Za-z0-9][A-Za-z0-9._:-]{5,127}$/.test(value)
     && !/[+/@]/.test(value)
-    && !/\d{7,}/.test(value)
+    // Timestamp-like 7–9 digit fragments are allowed. Reject phone-like
+    // 10–15 digit runs and explicit identity labels instead of treating every
+    // long numeric fragment as PII.
+    && !/(?:^|[^0-9])\d{10,15}(?:$|[^0-9])/.test(value)
+    && !/(?:^|[:._-])(?:phone|wa_id|recipient)(?:[:._-]|$)/i.test(value)
     && value !== 'turn:unknown'
     && value !== 'unknown';
 }
