@@ -3697,7 +3697,17 @@
         "closed_at_utc": "2026-08-17T02:59:01Z",
         "status_after_close": "CLOSED_PENDING_APPROVED_IDENTITY_CUSTOMER_MATRIX",
         "acceptance_result": "PROMPT 4 ACCEPTANCE = NOT_COMPLETE",
-        "next_action": "Owner must send the approved identity matrix during a newly opened bounded window; no candidate change is required, but the prior window is consumed. Do not start P1-21."
+        "next_action": "Owner must send the approved identity matrix during a newly opened bounded window; no candidate change is required, but the prior window is consumed. Do not start P1-21.",
+        "latest_recheck": {
+          "checked_at_utc": "2026-08-17T03:08:21Z",
+          "health_target": "https://vibeacademy.cloud",
+          "inventory": "21 total / 8 active / 13 inactive / 0 archived",
+          "production": "WA-01 f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e active; SUB-1 60c0bc9d-5e08-444a-b102-1b05abf6f185 active",
+          "candidate_state": "RF1 b1b76232-b910-49d5-b057-b4522fba53dc, V2 792caef6-f3a9-4391-9442-634a3f13895e, canary 652d1333-d595-4f32-83b9-09ec259f1c35, and SUB-2 4039e693-e3ee-434e-a840-6294eb139461 inactive; no published candidate version",
+          "post_window_candidate_execution": "NONE; latest RF1 candidate record predates the 2026-08-17T02:50:49Z window",
+          "provider_customer_evidence": "NONE",
+          "next_gate": "OWNER_APPROVED_IDENTITY_MATRIX_IN_NEW_BOUNDED_WINDOW"
+        }
       }
     }
   },

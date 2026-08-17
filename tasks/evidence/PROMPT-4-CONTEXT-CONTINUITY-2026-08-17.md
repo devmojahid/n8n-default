@@ -177,3 +177,13 @@ This attempt is **NOT Prompt-4 acceptance**. The exact remaining gate is one
 newly opened bounded window in which the owner sends the approved customer
 matrix from `APPROVED_TEST_IDENTITY`; the candidate family does not need a
 functional change. P1-21 remains unexecuted.
+
+### Post-window recheck
+
+At `2026-08-17T03:08:21Z`, fresh `n8n-local` health/inventory and workflow
+readback still showed 21 total / 8 active / 13 inactive / 0 archived. The
+accepted WA-01/SUB-1 baselines were active; RF1, V2, the canary, and SUB-2
+were inactive with no published candidate version. The latest RF1 candidate
+execution predated the acceptance window, so no approved-identity
+post-promotion execution or provider/customer evidence exists. The next
+gate remains one new bounded window with the owner-sent matrix.
