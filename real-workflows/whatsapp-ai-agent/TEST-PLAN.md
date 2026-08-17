@@ -827,3 +827,66 @@ Data Table replacement/error harness passed with no provider, customer, cap,
 or handoff side effect; temporary state was removed and the canary restored
 inactive. This is not production acceptance; a fresh exact P4-ACT-001 approval
 is required.
+
+## Prompt-4 P4-REPAIR-F — final pre-acceptance repair (2026-08-17T16:30Z)
+
+Owner task: repair the RF1 runtime defect class + harden the acceptance preflight. Candidate-only
+(INACTIVE); no promotion, no provider/customer action. Supersedes the approved `abfbc908-…` RF1
+candidate for any future promotion.
+
+### Defect class
+RF1 `assertContext()` referenced the bare `contextContractVersion`, block-scoped inside the sibling
+`makeContext()`. At runtime it is undefined → `ReferenceError: contextContractVersion is not
+defined`. Present in THREE guard nodes (`🧾 Restore Turn Context After Lease`, `🧾 Restore Turn
+Context After State Recheck`, `🧾 Final Ownership Veto`); V2 `🧮 Prepare Send` is clean. All three
+RF1 nodes patched: `contextContractVersion === 'P4-TURN-CONTEXT-1'` →
+`ctx.context_contract_version === 'P4-TURN-CONTEXT-1'`.
+
+### Runtime fixture (offline; executes the exact node logic — the gap the suites missed)
+```sh
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-context-contract-runtime.mjs
+```
+Result **4/4 PASS** (A valid turn no longer throws; B wrong version, C missing trace_id, D
+legacy-unpinned config_version all rejected). `n8n_validate_workflow` (runtime profile): valid, 0
+errors, 0 invalid connections, 256 expressions validated.
+
+### Acceptance preflight + window contract (Boolean-only; never logs raw wa_id/tokens)
+```sh
+ADMIN_WA_ID=<operator> CUSTOMER_TEST_WA_ID=<separate> \
+WINDOW_START_UTC=<ISO> WINDOW_END_UTC=<ISO> \
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-acceptance-preflight.mjs
+```
+Fails closed on `CUSTOMER_TEST_IDENTITY_INVALID_OPERATOR_COLLISION`,
+`CUSTOMER_TEST_IDENTITY_MISSING`, `ACCEPTANCE_WINDOW_NOT_SET`, `ACCEPTANCE_WINDOW_END_BEFORE_START`,
+`ACCEPTANCE_WINDOW_OUT_OF_RANGE`. Run BEFORE promotion. Persist `window_start_utc`/`window_end_utc`
+in `tasks/PROMPT-4-HUMAN-ACTIONS.md` before promotion; out-of-window matrices are not evidence.
+
+### Regression matrix A–K (superseding suite for P4-REPAIR-F)
+| ID | Gate | Source | Result |
+|---|---|---|---|
+| A | assertContext no longer throws on valid turn (was ReferenceError) | `prompt4-context-contract-runtime.mjs` | ✅ 4/4 PASS |
+| B | reject wrong contract version | same | ✅ PASS |
+| C | reject missing trace_id | same | ✅ PASS |
+| D | reject legacy-unpinned config_version | same | ✅ PASS |
+| E | acceptance identity distinct from operator (no collision) | `prompt4-acceptance-preflight.mjs` | gate; Boolean-only |
+| F | window start/end persisted; OUT_OF_WINDOW rejected | `prompt4-acceptance-preflight.mjs` | gate; Boolean-only |
+| G | fresh-lease restore preserves scope/customer/trace | `prompt4-candidate-stabilization.mjs` (28/28) | ✅ covered |
+| H | existing-turn restore continuity | `prompt4-candidate-stabilization.mjs` | ✅ covered |
+| I | language_mode continuity UNKNOWN→BANGLISH→ENGLISH | `prompt4-candidate-stabilization.mjs` | ✅ covered |
+| J | ownership veto still fires on admin/manual_reply/handoff pause | `prompt4-context-continuity.mjs` (20/20) | ✅ covered |
+| K | canary config-version match (version-bound, no side effect) | `prompt4-systemic-contract.mjs` (28/28) + canary | ✅ covered |
+
+A–D are NEW runtime proofs of the defect class; E–K are enforced gates / existing superseding
+suites. None of these close the production acceptance gate.
+
+### Frozen repaired candidate family
+| Candidate | Workflow ID | Draft version | Active |
+|---|---|---|---:|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | **v54 (version id 854, 2026-08-17T16:30:20Z)** — repaired | no |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `12c9511d-e8eb-46d2-974b-cf269b190ff7` (unchanged) | no |
+| WA-03 support | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` (unchanged) | no |
+| Canary | `xwa1fKpl0oqvXOKL` | `efcb7de2-f295-449c-9a73-bd59fae1d87f` (unchanged) | no |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | no |
+
+Production baselines unchanged (ACTIVE): WA-01 `xMlUjN9d6G1YGAuj`, SUB-1 `UauPWBGKfCHRD2SH`, WA-03
+`Mpjm0J2RnXZV1azn`. `P4-ACT-001` requires fresh exact approval naming RF1 v54; P1-21 not started.

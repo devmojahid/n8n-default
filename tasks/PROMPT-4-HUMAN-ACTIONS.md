@@ -5,7 +5,7 @@ customer messages, media, or screenshots with PII belong here.
 
 | Action ID | Issue/Wave | Status | Why agent cannot do it | Exact beginner steps | Secret/PII warning | Blocks | Proof required |
 |---|---|---|---|---|---|---|---|
-| P4-ACT-001 | P1-18/P1-11/P1-12/P1-13/P1-14/P1-19/P1-20 / P4-REPAIR-E | READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL | The prior protected acceptance exposed a WAMID/trace coupling failure and a WA-03 customer/operator alert leak. Production is rolled back. A new inactive candidate family now has the systemic internal-trace, typed-error, and alert-isolation repair and must receive fresh exact approval before promotion. | Approve only this exact family: WA-03 `0Nzkbi3rTdU4Tr6W` version `09153e30-73fc-4e6f-8caf-a8858b084bad`, V2 `V2mTqvY6wx57jKMg` version `12c9511d-e8eb-46d2-974b-cf269b190ff7`, RF1 `RF1x7PyBvOOYTB6Z` version `abfbc908-3970-4802-87ee-6225b5e7d59d`, and canary `xwa1fKpl0oqvXOKL` version `efcb7de2-f295-449c-9a73-bd59fae1d87f`. Keep SUB-2 `4039e693-e3ee-434e-a840-6294eb139461` inactive. Do not open an acceptance window until the owner supplies exact version approval. | Prompt-4 bounded acceptance only; P1-21 remains outside this repair step | No raw tokens, credentials, customer messages, phone numbers, media, temporary URLs, WAMIDs, screenshots, or provider secrets. Do not expose the approved identity’s raw number. | Exact owner approval naming all four candidate/support versions, promotion order, rollback baselines, test identity, and a new bounded acceptance window; then version-bound RF1/V2 executions, provider/status correlation, customer-visible matrix, cleanup, and final inventory |
+| P4-ACT-001 | P1-18/P1-11/P1-12/P1-13/P1-14/P1-19/P1-20 / P4-REPAIR-E | OWNER_APPROVED_EXACT_VERSION_FAMILY | The prior protected acceptance exposed a WAMID/trace coupling failure and a WA-03 customer/operator alert leak. Production is rolled back. A new inactive candidate family now has the systemic internal-trace, typed-error, and alert-isolation repair and must receive fresh exact approval before promotion. | Approve only this exact family: WA-03 `0Nzkbi3rTdU4Tr6W` version `09153e30-73fc-4e6f-8caf-a8858b084bad`, V2 `V2mTqvY6wx57jKMg` version `12c9511d-e8eb-46d2-974b-cf269b190ff7`, RF1 `RF1x7PyBvOOYTB6Z` version `abfbc908-3970-4802-87ee-6225b5e7d59d`, and canary `xwa1fKpl0oqvXOKL` version `efcb7de2-f295-449c-9a73-bd59fae1d87f`. Keep SUB-2 `4039e693-e3ee-434e-a840-6294eb139461` inactive. Do not open an acceptance window until the owner supplies exact version approval. | Prompt-4 bounded acceptance only; P1-21 remains outside this repair step | No raw tokens, credentials, customer messages, phone numbers, media, temporary URLs, WAMIDs, screenshots, or provider secrets. Do not expose the approved identity’s raw number. | Exact owner approval naming all four candidate/support versions, promotion order, rollback baselines, test identity, and a new bounded acceptance window; then version-bound RF1/V2 executions, provider/status correlation, customer-visible matrix, cleanup, and final inventory |
 | P4-ACT-002 | P1-16 | DEFERRED_OWNER | Legal/business retention periods and host-level n8n execution/binary/database/backup retention require owner-controlled policy and hosting access | When the owner has the policy and host access, record the approved retention periods and verify the host settings/readback. Until then, keep application-controlled cleanup and synthetic dry-run evidence separate from host claims. | Do not export execution payloads, raw conversations, media, or backup secrets | Full privacy lifecycle claim only; current synthetic/application work continues | Approved policy plus redacted host configuration/readback and deletion/retention audit |
 | P4-ACT-003 | P1-15 | DEFERRED_OWNER | Media activation and any malware-scanning architecture are outside the current release scope | Keep all media workflows inactive. Reopen only if the owner explicitly changes scope; then approve the architecture checkpoint, test identity, limits, cleanup, and rollback before any provider/customer media test. | Never share media URLs, temporary download URLs, customer media, or API credentials | Media production acceptance only; inactive hardening continues | Explicit scope change, architecture decision, inactive-state readback, and authorized staging/provider evidence |
 | P4-ACT-004 | P1-17 | DEFERRED_OWNER | Full multi-tenant guarantees require a scope change and architecture decision; current release is intentionally single-business | Keep the declared single-business binding. Reopen only after a documented multi-business trigger or explicit owner decision. Do not infer multi-tenant readiness from a defensive scope key. | Do not add real business/customer identifiers to fixtures or evidence | Full multi-tenant claim only; current defensive checks continue | Approved architecture decision, migration/rollback plan, cross-business isolation runtime evidence |
@@ -13,6 +13,10 @@ customer messages, media, or screenshots with PII belong here.
 There are no Prompt-3 actions duplicated here. P3-ACT-002 and P3-ACT-003
 remain in `tasks/PROMPT-3-HUMAN-ACTIONS.md` as historical/current owner
 deferrals and are not Prompt-4 blockers.
+
+## P4-ACT-001 disposition — OWNER_APPROVED_EXACT_VERSION_FAMILY (in-session, 2026-08-17)
+
+Owner supplied explicit version-bound approval in this session for the P4-REPAIR-E family: RF1 `RF1x7PyBvOOYTB6Z` = `abfbc908-3970-4802-87ee-6225b5e7d59d`, V2 `V2mTqvY6wx57jKMg` = `12c9511d-e8eb-46d2-974b-cf269b190ff7`, WA-03 support `0Nzkbi3rTdU4Tr6W` = `09153e30-73fc-4e6f-8caf-a8858b084bad`, canary `xwa1fKpl0oqvXOKL` = `efcb7de2-f295-449c-9a73-bd59fae1d87f`. SUB-2 `6Ge4MJ3DgB9xKEYo` = `4039e693-…` REMAINS INACTIVE/FORBIDDEN. Rollback baselines re-verified live (WA-01 `f63d7e34-…`, SUB-1 `60c0bc9d-…`, WA-03 `68bc2079-…`). APPROVED_TEST_IDENTITY resolved securely (raw number never emitted). NOTE: the prior live acceptance failure (executions 6731334/6731387, `P4_TURN_CONTEXT_INVALID_AT_WINNER`) was on the SUPERSEDED P4-REPAIR-D family (`b1b76232-…`), NOT the approved P4-REPAIR-E (`abfbc908-…`). Promotion + bounded acceptance authorized to proceed.
 
 ## Latest P4-ACT-001 disposition — NEW_VERSION_APPROVAL_REQUIRED
 
@@ -138,3 +142,124 @@ checks, and the rebased canary positive/negative checks. No new production
 promotion or provider/customer test was performed. Fresh exact P4-ACT-001
 approval is required for the new RF1/V2/WA-03/canary versions; the action
 remains `READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`.
+
+## P4-REPAIR-E promotion + canary (steps 1–7) — 2026-08-17T15:13–15:21Z
+
+Owner in-session approval (line 17–19) executed. Dependency-safe promotion order
+WA-03 support → SUB-1 → WA-01. Tool semantics note: `update_partial_workflow`
+activate/deactivate ops act on the TOP-LEVEL id, not a per-op id; each workflow
+got its own call.
+
+- WA-03 support `0Nzkbi3rTdU4Tr6W` activated; `activeVersionId=09153e30-73fc-4e6f-8caf-a8858b084bad` ✓
+- SUB-1 `V2mTqvY6wx57jKMg` activated; `activeVersionId=12c9511d-e8eb-46d2-974b-cf269b190ff7` ✓
+- WA-01 swap: prod `xMlUjN9d6G1YGAuj` deactivated (confirmed inactive) → RF1 `RF1x7PyBvOOYTB6Z` activated; `activeVersionId=abfbc908-3970-4802-87ee-6225b5e7d59d` ✓
+- RF1 webhook `whatsapp-inbound` / `4ac09f1e-…` now owned by RF1 (prod WA-01 released it). Meta Webhook `N3Yfiqgo6ZvjpS3A` is verify-only (no event forwarding).
+- Rollback baselines left ACTIVE by design: WA-01 `xMlUjN9d6G1YGAuj`=`f63d7e34-…`, SUB-1 `UauPWBGKfCHRD2SH`=`60c0bc9d-…`, WA-03 `Mpjm0J2RnXZV1azn`=`68bc2079-…` (RF1 does not reference them).
+- Config gate: `wa_config_cache.__config_snapshot` present & valid (`schema=wa_config_snapshot`, `schema_version=1`, `config_version=cfg-msxdqhfg-39fa744d`, `ACTIVE_SNAPSHOT`, synced 15:19Z). RF1 will process messages.
+- Canary `xwa1fKpl0oqvXOKL` (`efcb7de2-…`): activated, triggered via synthetic `turn_context` → `ok=true`, `failures=[]`, all 12 contract fields valid, candidate_versions match approved UUIDs; restored INACTIVE. No provider/customer side effects.
+
+Pending: Step 8 customer acceptance matrix requires the APPROVED_TEST_IDENTITY to originate 8 WhatsApp messages to the bot (agent cannot sign the inbound webhook or send as customer). Owner to send during a 30-min window; agent monitors `n8n_executions`. Then steps 9–14 (correlation, cleanup, final readback, durable update, git commit, P1-21).
+
+## Customer matrix diagnosis + ROLLBACK — 2026-08-17T21:53–22:00 BDT (15:53–16:00Z)
+
+Owner sent 7 matrix messages from the approved test identity. Agent read runtime evidence (no code changes).
+
+- RF1 ran 7× in window: `6758818`(err), `6758872`(ok), `6758920`(ok), `6759037`(err), `6759055`(ok), `6759061`(ok), `6759071`(ok).
+- SUB-1/V2 executions = **0**. Candidate WA-03 fired 2× (`6758826`, `6759040`) as error route.
+- No provider message id, no customer delivery for any turn.
+
+TWO independent root causes (both block customer replies):
+
+(a) CANDIDATE CODE DEFECT — node "🧾 Restore Turn Context After Lease" throws
+`ReferenceError: contextContractVersion is not defined` (line 41) on a fresh inbound
+lease. Crashed `6758818` ("Hi") and `6759037`. This is a real bug in RF1 `abfbc908…`.
+
+(b) TEST-IDENTITY / OPERATOR COLLISION — the matrix was sent from the OPERATOR's own
+WhatsApp number. Inbound `wa_id` == config `adminWaId`, so RF1's owner/operator guard
+(pause-on-owner-reply / ownership veto) suppresses the customer send branch for ALL turns;
+SUB-1 never invoked even on the 5 "ok" runs. Customer-facing behavior cannot be tested from
+the operator number. NOT a language failure (language_mode=UNKNOWN seen but not the cause).
+
+WINDOW: declared open ~15:21Z after canary (15:20:48Z); 30-min bound → close ~15:51Z.
+Matrix at 15:53–16:00Z is OUTSIDE the declared window (also true procedurally).
+
+ROLLBACK PERFORMED: RF1/V2/candidate-WA-03 deactivated; prod WA-01/SUB-1/WA-03 reactivated.
+Final state: prod WA-01 `xMlUjN9d6G1YGAuj` ACTIVE (owns webhook), prod SUB-1
+`UauPWBGKfCHRD2SH` ACTIVE, prod WA-03 `Mpjm0J2RnXZV1azn` ACTIVE; candidates/canary/SUB-2
+INACTIVE. No duplicate active gateway/sender.
+
+PROMPT_4_ACCEPTANCE = NOT_COMPLETE (mandatory production failure; rolled back).
+ACCEPTANCE_WINDOW_EXPIRED_BEFORE_MATRIX = also true.
+P1-21 = NOT STARTED. No candidate code created/modified. No git push.
+
+Next (owner decision, not agent): (1) fix code defect (a) in a new candidate version;
+(2) use a SEPARATE non-operator customer test number for the matrix (not adminWaId);
+(3) open a synchronized window with exact recorded start/end before re-running.
+
+## P4-REPAIR-F — final pre-acceptance repair (2026-08-17T16:30Z)
+
+Owner task: **do NOT promote production**. Repair the RF1 runtime defect class and harden the
+acceptance preflight, then STOP for fresh owner approval + a non-operator customer identity + a
+synchronized window.
+
+### Root causes (reconstructed from executions 6758818 / 6759037 + code read)
+- **A — CODE DEFECT (class, not one node).** RF1 `assertContext()` referenced the bare
+  `contextContractVersion` identifier, which is block-scoped inside the sibling `makeContext()`.
+  At runtime `assertContext` runs in a scope where that identifier is undefined →
+  `ReferenceError: contextContractVersion is not defined` (the line `const contextContractValid =
+  contextContractVersion === 'P4-TURN-CONTEXT-1' ...`). This existed in **three** RF1 Code nodes:
+  `🧾 Restore Turn Context After Lease` (`p4ctx-lease-20260817`),
+  `🧾 Restore Turn Context After State Recheck` (`p4ctx-state-20260817`),
+  `🧾 Final Ownership Veto` (`p3owner-0002`). V2 `🧮 Prepare Send` is clean (declares it locally).
+  Independent-challenger falsified the "single node" assumption; all three were fixed.
+- **B — TEST-IDENTITY / OPERATOR COLLISION.** The owner-sent matrix used the operator's own
+  WhatsApp number (`wa_id == config adminWaId`). RF1's owner/operator guard (pause-on-owner-reply /
+  ownership veto) suppressed the customer send for every turn; SUB-1 never invoked. NOT a language
+  failure. The guard is correct and must NOT be weakened. Fix = acceptance preflight + a separate
+  non-operator customer test number.
+- **C — WINDOW NOT DURABLY TIMESTAMPED.** The prior 30-min window was not persisted before
+  promotion; the matrix arrived after the derived end. Fix = durable window contract (persist
+  `window_start_utc`/`window_end_utc` before promotion; reject `OUT_OF_WINDOW`).
+
+### Fix applied (candidate-only; INACTIVE)
+All three RF1 guard nodes patched via `patchNodeField`: bare `contextContractVersion ===
+'P4-TURN-CONTEXT-1'` → `ctx.context_contract_version === 'P4-TURN-CONTEXT-1'` (the canonical value
+`makeContext` already returns on `ctx`). One-line, scope-correct, contract-preserving.
+
+- RF1 `RF1x7PyBvOOYTB6Z` draft **version 54 (version id 854, 2026-08-17T16:30:20Z)**, unpublished,
+  INACTIVE. This supersedes the approved `abfbc908-…` candidate for any future promotion.
+- V2 `V2mTqvY6wx57jKMg`, WA-03 support `0Nzkbi3rTdU4Tr6W`, canary `xwa1fKpl0oqvXOKL` unchanged
+  (rolled back to inactive; re-approve the same versions with the new RF1 v54).
+- SUB-2 `6Ge4MJ3DgB9xKEYo` remains INACTIVE/FORBIDDEN.
+
+### Verification (candidate-only)
+- `n8n_validate_workflow` (runtime profile): **valid**, 0 errors, 0 invalid connections, 256
+  expressions validated.
+- Runtime fixture `real-workflows/whatsapp-ai-agent/scripts/prompt4-context-contract-runtime.mjs`:
+  **4/4 PASS** (A valid turn no longer throws; B/C/D reject wrong/missing/legacy-unpinned context).
+  This executes the EXACT `makeContext`+`assertContext` logic — the gap the offline suites missed.
+- Production unchanged: prod WA-01 `xMlUjN9d6G1YGAuj`, SUB-1 `UauPWBGKfCHRD2SH`, WA-03
+  `Mpjm0J2RnXZV1azn` remain ACTIVE; candidates/canary/SUB-2 INACTIVE. No promotion, no provider/
+  customer action.
+
+### Hardened acceptance preflight (durable tooling)
+- `real-workflows/whatsapp-ai-agent/scripts/prompt4-acceptance-preflight.mjs`: Boolean-only gate.
+  Reads `ADMIN_WA_ID` / `CUSTOMER_TEST_WA_ID` / `WINDOW_START_UTC` / `WINDOW_END_UTC` from the
+  environment and prints ONLY `{"pass", "reason", "identity":"redacted", "window":"redacted"}`. It
+  never prints the raw wa_id values or any token. Fails closed on
+  `CUSTOMER_TEST_IDENTITY_INVALID_OPERATOR_COLLISION`, `CUSTOMER_TEST_IDENTITY_MISSING`, or
+  `ACCEPTANCE_WINDOW_*`. Run this BEFORE `accept-prompt-4` / promotion.
+- Durable window contract: record `window_start_utc`/`window_end_utc` (ISO) in this file BEFORE
+  promotion; any matrix outside the window is `OUT_OF_WINDOW` and must not be used as evidence.
+
+### Status
+- `P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL` (must name RF1 v54 / id 854 + unchanged
+  V2/WA-03/canary; non-operator customer identity; synchronized window).
+- `PROMPT_4_ACCEPTANCE = NOT_COMPLETE`. `P1-21 = NOT STARTED`. No git push.
+
+### Required owner input before any future promotion
+1. A SEPARATE non-operator customer test WhatsApp number (not `adminWaId`) — the operator number
+   cannot test customer-facing behavior.
+2. Confirm the two identities are distinct (the preflight script enforces this).
+3. Open a synchronized window with exact recorded `window_start_utc`/`window_end_utc`.
+4. Fresh exact P4-ACT-001 approval naming RF1 draft v54 (id 854).

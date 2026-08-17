@@ -692,7 +692,23 @@
     "current_pilot_scope_status": "NOT_YET_ACCEPTED",
     "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
     "prompt1k_product_source_status": "LIVE_PROMOTION_AND_CURRENT_TEXT_MATRIX_CUSTOMER_ACCEPTED",
-    "prompt1k_p2_product_source_status": "CUSTOMER_ACCEPTED_CURRENT_PRODUCT_AND_MIXED_LANGUAGE_MATRIX"
+    "prompt1k_p2_product_source_status": "CUSTOMER_ACCEPTED_CURRENT_PRODUCT_AND_MIXED_LANGUAGE_MATRIX",
+    "prompt4_final_pre_acceptance_repair": {
+      "captured_at": "2026-08-17T16:30:20Z",
+      "repair_class": "P4-REPAIR-F = LEASE_CONTEXT_REFERENCE_AND_ACCEPTANCE_PREFLIGHT",
+      "defect_a": "RF1 assertContext referenced block-scoped bare contextContractVersion (undefined at runtime -> ReferenceError) in THREE guard nodes (p4ctx-lease-20260817, p4ctx-state-20260817, p3owner-0002). All three patched to ctx.context_contract_version.",
+      "defect_b": "Acceptance matrix used operator number (wa_id == adminWaId); owner/operator guard suppressed customer send for every turn. Fixed by Boolean-only acceptance preflight (no collision) + separate non-operator customer identity.",
+      "defect_c": "Acceptance window not durably timestamped; matrix arrived after derived end. Fixed by durable window contract (persist window_start_utc/window_end_utc before promotion; reject OUT_OF_WINDOW).",
+      "rf1_repaired_draft_version": "v54 (version id 854, 2026-08-17T16:30:20Z, unpublished, inactive)",
+      "v2_wa03_canary_unchanged": true,
+      "validation": "n8n_validate_workflow runtime profile: valid, 0 errors, 0 invalid connections, 256 expressions; runtime fixture prompt4-context-contract-runtime.mjs 4/4 PASS",
+      "production_changed": false,
+      "promotion": false,
+      "p4_act_001_status": "READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL (must name RF1 v54 / id 854 + unchanged V2/WA-03/canary; non-operator customer identity; synchronized window)",
+      "prompt4_acceptance": "NOT_COMPLETE",
+      "p1_21_started": false,
+      "git_push_performed": false
+    }
   },
   "issues": [
     {

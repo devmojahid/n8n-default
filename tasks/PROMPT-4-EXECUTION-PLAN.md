@@ -1511,7 +1511,7 @@ production write. The exact inactive family is now frozen for a new approval:
 
 | Component | Workflow ID | Exact draft | Active/published |
 |---|---|---|---|
-| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `abfbc908-3970-4802-87ee-6225b5e7d59d` | no / none |
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `abfbc908-3970-4802-87ee-6225b5e7d59d` | no / none | SUPERSEDED by P4-REPAIR-F (RF1 draft v54 / version id 854, 2026-08-17T16:30:20Z). Fresh approval must name v54, not this row. |
 | V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `12c9511d-e8eb-46d2-974b-cf269b190ff7` | no / none |
 | WA-03 support | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` | no / none |
 | Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `efcb7de2-f295-449c-9a73-bd59fae1d87f` | no / none |
