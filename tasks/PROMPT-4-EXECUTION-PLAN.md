@@ -1282,6 +1282,13 @@ obtained by accidental Data Table passthrough.
   snapshot: all failed at the assertion boundary before any side effect.
 - Temporary workflow and table were read back as absent after cleanup.
 
+An additional full-path inactive harness then exercised real Data Table
+`upsert` operations for lease, state, and handoff, buffer insert/read, Winner
+reconstruction, and final handoff reload. Its positive result was
+`VALIDATED_FINAL_HANDOFF_RELOAD`; four malformed-context cases failed closed.
+The 12-node harness and all four temporary tables were deleted and verified
+absent.
+
 ### Final candidate regression evidence
 
 - Prompt-4 control suite: `175/175 PASS`, `OFFLINE_FIXTURE`.

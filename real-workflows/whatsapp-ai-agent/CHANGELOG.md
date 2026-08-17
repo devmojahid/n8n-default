@@ -764,3 +764,9 @@ candidate suites passed. Frozen inactive drafts are RF1
 `792caef6-f3a9-4391-9442-634a3f13895e`, and canary
 `652d1333-d595-4f32-83b9-09ec259f1c35`. Production was not changed; fresh
 P4-ACT-001 approval is required.
+
+The final candidate proof additionally crossed real lease/state/handoff
+`upsert`, buffer, Winner, and handoff reload boundaries in a disposable
+12-node n8n harness. The positive path preserved the complete envelope and
+four malformed paths failed closed; all temporary runtime artifacts were
+removed.

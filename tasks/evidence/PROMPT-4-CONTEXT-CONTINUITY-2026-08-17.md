@@ -84,6 +84,27 @@ restore/assert.
 - The persisted replacement row contained only lease columns, proving the
   required envelope was not relying on Data Table passthrough.
 
+### Full current-path boundary harness
+
+To exercise the exact replacement operation class from `6726623`, a second
+temporary inactive workflow used real n8n Data Table `upsert` nodes for lease,
+state, and handoff rows, plus buffer insert/read and Code-based Winner
+reconstruction. The final Code node validated the envelope after handoff
+reload. Temporary workflow ID was `4PMiZ72psL5cRxO7`; temporary table IDs were
+`PpU9YDEfI64Q92BM`, `nmcw5Dob3GG4N7v4`, `QtQB7o66z9r1jIHN`, and
+`rWpzgpVlDqdO8HNw`. All were deleted and read back as not found.
+
+- Positive runtime invocation at `2026-08-17T02:31:33Z` returned
+  `VALIDATED_FINAL_HANDOFF_RELOAD`, preserved all required fields, and
+  reported `provider_side_effect=false`, `customer_state_mutation=false`,
+  and `handoff_notification_sent=false`.
+- Four full-path negative invocations (missing trace, wrong scope, missing
+  snapshot, and wrong recipient) failed before the final side-effect boundary.
+  The earlier lease harness additionally covered legacy config and confirmed
+  the same fail-closed behavior.
+- The full harness validation was clean: 12 nodes, 11 valid connections,
+  18 expressions, 0 errors, and 0 warnings.
+
 ### Offline and canary checks
 
 - `test-prompt4-controls.mjs`: `175/175 PASS`.

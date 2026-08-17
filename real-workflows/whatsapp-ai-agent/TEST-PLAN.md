@@ -723,3 +723,9 @@ Frozen candidates: RF1 `b1b76232-b910-49d5-b057-b4522fba53dc`, V2
 `4039e693-e3ee-434e-a840-6294eb139461` remains inactive. This is not provider
 or customer acceptance. Production remains on the accepted baseline and a
 fresh exact P4-ACT-001 approval is required.
+
+The final candidate proof also used a disposable 12-node n8n harness with
+real lease/state/handoff `upsert`, buffer insert/read, Winner reconstruction,
+and final reload boundaries. The positive result preserved the complete
+envelope; four malformed-context inputs failed closed. The harness and all
+temporary tables were deleted and verified absent.
