@@ -9,10 +9,52 @@
       "url": "https://docs.n8n.io/~gitbook/mcp",
       "enabled": true
     },
+    "n8n-local": {
+      "type": "remote",
+      "url": "http://127.0.0.1:17321/mcp",
+      "enabled": true,
+      "headers": {
+        "Authorization": "Bearer {env:N8N_MCP_TOKEN}"
+      },
+      "timeout": 120000
+    },
     "n8n-mcp": {
       "type": "remote",
       "url": "https://api.n8n-mcp.com/mcp",
+      "enabled": false
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true,
+      "headers": {
+        "Authorization": "Bearer ctx7sk-7cb40def-44d4-431d-b6ba-97ca9b968d11"
+      }
+    },
+    "tavily": {
+      "type": "local",
+      "command": ["npx", "-y", "tavily-mcp@latest"],
+      "enabled": true,
+      "environment": {
+        "TAVILY_API_KEY": "{env:TAVILY_API_KEY}"
+      },
+      "timeout": 30000
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
       "enabled": true
+    },
+    "memory-bank": {
+      "type": "local",
+      "command": ["npx", "-y", "@allpepper/memory-bank-mcp"],
+      "enabled": true,
+      "environment": {
+        "MEMORY_BANK_ROOT": "./memory-bank"
+      }
     }
+  },
+  "experimental": {
+    "mcp_timeout": 120000
   }
 }

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Keep your existing MCP definitions, but NEVER hard-code bearer/API secrets.
+  // Use environment variables for all credentials.
+  "skills": {
+    "paths": [".agents/skills"]
+  },
+
+  "permission": {
+    "*": "ask",
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "skill": "allow",
+    "task": "allow",
+    "websearch": "allow",
+    "webfetch": "allow",
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git show*": "allow",
+      "git push*": "deny",
+      "git reset --hard*": "deny",
+      "git clean*": "deny"
+    }
+  },
+
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 12000
+  },
+
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      ".git/**",
+      "graphify-out/**",
+      "**/*.log"
+    ]
+  },
+
+  "mcp": {
+    "n8n-docs": {
+      "type": "remote",
+      "url": "https://docs.n8n.io/~gitbook/mcp",
+      "enabled": true
+    },
+    "n8n-local": {
+      "type": "remote",
+      "url": "http://127.0.0.1:17321/mcp",
+      "enabled": true,
+      "headers": {
+        "Authorization": "Bearer {env:N8N_MCP_TOKEN}"
+      },
+      "timeout": 120000
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true,
+      "headers": {
+        "Authorization": "Bearer {env:CONTEXT7_API_KEY}"
+      }
+    },
+    "tavily": {
+      "type": "local",
+      "command": ["npx", "-y", "tavily-mcp@latest"],
+      "enabled": true,
+      "environment": {
+        "TAVILY_API_KEY": "{env:TAVILY_API_KEY}"
+      },
+      "timeout": 30000
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "enabled": true
+    },
+    "memory-bank": {
+      "type": "local",
+      "command": ["npx", "-y", "@allpepper/memory-bank-mcp"],
+      "enabled": true,
+      "environment": {
+        "MEMORY_BANK_ROOT": "./memory-bank"
+      }
+    }
+  }
+}

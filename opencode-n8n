@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+#
+# opencode-n8n — opencode launcher for this n8n repository.
+# Equivalent of codex2n8n, but for opencode.
+#
+# - Loads N8N_MCP_TOKEN from the same place codex2n8n does:
+#   ~/.local/share/n8n-mcp/.env  (AUTH_TOKEN=... line)
+# - Checks the local n8n-MCP server (127.0.0.1:17321) is healthy
+# - Optionally loads CONTEXT7_API_KEY / TAVILY_API_KEY from an .env file
+# - Launches opencode in YOLO mode (--auto = auto-approve anything not denied)
+#
+# Usage:
+#   opencode-n8n            # yolo mode
+#   opencode-n8n --safe     # no auto-approve (respects permission prompts)
+#   opencode-n8n -m anthropic/claude-sonnet-4-6   # pass through any opencode flag
+
+set -euo pipefail
+
+N8N_MCP_ENV="$HOME/.local/share/n8n-mcp/.env"
+
+# --- n8n MCP token (same source as codex2n8n) -------------------------------
+if [ -z "${N8N_MCP_TOKEN:-}" ] && [ -r "$N8N_MCP_ENV" ]; then
+  export N8N_MCP_TOKEN="$(grep '^AUTH_TOKEN=' "$N8N_MCP_ENV" | cut -d= -f2-)"
+fi
+
+# --- optional extra keys from a project/global .env -------------------------
+for f in "$HOME/.config/opencode/.env" "./.env"; do
+  if [ -f "$f" ]; then
+    set -a; . "$f"; set +a
+    break
+  fi
+done
+
+# --- yolo vs safe ---------------------------------------------------------
+YOLO="--auto"
+if [ "${1:-}" = "--safe" ]; then
+  YOLO=""
+  shift
+fi
+
+# --- sanity checks --------------------------------------------------------
+if [ -z "${N8N_MCP_TOKEN:-}" ]; then
+  echo "warning: N8N_MCP_TOKEN could not be loaded from $N8N_MCP_ENV" >&2
+  echo "         n8n-local MCP tools will fail auth. Start the n8n-mcp container first." >&2
+else
+  if curl -fsS -m 5 http://127.0.0.1:17321/health >/dev/null 2>&1; then
+    echo "n8n-local MCP server: healthy (127.0.0.1:17321)" >&2
+  else
+    echo "warning: n8n-local MCP server not healthy at 127.0.0.1:17321" >&2
+    echo "         Start it with: docker start n8n-mcp   (or your n8n-mcp launcher)" >&2
+  fi
+fi
+
+cd "$HOME/dev/n8n"
+exec opencode $YOLO "$@"
