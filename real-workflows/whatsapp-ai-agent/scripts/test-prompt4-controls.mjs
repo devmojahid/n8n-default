@@ -60,6 +60,7 @@ run('TRACE-14', () => assert.equal(isSafeTraceId('inbound:'), false));
 run('TRACE-15', () => assert.equal(isSafeTraceId('status:wamid.synthetic:delivered'), true));
 run('TRACE-16', () => assert.equal(isSafeTraceId('inbound:p4-acceptance-signed-hi-20260816'), true));
 run('TRACE-17', () => assert.equal(isSafeTraceId(syntheticPhoneLikeTrace), false));
+run('TRACE-18', () => assert.equal(isSafeTraceId('inbound:wamid.syntheticABC123=='), true));
 
 run('RETRY-01', () => assert.equal(classifyFailure({ status: 503 }), FAILURE_CLASSES.RETRYABLE_TRANSIENT));
 run('RETRY-02', () => assert.equal(classifyFailure({ status: 400 }), FAILURE_CLASSES.PERMANENT_FAILURE));

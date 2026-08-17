@@ -748,3 +748,25 @@ clean rollback due to missing external acceptance evidence, not a functional
 candidate failure. Prompt-4 remains **NOT_COMPLETE** and P1-21 remains
 unstarted; a new exact bounded window with the approved customer matrix is
 required.
+
+## 2026-08-17 — Protected acceptance failure regression coverage
+
+The protected customer attempt exposed two current-path defects that are now
+covered before any new approval:
+
+- `P4-TRACE-WAMID-PADDING`: a synthetic WAMID-shaped trace ending in `==`
+  must pass every RF1/V2 trace validator while `turn:unknown`, malformed, and
+  identity-like values remain rejected.
+- `P4-ERROR-SURFACE-COLLISION`: a global error route must not send WhatsApp
+  telemetry when only generic admin configuration exists. Dispatch requires
+  an explicit verified `operatorAlertWaId`; current unverified/colliding
+  configuration must return `channel=NONE` and
+  `NO_VERIFIED_OPERATOR_DESTINATION`.
+
+Current candidate-only results are `176/176` Prompt-4 controls, `31/31`
+candidate stabilization, and `21/21` context continuity. An isolated n8n
+webhook harness crossed the repaired trace gate and alert-destination gate:
+the colliding destination was suppressed, a distinct explicitly verified
+operator destination was eligible without a provider call, and an invalid
+trace failed closed. The harness was deleted after the test. These results are
+staging evidence, not customer/provider acceptance.

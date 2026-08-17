@@ -8,7 +8,7 @@ const syntheticPhoneLikeTrace = `inbound:${'9'.repeat(13)}`;
 
 export function isSafeCandidateTrace(value) {
   const trace = String(value || '').trim();
-  return /^[A-Za-z][A-Za-z0-9._:-]{7,127}$/.test(trace)
+  return /^[A-Za-z][A-Za-z0-9._:-]{7,127}={0,2}$/.test(trace)
     && !/[+/@]/.test(trace)
     && !/(?:^|[^0-9])\d{10,15}(?:$|[^0-9])/.test(trace)
     && !/(?:^|[:._-])(?:phone|wa_id|recipient)(?:[:._-]|$)/i.test(trace)
@@ -151,6 +151,23 @@ export function buildHandoffSurface({ mode, businessScope = 'business:current', 
   };
 }
 
+export function buildGlobalErrorAlertDecision({ config = {}, duplicate = false } = {}) {
+  const verified = String(config.operatorAlertDestinationVerified || '').trim().toLowerCase() === 'true';
+  const operatorWaId = String(config.operatorAlertWaId || '').trim();
+  const destinationConfigured = Boolean(verified && operatorWaId && config.phoneNumberId);
+  const dispatch = destinationConfigured && !duplicate;
+  return {
+    dispatch,
+    operatorAlertAllowed: destinationConfigured,
+    channel: destinationConfigured ? 'WHATSAPP_SAME_DOMAIN' : 'NONE',
+    suppressionReason: !verified
+      ? 'NO_VERIFIED_OPERATOR_DESTINATION'
+      : !destinationConfigured
+        ? 'INCOMPLETE_OPERATOR_DESTINATION'
+        : duplicate ? 'SUPPRESSED_DUPLICATE' : '',
+  };
+}
+
 export function runCandidateStabilizationTests() {
   const results = [];
   const run = (id, fn) => { fn(); results.push(id); };
@@ -171,6 +188,7 @@ export function runCandidateStabilizationTests() {
   run('TRACE-A-06', () => assert.equal(simulateBufferWinner({ event }).recipient_key, event.recipient_key));
   run('TRACE-A-07', () => assert.throws(() => simulateBufferWinner({ event: { ...event, trace_id: '' } }), /P4_TRACE_CONTRACT_INVALID/));
   run('TRACE-A-08', () => assert.notEqual(simulateBufferWinner({ event }).trace_id, simulateBufferWinner({ event: { ...event, trace_id: 'inbound:other-event-20260817', recipient_key: 'wa:synthetic-customer-b' } }).trace_id));
+  run('TRACE-A-09', () => assert.equal(isSafeCandidateTrace('inbound:wamid.syntheticABC123=='), true));
 
   run('LANG-B-01', () => assert.equal(detectLanguageMode('Who are you?').mode, 'ENGLISH'));
   run('LANG-B-02', () => assert.equal(detectLanguageMode('আপনি কে?').mode, 'BANGLA_SCRIPT'));
@@ -194,6 +212,17 @@ export function runCandidateStabilizationTests() {
   run('HANDOFF-C-08', () => assert.equal(buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a' }).operatorRecipient, 'admin:business:current'));
   run('HANDOFF-C-09', () => assert.equal(buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a', existingActive: true }).ackNeeded, false));
   run('HANDOFF-C-10', () => assert.equal(buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a', existingActive: true }).operatorAlertAllowed, false));
+
+  run('ERROR-SURFACE-01', () => {
+    const decision = buildGlobalErrorAlertDecision({ config: { adminWaId: 'synthetic-customer-a', phoneNumberId: 'synthetic-phone' } });
+    assert.equal(decision.dispatch, false);
+    assert.equal(decision.suppressionReason, 'NO_VERIFIED_OPERATOR_DESTINATION');
+  });
+  run('ERROR-SURFACE-02', () => {
+    const decision = buildGlobalErrorAlertDecision({ config: { operatorAlertDestinationVerified: 'true', operatorAlertWaId: 'synthetic-operator', phoneNumberId: 'synthetic-phone' } });
+    assert.equal(decision.dispatch, true);
+    assert.equal(decision.channel, 'WHATSAPP_SAME_DOMAIN');
+  });
 
   return { test: 'Prompt-4 bounded candidate stabilization', passed: results.length, failed: 0, tests: results, evidence_level: 'OFFLINE_FIXTURE', side_effects: false };
 }

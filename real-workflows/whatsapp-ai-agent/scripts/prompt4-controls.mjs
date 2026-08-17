@@ -97,7 +97,10 @@ function redactText(value, maxLength = 160) {
 
 export function isSafeTraceId(value) {
   return typeof value === 'string'
-    && /^[A-Za-z][A-Za-z0-9._-]{1,23}:[A-Za-z0-9][A-Za-z0-9._:-]{5,127}$/.test(value)
+    // Meta WAMID-derived trace values may contain base64 padding at the end.
+    // Permit only one or two trailing '=' characters; keep the existing
+    // character, phone-like, and identity-label protections unchanged.
+    && /^[A-Za-z][A-Za-z0-9._-]{1,23}:[A-Za-z0-9][A-Za-z0-9._:-]{5,127}={0,2}$/.test(value)
     && !/[+/@]/.test(value)
     // Timestamp-like 7–9 digit fragments are allowed. Reject phone-like
     // 10–15 digit runs and explicit identity labels instead of treating every

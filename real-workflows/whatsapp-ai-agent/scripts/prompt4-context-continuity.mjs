@@ -29,7 +29,7 @@ export const OPTIONAL_CONTEXT_FIELDS = [
 
 export function isSafeTrace(value) {
   const trace = String(value || '').trim();
-  return /^[A-Za-z][A-Za-z0-9._:-]{7,127}$/.test(trace)
+  return /^[A-Za-z][A-Za-z0-9._:-]{7,127}={0,2}$/.test(trace)
     && !/[+/@]/.test(trace)
     && !/(?:^|[^0-9])\d{10,15}(?:$|[^0-9])/.test(trace)
     && !/(?:^|[:._-])(?:phone|wa_id|recipient)(?:[:._-]|$)/i.test(trace)
@@ -198,6 +198,7 @@ export function runContextContinuityTests() {
     assert.equal(restored.turn_context.config_snapshot_id, restored.turn_context.config_version);
   });
   run('CTX-20-context-status-is-explicit', () => assert.equal(restoreAfterReplacement(source, replacement, 'AFTER_LEASE').context_contract_status, 'VALIDATED_AFTER_LEASE'));
+  run('CTX-21-meta-wamid-padding-is-safe', () => assert.equal(isSafeTrace('inbound:wamid.syntheticABC123=='), true));
 
   return {
     test: 'Prompt-4 systemic turn-context continuity contract',

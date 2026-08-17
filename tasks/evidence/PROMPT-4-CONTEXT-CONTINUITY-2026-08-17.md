@@ -187,3 +187,41 @@ were inactive with no published candidate version. The latest RF1 candidate
 execution predated the acceptance window, so no approved-identity
 post-promotion execution or provider/customer evidence exists. The next
 gate remains one new bounded window with the owner-sent matrix.
+
+## Current continuation after the later protected failure — 2026-08-17
+
+The `b1b76232` / `792caef6` / `652d1333` family was subsequently promoted
+under its exact approval and failed the first live customer test. That family
+is historical failed evidence and is not reusable approval evidence. RF1
+executions `6731334` and `6731387` failed at `🏁 Winner + Merge` because the
+trace validator rejected valid WAMID base64 padding; the global WA-03 error
+route then delivered internal telemetry to the colliding approved identity.
+The family was rolled back to WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`
+and SUB-1 `60c0bc9d-5e08-444a-b102-1b05abf6f185`.
+
+The current inactive candidate-only repair is frozen at:
+
+| Candidate | Workflow ID | Exact draft | Active/published |
+|---|---|---|---|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `2c21de61-570f-4c17-a6e1-0b62cc2c1d4a` | no / no |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `10f768d0-c511-416f-a128-811cee458830` | no / no |
+| WA-03 support | `0Nzkbi3rTdU4Tr6W` | `498be2b3-3a1d-4ada-93ab-4c3a84f85dd5` | no / no |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `953a378c-ec40-4952-935d-d53f80f1388f` | no / no |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | no / no |
+
+The repair accepts only bounded trailing WAMID padding across the RF1/V2
+trace validators, points candidate error handling at the inactive hardened
+WA-03 route, classifies failures from the actual node/error rather than the
+workflow name, and suppresses WhatsApp operational dispatch unless an
+independently verified operator destination is present. The new candidate
+family passed `176/176` Prompt-4 controls, `31/31` stabilization, `21/21`
+context continuity, isolated n8n failure-surface checks, and the rebound
+canary positive/negative checks. Temporary harnesses were deleted and
+verified absent. These remain `TESTED_STAGING`/`INACTIVE_RUNTIME` evidence;
+no new provider/customer acceptance is claimed.
+
+`P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`.
+No new acceptance window is open, production was not changed by this repair,
+and P1-21 remains unexecuted. See the sanitized failure record in
+`tasks/evidence/PROMPT-4-LIVE-ACCEPTANCE-FAILURE-2026-08-17.md` for the full
+rollback and surface-collision evidence.

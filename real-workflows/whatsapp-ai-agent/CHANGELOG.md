@@ -785,3 +785,17 @@ The final candidate proof additionally crossed real lease/state/handoff
 12-node n8n harness. The positive path preserved the complete envelope and
 four malformed paths failed closed; all temporary runtime artifacts were
 removed.
+
+## 2026-08-17 — Prompt-4 acceptance failure and inactive repair
+
+Rolled back the protected Prompt-4 candidate after RF1 rejected a valid
+WAMID-derived trace at `🏁 Winner + Merge` and the global WA-03 error route
+sent internal telemetry to the colliding approved test identity. The repair is
+candidate-only: bounded WAMID padding is accepted consistently across RF1/V2,
+RF1/V2 are bound to the hardened inactive WA-03 candidate, and global
+WhatsApp alerts fail closed without an explicitly verified separate operator
+destination. New exact inactive drafts and sanitized evidence are recorded in
+`tasks/evidence/PROMPT-4-LIVE-ACCEPTANCE-FAILURE-2026-08-17.md`.
+
+Production remains on the accepted baseline; Prompt-4 acceptance is not
+complete and a fresh exact P4-ACT-001 approval is required.

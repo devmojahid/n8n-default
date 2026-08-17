@@ -1346,3 +1346,55 @@ Current disposition remains:
 The only remaining protected gate is an owner-sent customer matrix from the
 existing approved test identity. No candidate functional change is requested
 and no P1-21 work may begin before that gate passes.
+
+## Protected acceptance failure and systemic alert-surface repair — 2026-08-17
+
+The second protected Prompt-4 acceptance window ran from
+`2026-08-17T03:27:37Z` through `2026-08-17T03:57:37Z`. It failed on the first
+customer-visible test and was rolled back immediately. RF1 executions
+`6731334` and `6731387` failed at `🏁 Winner + Merge` with
+`P4_TURN_CONTEXT_INVALID_AT_WINNER`; V2 was not reached. The trace contained
+valid WAMID-derived base64 padding that the candidate grammar rejected.
+
+The global WA-03 executions `6731343` and `6731389` independently prove the
+surface leak: the workflow-name classifier called the error a
+`HANDOFF_FAILURE`, and the generic admin destination matched the approved
+test identity. The first internal alert was dispatched/read; the later
+duplicate was suppressed. This was confirmed as RF1 path failure plus
+Winner/Merge validation failure plus WA-03/operator-destination collision,
+not stale handoff state.
+
+### P4-REPAIR-D continuation
+
+The inactive repair is now frozen at:
+
+| Component | Exact version | Active/published |
+|---|---|---|
+| RF1 / WA-01 `RF1x7PyBvOOYTB6Z` | `2c21de61-570f-4c17-a6e1-0b62cc2c1d4a` | no / no |
+| V2 / SUB-1 `V2mTqvY6wx57jKMg` | `10f768d0-c511-416f-a128-811cee458830` | no / no |
+| WA-03 support `0Nzkbi3rTdU4Tr6W` | `498be2b3-3a1d-4ada-93ab-4c3a84f85dd5` | no / no |
+| Prompt-4 canary `xwa1fKpl0oqvXOKL` | `953a378c-ec40-4952-935d-d53f80f1388f` | no / no |
+| SUB-2 media `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | no / no |
+
+RF1 and V2 now point their error-workflow setting at the inactive hardened
+WA-03 candidate. RF1/V2 validators accept only bounded trailing `=` padding;
+WA-03 classifies from actual node/error evidence and suppresses WhatsApp
+dispatch unless `operatorAlertDestinationVerified=true` and a separate
+`operatorAlertWaId` are present. Current config has no verified operator
+destination, so global operational alerts fail closed to internal logging.
+
+Candidate-only evidence: Prompt-4 controls `176/176`, stabilization `31/31`,
+context continuity `21/21`, isolated n8n failure-surface harness positive /
+collision-suppression / distinct-operator / invalid-trace checks, and rebased
+canary positive/negative checks. The temporary harness was deleted and the
+canary restored inactive. Production remains on the accepted WA-01/SUB-1
+baselines; no new provider/customer acceptance evidence exists.
+
+### Fresh approval gate
+
+`P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`.
+
+Any future protected promotion must approve and activate the support route
+first (`WA-03 → V2 → RF1`), then run the canary and customer matrix. The old
+approval for `b1b76232…`/`792caef6…`/`652d1333…` does not cover this family.
+Do not open another window or start P1-21 in this candidate-repair step.
