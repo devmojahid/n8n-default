@@ -1074,6 +1074,8 @@ async support `1ff4350a…`.
 - Bounded stabilization files and evidence were committed locally in
   `0fc5a2a` (`fix(wa-p4): freeze stabilized trace language handoff
   candidates`).
+- The final scan-only test-helper cleanup is committed locally in `f24ab90`;
+  it changes no workflow behavior or production state.
 
 ### Fresh approval gate
 
