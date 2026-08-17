@@ -3,7 +3,7 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-17T04:21:36Z",
+  "last_updated_at": "2026-08-17T04:23:50Z",
   "last_updated_by": "Codex Prompt-4 mandatory acceptance rollback and inactive candidate repair",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
@@ -3067,7 +3067,7 @@
         "production_lock": "OUTSIDE_LOCK_STAGING_ONLY"
       }
     ],
-    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "cc6e204", "6a1085f", "3f929ef", "1318691", "cd179c4", "a7cce5d", "572f96f", "338524d", "b477a21", "94df41a", "8189d4d", "f0789a6", "f85cf84", "1c0b500", "69b0f8c", "74bec40", "c2826a7", "a159648", "cbf5173", "8bfd53a", "358e64e", "7ee38bd", "ee10075", "ed6131b", "174aef9", "3db2248", "eca5959", "ce196d4", "ead5762", "8902f55", "5626cd0", "97daecd", "3dcf0e5", "d4dc512", "9926fa8", "3e035d3", "b28dc11", "14de7bf", "a013776", "85e4930", "82f41f8", "0fc5a2a", "c0620ad", "f24ab90"],
+    "local_commits": ["806a6bb", "714018b", "85c3526", "71e729a", "6406d9e", "8b91698", "a7ab47a", "5fbe8e1", "6b67649", "c32691b", "355003a", "f5d7b67", "cc6e204", "6a1085f", "3f929ef", "1318691", "cd179c4", "a7cce5d", "572f96f", "338524d", "b477a21", "94df41a", "8189d4d", "f0789a6", "f85cf84", "1c0b500", "69b0f8c", "74bec40", "c2826a7", "a159648", "cbf5173", "8bfd53a", "358e64e", "7ee38bd", "ee10075", "ed6131b", "174aef9", "3db2248", "eca5959", "ce196d4", "ead5762", "8902f55", "5626cd0", "97daecd", "3dcf0e5", "d4dc512", "9926fa8", "3e035d3", "b28dc11", "14de7bf", "a013776", "85e4930", "82f41f8", "0fc5a2a", "c0620ad", "f24ab90", "081a683"],
     "continuation_reconciliation": {"status": "COMPLETE", "completed_at": "2026-08-16T11:50:24Z", "commit": "572f96f", "production_behavior_changed": false, "stop_before": "P1-21"},
     "acceptance_continuation": {
       "status": "SAFE_STAGING_RECONCILED_NOT_ACCEPTED",
@@ -3150,7 +3150,7 @@
     "blocked": 0,
     "deferred": 0,
     "closed": 0,
-    "last_updated_at": "2026-08-17T04:21:36Z",
+    "last_updated_at": "2026-08-17T04:23:50Z",
     "counter_basis": "Derived from prompt4_issues after the 2026-08-17 rollback and candidate-only repair: P1-18/P1-11/P1-12/P1-13/P1-14/P1-20 are READY_FOR_APPROVAL on the new inactive family; P1-15/P1-16/P1-17/P1-19 remain TESTED_STAGING or offline/deferred. The accepted production baseline is restored and no new provider/customer acceptance is claimed."
   },
   "prompt4_issues": [
@@ -3798,6 +3798,7 @@
     "tests": {"prompt4_controls": "176/176 PASS", "candidate_stabilization": "31/31 PASS", "context_continuity": "21/21 PASS", "failure_surface_harness": "PASS; collision suppressed; distinct verified operator eligible without provider side effect; invalid trace failed closed", "canary_positive": "PASS", "canary_negative": "PASS", "runtime_validation": "RF1/V2/WA3/CANARY 0 errors and 0 warnings"},
     "evidence_file": "tasks/evidence/PROMPT-4-CONTEXT-CONTINUITY-2026-08-17.md",
     "human_action": "P4-ACT-001",
+    "commit": "081a683",
     "next_action": "Obtain fresh exact P4-ACT-001 approval for RF1 2c21de61, V2 10f768d0, WA-03 support 498be2b3, and canary 953a378c; do not open a window or start P1-21 before approval.",
     "p1_21_executed": false,
     "current_issue_overlay": {
