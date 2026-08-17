@@ -3568,6 +3568,74 @@
       "commit": "0fc5a2a",
       "test_tooling_commit": "f24ab90",
       "state_binding_commit": "c0620ad"
+    },
+    "prompt4_final_acceptance_window": {
+      "status": "CLOSED_ROLLED_BACK",
+      "authorized_by": "OWNER_P4_ACT_001_CURRENT_MESSAGE",
+      "started_at_utc": "2026-08-17T01:17:14Z",
+      "ends_at_utc": "2026-08-17T01:47:14Z",
+      "closed_at_utc": "2026-08-17T01:30:25Z",
+      "test_identity": "APPROVED_TEST_IDENTITY",
+      "candidate_versions": {
+        "RF1": "8d8da90b-b44a-46d4-b273-ee029509fae6",
+        "V2": "73621ac7-d1c9-4d24-85b8-1066153fccd7",
+        "CANARY": "7cac3926-576b-49df-a74e-fcbbc143aea6",
+        "SUB2_MEDIA": "4039e693-e3ee-434e-a840-6294eb139461"
+      },
+      "production_before": {
+        "WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+        "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185"
+      },
+      "preflight": {
+        "health_target": "https://vibeacademy.cloud",
+        "installed_n8n_version": "UNKNOWN",
+        "mcp_control_plane_version": "2.69.0",
+        "candidate_versions_exact": true,
+        "candidates_inactive_unpublished": true,
+        "rollback_versions_present": true,
+        "prompt4_controls": "175/175 PASS",
+        "candidate_stabilization": "28/28 PASS",
+        "deployment_lock": "PASS_PROTECTED_PREFLIGHT",
+        "secret_pii_scan": "PASS",
+        "test_identity_resolved": true,
+        "test_identity_collision": true,
+        "temporary_p4_rows": 0,
+        "media_inactive": true,
+        "proactive_messaging_disabled": true
+      },
+      "first_production_write_permitted_after": "2026-08-17T01:17:14Z",
+      "result": "MANDATORY_ACCEPTANCE_FAILED_AND_ROLLED_BACK",
+      "failed_execution_id": "6726623",
+      "failed_node": "🧾 Extract & Clean",
+      "failure": {
+        "error": "P4_FINAL_CONTRACT_INVALID",
+        "first_contract_loss": "💾 Acquire Customer Lease returned a replacement row without config_version, business_scope_key, recipient_key, and cfg; downstream Build Prompt defaulted to legacy-unpinned with no product snapshot.",
+        "trace_at_winner": "PRESENT",
+        "trace_at_failure": "PRESENT",
+        "sender_reached": false,
+        "provider_message_evidence": "NONE_ACCEPTED",
+        "customer_acceptance": "STOPPED_AFTER_FIRST_MANDATORY_FAILURE"
+      },
+      "rollback": {
+        "performed": true,
+        "RF1": "DEACTIVATED",
+        "V2": "DEACTIVATED",
+        "WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e ACTIVE",
+        "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185 ACTIVE",
+        "canary": "INACTIVE",
+        "hmac_probe": "INACTIVE",
+        "media": "INACTIVE",
+        "inventory": "21 total / 8 active / 13 inactive / 0 archived"
+      },
+      "cleanup": {
+        "synthetic_dedupe_rows": 0,
+        "synthetic_buffer_rows": 0,
+        "temporary_p4_config_rows": 0,
+        "test_lease": "RELEASED",
+        "existing_handoff_record": "PRESERVED_UNCHANGED"
+      },
+      "acceptance_status": "PROMPT 4 ACCEPTANCE = NOT_COMPLETE",
+      "next_action": "Do not repeat this candidate. Repair the field-continuity contract, create a new exact candidate version, obtain fresh P4-ACT-001 approval, and stop before P1-21."
     }
   }
 }

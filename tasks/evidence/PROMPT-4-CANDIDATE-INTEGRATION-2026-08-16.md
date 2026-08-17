@@ -896,3 +896,92 @@ the exact RF1/V2/canary/SUB-2 versions above, preserve the approved test
 identity placeholder without raw PII, define any protected test window, and
 keep media, proactive messaging, broad rollout, new infrastructure, and P1-21
 out of scope.
+
+## Final protected acceptance window — 2026-08-17
+
+The current owner authorization supersedes the prior invalidated approval and
+matches the frozen repaired family exactly. Fresh preflight resolved the
+existing owner-approved test identity without recording its raw number. The
+identity currently equals the configured admin destination, so this run records
+`TEST_IDENTITY_COLLISION=true` and will verify collision suppression rather
+than changing owner configuration.
+
+`P4_FINAL_ACCEPTANCE_WINDOW_START = 2026-08-17T01:17:14Z`
+
+`P4_FINAL_ACCEPTANCE_WINDOW_END = 2026-08-17T01:47:14Z`
+
+Preflight evidence before any production-changing operation:
+
+- target health: PASS for `https://vibeacademy.cloud`; installed n8n version
+  remains `UNKNOWN`; MCP/control-plane version `2.69.0` is not treated as the
+  installed server version;
+- exact inactive/unpublished candidate versions matched the owner packet;
+- active production remained on WA-01 `f63d7e34…` and SUB-1 `60c0bc9d…` with
+  the recorded support baselines unchanged;
+- Prompt-4 controls: `175/175 PASS` (`OFFLINE_FIXTURE`);
+- candidate stabilization: `28/28 PASS` (`OFFLINE_FIXTURE`);
+- candidate runtime validation: RF1, V2, canary, and SUB-2 valid with no
+  blocking errors/warnings;
+- protected deployment preflight: `PASS_PROTECTED_PREFLIGHT`;
+- secret/PII scan: PASS;
+- no temporary `__p4_` rows; media inactive; proactive messaging disabled.
+
+This section records authorization and preflight only. It is not provider,
+customer, or production acceptance evidence.
+
+## Final protected acceptance attempt — mandatory failure and rollback — 2026-08-17
+
+The exact owner-authorized candidate family was used without functional edits:
+
+| Candidate | Workflow ID | Exact version | Acceptance result |
+|---|---|---|---|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `8d8da90b-b44a-46d4-b273-ee029509fae6` | failed mandatory live contract gate |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `73621ac7-d1c9-4d24-85b8-1066153fccd7` | not reached |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `7cac3926-576b-49df-a74e-fcbbc143aea6` | synthetic positive/negative passed; restored inactive |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | not activated; remains inactive |
+
+The protected window was `2026-08-17T01:17:14Z` through
+`2026-08-17T01:47:14Z`. The first and only customer-facing test was the
+approved English `Hi` case. RF1 execution `6726623` reached the repaired
+buffer/Data Table and Winner/Merge boundary with a valid non-PII `trace_id`,
+but stopped at `🧾 Extract & Clean` with `P4_FINAL_CONTRACT_INVALID`.
+
+### Evidence-backed root cause
+
+The first failing boundary was `💾 Acquire Customer Lease`. Its Data Table
+write returned a replacement lease row rather than the original turn
+envelope. The replacement retained the trace but dropped
+`config_version`, `business_scope_key`, `recipient_key`, and the active
+configuration snapshot. Downstream `🧠 Build Prompt` then used
+`config_version=legacy-unpinned`, an empty product source, and no product
+snapshot. The final deterministic contract gate rejected the result. This
+is a live cross-workflow/state field-continuity defect in the exact RF1
+candidate, not a validation-only warning.
+
+The sender was not reached. There is no accepted V2/SUB-1 execution, provider
+message ID, status callback, or customer-visible acceptance result for this
+run. The protected customer matrix therefore stopped after this first
+mandatory failure; no further real messages or kill-switch tests were sent.
+
+### Rollback and cleanup
+
+The repaired RF1 and V2 candidates were deactivated. The accepted production
+baselines were restored and verified active: WA-01
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` and SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`. Support baselines were unchanged.
+The canary and HMAC probe were inactive after cleanup; SUB-2 media remained
+inactive; proactive messaging remained disabled. The scoped synthetic
+dedupe/buffer rows were dry-run checked, deleted, and verified absent. The
+temporary test lease was released with a redacted failure reason. The
+pre-existing handoff record was preserved unchanged.
+
+Final disposition:
+
+`P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`
+
+`PROMPT 4 EXECUTION = COMPLETE`
+
+`PROMPT 4 ACCEPTANCE = NOT_COMPLETE`
+
+A new RF1 candidate version and a fresh exact owner approval are required.
+The failed candidate must not be re-promoted under the current authorization.

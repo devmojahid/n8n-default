@@ -675,3 +675,27 @@ Frozen inactive candidate family:
 
 P4-ACT-001 remains required for any promotion or provider/customer test.
 Media and proactive messaging remain disabled; P1-21 is not started.
+
+## Prompt 4 final protected acceptance — 2026-08-17 — blocked and rolled back
+
+The exact owner-approved RF1/V2/canary family was preflighted with the
+inherited `175/175 PASS` Prompt-4 controls and `28/28 PASS` candidate
+stabilization suite. The canary passed its version-bound positive and
+negative no-side-effect checks and was restored inactive.
+
+The first approved-identity customer test (`Hi`, English) failed the
+mandatory live contract gate in RF1 execution `6726623` at `🧾 Extract &
+Clean` with `P4_FINAL_CONTRACT_INVALID`. `💾 Acquire Customer Lease` returned
+a replacement Data Table row that dropped `config_version`,
+`business_scope_key`, `recipient_key`, and the configuration snapshot. The
+downstream prompt path fell back to `legacy-unpinned` with no product
+snapshot. The sender was not reached; no provider/customer acceptance
+evidence exists. The test matrix was stopped immediately.
+
+The repaired candidates were rolled back/deactivated, the accepted WA-01
+and SUB-1 baseline versions were restored active, media/proactive behavior
+remained disabled, scoped synthetic state was cleaned, and the test lease was
+released. This is a real runtime failure despite green offline/staging tests.
+Prompt-4 acceptance remains **NOT_COMPLETE**. A new RF1 candidate version and
+fresh exact P4-ACT-001 approval are required; do not repeat this candidate or
+start P1-21.

@@ -1,5 +1,25 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 4 — 2026-08-17 · Final protected acceptance failed and rolled back
+
+The exact owner-authorized RF1 `8d8da90b-b44a-46d4-b273-ee029509fae6`, V2
+`73621ac7-d1c9-4d24-85b8-1066153fccd7`, and canary
+`7cac3926-576b-49df-a74e-fcbbc143aea6` candidates were used in one bounded
+acceptance window. The canary passed its version-bound synthetic checks. The
+first approved-identity English `Hi` test reached RF1 execution `6726623`
+but failed at `🧾 Extract & Clean` with `P4_FINAL_CONTRACT_INVALID`: the
+`💾 Acquire Customer Lease` Data Table replacement row dropped
+`config_version`, business scope, recipient identity, and the active config
+snapshot. The final contract gate stopped the path before V2/SUB-1, so no
+provider/customer acceptance evidence exists.
+
+The customer matrix stopped immediately. Repaired RF1/V2 were deactivated and
+the accepted WA-01/SUB-1 baseline versions were restored active. Canary,
+media, proactive messaging, and the HMAC probe are inactive; scoped synthetic
+rows were removed; the test lease was released; the existing handoff record
+was preserved. Prompt-4 acceptance is **NOT_COMPLETE** and requires a new RF1
+candidate version plus fresh exact P4-ACT-001 approval. Push performed: **NO**.
+
 ## Prompt 4 — 2026-08-17 · Candidate stabilization freeze
 
 The inactive RF1 Prompt-4 candidate was minimally stabilized for three

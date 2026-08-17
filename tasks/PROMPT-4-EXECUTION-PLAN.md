@@ -1087,3 +1087,68 @@ exact RF1 `8d8da90b…`, V2 `73621ac7…`, canary `7cac3926…`, inactive SUB-2
 placeholder, the protected test scope, and the requirement that media and
 proactive messaging remain disabled. Do not promote under the superseded
 approval and do not run P1-21.
+
+## Final protected acceptance window opened — 2026-08-17T01:17:14Z
+
+The owner supplied a new exact P4-ACT-001 authorization for the repaired
+candidate family. Fresh read-only preflight matched the exact RF1, V2, canary,
+and inactive SUB-2 versions; production remained on the recorded rollback
+baseline. The approved identity resolved uniquely without storing its raw
+number. Its current collision with the configured admin destination remains
+`TEST_IDENTITY_COLLISION=true`; owner configuration was not changed.
+
+The bounded acceptance window is:
+
+`P4_FINAL_ACCEPTANCE_WINDOW_START = 2026-08-17T01:17:14Z`
+
+`P4_FINAL_ACCEPTANCE_WINDOW_END = 2026-08-17T01:47:14Z`
+
+No production-changing operation occurred before the window was recorded.
+The exact candidate versions are RF1 `8d8da90b…`, V2 `73621ac7…`, canary
+`7cac3926…`, and inactive media SUB-2 `4039e693…`. The required preflight
+results were: Prompt-4 controls `175/175 PASS`, candidate stabilization
+`28/28 PASS`, protected deployment lock `PASS_PROTECTED_PREFLIGHT`, candidate
+runtime validation clean, and secret/PII scan clean. Production promotion,
+provider testing, and customer-visible acceptance remain pending at this
+checkpoint.
+
+## Final protected acceptance attempt — failed and rolled back — 2026-08-17
+
+The exact owner-authorized RF1/V2/canary family was promoted only after the
+recorded window opened. The version-bound canary passed its positive and
+negative no-side-effect checks, including exact RF1/V2 fingerprints, valid
+trace/config/scope/recipient continuity, and rejection of `turn:unknown`.
+The canary was restored inactive before the customer test.
+
+The first and only approved-identity customer test was the English `Hi`
+case. RF1 execution `6726623` reached the repaired buffer/Data Table and
+Winner/Merge path with `trace_id` present, but failed at `🧾 Extract & Clean`
+with `P4_FINAL_CONTRACT_INVALID`. The evidence-backed first loss was the
+`💾 Acquire Customer Lease` Data Table write returning a replacement lease
+row without `config_version`, `business_scope_key`, `recipient_key`, and
+the active configuration snapshot. Downstream `🧠 Build Prompt` therefore
+defaulted to `legacy-unpinned` with no product snapshot, and the final
+contract gate correctly stopped the path. RF1 did not reach V2/SUB-1; no
+provider message, status callback, or customer acceptance evidence exists.
+
+Per the protected failure rule, the customer matrix stopped immediately.
+No speculative repair was made under the authorization, and no further
+customer/provider or kill-switch tests were run.
+
+Rollback was completed and freshly read back: repaired RF1 and V2 are
+inactive; the canary, HMAC probe, and SUB-2 media candidate are inactive; the
+accepted WA-01 and SUB-1 baseline versions are active again; the support
+baseline remained unchanged. The synthetic dedupe/buffer rows were removed
+after scoped dry-run checks, the temporary lease was released with a redacted
+failure reason, and the existing handoff record was preserved unchanged.
+
+Disposition:
+
+- `P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`
+- `PROMPT 4 EXECUTION = COMPLETE`
+- `PROMPT 4 ACCEPTANCE = NOT_COMPLETE`
+- no release-manifest promotion was recorded because production was rolled
+  back;
+- a new RF1 candidate must repair the lease/state field-continuity contract,
+  receive a new exact version-bound owner approval, and be tested in a new
+  protected window; do not repeat the failed candidate or start P1-21.
