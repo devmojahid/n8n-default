@@ -5,7 +5,7 @@ customer messages, media, or screenshots with PII belong here.
 
 | Action ID | Issue/Wave | Status | Why agent cannot do it | Exact beginner steps | Secret/PII warning | Blocks | Proof required |
 |---|---|---|---|---|---|---|---|
-| P4-ACT-001 | P1-18/P1-11/P1-12/P1-13/P1-14/P1-19/P1-20 | READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL | The exact authorized family was promoted in the protected window, but the first approved-identity live turn failed RF1 execution `6726623` at the final contract gate after `💾 Acquire Customer Lease` dropped config/scope/recipient/snapshot context. The family was rolled back; no provider/customer acceptance evidence exists. The current authorization cannot cover a corrected RF1 version. | Do not repeat the failed candidate. The agent must first repair the lease/state field-continuity defect, produce a new exact RF1 version, rebind/retest the canary if needed, and prepare a new version-bound packet. Keep the accepted baseline active, media/proactive behavior disabled, and P1-21 untouched. | Never paste tokens, credentials, customer text, phone numbers, media, temporary URLs, or provider secrets into the acceptance record. Do not include the approved test identity’s raw number. | Bounded Prompt-4 acceptance until a corrected candidate is freshly approved | New exact RF1 candidate ID/version, affected V2/canary versions if changed, post-fix runtime field-survival evidence, rollback plan, and fresh owner P4-ACT-001 approval |
+| P4-ACT-001 | P1-18/P1-11/P1-12/P1-13/P1-14/P1-19/P1-20 | READY_FOR_USER | The exact current family passed preflight and the no-side-effect canary, was promoted and read back, but no post-promotion execution from the approved identity arrived during the bounded window. The candidate family was safely rolled back without claiming acceptance. | Send the approved matrix from the existing approved identity during a newly opened 30-minute window: English greeting/identity/handoff, known product, injection attempt, clear Bangla, Banglish, and a clear English switch-back. Then allow correlation of the resulting executions and provider/status records. Keep media/proactive behavior disabled. | Prompt-4 bounded acceptance and all P1-21+ work | No raw tokens, credentials, customer messages, phone numbers, media, temporary URLs, or provider secrets in evidence. Do not expose the approved identity’s raw number. | Fresh post-promotion RF1/V2 execution IDs, trace/config/scope/recipient continuity, provider message/status correlation, customer-visible matrix results, cleanup and final inventory |
 | P4-ACT-002 | P1-16 | DEFERRED_OWNER | Legal/business retention periods and host-level n8n execution/binary/database/backup retention require owner-controlled policy and hosting access | When the owner has the policy and host access, record the approved retention periods and verify the host settings/readback. Until then, keep application-controlled cleanup and synthetic dry-run evidence separate from host claims. | Do not export execution payloads, raw conversations, media, or backup secrets | Full privacy lifecycle claim only; current synthetic/application work continues | Approved policy plus redacted host configuration/readback and deletion/retention audit |
 | P4-ACT-003 | P1-15 | DEFERRED_OWNER | Media activation and any malware-scanning architecture are outside the current release scope | Keep all media workflows inactive. Reopen only if the owner explicitly changes scope; then approve the architecture checkpoint, test identity, limits, cleanup, and rollback before any provider/customer media test. | Never share media URLs, temporary download URLs, customer media, or API credentials | Media production acceptance only; inactive hardening continues | Explicit scope change, architecture decision, inactive-state readback, and authorized staging/provider evidence |
 | P4-ACT-004 | P1-17 | DEFERRED_OWNER | Full multi-tenant guarantees require a scope change and architecture decision; current release is intentionally single-business | Keep the declared single-business binding. Reopen only after a documented multi-business trigger or explicit owner decision. Do not infer multi-tenant readiness from a defensive scope key. | Do not add real business/customer identifiers to fixtures or evidence | Full multi-tenant claim only; current defensive checks continue | Approved architecture decision, migration/rollback plan, cross-business isolation runtime evidence |
@@ -101,3 +101,23 @@ final positive/negative canary. Production remains on RF1 baseline
 only the four exact candidate versions above, retain the approved test
 identity placeholder, and keep media/proactive behavior disabled. No
 provider/customer test or production promotion is authorized by this record.
+
+## Program-level protected acceptance attempt — 2026-08-17
+
+The current owner authorization exactly matched RF1 `b1b76232…`, V2
+`792caef6…`, and canary `652d1333…`. Preflight passed, and the recorded UTC
+window was `2026-08-17T02:50:49Z` through `2026-08-17T03:20:49Z`.
+
+V2 was promoted and read back on the approved version. RF1 required a
+controlled baseline deactivation to release the shared webhook path, then was
+promoted and read back on the approved version. The canary’s corrected direct
+webhook payload passed its positive continuity check and its invalid-trace
+negative check; it was restored inactive. No post-promotion RF1 execution
+arrived during the observation poll, so no customer/provider acceptance
+evidence exists. The candidate RF1 and V2 were deactivated, the approved
+baseline WA-01/SUB-1 versions were reactivated, and the final inventory was
+21 total / 8 active / 13 inactive / 0 archived.
+
+Current disposition: `P4-ACT-001 = READY_FOR_USER`; Prompt 4 acceptance remains
+`NOT_COMPLETE`. The next action is one fresh bounded window in which the owner
+sends the approved matrix; no candidate functional change is requested.

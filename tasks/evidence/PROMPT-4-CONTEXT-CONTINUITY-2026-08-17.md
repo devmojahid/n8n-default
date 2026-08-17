@@ -138,3 +138,42 @@ promotion is recorded. Fresh exact `P4-ACT-001` approval is required.
 `PROMPT 4 ACCEPTANCE = NOT_COMPLETE`
 `P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`
 `P1-21 EXECUTED = NO`
+
+## Protected acceptance attempt — 2026-08-17 — safely rolled back
+
+The later program-level owner authorization named this exact family:
+
+| Candidate | Workflow ID | Approved version |
+|---|---|---|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `b1b76232-b910-49d5-b057-b4522fba53dc` |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `792caef6-f3a9-4391-9442-634a3f13895e` |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `652d1333-d595-4f32-83b9-09ec259f1c35` |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` |
+
+Fresh preflight passed and the single authorized UTC window was
+`2026-08-17T02:50:49Z` through `2026-08-17T03:20:49Z`. The candidate versions
+were exact, inactive/unpublished, and valid; the accepted rollback versions
+were available; the control suites passed `175/175`, `28/28`, and `20/20`;
+the approved test identity resolved as `APPROVED_TEST_IDENTITY`; and the
+collision flag remained true without changing owner configuration.
+
+V2 and RF1 were promoted only for this protected attempt and immediately
+read back at the exact approved versions. The canary positive check passed
+with exact fingerprints and continuity fields; its invalid-trace negative
+check rejected the request without side effects. The canary was restored
+inactive. No post-promotion RF1 execution from the approved identity arrived
+during the bounded observation poll. Consequently there is no real
+customer-visible, provider-message, or status-callback evidence for the
+matrix, and no simulated webhook was misclassified as customer acceptance.
+
+The safe rollback then deactivated RF1/V2 and reactivated the accepted
+baseline WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` and SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`. Final inventory was 21 total / 8
+active / 13 inactive / 0 archived. Canary and SUB-2 media are inactive;
+proactive messaging remains disabled. No provider/customer state, cap,
+handoff notification, or temporary acceptance flag was created.
+
+This attempt is **NOT Prompt-4 acceptance**. The exact remaining gate is one
+newly opened bounded window in which the owner sends the approved customer
+matrix from `APPROVED_TEST_IDENTITY`; the candidate family does not need a
+functional change. P1-21 remains unexecuted.

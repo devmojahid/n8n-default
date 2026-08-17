@@ -1,5 +1,20 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 4 — 2026-08-17 · Protected acceptance window closed without customer evidence
+
+The exact P4-REPAIR-D RF1/V2/canary family passed fresh preflight and the
+version-bound no-side-effect canary. RF1 and V2 were promoted only inside the
+authorized 30-minute window and read back at the exact approved versions.
+No post-promotion execution from the approved test identity arrived during
+the observation poll, so the real customer matrix and provider/status proof
+were not claimed. The canary was restored inactive, the repaired candidates
+were deactivated, and the accepted WA-01/SUB-1 baselines were restored active.
+
+This is a safe rollback for missing external acceptance evidence, not a new
+candidate defect. Prompt-4 acceptance remains **NOT_COMPLETE**; P4-ACT-001
+remains ready for one fresh exact customer-matrix window; media and proactive
+messaging remain disabled; P1-21 was not started. Push performed: **NO**.
+
 ## Prompt 4 — 2026-08-17 · Final protected acceptance failed and rolled back
 
 The exact owner-authorized RF1 `8d8da90b-b44a-46d4-b273-ee029509fae6`, V2

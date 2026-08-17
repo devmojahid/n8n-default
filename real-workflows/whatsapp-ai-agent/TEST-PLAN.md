@@ -729,3 +729,22 @@ real lease/state/handoff `upsert`, buffer insert/read, Winner reconstruction,
 and final reload boundaries. The positive result preserved the complete
 envelope; four malformed-context inputs failed closed. The harness and all
 temporary tables were deleted and verified absent.
+
+## Prompt-4 program-level protected acceptance attempt — 2026-08-17
+
+The exact current P4-REPAIR-D family passed fresh preflight and the corrected
+version-bound canary. RF1 and V2 were promoted only inside the recorded
+`2026-08-17T02:50:49Z`–`2026-08-17T03:20:49Z` window, then read back at the
+approved versions. No approved-identity RF1 execution arrived during the
+bounded observation poll, so the real customer matrix and provider/status
+correlation could not be performed. The canary passed positive and invalid
+trace-negative checks with no side effects and was restored inactive.
+
+The candidate gateway and sender were safely deactivated, and the accepted
+baseline gateway/sender were restored active. Final inventory was 21 total,
+8 active, 13 inactive, and 0 archived. No provider message, customer state,
+handoff notification, or temporary acceptance state was created. This is a
+clean rollback due to missing external acceptance evidence, not a functional
+candidate failure. Prompt-4 remains **NOT_COMPLETE** and P1-21 remains
+unstarted; a new exact bounded window with the approved customer matrix is
+required.

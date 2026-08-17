@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-17T00:37:56Z",
-  "last_updated_by": "Codex Prompt 4 bounded candidate stabilization: final scan and commit reconciliation",
+  "last_updated_at": "2026-08-17T02:59:01Z",
+  "last_updated_by": "Codex program-level Prompt 4 protected acceptance: no customer evidence, safe rollback",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -3635,7 +3635,70 @@
         "existing_handoff_record": "PRESERVED_UNCHANGED"
       },
       "acceptance_status": "PROMPT 4 ACCEPTANCE = NOT_COMPLETE",
-      "next_action": "Do not repeat this candidate. Repair the field-continuity contract, create a new exact candidate version, obtain fresh P4-ACT-001 approval, and stop before P1-21."
+      "next_action": "Do not repeat this candidate. Repair the field-continuity contract, create a new exact candidate version, obtain fresh P4-ACT-001 approval, and stop before P1-21.",
+      "current_attempt": {
+        "status": "CLOSED_PENDING_APPROVED_IDENTITY_CUSTOMER_MATRIX",
+        "authorized_by": "OWNER_PROGRAM_LEVEL_P4_APPROVAL_CURRENT_MESSAGE",
+        "P4_FINAL_ACCEPTANCE_WINDOW_START": "2026-08-17T02:50:49Z",
+        "P4_FINAL_ACCEPTANCE_WINDOW_END": "2026-08-17T03:20:49Z",
+        "test_identity": "APPROVED_TEST_IDENTITY",
+        "test_identity_collision": true,
+        "candidate_versions": {
+          "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "version": "b1b76232-b910-49d5-b057-b4522fba53dc"},
+          "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "792caef6-f3a9-4391-9442-634a3f13895e"},
+          "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "652d1333-d595-4f32-83b9-09ec259f1c35"},
+          "SUB2_MEDIA": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "activation": "FORBIDDEN"}
+        },
+        "production_before": {
+          "WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+          "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185"
+        },
+        "preflight": {
+          "health_target": "https://vibeacademy.cloud",
+          "installed_n8n_version": "UNKNOWN",
+          "mcp_control_plane_version": "2.69.0",
+          "exact_candidates_verified": true,
+          "candidates_inactive_unpublished": true,
+          "rollback_versions_verified": true,
+          "prompt4_controls": "175/175 PASS",
+          "candidate_stabilization": "28/28 PASS",
+          "context_continuity": "20/20 PASS",
+          "candidate_runtime_validation": "RF1/V2/CANARY/SUB2 0 errors and 0 warnings",
+          "secret_pii_scan": "PASS",
+          "temporary_state": "NONE_FOUND",
+          "media_inactive": true,
+          "proactive_messaging_disabled": true,
+          "high_audit_findings": "CLASSIFIED_NON_BLOCKING_FOR_EXACT_PATH"
+        },
+        "canary": {
+          "positive": "PASS; exact RF1/V2 fingerprints; all continuity fields true; no side effects",
+          "negative": "PASS; invalid trace rejected; no side effects",
+          "initial_invocation_note": "First wrapper-shaped test input was rejected by the canary as designed; corrected direct webhook payload passed",
+          "restored_inactive": true
+        },
+        "promotion": {
+          "V2": "PROMOTED_AND_READ_BACK_EXACT",
+          "RF1": "PROMOTED_AND_READ_BACK_EXACT",
+          "baseline_gateway": "DEACTIVATED_DURING_CUTOVER_ONLY",
+          "post_promotion_rf1_executions": 0,
+          "provider_customer_evidence": "NONE"
+        },
+        "rollback": {
+          "performed": true,
+          "reason": "No post-promotion approved-identity customer execution arrived during the observation poll; do not leave untested gateway active",
+          "RF1_candidate": "DEACTIVATED",
+          "V2_candidate": "DEACTIVATED",
+          "WA01_baseline": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e ACTIVE",
+          "SUB1_baseline": "60c0bc9d-5e08-444a-b102-1b05abf6f185 ACTIVE",
+          "canary": "INACTIVE",
+          "media": "INACTIVE",
+          "inventory": "21 total / 8 active / 13 inactive / 0 archived"
+        },
+        "closed_at_utc": "2026-08-17T02:59:01Z",
+        "status_after_close": "CLOSED_PENDING_APPROVED_IDENTITY_CUSTOMER_MATRIX",
+        "acceptance_result": "PROMPT 4 ACCEPTANCE = NOT_COMPLETE",
+        "next_action": "Owner must send the approved identity matrix during a newly opened bounded window; no candidate change is required, but the prior window is consumed. Do not start P1-21."
+      }
     }
   },
   "prompt4_repair_d_context_continuity": {
@@ -3644,7 +3707,7 @@
     "status": "VERIFIED_CANDIDATE",
     "production_changed": false,
     "acceptance_status": "PROMPT 4 ACCEPTANCE = NOT_COMPLETE",
-    "approval_status": "P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL",
+    "approval_status": "P4-ACT-001 = READY_FOR_USER_POST_PROMOTION_CUSTOMER_MATRIX",
     "root_cause_execution": "6726623",
     "root_cause_node": "🧾 Extract & Clean",
     "first_replacement_boundary": "💾 Acquire Customer Lease",
@@ -3663,7 +3726,7 @@
     "tests": {"prompt4_controls": "175/175 PASS", "candidate_stabilization": "28/28 PASS", "context_continuity": "20/20 PASS", "canary_positive": "PASS", "canary_negative": "PASS", "runtime_validation": "RF1/V2/CANARY 0 errors and 0 warnings"},
     "evidence_file": "tasks/evidence/PROMPT-4-CONTEXT-CONTINUITY-2026-08-17.md",
     "human_action": "P4-ACT-001",
-    "next_action": "Obtain fresh exact P4-ACT-001 approval; do not promote this candidate under prior authorization; do not start P1-21.",
+    "next_action": "Open one new bounded P4-ACT-001 observation window and correlate the approved-identity customer matrix; candidate family remains exact and unchanged. Do not start P1-21.",
     "p1_21_executed": false,
     "current_issue_overlay": {
       "historical_failed_candidate_records_preserved": true,

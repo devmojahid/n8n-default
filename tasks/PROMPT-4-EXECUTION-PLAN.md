@@ -1311,3 +1311,38 @@ accepted RF1 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` and SUB-1
 for RF1 `b1b76232…`, V2 `792caef6…`, and canary `652d1333…`; SUB-2 remains
 inactive and unapproved. Prompt-4 acceptance is still `NOT_COMPLETE` and
 P1-21 is not started.
+
+## Program-level protected acceptance attempt — 2026-08-17
+
+The program-level owner authorization matched the frozen P4-REPAIR-D family
+exactly. Read-only preflight passed at the target `https://vibeacademy.cloud`:
+the 175/175 control suite, 28/28 stabilization suite, and 20/20 context
+continuity suite passed; candidate validation returned zero errors and zero
+warnings; the rollback versions were present; the approved test identity was
+resolved without recording its raw value; and media/proactive behavior stayed
+disabled. The authorized window was recorded as
+`2026-08-17T02:50:49Z`–`2026-08-17T03:20:49Z`.
+
+V2 `792caef6…` and RF1 `b1b76232…` were promoted/read back in dependency
+order. The canary `652d1333…` passed its corrected direct-payload positive
+check (exact RF1/V2 fingerprints and all continuity fields) and its negative
+invalid-trace check, then was restored inactive. No RF1 execution from the
+approved test identity arrived after promotion during the bounded observation
+poll, so no customer/provider acceptance evidence exists. The unreconciled
+customer matrix was not simulated or replaced with a fixture.
+
+For safety, RF1 and V2 were deactivated and the accepted WA-01/SUB-1 baseline
+versions were reactivated. Final readback was 21 workflows, 8 active, 13
+inactive, 0 archived; RF1/V2/canary/media were inactive and the baseline
+gateway/sender were active. No provider message, status callback, customer
+state mutation, or handoff notification was created by this attempt.
+
+Current disposition remains:
+
+- `PROMPT 4 ACCEPTANCE = NOT_COMPLETE`;
+- `P4-ACT-001 = READY_FOR_USER` for one newly opened exact 30-minute window;
+- `P1-21 EXECUTED = NO`.
+
+The only remaining protected gate is an owner-sent customer matrix from the
+existing approved test identity. No candidate functional change is requested
+and no P1-21 work may begin before that gate passes.
