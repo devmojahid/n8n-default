@@ -3637,5 +3637,51 @@
       "acceptance_status": "PROMPT 4 ACCEPTANCE = NOT_COMPLETE",
       "next_action": "Do not repeat this candidate. Repair the field-continuity contract, create a new exact candidate version, obtain fresh P4-ACT-001 approval, and stop before P1-21."
     }
+  },
+  "prompt4_repair_d_context_continuity": {
+    "repair_id": "P4-REPAIR-D",
+    "title": "CURRENT_TURN_CONTEXT_CONTINUITY",
+    "status": "VERIFIED_CANDIDATE",
+    "production_changed": false,
+    "acceptance_status": "PROMPT 4 ACCEPTANCE = NOT_COMPLETE",
+    "approval_status": "P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL",
+    "root_cause_execution": "6726623",
+    "root_cause_node": "🧾 Extract & Clean",
+    "first_replacement_boundary": "💾 Acquire Customer Lease",
+    "required_context_fields": ["trace_id", "config_version", "config_snapshot_status", "config_snapshot_id", "business_scope_key", "recipient_key", "customer_key", "phone_number_id", "current_turn_id", "language_mode"],
+    "optional_context_fields": ["inbound_message_id", "language_confidence", "language_source", "handoff_case_id", "handoff_active", "opt_out_active", "ownership_veto"],
+    "boundary_inventory": {"rf1_data_table_nodes_examined": 30, "rf1_shaping_nodes_examined": 43, "v2_complete_graph_examined": true, "native_merge_nodes": 0, "winner_merge_code_boundary": "🏁 Winner + Merge"},
+    "repaired_boundaries": ["💾 Acquire Customer Lease -> 🧾 Restore Turn Context After Lease", "📖 Final State Recheck -> 🧾 Restore Turn Context After State Recheck", "📥 Buffer Insert / 🏁 Winner + Merge", "RF1 Execute Workflow -> V2 turn_context envelope", "V2 Prepare Send -> terminal envelopes"],
+    "candidate_versions": {
+      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "version": "b1b76232-b910-49d5-b057-b4522fba53dc", "active": false, "published": false},
+      "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "792caef6-f3a9-4391-9442-634a3f13895e", "active": false, "published": false},
+      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "652d1333-d595-4f32-83b9-09ec259f1c35", "active": false, "published": false, "bound_rf1": "b1b76232-b910-49d5-b057-b4522fba53dc", "bound_v2": "792caef6-f3a9-4391-9442-634a3f13895e"},
+      "SUB2_MEDIA": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "active": false, "published": false, "promotion": "NOT_APPROVED"}
+    },
+    "rollback": {"WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185", "WA03": "68bc2079-0702-493c-95c4-476961998fa6", "WA04": "7c69bebf-0748-4cd8-8529-122c3eba9c7e", "WA05": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0", "ASYNC": "1ff4350a-a9c4-4745-a911-12032f368089"},
+    "runtime_harness": {"workflow_id": "sImiDoUibixzlsbU", "table_id": "xGi1ELGrT6AmoAD6", "positive": "PASS", "negative_cases": 5, "cleanup": "WORKFLOW_AND_TABLE_DELETED_VERIFIED_ABSENT", "provider_side_effect": false, "customer_state_mutation": false},
+    "tests": {"prompt4_controls": "175/175 PASS", "candidate_stabilization": "28/28 PASS", "context_continuity": "20/20 PASS", "canary_positive": "PASS", "canary_negative": "PASS", "runtime_validation": "RF1/V2/CANARY 0 errors and 0 warnings"},
+    "evidence_file": "tasks/evidence/PROMPT-4-CONTEXT-CONTINUITY-2026-08-17.md",
+    "human_action": "P4-ACT-001",
+    "next_action": "Obtain fresh exact P4-ACT-001 approval; do not promote this candidate under prior authorization; do not start P1-21.",
+    "p1_21_executed": false,
+    "current_issue_overlay": {
+      "historical_failed_candidate_records_preserved": true,
+      "source": "P4-REPAIR-D current candidate freeze",
+      "status_by_issue": {
+        "P1-18": {"process_status": "READY_FOR_APPROVAL", "evidence_level": "TESTED_STAGING", "version": "b1b76232-b910-49d5-b057-b4522fba53dc"},
+        "P1-11": {"process_status": "READY_FOR_APPROVAL", "evidence_level": "TESTED_STAGING", "version": "792caef6-f3a9-4391-9442-634a3f13895e"},
+        "P1-12": {"process_status": "READY_FOR_APPROVAL", "evidence_level": "TESTED_STAGING", "version": "792caef6-f3a9-4391-9442-634a3f13895e"},
+        "P1-13": {"process_status": "READY_FOR_APPROVAL", "evidence_level": "TESTED_STAGING", "version": "b1b76232-b910-49d5-b057-b4522fba53dc"},
+        "P1-14": {"process_status": "READY_FOR_APPROVAL", "evidence_level": "TESTED_STAGING", "version": "b1b76232-b910-49d5-b057-b4522fba53dc"},
+        "P1-15": {"process_status": "TESTED_STAGING", "evidence_level": "TESTED_STAGING", "version": "4039e693-e3ee-434e-a840-6294eb139461"},
+        "P1-16": {"process_status": "TESTED_STAGING", "evidence_level": "OFFLINE_FIXTURE", "version": null},
+        "P1-17": {"process_status": "TESTED_STAGING", "evidence_level": "TESTED_STAGING", "version": "b1b76232-b910-49d5-b057-b4522fba53dc", "full_multi_tenant": "DEFERRED_FUTURE"},
+        "P1-19": {"process_status": "TESTED_STAGING", "evidence_level": "TESTED_STAGING", "version": "652d1333-d595-4f32-83b9-09ec259f1c35"},
+        "P1-20": {"process_status": "READY_FOR_APPROVAL", "evidence_level": "TESTED_STAGING", "version": "b1b76232-b910-49d5-b057-b4522fba53dc"}
+      },
+      "derived_counts": {"ready_for_approval": 6, "tested_staging": 4, "production_runtime_proven": 0, "provider_correlated": 0, "customer_accepted": 0, "blocked": 0, "deferred": 0},
+      "next_gate": "fresh P4-ACT-001 exact version approval"
+    }
   }
 }

@@ -699,3 +699,27 @@ released. This is a real runtime failure despite green offline/staging tests.
 Prompt-4 acceptance remains **NOT_COMPLETE**. A new RF1 candidate version and
 fresh exact P4-ACT-001 approval are required; do not repeat this candidate or
 start P1-21.
+
+## Prompt-4 P4-REPAIR-D context-continuity candidate — 2026-08-17
+
+Candidate-only verification for the systemic current-turn envelope:
+
+```sh
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-context-continuity.mjs
+node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-candidate-stabilization.mjs
+```
+
+Results: `20/20`, `175/175`, and `28/28` PASS respectively. The isolated
+inactive n8n harness also crossed a real Data Table replacement-row boundary:
+one positive invocation restored the complete envelope, and five malformed
+context cases failed closed. The temporary workflow/table were deleted and
+verified absent. The final canary positive/negative checks passed against the
+exact candidate fingerprints, and the canary was restored inactive.
+
+Frozen candidates: RF1 `b1b76232-b910-49d5-b057-b4522fba53dc`, V2
+`792caef6-f3a9-4391-9442-634a3f13895e`, canary
+`652d1333-d595-4f32-83b9-09ec259f1c35`; SUB-2
+`4039e693-e3ee-434e-a840-6294eb139461` remains inactive. This is not provider
+or customer acceptance. Production remains on the accepted baseline and a
+fresh exact P4-ACT-001 approval is required.

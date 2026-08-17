@@ -751,3 +751,16 @@ revoked 07-26 — currently blocks config sync + logging); `businessInfo` still 
 - WA-04 sheet ID placeholders; `WhatsApp Token` credential not yet created; `WA_APP_SECRET` unset.
 - Separate task outside this project: migrate the live Messenger workflow off gpt-4o-mini
   before 2026-10-23; rotate the leaked Page token in `69 Facebook Prod Access.json`.
+
+## 2026-08-17 — Prompt-4 P4-REPAIR-D systemic context candidate
+
+Candidate-only repair added explicit current-turn context restoration after
+lease/state replacement rows, hardened the buffer/Winner/Merge and RF1→V2
+contracts, and verified fail-closed behavior for malformed context. The real
+inactive n8n replacement harness returned `context_survived=true` for the
+valid case and rejected five invalid cases; `175/175`, `28/28`, and `20/20`
+candidate suites passed. Frozen inactive drafts are RF1
+`b1b76232-b910-49d5-b057-b4522fba53dc`, V2
+`792caef6-f3a9-4391-9442-634a3f13895e`, and canary
+`652d1333-d595-4f32-83b9-09ec259f1c35`. Production was not changed; fresh
+P4-ACT-001 approval is required.

@@ -1152,3 +1152,155 @@ Disposition:
 - a new RF1 candidate must repair the lease/state field-continuity contract,
   receive a new exact version-bound owner approval, and be tested in a new
   protected window; do not repeat the failed candidate or start P1-21.
+
+## Prompt-4 systemic context-continuity repair — P4-REPAIR-D — 2026-08-17
+
+This candidate-only continuation starts from RF1 execution `6726623`. The
+production rollback baseline remains active; no production workflow is being
+activated, published, or provider-tested in this Goal.
+
+### Evidence-backed failure
+
+`💾 Acquire Customer Lease` is an `upsert` Data Table boundary. The live
+candidate execution returned only the persisted lease row, so the next
+`⚡ Quick Match` item no longer contained the immutable current-turn envelope.
+`🧾 Final Ownership Veto` then derived `config_version` from the missing
+configuration object and produced `legacy-unpinned`; `🧾 Extract & Clean`
+failed closed before the sender. This is a replacement-item contract failure,
+not a provider or model failure.
+
+### Current-turn context invariant
+
+The candidate contract uses one non-PII operational envelope. Required at the
+final RF1 → V2 boundary:
+
+`trace_id`, `config_version`, `config_snapshot_status`,
+`business_scope_key`, `recipient_key`, `customer_key`/`wa_id`,
+`phone_number_id`, `wamid`/turn identity, `language_mode`,
+`handoff_active`/ownership disposition, `opt_out_active`, and the applicable
+semantic/policy decision fields. The configuration snapshot itself remains in
+the existing `cfg` object at RF1; the stable identity is its validated
+`config_version` plus `config_snapshot_status`. Raw customer text is not copied
+into the envelope solely for correlation.
+
+At every item-shaping boundary, required context is either explicitly
+reconstructed from the authoritative named source or the path fails closed.
+No downstream critical path may use `turn:unknown`, `legacy-unpinned`, an empty
+business scope, or a guessed recipient when the context should exist.
+
+### Pre-write evidence invalidation map
+
+| Existing evidence | Disposition | Reason / smallest retest |
+|---|---|---|
+| Prompt-3 accepted baseline content, HMAC, opt-out, and provider/status evidence | `UNCHANGED_AND_INHERITED` | No active workflow is changed; retain as regression baseline. |
+| RF1 candidate trace/language/handoff evidence for `8d8da90b` | `INVALIDATED_RETEST_REQUIRED` | RF1 Code/boundary contract changes; rerun boundary, language, product, injection, and handoff candidate tests. |
+| V2 candidate envelope evidence for `73621ac7` | `INVALIDATED_RETEST_REQUIRED` | RF1 → V2 context interface changes; rerun V2 contract and terminal envelope tests. |
+| Canary evidence for `7cac3926` | `INVALIDATED_RETEST_REQUIRED` | Its bound RF1 fingerprint will change; rebind and rerun positive/negative checks. |
+| Inactive media hardening evidence | `UNCHANGED_AND_INHERITED` | SUB-2 is not touched and remains inactive. |
+| Historical `6726623` failure | `HISTORICAL_ONLY` | Preserved as the root-cause regression record, not reused as pass evidence. |
+
+### Boundary inventory and repair strategy
+
+The inventory covers config/state reads, dedupe, buffer insert/drain/mark,
+Winner reconstruction, lease read/acquire/release, final state recheck,
+handoff persistence/reload, status persistence, admin persistence, every RF1
+Code/branch boundary, every RF1 Execute Workflow caller, and the V2 counter,
+breaker, kill-switch, policy, provider, and terminal paths. Existing safe
+boundaries that already use an authoritative named source remain unchanged;
+the lease and final-state replacement boundaries receive explicit context
+restoration/validation. The RF1 → V2 envelope is extended with the same
+`turn_context` object and V2 fails closed if required context is absent or
+inconsistent.
+
+Required tests include happy and replacement-only rows, missing/malformed
+trace/config/scope/recipient, stale lease, empty state read, optional branch,
+handoff reload, multiple buffered synthetic turns, and the preserved
+English/Bangla/Banglish, product, injection, opt-out, and handoff suites.
+
+### Freeze rule
+
+After the boundary matrix, inactive runtime harness, failure tests, and
+regressions pass, functional editing stops. The exact new RF1/V2/canary draft
+versions are recorded and a single fresh P4-ACT-001 approval packet is
+prepared. Production remains on the rollback baseline and P1-21 is not
+started.
+
+## P4-REPAIR-D final systemic context candidate freeze — 2026-08-17
+
+### Final current runtime readback
+
+Fresh `n8n-local` readback superseded the earlier assumed V2 draft pointer:
+the current V2 candidate is `792caef6-f3a9-4391-9442-634a3f13895e`. Its
+`🧮 Prepare Send` node validates the same envelope and now emits the validated
+configuration snapshot identity. The canary was rebound to this exact current
+V2 version before the final canary run. No active production workflow changed.
+
+| Candidate | Workflow ID | Exact current draft | Active / published | Runtime validation |
+|---|---|---|---|---|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `b1b76232-b910-49d5-b057-b4522fba53dc` | no / no | 0 errors, 0 warnings; 107 valid connections; 249 expressions |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `792caef6-f3a9-4391-9442-634a3f13895e` | no / no | 0 errors, 0 warnings; 31 valid connections; 90 expressions |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `652d1333-d595-4f32-83b9-09ec259f1c35` | no / no | 0 errors, 0 warnings; 1 valid connection |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | no / no | inactive and unpromoted |
+
+### Boundary inventory result
+
+The final RF1 graph was inspected as 30 Data Table boundaries and 43
+Code/branch/Execute Workflow shaping boundaries. The complete V2 graph and
+all terminal return branches were also inspected. There is no native Merge
+node in RF1; `🏁 Winner + Merge` is the explicit Code reconstruction boundary.
+
+Safe-by-authoritative-source boundaries include config/event parsing, dedupe
+event routing, status reconciliation, admin event sourcing, opt-out/admin
+caller mappings, logging projections, lease release, and handoff case reload
+after the explicit restore. The repaired replacement boundaries are:
+
+- `💾 Acquire Customer Lease` → `🧾 Restore Turn Context After Lease`;
+- `📖 Final State Recheck` → `🧾 Restore Turn Context After State Recheck`;
+- `📥 Buffer Insert` plus `🏁 Winner + Merge` snapshot/identity envelope;
+- `🧾 Decide Customer Lease`, `⚡ Quick Match`, `🧠 Build Prompt`,
+  `🧾 Extract & Clean`, and `🧾 Final Ownership Veto` fail-closed guards;
+- `🚻 Gatekeeper` and `🛠️ Admin Command` ingress context construction;
+- RF1 Execute Workflow mappings carrying `turn_context` into every current
+  sender/admin/confirmation/logging boundary;
+- V2 `▶️ When Called`, `🧮 Prepare Send`, and every terminal return envelope.
+
+### Real inactive runtime harness
+
+Temporary workflow `P4 · Turn Context Replacement Harness (INACTIVE)` and
+temporary table `__p4_context_harness_20260817` were created only in the
+current n8n project, activated for the isolated test, and then deleted.
+The runtime path was Webhook → Code seed → Data Table insert → replacement-row
+read → Code restoration. The persisted row intentionally contained only lease
+columns, proving that snapshot/scope/recipient/phone/turn fields cannot be
+obtained by accidental Data Table passthrough.
+
+- Positive runtime invocation at `2026-08-17T02:16:47Z`: complete context
+  restored; `provider_side_effect=false`, `customer_state_mutation=false`,
+  `handoff_created=false`.
+- Negative runtime invocations at `2026-08-17T02:16:56Z`–`02:16:57Z` for
+  missing trace, legacy config, wrong scope, wrong recipient, and missing
+  snapshot: all failed at the assertion boundary before any side effect.
+- Temporary workflow and table were read back as absent after cleanup.
+
+### Final candidate regression evidence
+
+- Prompt-4 control suite: `175/175 PASS`, `OFFLINE_FIXTURE`.
+- Candidate stabilization suite: `28/28 PASS`, `OFFLINE_FIXTURE`.
+- Context continuity suite: `20/20 PASS`, `OFFLINE_FIXTURE`.
+- Final canary at `2026-08-17T02:19:57Z`: positive version/field continuity
+  `ok=true`; negative `turn:unknown` `ok=false`; no provider/customer/cap/
+  handoff state; canary restored inactive.
+- Product, injection, language, handoff, opt-out, and sender protections
+  remain covered by the passed inherited stabilization suite. No customer or
+  provider acceptance is claimed in this candidate-only Goal.
+
+### Freeze and approval state
+
+`P4-REPAIR-D = VERIFIED_CANDIDATE`.
+Functional editing stops at this exact family. Production remains on the
+accepted RF1 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` and SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185` baselines. A single fresh
+`P4-ACT-001 = READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL` packet is required
+for RF1 `b1b76232…`, V2 `792caef6…`, and canary `652d1333…`; SUB-2 remains
+inactive and unapproved. Prompt-4 acceptance is still `NOT_COMPLETE` and
+P1-21 is not started.

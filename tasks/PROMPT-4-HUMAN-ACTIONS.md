@@ -78,3 +78,26 @@ acceptance evidence exists, and the action remains
 `READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`. The owner approval must explicitly
 name the exact versions above; approval of a prior RF1 version does not cover
 this family.
+
+## Current P4-REPAIR-D approval packet — 2026-08-17
+
+The previous candidate family is not reusable. Fresh readback and the
+systemic context-continuity repair produce this exact inactive family:
+
+- RF1 / WA-01 `RF1x7PyBvOOYTB6Z` —
+  `b1b76232-b910-49d5-b057-b4522fba53dc`;
+- V2 / SUB-1 `V2mTqvY6wx57jKMg` —
+  `792caef6-f3a9-4391-9442-634a3f13895e`;
+- Prompt-4 canary `xwa1fKpl0oqvXOKL` —
+  `652d1333-d595-4f32-83b9-09ec259f1c35`;
+- SUB-2 media `6Ge4MJ3DgB9xKEYo` —
+  `4039e693-e3ee-434e-a840-6294eb139461`, inactive and not approved.
+
+The candidate-only runtime evidence is `175/175`, `28/28`, and `20/20`
+offline passes, plus the isolated real n8n replacement-row harness and the
+final positive/negative canary. Production remains on RF1 baseline
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e` and V2 baseline
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`. The fresh owner packet must approve
+only the four exact candidate versions above, retain the approved test
+identity placeholder, and keep media/proactive behavior disabled. No
+provider/customer test or production promotion is authorized by this record.
