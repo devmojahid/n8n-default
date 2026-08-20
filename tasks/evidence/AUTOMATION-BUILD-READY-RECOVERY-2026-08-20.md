@@ -108,3 +108,118 @@ Media, voice/image production, proactive messaging, campaigns, multi-business te
 Reason: `DISTINCT_NON_OPERATOR_CUSTOMER_TEST_IDENTITY_REQUIRED`.
 
 Single external action: configure `CUSTOMER_TEST_WA_ID` and `ADMIN_WA_ID` through the approved secure launcher/environment mechanism, keeping the values out of chat and Git; then run the canonical preflight and one bounded customer matrix. Do not restart historical Prompt-X stages.
+
+## Final acceptance continuation — window opened
+
+This superseding continuation was opened only after the canonical preflight
+returned `ACCEPTANCE_WINDOW_NOT_SET`, which confirms the distinct identity and
+operator-collision gates before a window is supplied. The raw identities remain
+transient and are not recorded here.
+
+- acceptance_attempt_id: `29f9bdbb-d8f7-45dc-a21d-dadb60b77af1`
+- window_status: `OPEN`
+- window_start_utc: `2026-08-20T14:06:03Z`
+- window_end_utc: `2026-08-20T14:36:03Z`
+- window_start_asia_dhaka: `2026-08-20T20:06:03+06:00`
+- window_end_asia_dhaka: `2026-08-20T20:36:03+06:00`
+- persisted_before_promotion: `YES`
+- preflight_identity: `READY_NON_OPERATOR`
+- admin_collision_check: `PASS`
+- candidate_family: RF1 `adddd2aa-df38-4c61-9239-1cd0a9350cfc`; V2 `5f2080d4-efe4-4c58-8eab-252c0aae1c48`; WA-03 `09153e30-73fc-4e6f-8caf-a8858b084bad`; canary `fe742cf3-460b-419a-9bb6-0d5b6e007047`
+- rollback_family: WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; SUB-1 `60c0bc9d-5e08-444a-b102-1b05abf6f185`; WA-03 `68bc2079-0702-493c-95c4-476961998fa6`
+- superseding_regressions: `176/176`, `31/31`, `21/21`, `4/4`, `31/31`, `21/21`
+
+### Promotion and canary readback
+
+- promotion_status: `EXACT_FROZEN_FAMILY_LIVE_PENDING_CUSTOMER_MATRIX`
+- active_gateway: RF1 `RF1x7PyBvOOYTB6Z` at `adddd2aa-df38-4c61-9239-1cd0a9350cfc`; the prior WA-01 gateway is inactive.
+- active_sender: V2 `V2mTqvY6wx57jKMg` at `5f2080d4-efe4-4c58-8eab-252c0aae1c48`; the prior SUB-1 sender is inactive.
+- active_candidate_error_workflow: `0Nzkbi3rTdU4Tr6W` at `09153e30-73fc-4e6f-8caf-a8858b084bad`; RF1 points to this exact workflow.
+- rollback_versions: present in n8n version history and unchanged.
+- inbound_owner_check: one active `whatsapp-inbound` owner; the separate `fb-verify` utility remains outside event-processing scope.
+- canary: positive PASS; malformed trace, missing context, provider-ID-as-trace, wrong binding, and provider-ID mismatch NEGATIVES PASS; all side-effect flags false; canary restored inactive at `fe742cf3-460b-419a-9bb6-0d5b6e007047`.
+- media_sub2: inactive at `4039e693-e3ee-434e-a840-6294eb139461`.
+- product_source_before_matrix: `wa_config_cache/__config_snapshot`, schema version 1, config version `cfg-mt1lk1rz-39fa744d`, one active product `P001` (`Sample T-Shirt (Red)`, 450 BDT, stock 25); `P002` is inactive. Unknown product selection will be absent from this active list.
+
+## Live acceptance failure and immediate rollback — 2026-08-20
+
+status: `SAFE_ROLLBACK_AFTER_MANDATORY_CUSTOMER_FAILURE`
+acceptance_attempt_id: `29f9bdbb-d8f7-45dc-a21d-dadb60b77af1`
+window_status: `CLOSED_MANDATORY_CUSTOMER_FAILURE`
+window_end_utc: `2026-08-20T14:36:03Z`
+customer_identity: `REDACTED_DISTINCT_TEST_IDENTITY`
+raw_customer_identity_persisted: `NO`
+
+The three reported customer turns were received by the currently published
+candidate gateway during the acceptance window. The webhook, HMAC gate, and
+HTTP 200 response path succeeded for all three. The RF1 gateway executions
+also completed successfully; this was a policy-blocked send path, not a
+missing Meta delivery or an n8n execution crash.
+
+| message | inbound timestamp | RF1 execution / runtime version | RF1 result and first blocked boundary | V2 execution / runtime version | provider send reached | provider message ID | status callback | WA-03 | customer response | root cause |
+|---|---|---|---|---|---|---|---|---|---|---|
+| TEST-01 | `2026-08-20T14:35:44Z` | `6922613` / `adddd2aa-df38-4c61-9239-1cd0a9350cfc` | completed at `✔️ Mark Merged`; `📨 Send Quick` returned the sender block | `6922618` / `5f2080d4-efe4-4c58-8eab-252c0aae1c48` | NO; stopped at `🧮 Prepare Send` before `📤 Send` | ABSENT | NONE in the acceptance window | NONE | none | `HUMAN_OWNERSHIP_ACTIVE` from persisted handoff state |
+| TEST-02 | `2026-08-20T14:36:23Z` | `6922639` / `adddd2aa-df38-4c61-9239-1cd0a9350cfc` | completed at `✔️ Mark Merged`; `📨 Send AI Reply` returned the sender block | `6922649` / `5f2080d4-efe4-4c58-8eab-252c0aae1c48` | NO; stopped at `🧮 Prepare Send` before `📤 Send` | ABSENT | NONE in the acceptance window | NONE | none | `HUMAN_OWNERSHIP_ACTIVE` from persisted handoff state |
+| TEST-03 | `2026-08-20T14:36:36Z` | `6922652` / `adddd2aa-df38-4c61-9239-1cd0a9350cfc` | completed at `✔️ Mark Merged`; `📨 Send AI Reply` returned the sender block | `6922659` / `5f2080d4-efe4-4c58-8eab-252c0aae1c48` | NO; stopped at `🧮 Prepare Send` before `📤 Send` | ABSENT | NONE in the acceptance window | NONE | none | `HUMAN_OWNERSHIP_ACTIVE` from persisted handoff state |
+
+### Causal evidence
+
+- RF1 runtime evidence: all three executions reached `⚡ WhatsApp Webhook`,
+  `🔐 HMAC (App Secret)`, `🛂 Signature Gate`, `📨 Respond 200`, buffer/winner,
+  lease, state recheck, final ownership, and the relevant quick/AI send call.
+- Each RF1 execution carried `handoff_active=true`. The ownership boolean was
+  not the failing signal; the sender contract received the persisted handoff
+  state and intentionally returned a final side-effect veto.
+- Each V2 execution ended at `🧾 Return Blocked` with
+  `error=HUMAN_OWNERSHIP_ACTIVE`, `disposition=POLICY_BLOCK`,
+  `provider_status=not_attempted`, and `final_side_effect_allowed=false`.
+- The state table showed the redacted acceptance recipient with
+  `pause_reason=handoff`, an unresolved handoff pause, and an inbound timestamp
+  matching the failed test sequence. The handoff table contained one unresolved
+  `QUEUED` handoff with no `resolved_at` value. This is the direct cause of the
+  no-response behavior and is consistent with the required no-AI-after-handoff
+  safety contract.
+- No provider send node ran, no provider message ID was produced, and no
+  sent/delivered/read/failed status callback was recorded in
+  `wa_message_status` for `2026-08-20T14:30:00Z` through
+  `2026-08-20T14:45:00Z`. Existing status rows outside that window were not
+  attributed to these tests.
+- The candidate WA-03 error workflow had zero executions for the window. No
+  runtime error invoked it; the V2 policy block was a successful, explicit
+  no-side-effect result. Separate async projection activity is not the
+  customer-send boundary.
+- A related pre-promotion risk remains: the existing queued handoff is tied to
+  an operator-alert route, so live alert/customer destination separation must
+  be revalidated before any future promotion. This is recorded as a release
+  precondition, not changed during this rollback.
+
+### Rollback readback
+
+- `xMlUjN9d6G1YGAuj` WA-01 gateway: ACTIVE at exact rollback version
+  `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`.
+- `UauPWBGKfCHRD2SH` SUB-1 sender: ACTIVE at exact rollback version
+  `60c0bc9d-5e08-444a-b102-1b05abf6f185`.
+- `Mpjm0J2RnXZV1azn` rollback WA-03: ACTIVE at exact rollback version
+  `68bc2079-0702-493c-95c4-476961998fa6`.
+- Candidate RF1, V2, and candidate WA-03 are INACTIVE with their candidate
+  version IDs preserved. The exact `whatsapp-inbound` path has one active
+  production owner, and the old sender is the only intended active customer
+  sender.
+- Contract canary is INACTIVE at `fe742cf3-460b-419a-9bb6-0d5b6e007047`.
+- SUB-2/media remains INACTIVE at
+  `4039e693-e3ee-434e-a840-6294eb139461`.
+- Proactive messaging remains disabled. No new acceptance window was opened;
+  the previous window is closed after the mandatory failure.
+- No candidate logic, Data Table row, handoff, credential, or customer state
+  was modified during diagnosis or rollback.
+
+### Release decision
+
+first_failed_boundary: `V2 🧮 Prepare Send → ⛔ Capped? → 🧾 Return Blocked`
+exact_root_cause: `Persisted unresolved QUEUED handoff caused HUMAN_OWNERSHIP_ACTIVE; V2 correctly vetoed all provider side effects.`
+next_single_fix_required: `Resolve the owned acceptance identity/handoff precondition and revalidate live operator/customer alert separation before one future acceptance attempt; do not weaken the ownership veto.`
+rollback_used: `YES`
+rollback_verified: `YES`
+customer_impact: `Three inbound customer turns were acknowledged by the webhook but received no customer reply; no outbound provider send occurred.`
+final_verdict: `AUTOMATION_SAFE_ROLLBACK_NEEDS_ONE_TARGETED_FIX`
+push_performed: `NO`

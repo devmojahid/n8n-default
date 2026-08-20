@@ -107,3 +107,34 @@ evidence_file: `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`
 state_file: `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`
 manifest: `release-manifest.json`
 commit: e34f0fc (recovery handoff and evidence baseline)
+
+## Current Superseding State — Mandatory Acceptance Failure
+
+updated: 2026-08-20
+status: SAFE_ROLLBACK_AFTER_MANDATORY_CUSTOMER_FAILURE
+current_text_product_baseline: PREVIOUS_BASELINE_ACTIVE_NOT_CUSTOMER_ACCEPTED
+acceptance_attempt_id: `29f9bdbb-d8f7-45dc-a21d-dadb60b77af1`
+acceptance_result: THREE_INBOUND_TURNS_RECEIVED_NO_CUSTOMER_REPLY
+first_failed_boundary: V2 `Prepare Send` to `Return Blocked`
+exact_root_cause: PERSISTED_UNRESOLVED_QUEUED_HANDOFF_TRIGGERED_HUMAN_OWNERSHIP_ACTIVE
+provider_send_reached: NO
+provider_status: NO_PROVIDER_MESSAGE_ID_OR_STATUS_CALLBACK
+wa03_execution: NONE_FOR_FAILED_TURNS
+
+The frozen candidate was rolled back immediately. The previous gateway and
+sender are live at the exact rollback versions listed above. RF1, V2, and the
+candidate WA-03 are inactive; the canary and media paths remain inactive; and
+proactive messaging remains disabled. No candidate logic or customer state was
+changed during diagnosis. Before any future promotion, resolve the owned test
+identity/handoff precondition and revalidate live operator/customer alert
+separation without weakening the ownership veto.
+
+Current final state:
+
+SYSTEM_RECOVERY=SAFE_ROLLBACK_COMPLETE
+REMEDIATION_LOOP=CLOSED_CURRENT_SCOPE=NO
+CURRENT_TEXT_PRODUCT_BASELINE=PREVIOUS_BASELINE_ACTIVE
+ROLLBACK_READY=YES
+READY_FOR_NEW_WORKFLOW_BUILDING=NO
+PUSH_PERFORMED=NO
+NEXT_ACTION=ONE_PROVEN_ROOT_CAUSE_ONLY
