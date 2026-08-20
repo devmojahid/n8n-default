@@ -1,5 +1,12 @@
 # Changelog — WhatsApp AI Agent
 
+## 2026-08-20 — Current-scope recovery handoff
+
+- Fresh `n8n-local` readback confirmed the active rollback family, one active WhatsApp gateway, one active sender, current product snapshot, and exact inactive RF1/V2/WA-03/canary versions.
+- Offline contracts passed `176/176`, `31/31`, `21/21`, `4/4`, `31/31`, and `21/21`; the synthetic canary passed positive and five negative cases with no side effects and was restored inactive.
+- The active baseline remains live because `CUSTOMER_TEST_WA_ID` and `ADMIN_WA_ID` are absent; no protected customer acceptance attempt was opened and no candidate/provider/customer proof is claimed.
+- Historical Prompt-X files remain preserved but are superseded for day-to-day development. Media and proactive behavior remain inactive/deferred. Push: **NO**.
+
 ## 2026-08-20 — Prompt-4 owner-authorized acceptance gate
 
 - Correlated Aug-20 live baseline evidence and recorded the operator/customer
@@ -859,16 +866,16 @@ rollback baseline; no acceptance window is open and no push was performed.
 ## Prompt 4 — final inactive repair freeze and new approval gate (2026-08-20)
 
 The current inactive family was independently re-read through n8n-local. RF1 is
-`3b549fa3-5003-41d8-ab33-ea8cf3122edb` (history 858/revision 56), V2 is
-`0eacfedb-9a74-475c-b4af-d8eb392c77fb` (history 862/revision 45), WA-03 is
+`adddd2aa-df38-4c61-9239-1cd0a9350cfc`, V2 is
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`, WA-03 is
 `09153e30-73fc-4e6f-8caf-a8858b084bad`, and the inactive canary is
-`b84bfe9d-44f8-4fd6-b115-97a10d5439d9` (history 863/revision 63), bound to
-those exact versions. SUB-2 remains inactive at
+`fe742cf3-460b-419a-9bb6-0d5b6e007047`, bound to those exact versions. SUB-2 remains inactive at
 `4039e693-e3ee-434e-a840-6294eb139461`.
 
-The inactive repair adds an opaque provider-ID to outbound-turn context table,
-fail-closed status reconciliation, unknown-product protection, and corrected
-provider-ID control-character validation. Offline suites pass `176/176`,
+The inactive repair adds exact opaque-provider-ID reconstruction, validated
+context-status propagation across RF1-to-V2 boundaries, provider error-aware
+acceptance, unknown-product protection, and corrected provider-ID
+control-character validation. Offline suites pass `176/176`,
 `31/31`, `21/21`, `4/4`, `31/31`, and Aug-20 regressions `21/21`; n8n-local
 validation is zero errors/warnings. Production was not changed and no candidate
 execution/provider/customer acceptance exists. The previous exact approval is

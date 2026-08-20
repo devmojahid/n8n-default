@@ -28,7 +28,7 @@
       "url": "https://mcp.context7.com/mcp",
       "enabled": true,
       "headers": {
-        "Authorization": "Bearer ctx7sk-7cb40def-44d4-431d-b6ba-97ca9b968d11"
+        "Authorization": "Bearer {env:CONTEXT7_API_KEY}"
       }
     },
     "tavily": {

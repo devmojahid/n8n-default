@@ -1,4 +1,44 @@
-# Test & Verification Plan — updated 2026-08-17
+# Test & Verification Plan — current recovery overlay 2026-08-20
+
+## Current superseding recovery baseline — 2026-08-20
+
+This section is the day-to-day verification entry for the bounded supervised
+one-business text/product/support path. Older Prompt-X sections below remain
+historical evidence and are not execution stages.
+
+Current live target: `https://vibeacademy.cloud` via `n8n-local`; inventory
+21 workflows, 8 active, 13 inactive, 0 archived. The active rollback family
+remains live. The one selected inactive recovery family is RF1
+`adddd2aa-df38-4c61-9239-1cd0a9350cfc`, V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`, WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary
+`fe742cf3-460b-419a-9bb6-0d5b6e007047`; all remain inactive/unpublished.
+
+Current regression results are `176/176`, `31/31`, `21/21`, `4/4`, `31/31`,
+and `21/21` for controls, candidate stabilization, continuity, context
+runtime, systemic contract, and Aug-20 regressions. n8n runtime validation
+returned zero errors and zero warnings for the candidate family and active core
+readback. The side-effect-free canary passed one positive and five negative
+synthetic cases, then returned inactive.
+
+The candidate-only repair also preserves the exact opaque inbound provider ID
+at winner reconstruction, carries validated context status through gatekeeper,
+winner, extraction, admin, and RF1-to-V2 sender boundaries, and rejects V2
+provider responses that contain an explicit error even when an ID is present.
+The active rollback family was not changed.
+
+The active baseline has fresh transport/provider/status activity but retains
+the known current-turn language regression. No candidate execution, provider
+correlation, or distinct-customer acceptance exists. The canonical preflight
+fails closed with `CUSTOMER_TEST_IDENTITY_MISSING`; no acceptance window was
+opened. The only remaining external action is to configure one distinct
+non-operator customer identity through the approved secure mechanism. Do not
+restart old Prompt-X stages or create another candidate family.
+
+Current evidence: `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`.
+Current handoff: `tasks/AUTOMATION-BUILD-READY-HANDOFF.md`.
+
+## Historical evidence preserved below
 
 ## Prompt 4 control seam — 2026-08-16
 

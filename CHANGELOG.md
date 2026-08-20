@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-08-20 — Current-scope recovery handoff
+
+- Reconciled fresh `n8n-local` runtime truth: one active WhatsApp gateway and sender on the rollback family; the latest coherent RF1/V2/WA-03 recovery family remains inactive.
+- Verified the current product snapshot, candidate bindings, rollback readback, runtime validation, six current offline suites, and a positive/five-negative side-effect-free canary.
+- Preserved the active baseline because the distinct non-operator customer identity is unavailable; no protected customer acceptance attempt was opened and no provider/customer side effect was initiated.
+- Externalized tracked MCP/provider credential literals in `opencode.json` without rotating credentials. Historical Prompt-X records remain preserved but are superseded for day-to-day development.
+- Added `tasks/AUTOMATION-BUILD-READY-HANDOFF.md` and `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`; push remains prohibited.
+- Repaired only the inactive candidate’s proven context/provider defects: exact inbound-ID reconstruction, validated RF1-to-V2 context-status propagation, and provider-error-aware acceptance/breaker classification. The candidate remains inactive pending the single distinct-identity gate.
+
 ## 2026-08-20 — Prompt-4 Wave-A/B3 gate reconciliation
 
 - Correlated the real Aug-20 baseline executions: transport and provider status

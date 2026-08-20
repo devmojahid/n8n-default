@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-20T10:26:31Z",
-  "last_updated_by": "Codex Prompt-4 inactive repair freeze and new approval gate",
+  "last_updated_at": "2026-08-20T12:52:00Z",
+  "last_updated_by": "Codex current-scope recovery; inactive candidate contract repair and bounded handoff",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -3982,5 +3982,50 @@
     "P1-20": {"disposition": "CURRENT_CONTROL_FOUNDATION_NEW_APPROVAL_REQUIRED", "evidence_level": "E0_STATIC/E1_OFFLINE_FIXTURE", "limitation": "Final-veto structure is read back; broad percentage rollout and live kill-switch drill are not claimed."},
     "next_canonical_issue": "P1-21",
     "p1_21_executed": false
+  },
+  "automation_build_ready_handoff_2026_08_20": {
+    "authoritative_for_day_to_day_development": true,
+    "captured_at_utc": "2026-08-20T13:02:28Z",
+    "target_instance": "https://vibeacademy.cloud",
+    "management_route": "n8n-local",
+    "current_release_scope": "SUPERVISED_ONE_BUSINESS_TEXT_PRODUCT_SUPPORT",
+    "system_recovery": "TECHNICAL_RECOVERY_COMPLETE_EXTERNAL_ACTION_REQUIRED",
+    "active_baseline": {
+      "WA01": {"workflow_id": "xMlUjN9d6G1YGAuj", "version": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "active": true},
+      "SUB1": {"workflow_id": "UauPWBGKfCHRD2SH", "version": "60c0bc9d-5e08-444a-b102-1b05abf6f185", "active": true},
+      "WA03": {"workflow_id": "Mpjm0J2RnXZV1azn", "version": "68bc2079-0702-493c-95c4-476961998fa6", "active": true},
+      "WA04": {"workflow_id": "9nj2rDvOxQkRP0IO", "version": "7c69bebf-0748-4cd8-8529-122c3eba9c7e", "active": true},
+      "WA05": {"workflow_id": "SFTYrhPr2xQKvFuf", "version": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0", "active": true},
+      "ASYNC_SUPPORT": {"workflow_id": "GUK5cNasnlD1OUpS", "version": "1ff4350a-a9c4-4745-a911-12032f368089", "active": true, "name_state_mismatch": true}
+    },
+    "candidate": {
+      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "version": "adddd2aa-df38-4c61-9239-1cd0a9350cfc", "active": false},
+      "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "5f2080d4-efe4-4c58-8eab-252c0aae1c48", "active": false},
+      "WA03": {"workflow_id": "0Nzkbi3rTdU4Tr6W", "version": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false},
+      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "fe742cf3-460b-419a-9bb6-0d5b6e007047", "active": false},
+      "SUB2_MEDIA": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "active": false}
+    },
+    "evidence": {
+      "offline": ["176/176 controls", "31/31 stabilization", "21/21 continuity", "4/4 context runtime", "31/31 systemic", "21/21 Aug-20 regressions"],
+      "candidate_validation": "RF1/V2/WA03/CANARY zero errors and zero warnings after the candidate-only contract repair",
+      "canary": "PASS positive and five negative synthetic cases bound to exact final versions; no provider/customer/state/cap side effects; restored inactive",
+      "live_baseline": "WA01 execution 6913334 succeeded with provider accepted result; current Bangla input produced mixed-script output; status callbacks 6913330 and 6913327 were read/reconciled",
+      "candidate_runtime": "NONE",
+      "customer_provider_acceptance": "NONE"
+    },
+    "product_snapshot": {"source": "wa_config_cache/__config_snapshot", "config_version": "cfg-mt1hmjtx-39fa744d", "active_product_count": 1, "active_product": "P001", "inactive_product_count": 1, "unknown_product_policy": "safe uncertainty; no invention"},
+    "identity_gate": "CUSTOMER_TEST_WA_ID and ADMIN_WA_ID absent from process and approved local env; preflight CUSTOMER_TEST_IDENTITY_MISSING",
+    "acceptance": "NOT_OPENED; no protected attempt consumed",
+    "cleanup": "Canary inactive; ambiguous existing state preserved; no destructive cleanup",
+    "security": "Tracked opencode MCP/provider credential literals externalized to env references without rotation",
+    "candidate_changes": "RF1 exact inbound ID reconstruction and VALIDATED_* context-status propagation; V2 explicit-error-aware provider acceptance and validated breaker success; canary rebound to exact final versions",
+    "deferred_scope": ["media", "proactive", "multi-tenant", "enterprise/scale", "full HA/DR", "external observability", "unrestricted concurrency"],
+    "historical_prompt_sequence": "SUPERSEDED_FOR_DAY_TO_DAY_DEVELOPMENT",
+    "rollback_ready": true,
+    "ready_for_new_workflow_building": false,
+    "push_performed": false,
+    "external_action_required_once": "Configure one distinct non-operator customer test identity through the approved secure launcher/env mechanism, then rerun the canonical preflight and one bounded customer matrix",
+    "handoff_file": "tasks/AUTOMATION-BUILD-READY-HANDOFF.md",
+    "evidence_file": "tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md"
   }
 }
