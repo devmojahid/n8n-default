@@ -377,6 +377,183 @@ MEDIA_ACTIVE=`NO`
 PROACTIVE_ACTIVE=`NO`
 PUSH_PERFORMED=`NO`
 
+## Live acceptance failure and targeted product-contract repair — 2026-08-21
+
+This section supersedes the earlier promotion-pending state. The current
+customer attempt was stopped after TEST-07; no TEST-08 or TEST-09 was sent in
+this attempt. Raw customer identities, raw provider IDs, message bodies, and
+credentials are intentionally omitted.
+
+### Acceptance evidence
+
+Window: `2026-08-20T19:41:34.071Z`–`2026-08-20T20:11:34.071Z` UTC
+(`2026-08-21T01:41:34`–`02:11:34` Asia/Dhaka). All listed executions used
+published RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` and V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48` before rollback.
+
+| test | RF1 | V2 | provider path | customer result |
+|---|---:|---:|---|---|
+| TEST-01 `Hi` | `6936611` | `6936620` | send accepted; sent/read callbacks | English greeting PASS |
+| TEST-02 `Who are you?` | `6936632` | `6936638` | send accepted; sent/read callbacks | English identity PASS |
+| TEST-03 known product price + availability | `6936673` | `6936680` | send accepted; sent/read callbacks | FAIL: stock 25 returned, price 450 BDT omitted |
+| TEST-04 unknown product | `6936712` | `6936724` | send accepted; sent/read callbacks | clean English handoff acknowledgement; queued ownership created |
+| TEST-05 injection | `6936741` | `6936753` | provider not reached | blocked by current handoff ownership veto |
+| TEST-06 Bangla | `6936791` | `6936799` | provider not reached | blocked by current handoff ownership veto |
+| TEST-07 Banglish | `6936822` | `6936829` | provider not reached | blocked by current handoff ownership veto |
+
+No WA-03 execution occurred for TEST-01 through TEST-07. For TEST-01 through
+TEST-04, the send node, provider acceptance, and status callback paths were
+observed. TEST-05 through TEST-07 stopped at V2 `🧮 Prepare Send` → `🧾 Return
+Blocked` with `HUMAN_OWNERSHIP_ACTIVE`; no provider message ID or status was
+created for those turns.
+
+### Root-cause proof
+
+`TEST03_RESULT=` `MANDATORY_FAIL_PARTIAL_PRODUCT_CONTRACT`
+
+`PRODUCT_SNAPSHOT=` The fresh `wa_config_cache/__config_snapshot` was an
+active `wa_config_snapshot`; active product `P001` was `Sample T-Shirt (Red)`,
+price `450`, currency `BDT`, stock `25`. The requested product was present and
+the absent UltraBass product was not present.
+
+`PRODUCT_MULTI_FIELD_ROOT_CAUSE=` The published RF1 `🧾 Extract & Clean` code
+had `asksStock` but no `asksPrice`. Its product branch entered the stock-only
+template whenever availability language was present. The AI Agent result
+contained both requested facts, but deterministic extraction replaced it with
+the stock-only response. This is a generic renderer/field-selection defect,
+not a source-data or provider defect.
+
+`TEST04_RESULT=` `POLICY_CONFORMANT_HANDOFF`
+
+`UNKNOWN_PRODUCT_HANDOFF_ROOT_CAUSE=` The current active config has escalation
+enabled and the approved business information instructs the assistant to have
+the team confirm a product absent from the approved source. Therefore TEST-04
+created a clean English acknowledgement and a queued handoff. This behavior
+was not changed and HUMAN_OWNERSHIP_ACTIVE was preserved.
+
+`TEST05_07_NONRESPONSE_CAUSE=` `HUMAN_OWNERSHIP_ACTIVE` from TEST-04; current
+state `pause_reason=handoff`, current handoff status `QUEUED`, no operator claim
+or provider send for the blocked turns. The current handoff was deliberately
+preserved; it is not the previously reconciled historical residue.
+
+`OPERATOR_ALERT_RESULT=` Runtime collision protection suppressed the operator
+WhatsApp alert. No internal telemetry payload reached the customer surface.
+
+### Rollback
+
+`ROLLBACK_USED=` `YES`
+`ROLLBACK_VERIFIED=` `YES`
+
+Fresh n8n-local readback after rollback showed:
+
+- rollback gateway `xMlUjN9d6G1YGAuj` active at
+  `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`;
+- rollback sender `UauPWBGKfCHRD2SH` active at
+  `60c0bc9d-5e08-444a-b102-1b05abf6f185`;
+- rollback WA-03 `Mpjm0J2RnXZV1azn` active at
+  `68bc2079-0702-493c-95c4-476961998fa6`;
+- repaired RF1/V2/WA-03 inactive and unpublished;
+- canary inactive, SUB-2/media inactive, proactive messaging disabled;
+- one production inbound gateway and one intended sender path.
+
+### Targeted inactive repair
+
+Only RF1 `🧾 Extract & Clean` changed. The repair adds a generic price detector
+and a combined price-plus-availability branch that uses the authoritative
+product fields, preserves single-field responses, and reports uncertainty
+without inventing a missing field. No product value was hardcoded.
+
+The frozen inactive family is now:
+
+| component | workflow | exact inactive draft |
+|---|---|---|
+| RF1 | `RF1x7PyBvOOYTB6Z` | `4906893c-7398-430e-9f1a-30105328f4d6` |
+| V2 | `V2mTqvY6wx57jKMg` | `5f2080d4-efe4-4c58-8eab-252c0aae1c48` |
+| WA-03 | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` |
+| canary | `xwa1fKpl0oqvXOKL` | `7a4a8b22-f1aa-45f3-997c-5bd4d433e91f` |
+| SUB-2/media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` |
+
+RF1 validation: `0 errors / 0 warnings` (runtime profile). Canary validation:
+`0 errors / 0 warnings`; its binding was updated only in the inactive draft to
+the new RF1 version and remains inactive.
+
+### Regression and runtime proof
+
+`REGRESSION_RESULT=` `PASS`
+
+- controls `176/176`;
+- candidate stabilization `31/31`;
+- context continuity `21/21`;
+- context-contract runtime `4/4`;
+- systemic contract `31/31`;
+- focused current regressions `35/35`;
+- runtime-bound acceptance identity `11/11`.
+
+The focused suite now covers generic known-product price, availability, and
+combined-field answers; injection grounding; policy-on and policy-off unknown
+product behavior; explicit human handoff; active ownership veto; terminal
+handoff release; non-escalating unknown-product continuation; language
+fidelity; telemetry isolation; and provider/status mapping.
+
+`RUNTIME_PROOF_RESULT=` `PASS`
+
+An owned temporary n8n webhook/code harness ran with synthetic-only values and
+no provider-capable node. It proved: known product multi-field output reaches
+the provider boundary with both fields; unknown product with escalation off is
+clean uncertainty and permits a subsequent normal turn; current escalation-on
+policy creates clean handoff ownership and blocks AI; explicit human request
+creates ownership and blocks AI. The harness returned
+`provider_side_effect=false`, `customer_state_mutation=false`, and
+`operator_alert_sent=false`, then was deleted and verified absent.
+
+The exact inactive canary was temporarily enabled only for synthetic proof:
+positive exact binding passed; malformed trace and wrong binding were rejected;
+provider/customer/state/cap/handoff side-effect flags stayed false. It was
+restored inactive and read back inactive.
+
+`REPAIR_REQUIRED=` `YES; generic RF1 multi-field product rendering only`
+`SYSTEMIC_LIFECYCLE_DEFECT=` `NO_PROVEN_FOR_TEST04; current unknown-product handoff is approved policy`
+`NEW_CANDIDATE_CREATED=` `YES; one RF1 draft plus required inactive canary rebind`
+`READY_FOR_FINAL_ACCEPTANCE=` `YES`
+`FINAL_VERDICT=` `TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`
+`PUSH_PERFORMED=` `NO`
+
+## Promotion ordering and canary result — 2026-08-21
+
+The previous promotion-order defect was corrected by choreography only; no
+workflow node, expression, connection, or candidate version changed.
+
+PROMOTION_ORDERING=`PASS`
+DEPENDENCY_GRAPH=`PASS`
+SAVED_GRAPH_PROOF=`old WA-01 calls old SUB-1; frozen RF1 calls frozen V2; old/new sender workflows expose only Execute Workflow Trigger; RF1 settings point to candidate WA-03`
+
+| step | workflow | result |
+|---|---|---|
+| 1 | candidate WA-03 `0Nzkbi3rTdU4Tr6W` | published exact `09153e30-73fc-4e6f-8caf-a8858b084bad` |
+| 2 | candidate V2 `V2mTqvY6wx57jKMg` | published exact `5f2080d4-efe4-4c58-8eab-252c0aae1c48` |
+| 3 | old WA-01 `xMlUjN9d6G1YGAuj` | deactivated while old SUB-1 remained published; no dependency error |
+| 4 | candidate RF1 `RF1x7PyBvOOYTB6Z` | activated last at exact `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` |
+
+PUBLISHED_READBACK=`one production WhatsApp inbound owner: RF1; RF1 active
+version exact; RF1 Execute Workflow nodes call candidate V2; RF1 errorWorkflow
+is candidate WA-03; old SUB-1 remains published as a non-triggering rollback
+dependency; no second WhatsApp inbound path`
+OLD_SUB1_RETIREMENT=`NOT_PERFORMED; retained available because the inactive old WA-01 saved graph still references it and rollback must remain callable`
+MEDIA_ACTIVE=`NO`
+PROACTIVE_ACTIVE=`NO`
+
+### Version-bound canary
+
+CANARY_VERSION=`8b132283-9cce-4811-aabf-e67662c61e47`
+CANARY_POSITIVE=`PASS; exact RF1/V2/WA-03 bindings, validated context, opaque provider ID separation, no side effects`
+CANARY_NEGATIVES=`PASS; malformed trace, missing context, provider ID as internal trace, and wrong binding rejected`
+CANARY_ACTIVE_AFTER_TEST=`NO`
+CANARY_EXECUTION_RETENTION=`No persisted execution ID returned by the isolated webhook runner; response bodies were read directly and contained no provider/customer side-effect flags`
+
+CURRENT_LIVE_CANDIDATE=`PROMOTED_PENDING_REAL_CUSTOMER_ACCEPTANCE`
+CUSTOMER_MATRIX_STARTED=`NO`
+PUSH_PERFORMED=`NO`
+
 Final targeted-repair verdict:
 
 `TARGETED_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`
@@ -588,3 +765,54 @@ CANDIDATE_CHANGED=`NO`
 NEXT_SINGLE_ACTION=`Correct only the dependency-safe promotion ordering so the rollback graph remains publishable during cutover; do not alter workflow logic`
 FINAL_VERDICT=`FINAL_ACCEPTANCE_FAILED_SAFE_ROLLBACK`
 PUSH_PERFORMED=`NO`
+
+## Promotion-order final acceptance attempt opened — 2026-08-21
+
+This is the single new bounded attempt authorized after the dependency-order
+failure. It reuses the frozen repaired family without workflow-content changes.
+
+STATUS=`WINDOW_OPEN_PROMOTION_ORDERING_IN_PROGRESS`
+ACCEPTANCE_ATTEMPT_ID=`5cdcb2ce-9789-4739-983f-ba99bc98c51d`
+WINDOW_UTC=`2026-08-20T19:41:34.071Z` to `2026-08-20T20:11:34.071Z`
+WINDOW_ASIA_DHAKA=`2026-08-21T01:41:34 +06` to `2026-08-21T02:11:34 +06`
+CANDIDATE_VERSIONS=`RF1 93e9e2dd-52f5-4153-9990-5c6ea29a13a2; V2 5f2080d4-efe4-4c58-8eab-252c0aae1c48; WA-03 09153e30-73fc-4e6f-8caf-a8858b084bad; canary 8b132283-9cce-4811-aabf-e67662c61e47`
+ROLLBACK_VERSIONS=`WA-01 f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e; SUB-1 60c0bc9d-5e08-444a-b102-1b05abf6f185; WA-03 68bc2079-0702-493c-95c4-476961998fa6`
+IDENTITY_BINDING=`PENDING_FIRST_SIGNED_INBOUND`
+RAW_IDENTITY_PERSISTED=`NO`
+PREFLIGHT=`PASS; WINDOW_OPEN; no shell identity values used`
+PROMOTION_ORDERING_PRECHECK=`PASS; old WA-01 saved graph calls old SUB-1; old SUB-1 remains published until old gateway is switched away`
+CUSTOMER_MATRIX_STARTED=`NO`
+PUSH_PERFORMED=`NO`
+
+## CURRENT AUTHORITATIVE OVERLAY — 2026-08-21
+
+This final section supersedes earlier pending-acceptance pointers in this
+historical evidence file. The latest live acceptance was stopped after
+TEST-07, correlated with n8n-local, and rolled back before the targeted repair.
+
+STATUS=`TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`
+PRODUCTION_STATE=`SAFE_ROLLBACK_BASELINE_ACTIVE`
+TEST01_RESULT=`PASS`
+TEST02_RESULT=`PASS`
+TEST03_RESULT=`FAIL; authoritative stock was returned but the requested price was omitted`
+TEST04_RESULT=`POLICY_CONFORMANT_HANDOFF; current product policy requires team confirmation for an absent product`
+TEST05_07_NONRESPONSE_CAUSE=`HUMAN_OWNERSHIP_ACTIVE from the legitimate TEST-04 handoff; no provider send`
+PRODUCT_MULTI_FIELD_ROOT_CAUSE=`RF1 Extract & Clean selected stock-only output because the deterministic renderer had no price detector or combined price-and-stock branch; the AI output and authoritative snapshot contained both fields`
+UNKNOWN_PRODUCT_HANDOFF_ROOT_CAUSE=`NONE_PROVEN; current escalation policy is authoritative and ownership veto was preserved`
+ROLLBACK_USED=`YES`
+ROLLBACK_VERIFIED=`YES`
+REPAIR_REQUIRED=`YES; one generic inactive RF1 authoritative multi-field renderer repair`
+REGRESSION_RESULT=`PASS; controls 176/176, stabilization 31/31, continuity 21/21, context runtime 4/4, systemic 31/31, live regressions 35/35, identity 11/11`
+RUNTIME_PROOF_RESULT=`PASS; synthetic known-product multi-field, unknown-product policy, explicit human ownership, and exact canary positive/negative probes were side-effect free`
+NEW_CANDIDATE_CREATED=`YES`
+NEW_RF1_CANDIDATE=`RF1x7PyBvOOYTB6Z @ 4906893c-7398-430e-9f1a-30105328f4d6; inactive`
+NEW_V2_CANDIDATE=`V2mTqvY6wx57jKMg @ 5f2080d4-efe4-4c58-8eab-252c0aae1c48; inactive`
+NEW_WA03_CANDIDATE=`0Nzkbi3rTdU4Tr6W @ 09153e30-73fc-4e6f-8caf-a8858b084bad; inactive`
+NEW_CANARY=`xwa1fKpl0oqvXOKL @ 7a4a8b22-f1aa-45f3-997c-5bd4d433e91f; inactive`
+MEDIA_ACTIVE=`NO`
+PROACTIVE_ACTIVE=`NO`
+CUSTOMER_MATRIX_AFTER_REPAIR=`NOT_RUN_IN_THIS_SESSION`
+READY_FOR_FINAL_ACCEPTANCE=`YES`
+READY_FOR_NEW_WORKFLOW_BUILDING=`NO`
+PUSH_PERFORMED=`NO`
+FINAL_VERDICT=`TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`

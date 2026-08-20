@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-08-21 — Live product-contract failure rolled back; targeted repair frozen
+
+- Correlated TEST-01 through TEST-07 on the published candidate family and
+  confirmed transport/provider status for TEST-01 through TEST-04.
+- Proved TEST-03 was truncated by RF1 `Extract & Clean`: a request for price
+  and availability selected the stock-only renderer even though the approved
+  product snapshot contained both fields.
+- Preserved the approved unknown-product escalation policy and human-ownership
+  veto; TEST-04 handoff was policy-conformant and caused later turns to stop.
+- Rolled production back to the verified WA-01/SUB-1/WA-03 baseline. Added
+  one inactive generic multi-field product renderer, rebound the inactive
+  canary, and verified the focused suite at `35/35` plus the current suites.
+- No media/proactive activation and no Git push.
+
+## 2026-08-21 — Dependency-safe promotion order verified; customer acceptance pending
+
+- Reused the frozen RF1/V2/WA-03 family without changing workflow content.
+- Published candidate WA-03, published candidate V2, deactivated old WA-01
+  while retaining old SUB-1 published, then activated candidate RF1 last.
+- Readback confirms one active production WhatsApp inbound owner on RF1 and
+  exact candidate bindings. Old SUB-1 remains available only as a
+  non-triggering rollback dependency because old WA-01's saved graph references
+  it.
+- The exact canary passed one positive and four negative synthetic probes and
+  was restored inactive. Real customer/provider acceptance is still pending;
+  no Git push was performed.
+
 ## 2026-08-21 — Final acceptance blocked by n8n promotion dependency
 
 - The single final acceptance window passed all offline/current prechecks and

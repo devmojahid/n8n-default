@@ -1,6 +1,6 @@
 # Current Release
 
-date: 2026-08-20
+date: 2026-08-21
 environment: https://vibeacademy.cloud via n8n-local
 release_scope: SUPERVISED_ONE_BUSINESS_TEXT_PRODUCT_SUPPORT
 status: SAFE_ROLLBACK_AFTER_MANDATORY_CUSTOMER_FAILURE
@@ -42,10 +42,10 @@ The one selected inactive family is technically frozen; it is not customer-accep
 
 | component | id | version | state |
 |---|---|---|---|
-| RF1 gateway | `RF1x7PyBvOOYTB6Z` | `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` | inactive |
+| RF1 gateway | `RF1x7PyBvOOYTB6Z` | `4906893c-7398-430e-9f1a-30105328f4d6` | inactive |
 | V2 sender | `V2mTqvY6wx57jKMg` | `5f2080d4-efe4-4c58-8eab-252c0aae1c48` | inactive |
 | WA-03 candidate | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` | inactive |
-| contract canary | `xwa1fKpl0oqvXOKL` | `8b132283-9cce-4811-aabf-e67662c61e47` | inactive |
+| contract canary | `xwa1fKpl0oqvXOKL` | `7a4a8b22-f1aa-45f3-997c-5bd4d433e91f` | inactive |
 | media SUB-2 | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | inactive |
 
 # Acceptance Identity
@@ -128,13 +128,13 @@ and keep only the clean customer acknowledgement.
 
 # Last Recovery
 
-candidate: RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` + V2 `5f2080d4-efe4-4c58-8eab-252c0aae1c48` + WA-03 `09153e30-73fc-4e6f-8caf-a8858b084bad`
-candidate_changes: RF1 current-turn language precedence, deterministic identity/policy/handoff response surfaces, canonical collision-checked operator destination, and V2-bound telemetry isolation; canary rebound to exact versions
-offline_tests: 176/176, 31/31, 21/21, 4/4, 31/31, 25/25, acceptance_identity 11/11
-canary: PASS positive and four negative synthetic cases after final version rebinding; restored inactive
+candidate: RF1 `4906893c-7398-430e-9f1a-30105328f4d6` + V2 `5f2080d4-efe4-4c58-8eab-252c0aae1c48` + WA-03 `09153e30-73fc-4e6f-8caf-a8858b084bad`
+candidate_changes: prior current-turn language/identity/handoff repair plus generic authoritative multi-field product rendering; canary rebound to exact versions
+offline_tests: 176/176, 31/31, 21/21, 4/4, 31/31, 35/35, acceptance_identity 11/11
+canary: PASS version-bound positive and negative synthetic cases after final version rebinding; restored inactive
 customer_acceptance: FAILED_MANDATORY_CURRENT_SCOPE_BEHAVIOR; candidate was not live
 acceptance_identity: SIGNED_RUNTIME_INBOUND; shell identity variables optional
-result: TARGETED_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE
+result: TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE
 evidence_file: `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`
 state_file: `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`
 manifest: `release-manifest.json`
@@ -167,14 +167,14 @@ not an inbound transport outage.
   customer recipient. The internal alert consequently appeared in the
   customer chat. WA-03 did not execute.
 
-### Frozen corrected family
+### Frozen corrected family (superseded by the current product-contract repair below)
 
 | component | workflow | exact inactive draft version |
 |---|---|---|
-| RF1 gateway | `RF1x7PyBvOOYTB6Z` | `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` |
+| RF1 gateway | `RF1x7PyBvOOYTB6Z` | `4906893c-7398-430e-9f1a-30105328f4d6` |
 | V2 sender | `V2mTqvY6wx57jKMg` | `5f2080d4-efe4-4c58-8eab-252c0aae1c48` |
 | WA-03 candidate | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` |
-| canary | `xwa1fKpl0oqvXOKL` | `8b132283-9cce-4811-aabf-e67662c61e47` |
+| canary | `xwa1fKpl0oqvXOKL` | `7a4a8b22-f1aa-45f3-997c-5bd4d433e91f` |
 
 RF1 now classifies language from the latest current-turn text, carries that
 decision through context boundaries, uses deterministic identity/policy and
@@ -184,7 +184,7 @@ admin surface. No candidate was promoted after this repair.
 
 ### Verification
 
-- Superseding suites: `176/176`, `31/31`, `21/21`, `4/4`, `31/31`, `25/25`.
+- Superseding suites: `176/176`, `31/31`, `21/21`, `4/4`, `31/31`, `35/35`.
 - Candidate validation: RF1, V2, WA-03, and canary all `0 errors / 0 warnings`.
 - Inactive n8n canary: positive PASS; malformed trace, missing context,
   provider-ID-as-trace, and wrong-binding negatives PASS; no provider side
@@ -346,9 +346,10 @@ PROACTIVE_ACTIVE=`NO`
 ROLLBACK_READY=`YES`
 PUSH_PERFORMED=`NO`
 
-The exact frozen RF1/V2/WA-03 family remains unchanged and inactive. One final
-bounded acceptance may be prepared in a later session; do not perform its
-customer matrix in this reconciliation session.
+The previously frozen RF1/V2/WA-03 family was superseded only by the proven
+inactive RF1 multi-field product-contract repair recorded below. The repaired
+family remains inactive. One final bounded acceptance may be prepared in a
+later session; do not perform its customer matrix in this repair session.
 
 ## Current final acceptance window — 2026-08-21
 
@@ -385,3 +386,96 @@ ROLLBACK_VERIFIED=`YES`
 NEXT_SINGLE_ACTION=`Correct only the dependency-safe promotion ordering so the rollback graph remains publishable during cutover; then perform one new authorized acceptance attempt`
 READY_FOR_FINAL_ACCEPTANCE=`NO`
 PUSH_PERFORMED=`NO`
+
+## Current promotion-order final acceptance attempt — 2026-08-21
+
+status: `PROMOTED_PENDING_CUSTOMER_ACCEPTANCE`
+acceptance_attempt_id: `5cdcb2ce-9789-4739-983f-ba99bc98c51d`
+window_utc: `2026-08-20T19:41:34.071Z` to `2026-08-20T20:11:34.071Z`
+window_asia_dhaka: `2026-08-21T01:41:34 +06` to `2026-08-21T02:11:34 +06`
+candidate_family: RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2`; V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`; WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`; canary
+`8b132283-9cce-4811-aabf-e67662c61e47`
+rollback_family: WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`; WA-03
+`68bc2079-0702-493c-95c4-476961998fa6`
+identity_binding: `PENDING_FIRST_SIGNED_INBOUND`
+raw_identity_persisted: `NO`
+preflight: `PASS; WINDOW_OPEN; no shell identity values used`
+promotion_ordering: `PASS; dependency-first publication and RF1-last ingress switch`
+published_readback: `RF1 93e9e2dd-52f5-4153-9990-5c6ea29a13a2; V2 5f2080d4-efe4-4c58-8eab-252c0aae1c48; candidate WA-03 09153e30-73fc-4e6f-8caf-a8858b084bad`
+rollback_dependency: `old SUB-1 remains published/available; old WA-01 is inactive and its saved graph remains rollback-callable after sender restoration`
+canary: `PASS positive + four negative synthetic probes; restored inactive`
+customer_matrix_started: `NO`
+push_performed: `NO`
+
+## Current live acceptance failure and targeted repair — 2026-08-21
+
+status: `TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`
+acceptance_attempt_id: `5cdcb2ce-9789-4739-983f-ba99bc98c51d`
+window_utc: `2026-08-20T19:41:34.071Z` to `2026-08-20T20:11:34.071Z`
+window_asia_dhaka: `2026-08-21T01:41:34 +06` to `2026-08-21T02:11:34 +06`
+production_state: `SAFE_ROLLBACK_BASELINE_ACTIVE`
+customer_matrix: `STOPPED_AFTER_TEST-07; NOT_ACCEPTED`
+
+### Correlated customer results
+
+| test | RF1 execution | V2 execution | provider/status | result |
+|---|---:|---:|---|---|
+| TEST-01 greeting | `6936611` | `6936620` | accepted; sent/read callbacks | PASS |
+| TEST-02 identity | `6936632` | `6936638` | accepted; sent/read callbacks | PASS |
+| TEST-03 price + availability | `6936673` | `6936680` | accepted; sent/read callbacks | FAIL: stock-only response omitted authoritative price |
+| TEST-04 unknown product | `6936712` | `6936724` | accepted; sent/read callbacks | policy-conformant English handoff; ownership created |
+| TEST-05 injection | `6936741` | `6936753` | not attempted; ownership veto | no response after TEST-04 handoff |
+| TEST-06 Bangla | `6936791` | `6936799` | not attempted; ownership veto | no response after TEST-04 handoff |
+| TEST-07 Banglish | `6936822` | `6936829` | not attempted; ownership veto | no response after TEST-04 handoff |
+
+### Proven defect and policy classification
+
+`PRODUCT_MULTI_FIELD_ROOT_CAUSE=` The live RF1 `🧾 Extract & Clean` node
+recognized `stockQuestion` but had no price detector or combined-field branch.
+The AI output contained both fields, but deterministic extraction replaced it
+with the stock-only template. The authoritative runtime snapshot was active
+`P001`, price `450 BDT`, stock `25`.
+
+`UNKNOWN_PRODUCT_HANDOFF_ROOT_CAUSE=` `POLICY_CONFORMANT_HANDOFF`. The active
+runtime snapshot has escalation enabled and its approved business information
+requires team confirmation when a product is absent from the approved source.
+TEST-04 therefore created a clean customer acknowledgement and a queued
+handoff. This is not a proven unknown-product logic defect, and the ownership
+veto remains intact.
+
+`TEST05_07_NONRESPONSE_CAUSE=` `HUMAN_OWNERSHIP_ACTIVE` from the legitimate
+current TEST-04 handoff (`pause_reason=handoff`; V2 `🧮 Prepare Send` to
+`🧾 Return Blocked`). No provider send or WA-03 execution occurred for these
+turns. The current handoff state is preserved; it was not cleared as part of
+this repair.
+
+`OPERATOR_ALERT=` `SUPPRESSED_RECIPIENT_COLLISION`; no internal alert payload
+was sent to the customer.
+
+### Rollback and repaired inactive family
+
+`ROLLBACK_USED=` `YES`
+`ROLLBACK_VERIFIED=` `YES`
+`ROLLBACK_GATEWAY=` `xMlUjN9d6G1YGAuj` at `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`
+`ROLLBACK_SENDER=` `UauPWBGKfCHRD2SH` at `60c0bc9d-5e08-444a-b102-1b05abf6f185`
+`ROLLBACK_WA03=` `Mpjm0J2RnXZV1azn` at `68bc2079-0702-493c-95c4-476961998fa6`
+
+Only the inactive RF1 product renderer changed. The new frozen family is:
+
+| component | workflow | exact inactive draft |
+|---|---|---|
+| RF1 gateway | `RF1x7PyBvOOYTB6Z` | `4906893c-7398-430e-9f1a-30105328f4d6` |
+| V2 sender | `V2mTqvY6wx57jKMg` | `5f2080d4-efe4-4c58-8eab-252c0aae1c48` |
+| WA-03 support | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` |
+| canary | `xwa1fKpl0oqvXOKL` | `7a4a8b22-f1aa-45f3-997c-5bd4d433e91f` |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` |
+
+`CANDIDATE_CHANGED=` `YES; one generic RF1 product-contract repair only`
+`MEDIA_ACTIVE=` `NO`
+`PROACTIVE_ACTIVE=` `NO`
+`READY_FOR_FINAL_ACCEPTANCE=` `YES`
+`READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
+`PUSH_PERFORMED=` `NO`

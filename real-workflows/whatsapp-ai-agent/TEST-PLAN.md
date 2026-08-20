@@ -1,4 +1,4 @@
-# Test & Verification Plan — current recovery overlay 2026-08-20
+# Test & Verification Plan — current recovery overlay 2026-08-21
 
 ## Current superseding recovery baseline — 2026-08-20
 
@@ -10,13 +10,13 @@ Current live target: `https://vibeacademy.cloud` via `n8n-local`; inventory
 21 workflows, 8 active, 13 inactive, 0 archived. The active rollback family
 remains live after a mandatory customer-acceptance failure. The one corrected
 inactive recovery family is RF1
-`93e9e2dd-52f5-4153-9990-5c6ea29a13a2`, V2
+`4906893c-7398-430e-9f1a-30105328f4d6`, V2
 `5f2080d4-efe4-4c58-8eab-252c0aae1c48`, WA-03
 `09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary
-`8b132283-9cce-4811-aabf-e67662c61e47`; all remain inactive/unpublished.
+`7a4a8b22-f1aa-45f3-997c-5bd4d433e91f`; all remain inactive/unpublished.
 
 Current regression results are `176/176`, `31/31`, `21/21`, `4/4`, `31/31`,
-`25/25`, and `11/11` for controls, candidate stabilization, continuity,
+`35/35`, and `11/11` for controls, candidate stabilization, continuity,
 context runtime, systemic contract, current Aug-20 regressions, and the
 acceptance identity contract. n8n runtime validation
 returned zero errors and zero warnings for the candidate family and active core
@@ -38,6 +38,50 @@ for that matrix and was not promoted after repair. Acceptance identity now
 binds from the first valid signed inbound runtime envelope; shell identity
 variables are optional compatibility overrides and are not gates or runtime
 sources. Do not restart old Prompt-X stages or create another candidate family.
+
+## Current promotion-order acceptance attempt — 2026-08-21
+
+The frozen repaired family is now published/live after a dependency-safe
+cutover: candidate WA-03 was published first, candidate V2 second, old WA-01
+was deactivated while old SUB-1 remained published, and RF1 was activated last.
+Fresh readback shows RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2`, V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`, and candidate WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`. Old SUB-1 remains a published,
+non-triggering rollback dependency because the inactive old gateway's saved
+graph still references it. The isolated canary
+`8b132283-9cce-4811-aabf-e67662c61e47` passed one positive and four negative
+synthetic probes and is inactive again. Real customer acceptance is not yet
+started; do not mark the candidate accepted until customer-visible and
+provider/status evidence is correlated.
+
+## Current live product-contract failure and targeted repair — 2026-08-21
+
+The final live matrix was stopped after TEST-07. The rollback production path
+handled all seven signed inbound messages. TEST-03 failed because RF1
+`🧾 Extract & Clean` selected the stock-only renderer when the customer asked
+for price and availability; the AI output and authoritative snapshot contained
+both fields. TEST-04 created a handoff because the active approved policy
+requires team confirmation for an absent product. That handoff intentionally
+activated the ownership veto, so TEST-05 through TEST-07 were blocked rather
+than silently sent.
+
+The inactive RF1 repair adds a generic current-product price detector and a
+combined price-plus-availability renderer using source fields, without
+hardcoding the observed product or values. Unknown-product policy behavior was
+not changed. The current frozen inactive family is RF1
+`4906893c-7398-430e-9f1a-30105328f4d6`, V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`, WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary
+`7a4a8b22-f1aa-45f3-997c-5bd4d433e91f`.
+
+Focused regressions are `35/35`; the other current suites remain
+`176/176`, `31/31`, `21/21`, `4/4`, `31/31`, and acceptance identity `11/11`.
+The version-bound canary positive and negative checks passed with no provider,
+customer-state, cap, or handoff side effect and was restored inactive. The
+temporary synthetic product/handoff n8n harness passed and was deleted.
+
+This is `TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`, not
+customer acceptance. Do not run another live matrix in this repair session.
 
 ## Acceptance identity contract — current
 

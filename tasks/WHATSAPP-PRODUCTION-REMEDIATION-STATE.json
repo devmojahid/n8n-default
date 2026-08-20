@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-20T18:45:44Z",
-  "last_updated_by": "Codex final acceptance no-response forensic rollback; historical state preserved",
+  "last_updated_at": "2026-08-20T20:20:30Z",
+  "last_updated_by": "Codex live acceptance correlation, rollback, and targeted product-contract repair; candidate frozen inactive",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -3985,11 +3985,11 @@
   },
   "automation_build_ready_handoff_2026_08_20": {
     "authoritative_for_day_to_day_development": true,
-    "captured_at_utc": "2026-08-20T15:40:09Z",
+    "captured_at_utc": "2026-08-20T20:20:30Z",
     "target_instance": "https://vibeacademy.cloud",
     "management_route": "n8n-local",
     "current_release_scope": "SUPERVISED_ONE_BUSINESS_TEXT_PRODUCT_SUPPORT",
-    "system_recovery": "SAFE_ROLLBACK_COMPLETE",
+    "system_recovery": "TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE",
     "active_baseline": {
       "WA01": {"workflow_id": "xMlUjN9d6G1YGAuj", "version": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "active": true},
       "SUB1": {"workflow_id": "UauPWBGKfCHRD2SH", "version": "60c0bc9d-5e08-444a-b102-1b05abf6f185", "active": true},
@@ -3999,30 +3999,30 @@
       "ASYNC_SUPPORT": {"workflow_id": "GUK5cNasnlD1OUpS", "version": "1ff4350a-a9c4-4745-a911-12032f368089", "active": true, "name_state_mismatch": true}
     },
     "candidate": {
-      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "version": "93e9e2dd-52f5-4153-9990-5c6ea29a13a2", "active": false},
+      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "version": "4906893c-7398-430e-9f1a-30105328f4d6", "active": false},
       "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "5f2080d4-efe4-4c58-8eab-252c0aae1c48", "active": false},
       "WA03": {"workflow_id": "0Nzkbi3rTdU4Tr6W", "version": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false},
-      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "8b132283-9cce-4811-aabf-e67662c61e47", "active": false},
+      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "7a4a8b22-f1aa-45f3-997c-5bd4d433e91f", "active": false},
       "SUB2_MEDIA": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "active": false}
     },
     "evidence": {
-      "offline": ["176/176 controls", "31/31 stabilization", "21/21 continuity", "4/4 context runtime", "31/31 systemic", "25/25 Aug-20 regressions"],
+      "offline": ["176/176 controls", "31/31 stabilization", "21/21 continuity", "4/4 context runtime", "31/31 systemic", "35/35 live regressions"],
       "candidate_validation": "RF1/V2/WA03/CANARY zero errors and zero warnings after the candidate-only contract repair",
       "canary": "PASS positive and four negative synthetic cases bound to exact final versions; no provider/customer/state/cap/handoff side effects; restored inactive",
-      "live_baseline": "Mandatory customer matrix failed on rollback baseline: all primary RF1 turns reached the published gateway and sender; provider acceptance and status callbacks were present; language and customer/operator telemetry defects were proven",
-      "candidate_runtime": "NONE",
-      "customer_provider_acceptance": "BASELINE_FAILURE_ONLY; CANDIDATE_NOT_ACCEPTED"
+      "live_baseline": "Latest acceptance reached the published candidate gateway and sender; TEST-03 exposed a deterministic authoritative multi-field product renderer defect; TEST-04 followed the current escalation policy and activated the ownership veto; rollback was verified",
+      "candidate_runtime": "TEST-01 through TEST-07 correlated; candidate not accepted",
+      "customer_provider_acceptance": "MANDATORY_PRODUCT_CONTRACT_FAILURE; CANDIDATE_NOT_ACCEPTED"
     },
-    "product_snapshot": {"source": "wa_config_cache/__config_snapshot", "config_version": "cfg-mt1hmjtx-39fa744d", "active_product_count": 1, "active_product": "P001", "inactive_product_count": 1, "unknown_product_policy": "safe uncertainty; no invention"},
+    "product_snapshot": {"source": "wa_config_cache/__config_snapshot", "config_version": "cfg-mt1wue8b-39fa744d", "active_product_count": 1, "active_product": "P001", "active_product_price": 450, "active_product_currency": "BDT", "active_product_stock": 25, "inactive_product_count": 1, "unknown_product_policy": "escalation_by_current_business_policy; no invention"},
     "identity_gate": "SIGNED_RUNTIME_INBOUND_BINDING; CUSTOMER_TEST_WA_ID and ADMIN_WA_ID optional compatibility overrides only; pre-window PENDING_FIRST_SIGNED_INBOUND is allowed",
     "identity_source": "SIGNED_RUNTIME_INBOUND",
     "operator_identity_source": "wa_config_cache/__config_snapshot.domains.config.adminWaId",
     "collision_guard": "RUNTIME_BOUND_FINGERPRINT_COMPARISON_FAIL_CLOSED",
     "raw_identity_persisted": false,
-    "acceptance": "FAILED_MANDATORY_CURRENT_SCOPE_BEHAVIOR; no new acceptance window opened during repair",
+    "acceptance": "FAILED_MANDATORY_CURRENT_SCOPE_BEHAVIOR; rolled back; targeted repair frozen inactive; no new acceptance window opened during repair",
     "cleanup": "Canary inactive; ambiguous existing state preserved; no destructive cleanup",
     "security": "Tracked opencode MCP/provider credential literals externalized to env references without rotation",
-    "candidate_changes": "RF1 current-turn language precedence, deterministic identity/policy/unknown-product/handoff surfaces, canonical collision-checked operator routing, and V2 telemetry isolation; canary rebound to exact final versions",
+    "candidate_changes": "RF1 current-turn language precedence, deterministic identity/policy/handoff surfaces, canonical collision-checked operator routing, V2 telemetry isolation, and one generic authoritative multi-field product renderer; canary rebound to exact final versions",
     "customer_acceptance_failure": {
       "source": "tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md",
       "runtime_family": "ROLLBACK_BASELINE",
@@ -4119,6 +4119,94 @@
     "customer_matrix_started": false,
     "provider_send_reached": false,
     "next_single_action": "Correct only dependency-safe promotion ordering; do not alter workflow logic",
+    "push_performed": false,
+    "evidence_file": "tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md"
+  },
+  "current_promotion_order_acceptance_attempt_2026_08_21": {
+    "status": "PROMOTED_PENDING_CUSTOMER_ACCEPTANCE",
+    "acceptance_attempt_id": "5cdcb2ce-9789-4739-983f-ba99bc98c51d",
+    "window_utc": {"start": "2026-08-20T19:41:34.071Z", "end": "2026-08-20T20:11:34.071Z"},
+    "window_asia_dhaka": {"start": "2026-08-21T01:41:34 +06", "end": "2026-08-21T02:11:34 +06"},
+    "candidate_versions": {"RF1": "93e9e2dd-52f5-4153-9990-5c6ea29a13a2", "V2": "5f2080d4-efe4-4c58-8eab-252c0aae1c48", "WA03": "09153e30-73fc-4e6f-8caf-a8858b084bad", "CANARY": "8b132283-9cce-4811-aabf-e67662c61e47"},
+    "rollback_versions": {"WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185", "WA03": "68bc2079-0702-493c-95c4-476961998fa6"},
+    "identity_binding": "PENDING_FIRST_SIGNED_INBOUND",
+    "raw_identity_persisted": false,
+    "preflight": "PASS; WINDOW_OPEN; no shell identity values used",
+    "promotion_ordering_precheck": "PASS; old WA-01 saved graph calls old SUB-1 and old SUB-1 remained published until gateway switch",
+    "promotion_sequence": ["candidate WA-03 published", "candidate V2 published", "old WA-01 deactivated", "candidate RF1 activated last"],
+    "published_readback": {"RF1": "93e9e2dd-52f5-4153-9990-5c6ea29a13a2", "V2": "5f2080d4-efe4-4c58-8eab-252c0aae1c48", "WA03": "09153e30-73fc-4e6f-8caf-a8858b084bad"},
+    "old_sub1_retained_published": true,
+    "canary": {"version": "8b132283-9cce-4811-aabf-e67662c61e47", "positive": "PASS", "negative_cases": "PASS", "active_after_test": false, "provider_customer_side_effect": false},
+    "customer_matrix_started": false,
+    "push_performed": false,
+    "candidate_changed": false
+  },
+  "current_live_product_contract_repair_2026_08_21": {
+    "authoritative_current_overlay": true,
+    "status": "TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE",
+    "production_state": "SAFE_ROLLBACK_BASELINE_ACTIVE",
+    "customer_matrix": "STOPPED_AFTER_TEST_07; NOT_ACCEPTED",
+    "test_results": {
+      "TEST01": "PASS",
+      "TEST02": "PASS",
+      "TEST03": "FAIL; stock returned but requested authoritative price omitted",
+      "TEST04": "POLICY_CONFORMANT_HANDOFF; current config requires team confirmation for an absent product",
+      "TEST05_TEST07": "NOT_COMPLETED; HUMAN_OWNERSHIP_ACTIVE from TEST04 vetoed subsequent AI sends"
+    },
+    "correlated_executions": {
+      "TEST01": {"RF1": "6936611", "V2": "6936620"},
+      "TEST02": {"RF1": "6936632", "V2": "6936638"},
+      "TEST03": {"RF1": "6936673", "V2": "6936680"},
+      "TEST04": {"RF1": "6936712", "V2": "6936724"},
+      "TEST05": {"RF1": "6936741", "V2": "6936753"},
+      "TEST06": {"RF1": "6936791", "V2": "6936799"},
+      "TEST07": {"RF1": "6936822", "V2": "6936829"}
+    },
+    "product_contract": {
+      "source": "wa_config_cache/__config_snapshot",
+      "active_product": "P001",
+      "authoritative_price": 450,
+      "authoritative_currency": "BDT",
+      "authoritative_stock": 25,
+      "root_cause": "RF1 Extract & Clean recognized stockQuestion but had no price detector or combined price-and-stock renderer; the AI output contained both fields"
+    },
+    "unknown_product_policy": {
+      "classification": "POLICY_CONFORMANT_HANDOFF",
+      "handoff_required_by_current_config": true,
+      "ownership_veto_preserved": true,
+      "logic_change": false
+    },
+    "rollback": {
+      "used": true,
+      "verified": true,
+      "gateway": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+      "sender": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
+      "wa03": "68bc2079-0702-493c-95c4-476961998fa6"
+    },
+    "repair": {
+      "required": true,
+      "scope": "One generic inactive RF1 authoritative multi-field product renderer repair",
+      "RF1": "4906893c-7398-430e-9f1a-30105328f4d6",
+      "V2": "5f2080d4-efe4-4c58-8eab-252c0aae1c48",
+      "WA03": "09153e30-73fc-4e6f-8caf-a8858b084bad",
+      "CANARY": "7a4a8b22-f1aa-45f3-997c-5bd4d433e91f",
+      "all_inactive": true
+    },
+    "regression": {
+      "controls": "176/176",
+      "candidate_stabilization": "31/31",
+      "context_continuity": "21/21",
+      "context_runtime": "4/4",
+      "systemic_contract": "31/31",
+      "live_regressions": "35/35",
+      "acceptance_identity": "11/11",
+      "candidate_validation": "0 errors / 0 warnings"
+    },
+    "runtime_proof": "PASS; side-effect-free synthetic product, ownership, and exact canary positive/negative cases",
+    "media_active": false,
+    "proactive_active": false,
+    "ready_for_final_acceptance": true,
+    "ready_for_new_workflow_building": false,
     "push_performed": false,
     "evidence_file": "tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md"
   }
