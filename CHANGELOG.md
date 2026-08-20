@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-08-21 — Final acceptance no-response rollback
+
+- The three signed acceptance messages reached the exact frozen RF1 candidate
+  and completed the RF1 path, but all three V2 calls stopped at `Prepare Send`
+  with `HUMAN_OWNERSHIP_ACTIVE` before the provider `Send` node.
+- Read-only state evidence proved a pre-existing queued handoff plus
+  `pause_reason=handoff` was carried into the acceptance customer state. No
+  provider message IDs or status callbacks existed for these turns; WA-03 did
+  not execute.
+- Rolled back immediately to the exact verified WA-01/SUB-1/WA-03 baseline.
+  Candidate, canary, and media remain inactive; proactive messaging remains
+  disabled. No workflow code or ambiguous customer/handoff state was changed.
+- Final verdict: `AUTOMATION_SAFE_ROLLBACK_NEEDS_ONE_TARGETED_FIX`.
+
 ## 2026-08-20 — Live customer acceptance failure and targeted repair freeze
 
 - The real customer matrix reached the active rollback gateway/sender and

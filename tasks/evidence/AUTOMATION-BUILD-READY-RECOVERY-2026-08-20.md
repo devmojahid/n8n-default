@@ -425,3 +425,63 @@ Tooling verdict: `ENV_IDENTITY_DEPENDENCY_REMOVED=YES`.
 - Meta’s maintained WhatsApp examples document the outbound `messages[].id`
   response shape; provider status callbacks remain the final delivery evidence:
   https://www.postman.com/meta/whatsapp-business-platform/documentation/wlk6lh4/
+
+## Latest live acceptance no-response failure — 2026-08-21
+
+status: `SAFE_ROLLBACK_AFTER_MANDATORY_CUSTOMER_FAILURE`
+acceptance_attempt_id: `bf534d3a-7327-4272-9ab8-4c791408b3e7`
+window_utc: `2026-08-20T18:23:04Z` to `2026-08-20T18:53:09Z`
+window_asia_dhaka: `2026-08-21 00:23:04` to `2026-08-21 00:53:09`
+candidate_family: RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2`; V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`; WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`
+rollback_family: WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`; WA-03
+`68bc2079-0702-493c-95c4-476961998fa6`
+
+### Sanitized execution table
+
+| MESSAGE | RF1_EXECUTION_ID | RF1_RUNTIME_VERSION | RF1_STATE | LAST_NODE | V2_EXECUTION_ID | V2_RUNTIME_VERSION | PROVIDER_SEND_REACHED | PROVIDER_MESSAGE_ID_PRESENT | PROVIDER_STATUS | WA03_EXECUTION | CUSTOMER_RESPONSE | FIRST_FAILED_BOUNDARY |
+|---|---:|---|---|---|---:|---|---|---|---|---|---|---|
+| TEST-01 | `6932829` | `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` | success/finished | `✔️ Mark Merged` | `6932840` | `5f2080d4-efe4-4c58-8eab-252c0aae1c48` | NO | NO | `not_attempted / POLICY_BLOCK` | NONE | NONE | V2 `🧮 Prepare Send` → `🧾 Return Blocked` |
+| TEST-02 | `6932875` | `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` | success/finished | `✔️ Mark Merged` | `6932886` | `5f2080d4-efe4-4c58-8eab-252c0aae1c48` | NO | NO | `not_attempted / POLICY_BLOCK` | NONE | NONE | V2 `🧮 Prepare Send` → `🧾 Return Blocked` |
+| TEST-03 | `6932909` | `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` | success/finished | `✔️ Mark Merged` | `6932918` | `5f2080d4-efe4-4c58-8eab-252c0aae1c48` | NO | NO | `not_attempted / POLICY_BLOCK` | NONE | NONE | V2 `🧮 Prepare Send` → `🧾 Return Blocked` |
+
+### Boundary and root-cause proof
+
+- `INBOUND_WEBHOOK_RECEIVED=YES`: all three events have fresh production RF1
+  webhook executions. They are not canary runs and were within the bounded
+  acceptance window.
+- RF1 passed the webhook, raw-text, HMAC, signature gate, config/context,
+  lease, buffer/debounce, winner, and final ownership stages. The context
+  contract was `P4-TURN-CONTEXT-1`; each winner selected current-turn English.
+- RF1’s final ownership decision was `AI_ALLOWED`, but the reconstructed turn
+  context carried `handoff_active=true` from persisted customer state.
+- V2 executed for all three events. `🧮 Prepare Send` set a policy block and
+  `🧾 Return Blocked` returned `HUMAN_OWNERSHIP_ACTIVE`; the `📤 Send` node was
+  not executed. This is not a provider transport or delivery failure.
+- Read-only state evidence showed the acceptance customer row with
+  `pause_reason=handoff`, plus one pre-existing `wa_handoffs` row in
+  `QUEUED`/`PENDING` state from source execution `6923571`. The row was not
+  deleted or changed during this diagnosis.
+- No provider message ID, provider context row, or status callback existed for
+  these turns. The candidate WA-03 workflow had no execution, and no current
+  alert/admin send branch ran.
+
+### Rollback and final readback
+
+`ROLLBACK_USED=YES` and `ROLLBACK_VERIFIED=YES`. Rollback was performed in
+dependency-safe order: old SUB-1 and WA-03 activated; candidate RF1, WA-03,
+and V2 deactivated; old WA-01 activated. Fresh n8n-local readback confirmed
+one relevant active inbound gateway, one active sender, and exact rollback
+versions. The candidate family, canary, and SUB-2 media are inactive;
+proactive messaging remains disabled. The owned temporary acceptance directory
+was closed after this evidence was recorded; no repository file contains a
+raw customer or provider identity.
+
+PRIMARY_CONDITION=`G_OTHER_PROVEN_RUNTIME_CAUSE`
+FIRST_FAILED_BOUNDARY=`V2 Prepare Send -> Return Blocked`
+EXACT_ROOT_CAUSE=`PERSISTED_UNRESOLVED_QUEUED_HANDOFF_TRIGGERED_HUMAN_OWNERSHIP_ACTIVE`
+NEXT_SINGLE_ACTION=`Reconcile the owned stale queued-handoff acceptance precondition through the approved state procedure without weakening the ownership veto.`
+FINAL_VERDICT=`AUTOMATION_SAFE_ROLLBACK_NEEDS_ONE_TARGETED_FIX`
+PUSH_PERFORMED=`NO`

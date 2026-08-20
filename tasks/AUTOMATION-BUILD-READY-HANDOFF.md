@@ -243,3 +243,50 @@ ROLLBACK_READY=YES
 READY_FOR_NEW_WORKFLOW_BUILDING=NO
 PUSH_PERFORMED=NO
 NEXT_ACTION=ONE_PROVEN_ROOT_CAUSE_ONLY
+
+## Latest live acceptance no-response failure — 2026-08-21
+
+status: `SAFE_ROLLBACK_AFTER_MANDATORY_CUSTOMER_FAILURE`
+acceptance_attempt_id: `bf534d3a-7327-4272-9ab8-4c791408b3e7`
+window_utc: `2026-08-20T18:23:04Z` to `2026-08-20T18:53:09Z`
+window_asia_dhaka: `2026-08-21 00:23:04` to `2026-08-21 00:53:09`
+primary_condition: `G_OTHER_PROVEN_RUNTIME_CAUSE`
+first_failed_boundary: `V2 Prepare Send -> Return Blocked`
+exact_root_cause: `PERSISTED_UNRESOLVED_QUEUED_HANDOFF_TRIGGERED_HUMAN_OWNERSHIP_ACTIVE`
+
+The three signed inbound messages reached the published candidate RF1 gateway
+and completed successfully. RF1 execution IDs were `6932829`, `6932875`, and
+`6932909`; each ended at `✔️ Mark Merged`. V2 execution IDs were `6932840`,
+`6932886`, and `6932918`; each stopped at `🧮 Prepare Send` / `🧾 Return
+Blocked` with `HUMAN_OWNERSHIP_ACTIVE`, `POLICY_BLOCK`, and
+`provider_status=not_attempted`. The exact runtime versions were RF1
+`93e9e2dd-52f5-4153-9990-5c6ea29a13a2` and V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`.
+
+HMAC/signature, config/context, lease, buffer/debounce, winner reconstruction,
+and final ownership checks completed. The final ownership veto was
+`AI_ALLOWED`; the block came from the persisted handoff state carried into V2.
+Read-only Data Table evidence showed the acceptance recipient state with
+`pause_reason=handoff` and one older `wa_handoffs` row still `QUEUED` /
+`WHATSAPP_ADMIN` / `PENDING` (source execution `6923571`). No handoff row was
+created by these three turns, no WA-03 execution occurred, no provider message
+ID was returned, and no provider status callback was recorded for this window.
+
+The candidate family was rolled back immediately. Current n8n-local readback
+shows exactly one relevant active gateway at WA-01
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`, one sender at SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`, and rollback WA-03 at
+`68bc2079-0702-493c-95c4-476961998fa6`. RF1, V2, candidate WA-03, canary,
+and SUB-2 media are inactive; proactive messaging remains disabled.
+
+No workflow code, candidate, customer state, or ambiguous handoff row was
+modified. The next single action is to reconcile the owned stale queued-handoff
+acceptance precondition through the approved state procedure, without weakening
+the ownership veto, before any future candidate promotion.
+
+SYSTEM_RECOVERY=`SAFE_ROLLBACK_COMPLETE`
+REMEDIATION_LOOP=`CLOSED_CURRENT_SCOPE=NO`
+CURRENT_TEXT_PRODUCT_BASELINE=`PREVIOUS_BASELINE_ACTIVE_NOT_CUSTOMER_ACCEPTED`
+ROLLBACK_READY=`YES`
+READY_FOR_NEW_WORKFLOW_BUILDING=`NO`
+PUSH_PERFORMED=`NO`
