@@ -290,3 +290,62 @@ CURRENT_TEXT_PRODUCT_BASELINE=`PREVIOUS_BASELINE_ACTIVE_NOT_CUSTOMER_ACCEPTED`
 ROLLBACK_READY=`YES`
 READY_FOR_NEW_WORKFLOW_BUILDING=`NO`
 PUSH_PERFORMED=`NO`
+
+## Latest stale handoff reconciliation — 2026-08-21
+
+status: `STALE_HANDOFF_RECONCILED_READY_FOR_FINAL_ACCEPTANCE`
+captured_at_utc: `2026-08-20T19:11:27Z`
+scope: `ONE_ACCEPTANCE_CUSTOMER_ONLY`
+customer_fingerprint: `fp_2eecc30f`
+
+HANDOFF_STATE_CLASSIFICATION=`STALE_ORPHANED`
+LIFECYCLE_CASE=`TEST_RESIDUE_ONLY`
+HANDOFF_ROOT_CAUSE=`PRIOR_ACCEPTANCE_HANDOFF_LEFT_QUEUED_WITHOUT_HUMAN_CLAIM`
+STALE_STATE_SOURCE=`wa_handoffs source_execution_id 6923571; status QUEUED; alert_status PENDING; no assignee, claim, resolution, expiry, or recent human activity`
+
+The state was not a legitimate human-owned conversation. The only handoff row
+was created by the prior acceptance handoff execution; it had no assignment or
+claim evidence, and the corresponding `wa_state` row had an epoch pause. The
+existing schema and admin path already provide auditable terminal
+`RESOLVED`/`BOT_RESUMED` transitions, so this incident does not prove a
+systemic lifecycle defect. Full transactional owner-echo runtime proof remains
+an existing limitation and was not changed here.
+
+RECONCILIATION_ACTION=`Updated the one exact handoff row to RESOLVED with an auditable stale-acceptance resolution note and RESOLVED alert status; cleared handoff pause_reason on the matching wa_state row; preserved rows rather than deleting them`
+POST_RECONCILIATION=`NO_CURRENT_HUMAN_OWNER=true; NO_PENDING_HANDOFF=true; NO_QUEUED_HANDOFF=true; PAUSE_REASON_HANDOFF=false`
+OWNERSHIP_VETO_PRESERVED=`YES`
+OTHER_CUSTOMER_STATE=`PRESERVED_UNTOUCHED`
+
+### Reconciliation proof
+
+- The real candidate executions `6932840`, `6932886`, and `6932918` previously
+  proved that a queued/active handoff blocks the V2 provider boundary. No
+  provider send was reached.
+- Synthetic active-state proof: `HUMAN_OWNERSHIP_STRONGER_THAN_AI_FEATURE`
+  and `HUMAN_OWNERSHIP_ACTIVE` blocked the AI side effect.
+- Synthetic terminal-state proof: the ownership veto released and the shadow
+  envelope reported no provider side effect, customer-state mutation, cap use,
+  or handoff creation.
+- The exact inactive canary was temporarily enabled only on its isolated
+  synthetic webhook, accepted the valid frozen bindings, rejected missing
+  context/malformed trace/provider-ID-as-trace/wrong-binding inputs, and was
+  immediately restored inactive. No customer or provider path was invoked.
+- Current relevant suites remain green: `176/176`, `31/31`, `21/21`, `4/4`,
+  `31/31`, `25/25`, acceptance identity `11/11`, owner-state `7/7`, and the
+  handoff contract fixture `17/17`. Candidate validation is `0 errors / 0
+  warnings`.
+
+SYSTEMIC_LIFECYCLE_DEFECT=`NO_FOR_THIS_INCIDENT`
+CANDIDATE_CHANGED=`NO`
+EXISTING_CANDIDATE_REUSABLE=`YES`
+READY_FOR_FINAL_ACCEPTANCE=`YES`
+READY_FOR_NEW_WORKFLOW_BUILDING=`NO`
+CANARY_ACTIVE=`NO`
+MEDIA_ACTIVE=`NO`
+PROACTIVE_ACTIVE=`NO`
+ROLLBACK_READY=`YES`
+PUSH_PERFORMED=`NO`
+
+The exact frozen RF1/V2/WA-03 family remains unchanged and inactive. One final
+bounded acceptance may be prepared in a later session; do not perform its
+customer matrix in this reconciliation session.

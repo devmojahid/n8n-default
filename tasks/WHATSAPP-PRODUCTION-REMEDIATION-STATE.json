@@ -4073,5 +4073,32 @@
     "ready_for_new_workflow_building": false,
     "push_performed": false,
     "evidence_file": "tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md"
+  },
+  "latest_handoff_reconciliation_2026_08_21": {
+    "status": "STALE_HANDOFF_RECONCILED_READY_FOR_FINAL_ACCEPTANCE",
+    "captured_at_utc": "2026-08-20T19:11:27Z",
+    "scope": "ONE_ACCEPTANCE_CUSTOMER_ONLY",
+    "customer_fingerprint": "fp_2eecc30f",
+    "handoff_state_classification": "STALE_ORPHANED",
+    "lifecycle_case": "TEST_RESIDUE_ONLY",
+    "handoff_root_cause": "PRIOR_ACCEPTANCE_HANDOFF_LEFT_QUEUED_WITHOUT_HUMAN_CLAIM",
+    "stale_state_source": {"table": "wa_handoffs", "source_execution_id": "6923571", "status_before": "QUEUED", "alert_status_before": "PENDING", "assignee_or_claim_present": false},
+    "reconciliation": {"handoff_status_after": "RESOLVED", "alert_status_after": "RESOLVED", "resolution_note": "STALE_ACCEPTANCE_HANDOFF_RECONCILED_NO_HUMAN_CLAIM", "matching_state_pause_reason_after": "", "rows_affected": {"wa_handoffs": 1, "wa_state": 1}, "rows_deleted": 0},
+    "post_reconciliation_invariants": {"no_current_human_owner": true, "no_pending_handoff": true, "no_queued_handoff": true, "pause_reason_handoff": false},
+    "ownership_veto_preserved": true,
+    "systemic_lifecycle_defect": "NO_FOR_THIS_INCIDENT",
+    "other_customer_state_preserved": true,
+    "regression": {"prompt4_controls": "176/176", "candidate_stabilization": "31/31", "context_continuity": "21/21", "context_contract_runtime": "4/4", "systemic_contract": "31/31", "aug20_regressions": "25/25", "acceptance_identity": "11/11", "owner_state_contract": "7/7", "handoff_fixture": "17/17", "candidate_validation": "0 errors / 0 warnings"},
+    "runtime_proof": {"active_handoff_blocks": true, "terminal_state_releases_veto": true, "exact_canary_bindings": "PASS", "negative_canary_cases": "PASS", "provider_side_effect": false, "customer_state_mutation": false, "cap_consumed": false, "handoff_created": false, "production_changed": false, "canary_restored_inactive": true},
+    "candidate_changed": false,
+    "existing_candidate_reusable": true,
+    "ready_for_final_acceptance": true,
+    "current_release_remains": "ROLLBACK_BASELINE_ACTIVE; frozen repair remains inactive",
+    "rollback_ready": true,
+    "media_active": false,
+    "proactive_active": false,
+    "ready_for_new_workflow_building": false,
+    "push_performed": false,
+    "evidence_file": "tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md"
   }
 }

@@ -485,3 +485,63 @@ EXACT_ROOT_CAUSE=`PERSISTED_UNRESOLVED_QUEUED_HANDOFF_TRIGGERED_HUMAN_OWNERSHIP_
 NEXT_SINGLE_ACTION=`Reconcile the owned stale queued-handoff acceptance precondition through the approved state procedure without weakening the ownership veto.`
 FINAL_VERDICT=`AUTOMATION_SAFE_ROLLBACK_NEEDS_ONE_TARGETED_FIX`
 PUSH_PERFORMED=`NO`
+
+## Stale handoff reconciliation — 2026-08-21
+
+This is the superseding record for the single handoff precondition that blocked
+the three final-acceptance turns. No customer matrix was run after this point.
+
+HANDOFF_STATE_CLASSIFICATION=`STALE_ORPHANED`
+LIFECYCLE_CASE=`TEST_RESIDUE_ONLY`
+HANDOFF_ROOT_CAUSE=`PERSISTED_TEST_ACCEPTANCE_HANDOFF_REMAINED_QUEUED_WITHOUT_HUMAN_CLAIM`
+STALE_STATE_SOURCE=`wa_handoffs row for customer fingerprint fp_2eecc30f, source_execution_id 6923571, status QUEUED, alert_status PENDING`
+
+### Read-only forensic result
+
+- The matching `wa_state` row had `pause_reason=handoff` and an epoch
+  `paused_until`.
+- The sole matching `wa_handoffs` row had no `assigned_to`, no claim or human
+  activity fields populated, no resolution, and no expiry/active-until schema
+  columns. Its source was the previous acceptance handoff execution, not a
+  current operator action.
+- No recent operator reply, admin confirmation, owner assignment, or active
+  human case evidence existed. This classifies the state as stale test
+  residue, not legitimate human ownership.
+- One unrelated paused state was preserved; only the exact acceptance customer
+  row was eligible for reconciliation.
+
+### Reconciliation
+
+RECONCILIATION_ACTION=`One exact wa_handoffs row transitioned to RESOLVED with resolution_note STALE_ACCEPTANCE_HANDOFF_RECONCILED_NO_HUMAN_CLAIM and alert_status RESOLVED; the matching wa_state row was cleared to empty pause_reason with the existing epoch pause sentinel`
+ROWS_AFFECTED=`wa_handoffs=1; wa_state=1; no rows deleted`
+OWNERSHIP_VETO_PRESERVED=`YES`
+POST_STATE_INVARIANTS=`NO_CURRENT_HUMAN_OWNER=true; NO_PENDING_HANDOFF=true; NO_QUEUED_HANDOFF=true; PAUSE_REASON_HANDOFF=false`
+
+No workflow code, language behavior, product behavior, provider path, HMAC,
+media, proactive path, or candidate version changed. The existing terminal
+handoff lifecycle was sufficient for this test-residue case; no lifecycle
+repair candidate was created.
+
+### Regression and side-effect-free proof
+
+REGRESSION_RESULT=`PASS`
+REGRESSION_DETAIL=`176/176 controls; 31/31 stabilization; 21/21 context continuity; 4/4 context runtime; 31/31 systemic contract; 25/25 Aug-20 regressions; 11/11 acceptance identity; 7/7 owner-state contract; 17/17 handoff/config fixture`
+RUNTIME_PROOF_RESULT=`PASS`
+RUNTIME_PROOF_DETAIL=`Active handoff veto blocked the AI side effect; terminal/reconciled state released the policy veto in synthetic proof; exact inactive canary runtime accepted frozen bindings and rejected missing context, malformed trace, provider-ID-as-trace, and wrong binding`
+SIDE_EFFECTS=`provider_send=false; customer_state_mutation=false; cap_consumed=false; handoff_created=false; production_changed=false`
+CANDIDATE_CHANGED=`NO`
+
+The canary was temporarily activated only for the isolated synthetic webhook
+proof and was immediately deactivated. Final n8n-local readback confirmed the
+canary inactive, the frozen RF1/V2/WA-03 candidate inactive, media inactive,
+the rollback gateway/sender/error family active at exact rollback versions, and
+proactive messaging disabled.
+
+### Current disposition
+
+HANDOFF_LIFECYCLE_CODE_CHANGE=`NO`
+EXISTING_CANDIDATE_REUSABLE=`YES`
+READY_FOR_FINAL_ACCEPTANCE=`YES`
+SYSTEMIC_LIFECYCLE_DEFECT=`NO_FOR_THIS_INCIDENT; full runtime owner-echo/transactional proof remains unproven and is not claimed`
+FINAL_VERDICT=`STALE_HANDOFF_RECONCILED_READY_FOR_FINAL_ACCEPTANCE`
+PUSH_PERFORMED=`NO`
