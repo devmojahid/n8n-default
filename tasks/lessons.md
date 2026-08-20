@@ -971,3 +971,16 @@ Full audit (3 agents + live MCP) then fixes. New defects and their lessons — d
   regression run, `read` execution `6039003` started before `delivered` execution `6039006`.
   Persist status events idempotently by event key and never make correctness depend on receiving
   `sent → delivered → read` as a strict sequence.
+
+## 2026-08-20 — Provider status IDs need a durable outbound-turn mapping
+
+- A provider status callback can contain a valid opaque provider message ID while carrying no
+  trustworthy internal turn context. Generating a fresh status trace makes an execution look
+  correlated but does not prove which outbound turn the status belongs to.
+- The safe bounded pattern is an inactive/candidate mapping keyed by the exact provider message ID,
+  storing the original application-controlled trace and required turn/config/scope fields. Status
+  reconciliation must require exactly one valid mapping, preserve provider IDs as opaque external
+  values, reject unmapped/ambiguous/control-character/oversize IDs, and fail closed before any
+  status-side effect when context is invalid.
+- Fixture passes and zero validation warnings do not establish provider correlation; require an
+  exact candidate runtime execution plus provider/status evidence before calling P1-18 accepted.

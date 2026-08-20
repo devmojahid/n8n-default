@@ -1565,3 +1565,28 @@ the configured admin/operator identity. The screenshots are baseline
 regression evidence, not customer acceptance evidence. Protected promotion is
 not allowed until the secure non-operator identity gate passes; P1-21 remains
 outside this run.
+
+## Final inactive repair freeze — 2026-08-20T10:26:31Z
+
+The inactive Prompt-4 family was re-read after the final bounded repairs. Current exact versions
+are RF1 `3b549fa3-5003-41d8-ab33-ea8cf3122edb` (history 858/revision 56), V2
+`0eacfedb-9a74-475c-b4af-d8eb392c77fb` (history 862/revision 45), WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary
+`b84bfe9d-44f8-4fd6-b115-97a10d5439d9` (history 863/revision 63), with the canary bound to those
+exact RF1/V2/WA-03 versions. SUB-2 `4039e693-e3ee-434e-a840-6294eb139461` remains inactive.
+
+The final inactive corrections add a durable opaque provider-ID/context mapping table
+`wa_provider_context_p4` (`XrndhSPHLnpj98EJ`), fail-closed RF1 status reconciliation, source-safe
+unknown-product handling, and correct V2 control-character validation. The prior owner approval is
+invalidated because functional candidate content changed. All candidates remain inactive and no
+candidate runtime/provider/customer evidence exists.
+
+Current suites pass: controls `176/176`, stabilization `31/31`, context `21/21`, context-runtime
+`4/4`, systemic `31/31`, and Aug-20 regressions `21/21`. n8n-local validation reports zero errors
+and warnings for RF1/V2/WA-03/canary. These are E0/E1 or inactive structural checks, not production
+acceptance.
+
+Current gate: `P4_ACT_001=READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`. The only remaining external
+gate for a future protected attempt is one new exact approval for the final family plus a distinct
+non-operator customer identity configured through the secure runtime mechanism. Do not open a
+window, promote, or start P1-21 under this checkpoint.

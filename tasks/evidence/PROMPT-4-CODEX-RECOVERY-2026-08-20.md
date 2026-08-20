@@ -162,3 +162,68 @@ activation, deactivation, promotion, credential, table, or state mutation.
 
 `B3_DISPOSITION=BLOCKED_EXTERNAL_OPERATOR_IDENTITY`
 `P1_21_EXECUTED=NO`
+
+## Final inactive repair freeze and approval invalidation — 2026-08-20T10:26:31Z
+
+This is the current superseding continuation for the inactive candidate family. Historical evidence
+above remains unchanged. No candidate was activated or published, and no provider/customer side
+effect occurred.
+
+### Exact current inactive readback
+
+| Component | Workflow | Current version | History/revision | Active | Binding/notes |
+|---|---|---|---:|---:|---|
+| RF1 / WA-01 | `RF1x7PyBvOOYTB6Z` | `3b549fa3-5003-41d8-ab33-ea8cf3122edb` | 858 / 56 | no | Context-contract guards, semantic product safety, and status mapping candidate |
+| V2 / SUB-1 | `V2mTqvY6wx57jKMg` | `0eacfedb-9a74-475c-b4af-d8eb392c77fb` | 862 / 45 | no | Opaque provider-ID validation and outbound context mapping candidate |
+| WA-03 support | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` | current readback | no | Unchanged candidate |
+| Prompt-4 canary | `xwa1fKpl0oqvXOKL` | `b84bfe9d-44f8-4fd6-b115-97a10d5439d9` | 863 / 63 | no | Bound to RF1 `3b549fa3…`, V2 `0eacfedb…`, WA-03 `09153e30…` |
+| SUB-2 media | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | current readback | no | Must remain inactive |
+
+The previously approved RF1 `356f315b…`/history 854, V2 `12c9511d…`, and canary `0c9fdf96…`/
+history 855 are preserved historical pointers, but are superseded for this run because functional
+candidate content changed.
+
+### Inactive-only changes verified
+
+- Created `wa_provider_context_p4` (`XrndhSPHLnpj98EJ`) with zero rows for durable opaque
+  provider-message-ID to outbound-turn context mapping.
+- V2 writes the exact provider ID and canonical turn context after provider acceptance.
+- V2 validates provider IDs as bounded opaque strings and rejects empty, oversized, non-string, and
+  actual control-character values. The over-escaped control-character regex found during final
+  readback was corrected before freeze.
+- RF1 status reconciliation requires exactly one valid mapping, restores the original internal
+  trace/config/scope/turn context, rejects unmapped or ambiguous status events, and preserves
+  terminal failure/order rules.
+- RF1 product-question detection covers the observed unknown headset/earbuds class and retains
+  source-authoritative safe fallback without inventing price or stock.
+- Canary was rebound after the final V2 change and remains inactive.
+
+### Verification
+
+- n8n-local validation: RF1 `91` enabled nodes / `107` valid connections / `266` expressions / `0`
+  errors / `0` warnings; V2 `30` enabled nodes / `32` valid connections / `105` expressions / `0`
+  errors / `0` warnings; WA-03 `12` valid connections / `28` expressions / `0` errors / `0`
+  warnings; canary `1` valid connection / `0` errors / `0` warnings.
+- Offline suites: controls `176/176`, stabilization `31/31`, context continuity `21/21`,
+  context-contract runtime `4/4`, systemic contract `31/31`, Aug-20 regressions `21/21`.
+- Evidence level for these suites is E1 offline fixture. The new Aug-20 test file duplicates the
+  relevant deterministic contract logic; it is not direct candidate runtime proof.
+- No candidate execution, E3 production candidate proof, E4 candidate/provider correlation, or E5
+  candidate customer acceptance exists.
+- Production remains on the verified rollback family; the canary, media, proactive paths, and new
+  provider-context table remain inactive/empty. Existing test-state rows were preserved because
+  identity ownership is not safe to infer.
+
+### Gate result
+
+`P4_ACT_001=READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`
+
+The previous approval is invalidated by functional candidate changes. The next required owner
+action is one new exact approval for the versions above plus a securely configured distinct
+non-operator customer identity. No raw number is requested or stored here. No acceptance window was
+opened, no promotion was attempted, and `P1_21_EXECUTED=NO`.
+
+The n8n-local synthetic webhook runner was also checked against the final canary. Both positive and
+negative attempts were refused with `Workflow must be active to trigger via this method`; the
+canary was not activated because the functional family requires new exact owner approval. Therefore
+the current canary result is structural/readback only, not E2 runtime evidence.

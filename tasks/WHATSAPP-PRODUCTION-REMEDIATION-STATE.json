@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-20T09:47:35Z",
-  "last_updated_by": "Codex Prompt-4 Wave-A/B3 read-only gate reconciliation",
+  "last_updated_at": "2026-08-20T10:26:31Z",
+  "last_updated_by": "Codex Prompt-4 inactive repair freeze and new approval gate",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -3910,7 +3910,7 @@
   },
   "prompt4_codex_recovery_2026_08_20": {
     "run_id": "P4-CODEX-RECOVERY-2026-08-20T075424Z",
-    "captured_at_utc": "2026-08-20T09:47:35Z",
+    "captured_at_utc": "2026-08-20T10:26:31Z",
     "target_instance": "https://vibeacademy.cloud",
     "management_route": "n8n-local",
     "production_changed": false,
@@ -3929,20 +3929,22 @@
       "ASYNC_SUPPORT": {"workflow_id": "GUK5cNasnlD1OUpS", "version": "1ff4350a-a9c4-4745-a911-12032f368089", "active_despite_inactive_name": true}
     },
     "candidate_family": {
-      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "draft_version": "356f315b-90af-4898-b755-70fc604af126", "history_id": 854, "revision": 54, "active": false, "published": false, "history_representation": "base_snapshot_plus_three_scoped_patch_operations"},
-      "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "12c9511d-e8eb-46d2-974b-cf269b190ff7", "active": false, "published": false},
+      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "draft_version": "3b549fa3-5003-41d8-ab33-ea8cf3122edb", "current_version": "3b549fa3-5003-41d8-ab33-ea8cf3122edb", "history_id": 858, "revision": 56, "active": false, "published": false, "history_representation": "current_draft_after_base_plus_three_context_patches_and_inactive_prompt4_repairs", "superseded_approved_version": "356f315b-90af-4898-b755-70fc604af126"},
+      "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "0eacfedb-9a74-475c-b4af-d8eb392c77fb", "history_id": 862, "revision": 45, "active": false, "published": false, "superseded_approved_version": "12c9511d-e8eb-46d2-974b-cf269b190ff7"},
       "WA03_SUPPORT": {"workflow_id": "0Nzkbi3rTdU4Tr6W", "version": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false, "published": false},
-      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "0c9fdf96-454c-4bf2-802d-fd04895168c8", "history_id": 855, "revision": 60, "bound_rf1": "356f315b-90af-4898-b755-70fc604af126", "bound_v2": "12c9511d-e8eb-46d2-974b-cf269b190ff7", "bound_wa03": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false, "published": false},
+      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "b84bfe9d-44f8-4fd6-b115-97a10d5439d9", "history_id": 863, "revision": 63, "bound_rf1": "3b549fa3-5003-41d8-ab33-ea8cf3122edb", "bound_v2": "0eacfedb-9a74-475c-b4af-d8eb392c77fb", "bound_wa03": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false, "published": false, "superseded_approved_version": "0c9fdf96-454c-4bf2-802d-fd04895168c8"},
       "SUB2_MEDIA": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "active": false, "published": false}
     },
-    "offline_tests": {"prompt4_controls": "176/176 PASS", "candidate_stabilization": "31/31 PASS", "context_continuity": "21/21 PASS", "context_contract_runtime": "4/4 PASS", "systemic_contract": "31/31 PASS"},
-    "runtime_validation": "RF1/V2/WA03/CANARY/SUB2 plus active baseline valid with zero reported issues",
-    "state_rows_preserved": {"buffer_rows": 13, "synthetic_buffer_rows": 4, "unprocessed_buffer_rows": 4, "expired_lease": 1, "queued_handoff": 1, "message_status_rows": 49, "cleanup": "NOT_PERFORMED_IDENTITY_GATE"},
-    "acceptance_status": "BLOCKED_EXTERNAL_OPERATOR_IDENTITY",
-    "p4_act_001": "OWNER_APPROVED_EXACT_CURRENT_FAMILY_PENDING_PREFLIGHT",
+    "offline_tests": {"prompt4_controls": "176/176 PASS", "candidate_stabilization": "31/31 PASS", "context_continuity": "21/21 PASS", "context_contract_runtime": "4/4 PASS", "systemic_contract": "31/31 PASS", "aug20_regressions": "21/21 PASS", "evidence_level": "E1_OFFLINE_FIXTURE_ONLY"},
+    "runtime_validation": "n8n-local RF1/V2/WA03/CANARY/SUB2 readback and validation returned zero errors/warnings; no candidate execution",
+    "state_rows_preserved": {"buffer_rows": 13, "synthetic_buffer_rows": 4, "unprocessed_buffer_rows": 4, "expired_lease": 1, "queued_handoff": 1, "message_status_rows": 49, "provider_context_table": {"name": "wa_provider_context_p4", "id": "XrndhSPHLnpj98EJ", "rows": 0}, "cleanup": "NOT_PERFORMED_IDENTITY_GATE"},
+    "candidate_executions": "NONE",
+    "candidate_change_summary": "Inactive V2 provider-context mapping and opaque provider-ID validation; RF1 status reconciliation and unknown-product semantic guard; canary rebound to exact final inactive family. V2 control-character validation was corrected after exact readback.",
+    "acceptance_status": "NEW_VERSION_APPROVAL_REQUIRED_AND_IDENTITY_BLOCKED",
+    "p4_act_001": "READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL",
     "customer_test_identity": "INVALID_OPERATOR_COLLISION",
-    "durable_acceptance_window": "NOT_PREPARED_IDENTITY_GATE",
-    "provider_correlated_evidence": "E4_OPERATOR_COLLISION_NOT_ACCEPTANCE",
+    "durable_acceptance_window": "NOT_PREPARED_APPROVAL_AND_IDENTITY_GATE",
+    "provider_correlated_evidence": "E4_OPERATOR_COLLISION_NOT_ACCEPTANCE; NO_CANDIDATE_E3_E4_E5",
     "customer_accepted_evidence": "NONE",
     "media_active": false,
     "proactive_active": false,
@@ -3951,8 +3953,8 @@
     "p1_21_executed": false,
     "push_performed": false,
     "b3_release_security_challenge": {
-      "status": "PASS_READ_ONLY_WITH_EXTERNAL_BLOCKER",
-      "exact_family_binding": "PASS",
+      "status": "PASS_READ_ONLY_WITH_NEW_VERSION_AND_IDENTITY_BLOCKER",
+      "exact_family_binding": "PASS_CURRENT_INACTIVE_READBACK",
       "rollback": "PASS",
       "hmac_signature": "PASS_STRUCTURAL_READBACK",
       "opt_out_admin_guard": "PASS_STRUCTURAL_READBACK",
@@ -3961,8 +3963,24 @@
       "manifest_stale_history": true,
       "tracked_bearer_pattern": "PRESENT_PREEXISTING_VALUE_REDACTED",
       "promotion_allowed": false,
-      "blocker": "CUSTOMER_TEST_WA_ID_MISSING_AND_OBSERVED_SENDER_OPERATOR_COLLISION"
+      "blocker": "FUNCTIONAL_CANDIDATE_CHANGED_APPROVAL_INVALIDATED; CUSTOMER_TEST_WA_ID_MISSING_AND_OBSERVED_SENDER_OPERATOR_COLLISION"
     },
     "evidence_file": "tasks/evidence/PROMPT-4-CODEX-RECOVERY-2026-08-20.md"
+  },
+  "prompt4_current_issue_dispositions_2026_08_20": {
+    "source": "final inactive Prompt-4 repair readback 2026-08-20T10:26:31Z",
+    "status_basis": "No current candidate promotion; no candidate runtime execution; no customer acceptance",
+    "P1-11": {"disposition": "READY_FOR_NEW_EXACT_APPROVAL", "evidence_level": "E1_OFFLINE_FIXTURE", "limitation": "Live candidate retry/provider proof and durable replayable DLQ are not established; exactly-once is not claimed."},
+    "P1-12": {"disposition": "READY_FOR_NEW_EXACT_APPROVAL", "evidence_level": "E1_OFFLINE_FIXTURE", "limitation": "Current text dependency breaker is candidate-only; media/Gemini remain inactive and distributed guarantees are not claimed."},
+    "P1-13": {"disposition": "READY_FOR_NEW_EXACT_APPROVAL", "evidence_level": "E1_OFFLINE_FIXTURE", "limitation": "Mandatory live customer language/product/fallback acceptance remains unrun."},
+    "P1-14": {"disposition": "READY_FOR_NEW_EXACT_APPROVAL", "evidence_level": "E1_OFFLINE_FIXTURE", "limitation": "Injection controls are tested in deterministic fixtures only; no candidate runtime/customer proof."},
+    "P1-15": {"disposition": "DEFERRED_OUTSIDE_CURRENT_RELEASE_MEDIA_INACTIVE", "evidence_level": "E0_STATIC/E1_OFFLINE_FIXTURE", "limitation": "No media activation or production malware/oversize acceptance claim."},
+    "P1-16": {"disposition": "APPLICATION_MINIMIZATION_PRESENT_HOST_LEGAL_POLICY_DEFERRED", "evidence_level": "E0_STATIC/E1_OFFLINE_FIXTURE", "limitation": "Host, backup, execution-log, and legal retention periods remain owner-deferred."},
+    "P1-17": {"disposition": "DEFENSIVE_SINGLE_BUSINESS_SCOPE_FULL_MULTITENANT_DEFERRED", "evidence_level": "E0_STATIC/E1_OFFLINE_FIXTURE", "limitation": "No unrestricted multi-tenant claim."},
+    "P1-18": {"disposition": "READY_FOR_NEW_EXACT_APPROVAL", "evidence_level": "E1_OFFLINE_FIXTURE", "limitation": "Provider-context mapping is structurally present in the inactive family, but required live RF1-to-provider/status proof is absent."},
+    "P1-19": {"disposition": "INACTIVE_NO_SIDE_EFFECT_CANARY_REBOUND_NEW_APPROVAL_REQUIRED", "evidence_level": "E0_STATIC/E1_OFFLINE_FIXTURE", "limitation": "Current canary binding is read back inactive; no current candidate execution."},
+    "P1-20": {"disposition": "CURRENT_CONTROL_FOUNDATION_NEW_APPROVAL_REQUIRED", "evidence_level": "E0_STATIC/E1_OFFLINE_FIXTURE", "limitation": "Final-veto structure is read back; broad percentage rollout and live kill-switch drill are not claimed."},
+    "next_canonical_issue": "P1-21",
+    "p1_21_executed": false
   }
 }

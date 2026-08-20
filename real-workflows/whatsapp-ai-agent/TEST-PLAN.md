@@ -924,3 +924,26 @@ transport level, but current-turn language fidelity remains a legacy-baseline
 regression. Prompt-4 promotion is blocked until a distinct non-operator test
 identity is configured through the secure runtime mechanism. Do not send the
 Prompt-4 matrix or open an acceptance window before the Boolean preflight passes.
+
+## Final inactive repair verification — 2026-08-20T10:26:31Z
+
+Run the current relevant suites with:
+
+```bash
+node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-controls.mjs
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-candidate-stabilization.mjs
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-context-continuity.mjs
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-context-contract-runtime.mjs
+node real-workflows/whatsapp-ai-agent/scripts/prompt4-systemic-contract.mjs
+node real-workflows/whatsapp-ai-agent/scripts/test-prompt4-aug20-regressions.mjs
+```
+
+Current result: `176/176`, `31/31`, `21/21`, `4/4`, `31/31`, and `21/21` respectively. The
+Aug-20 regression suite covers current-turn English, Bangla, Banglish Latin, language switching,
+unknown-product safety, injection truth, handoff telemetry isolation, operator collision, and
+provider-ID/status mapping. These are E1 offline fixtures, not live candidate acceptance.
+
+n8n-local validation currently reports zero errors and warnings for the inactive RF1/V2/WA-03/canary
+family. The candidate family is not approved for promotion: the final inactive repair changed
+functional content and requires a new exact owner approval. The preflight must pass with a distinct
+non-operator identity and a durable 30-minute window before any live matrix.

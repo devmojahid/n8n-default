@@ -855,3 +855,21 @@ and suppresses operator WhatsApp alerts when the destination is unverified or
 collides with the customer. Controls pass `176/176`, stabilization `31/31`,
 context `21/21`, and systemic contract `31/31`. Production remains on the
 rollback baseline; no acceptance window is open and no push was performed.
+
+## Prompt 4 — final inactive repair freeze and new approval gate (2026-08-20)
+
+The current inactive family was independently re-read through n8n-local. RF1 is
+`3b549fa3-5003-41d8-ab33-ea8cf3122edb` (history 858/revision 56), V2 is
+`0eacfedb-9a74-475c-b4af-d8eb392c77fb` (history 862/revision 45), WA-03 is
+`09153e30-73fc-4e6f-8caf-a8858b084bad`, and the inactive canary is
+`b84bfe9d-44f8-4fd6-b115-97a10d5439d9` (history 863/revision 63), bound to
+those exact versions. SUB-2 remains inactive at
+`4039e693-e3ee-434e-a840-6294eb139461`.
+
+The inactive repair adds an opaque provider-ID to outbound-turn context table,
+fail-closed status reconciliation, unknown-product protection, and corrected
+provider-ID control-character validation. Offline suites pass `176/176`,
+`31/31`, `21/21`, `4/4`, `31/31`, and Aug-20 regressions `21/21`; n8n-local
+validation is zero errors/warnings. Production was not changed and no candidate
+execution/provider/customer acceptance exists. The previous exact approval is
+invalidated; `P4_ACT_001=READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`.

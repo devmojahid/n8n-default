@@ -305,3 +305,23 @@ After that secure configuration is present, Codex will re-run the Boolean-only
 identity gate, persist one exact 30-minute window, and continue the already
 approved current family if every other gate still matches. No customer matrix
 should be sent until Codex explicitly opens that window.
+
+## Current superseding gate — 2026-08-20T10:26:31Z
+
+`P4-ACT-001_NEW_EXACT_VERSION_APPROVAL_AND_NON_OPERATOR_IDENTITY`
+
+The earlier approval is no longer valid because the inactive functional candidate family changed.
+Before any protected acceptance attempt, approve this exact inactive family through the owner’s
+normal control path:
+
+- RF1 / WA-01: `3b549fa3-5003-41d8-ab33-ea8cf3122edb`, history 858/revision 56;
+- V2 / SUB-1: `0eacfedb-9a74-475c-b4af-d8eb392c77fb`, history 862/revision 45;
+- WA-03 support: `09153e30-73fc-4e6f-8caf-a8858b084bad`;
+- canary: `b84bfe9d-44f8-4fd6-b115-97a10d5439d9`, history 863/revision 63, bound to those exact
+  versions;
+- SUB-2 media: `4039e693-e3ee-434e-a840-6294eb139461`, must remain inactive.
+
+The owner must also configure one distinct non-operator customer test identity through the secure
+runtime/env mechanism. Do not share the raw number in chat, Git, Markdown, screenshots, or logs.
+Do not open an acceptance window or send the matrix until the Boolean preflight passes. P1-21 is not
+part of this action.
