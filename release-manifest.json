@@ -1645,5 +1645,37 @@
     "prompt1_p0_11_started": false,
     "p0_11_started": false,
     "push_performed": false
+  },
+  "prompt4_codex_recovery_2026_08_20": {
+    "run_id": "P4-CODEX-RECOVERY-2026-08-20T075424Z",
+    "captured_at_utc": "2026-08-20T08:28:52Z",
+    "target_instance": "https://vibeacademy.cloud",
+    "management_route": "n8n-local",
+    "production_changed": false,
+    "provider_customer_effect": false,
+    "production_baseline": {
+      "WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+      "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
+      "WA03": "68bc2079-0702-493c-95c4-476961998fa6",
+      "WA04": "7c69bebf-0748-4cd8-8529-122c3eba9c7e",
+      "WA05": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0"
+    },
+    "candidate_family": {
+      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "draft_version": "356f315b-90af-4898-b755-70fc604af126", "history_id": 854, "active": false, "published": false},
+      "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "12c9511d-e8eb-46d2-974b-cf269b190ff7", "active": false, "published": false},
+      "WA03": {"workflow_id": "0Nzkbi3rTdU4Tr6W", "version": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false, "published": false},
+      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "0c9fdf96-454c-4bf2-802d-fd04895168c8", "history_id": 855, "bound_rf1": "356f315b-90af-4898-b755-70fc604af126", "bound_v2": "12c9511d-e8eb-46d2-974b-cf269b190ff7", "bound_wa03": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false, "published": false},
+      "SUB2": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "active": false, "published": false}
+    },
+    "offline_tests": {"prompt4_controls": "176/176", "candidate_stabilization": "31/31", "context_continuity": "21/21", "context_contract_runtime": "4/4", "systemic_contract": "31/31"},
+    "acceptance": "NEW_VERSION_APPROVAL_REQUIRED",
+    "customer_test_identity": "MISSING",
+    "durable_window": "NOT_PREPARED",
+    "provider_customer_evidence": "NONE",
+    "media_active": false,
+    "proactive_active": false,
+    "p1_21_executed": false,
+    "push_performed": false,
+    "evidence_file": "tasks/evidence/PROMPT-4-CODEX-RECOVERY-2026-08-20.md"
   }
 }

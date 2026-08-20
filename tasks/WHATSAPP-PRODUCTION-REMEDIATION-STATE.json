@@ -3907,5 +3907,46 @@
     "commit": "186b782",
     "next_action": "Obtain fresh exact P4-ACT-001 approval for RF1 abfbc908-3970-4802-87ee-6225b5e7d59d, V2 12c9511d-e8eb-46d2-974b-cf269b190ff7, WA-03 09153e30-73fc-4e6f-8caf-a8858b084bad, and canary efcb7de2-f295-449c-9a73-bd59fae1d87f; do not promote or start P1-21",
     "p1_21_executed": false
+  },
+  "prompt4_codex_recovery_2026_08_20": {
+    "run_id": "P4-CODEX-RECOVERY-2026-08-20T075424Z",
+    "captured_at_utc": "2026-08-20T08:28:52Z",
+    "target_instance": "https://vibeacademy.cloud",
+    "management_route": "n8n-local",
+    "production_changed": false,
+    "provider_customer_effect": false,
+    "live_baseline_health": "UNVERIFIED_NO_RECENT_SIGNED_INBOUND_OR_PROVIDER_EXECUTION",
+    "live_baseline_recovered": false,
+    "active_baseline": {
+      "WA01": {"workflow_id": "xMlUjN9d6G1YGAuj", "version": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e"},
+      "SUB1": {"workflow_id": "UauPWBGKfCHRD2SH", "version": "60c0bc9d-5e08-444a-b102-1b05abf6f185"},
+      "WA03": {"workflow_id": "Mpjm0J2RnXZV1azn", "version": "68bc2079-0702-493c-95c4-476961998fa6"},
+      "WA04": {"workflow_id": "9nj2rDvOxQkRP0IO", "version": "7c69bebf-0748-4cd8-8529-122c3eba9c7e"},
+      "WA05": {"workflow_id": "SFTYrhPr2xQKvFuf", "version": "18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0"},
+      "ASYNC_SUPPORT": {"workflow_id": "GUK5cNasnlD1OUpS", "version": "1ff4350a-a9c4-4745-a911-12032f368089", "active_despite_inactive_name": true}
+    },
+    "candidate_family": {
+      "RF1": {"workflow_id": "RF1x7PyBvOOYTB6Z", "draft_version": "356f315b-90af-4898-b755-70fc604af126", "history_id": 854, "revision": 54, "active": false, "published": false, "history_representation": "base_snapshot_plus_three_scoped_patch_operations"},
+      "V2": {"workflow_id": "V2mTqvY6wx57jKMg", "version": "12c9511d-e8eb-46d2-974b-cf269b190ff7", "active": false, "published": false},
+      "WA03_SUPPORT": {"workflow_id": "0Nzkbi3rTdU4Tr6W", "version": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false, "published": false},
+      "CANARY": {"workflow_id": "xwa1fKpl0oqvXOKL", "version": "0c9fdf96-454c-4bf2-802d-fd04895168c8", "history_id": 855, "revision": 60, "bound_rf1": "356f315b-90af-4898-b755-70fc604af126", "bound_v2": "12c9511d-e8eb-46d2-974b-cf269b190ff7", "bound_wa03": "09153e30-73fc-4e6f-8caf-a8858b084bad", "active": false, "published": false},
+      "SUB2_MEDIA": {"workflow_id": "6Ge4MJ3DgB9xKEYo", "version": "4039e693-e3ee-434e-a840-6294eb139461", "active": false, "published": false}
+    },
+    "offline_tests": {"prompt4_controls": "176/176 PASS", "candidate_stabilization": "31/31 PASS", "context_continuity": "21/21 PASS", "context_contract_runtime": "4/4 PASS", "systemic_contract": "31/31 PASS"},
+    "runtime_validation": "RF1/V2/WA03/CANARY/SUB2 plus active baseline valid with zero reported issues",
+    "state_rows_preserved": {"buffer_unprocessed": 4, "expired_lease": 1, "queued_handoff": 1, "message_status_rows": 36},
+    "acceptance_status": "NOT_COMPLETE_NEW_VERSION_APPROVAL_REQUIRED",
+    "p4_act_001": "INVALIDATED_BY_INACTIVE_CANARY_REBIND",
+    "customer_test_identity": "MISSING",
+    "durable_acceptance_window": "NOT_PREPARED",
+    "provider_correlated_evidence": "NONE",
+    "customer_accepted_evidence": "NONE",
+    "media_active": false,
+    "proactive_active": false,
+    "next_canonical_issue": "P1-21",
+    "ready_for_prompt_5": false,
+    "p1_21_executed": false,
+    "push_performed": false,
+    "evidence_file": "tasks/evidence/PROMPT-4-CODEX-RECOVERY-2026-08-20.md"
   }
 }

@@ -1,5 +1,18 @@
 # Changelog — WhatsApp AI Agent
 
+## Prompt 4 — 2026-08-20 · Fresh Codex recovery stopped at approval gate
+
+Fresh n8n-local readback confirmed the active rollback family and inactive Prompt-4 candidates. The
+offline suites passed 176/176 controls, 31/31 stabilization, 21/21 context continuity, 4/4
+context-contract runtime, and 31/31 systemic contract checks. The inactive canary was minimally
+rebound from superseded RF1 `abfbc…` to the repaired RF1 draft `356f…`, creating inactive version
+`0c9fdf96-454c-4bf2-802d-fd04895168c8`.
+
+No production, provider, or customer behavior changed. The previous approval is invalidated by the
+candidate-family change; acceptance remains blocked until fresh exact approval, a distinct
+non-operator test identity, and a durable 30-minute window exist. P1-21 was not started. Push:
+**NO**.
+
 ## Prompt 4 — 2026-08-17 · Protected acceptance window closed without customer evidence
 
 The exact P4-REPAIR-D RF1/V2/canary family passed fresh preflight and the

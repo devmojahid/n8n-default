@@ -890,3 +890,27 @@ suites. None of these close the production acceptance gate.
 
 Production baselines unchanged (ACTIVE): WA-01 `xMlUjN9d6G1YGAuj`, SUB-1 `UauPWBGKfCHRD2SH`, WA-03
 `Mpjm0J2RnXZV1azn`. `P4-ACT-001` requires fresh exact approval naming RF1 v54; P1-21 not started.
+
+## Fresh Codex recovery revalidation — 2026-08-20
+
+This section supersedes only the current candidate pointers above; historical Prompt-4 evidence is
+preserved. Fresh `n8n-local` readback found production unchanged on WA-01
+`f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`, SUB-1 `60c0bc9d-5e08-444a-b102-1b05abf6f185`, and WA-03
+`68bc2079-0702-493c-95c4-476961998fa6`. RF1 remains inactive at draft
+`356f315b-90af-4898-b755-70fc604af126`; history 854/revision 54 is the base-plus-three-patch
+representation of the scoped-reference repair. V2 remains inactive at
+`12c9511d-e8eb-46d2-974b-cf269b190ff7`; WA-03 support remains inactive at
+`09153e30-73fc-4e6f-8caf-a8858b084bad`; SUB-2 remains inactive at
+`4039e693-e3ee-434e-a840-6294eb139461`.
+
+The canary was corrected in its inactive draft only because it was still bound to superseded RF1
+`abfbc…`. Its current inactive/unpublished version is
+`0c9fdf96-454c-4bf2-802d-fd04895168c8` (history 855/revision 60), bound to RF1 draft `356f…`, V2
+`12c…`, and WA-03 `091…`. This candidate-family change invalidates prior P4-ACT-001 approval; no
+promotion, activation, provider call, customer message, or P1-21 work occurred.
+
+Fresh offline results: Prompt-4 controls `176/176`, stabilization `31/31`, context continuity
+`21/21`, context-contract runtime `4/4`, and systemic contract `31/31` all pass. These remain E1
+offline evidence. No recent WA-01/SUB-1/WA-03 execution exists for this run, so E2/E3/E4/E5
+acceptance is not claimed. A distinct non-operator customer identity and a durable 30-minute window
+are still required before any protected acceptance attempt.

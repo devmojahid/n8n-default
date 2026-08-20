@@ -263,3 +263,23 @@ All three RF1 guard nodes patched via `patchNodeField`: bare `contextContractVer
 2. Confirm the two identities are distinct (the preflight script enforces this).
 3. Open a synchronized window with exact recorded `window_start_utc`/`window_end_utc`.
 4. Fresh exact P4-ACT-001 approval naming RF1 draft v54 (id 854).
+
+## Fresh Codex recovery — 2026-08-20
+
+Read-only Wave 1 and Wave 2 reconciliation found the active rollback family unchanged and all
+Prompt-4 candidates inactive. The current RF1 draft is `356f315b-90af-4898-b755-70fc604af126`;
+history entry 854/revision 54 contains the immutable base-plus-three-patch representation of the
+repair. The inactive canary was minimally rebound to that RF1 draft and now has version
+`0c9fdf96-454c-4bf2-802d-fd04895168c8` (history 855/revision 60). Production was not changed.
+
+The previous exact approval is invalidated by the canary-family change. Acceptance remains blocked
+until the owner supplies all of the following once, through the approved secure path:
+
+- `HUMAN_ACTION_REQUIRED_NON_OPERATOR_TEST_IDENTITY`: a distinct customer test WhatsApp identity,
+  not the configured admin/operator identity. Do not place the raw number in Git, Markdown, logs, or chat.
+- Fresh exact P4-ACT-001 approval naming RF1 draft `356f…` plus history representation 854, V2
+  `12c…`, WA-03 `091…`, and canary `0c9f…`; keep SUB-2 `4039…` inactive.
+- One durable 30-minute acceptance window persisted before any production-changing operation.
+
+Current safe state: active rollback baseline unchanged; candidates and canary inactive; media and
+proactive messaging inactive/out of scope; no provider/customer acceptance claimed; P1-21 not started.

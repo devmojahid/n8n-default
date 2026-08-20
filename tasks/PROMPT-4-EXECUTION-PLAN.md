@@ -1532,3 +1532,28 @@ the rollback baselines and no acceptance window is open.
 
 Next action: obtain one fresh exact P4-ACT-001 approval for this family. Do not
 promote, activate, or begin P1-21 under the current repair-only authorization.
+
+## Fresh Codex recovery revalidation — 2026-08-20
+
+Wave 1 and Wave 2 read-only audits were completed with `gpt-5.6-luna` max reasoning. The live
+rollback baseline is unchanged and no recent WA-01/SUB-1/WA-03 execution was available, so current
+customer health and provider correlation remain unverified. Four synthetic-marked unprocessed buffer
+rows, one expired lease, and one queued handoff were preserved; no state cleanup was inferred safe.
+
+The direct n8n-local RF1 readback is draft UUID `356f315b-90af-4898-b755-70fc604af126`, inactive.
+History entry 854/revision 54 contains the pre-repair snapshot plus the three exact
+`patchNodeField` operations that reconstruct the repaired `ctx.context_contract_version` checks.
+The canary was then rebound, inactive-only, from superseded RF1 `abfbc…` to current RF1 draft
+`356f…`; the canary now reads back inactive/unpublished at
+`0c9fdf96-454c-4bf2-802d-fd04895168c8`, history 855/revision 60. Its runtime validation has zero
+issues. This changed the candidate family and invalidated the previous exact approval.
+
+Current offline evidence is `176/176` Prompt-4 controls, `31/31` stabilization, `21/21` context
+continuity, `4/4` context-contract runtime, and `31/31` systemic contract. These results do not
+close E2/E3/E4/E5 gates. The acceptance preflight fails closed because `CUSTOMER_TEST_WA_ID` is
+missing. No production promotion, provider/customer action, media activation, proactive messaging,
+or P1-21 execution is authorized by this run.
+
+Next action: obtain one fresh exact P4-ACT-001 approval for the current RF1/V2/WA-03/canary family,
+one distinct non-operator test identity, and one durable 30-minute window. Then run the signed smoke
+and protected matrix once; stop and roll back on the first mandatory failure.

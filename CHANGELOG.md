@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-08-20 — Fresh Codex Prompt-4 recovery reconciliation
+
+- Reconciled the live n8n-local inventory and confirmed production remains on the verified WA-01,
+  SUB-1, WA-03, WA-04, and WA-05 rollback family; no production/provider/customer state changed.
+- Re-ran the Prompt-4 offline suites: 176/176 controls, 31/31 stabilization, 21/21 context
+  continuity, 4/4 context-contract runtime, and 31/31 systemic contract.
+- Corrected one inactive Prompt-4 canary binding from superseded RF1 `abfbc…` to current repaired
+  RF1 draft `356f…`; the canary now has inactive version `0c9fdf96-454c-4bf2-802d-fd04895168c8`.
+- The candidate-family change invalidates the prior exact approval. Prompt-4 acceptance remains
+  incomplete pending fresh exact approval, a distinct non-operator test identity, and a durable
+  30-minute window. Media, proactive messaging, and P1-21 remain out of scope.
+
 ## 2026-08-17 — Prompt 4 P4-REPAIR-F (final pre-acceptance repair)
 
 - Repaired a runtime `ReferenceError` defect class in RF1 (`WA-01 · WhatsApp Gateway + Brain`).
