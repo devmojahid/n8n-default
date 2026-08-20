@@ -349,3 +349,39 @@ PUSH_PERFORMED=`NO`
 The exact frozen RF1/V2/WA-03 family remains unchanged and inactive. One final
 bounded acceptance may be prepared in a later session; do not perform its
 customer matrix in this reconciliation session.
+
+## Current final acceptance window — 2026-08-21
+
+status: `FINAL_ACCEPTANCE_FAILED_SAFE_ROLLBACK`
+acceptance_attempt_id: `a7db5640-d194-4708-a81f-d8b208316aaf`
+window_utc: `2026-08-20T19:25:15.988Z` to `2026-08-20T19:55:15.988Z`
+window_asia_dhaka: `2026-08-21 01:25:15 +06` to `2026-08-21 01:55:15 +06`
+candidate_family: RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2`; V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`; WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`; canary
+`8b132283-9cce-4811-aabf-e67662c61e47`
+rollback_family: WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`; WA-03
+`68bc2079-0702-493c-95c4-476961998fa6`
+identity_binding: `PENDING_FIRST_SIGNED_INBOUND`
+raw_identity_persisted: `NO`
+
+The canonical preflight passed with no shell customer/admin identity values:
+`window=OPEN`, `IDENTITY_BINDING=PENDING_FIRST_SIGNED_INBOUND`, and
+`used_as_runtime_identity=false`. Promotion and the customer matrix remain
+bounded to this single attempt.
+
+The attempt stopped before RF1 promotion. Candidate WA-03 was briefly activated,
+the rollback sender was deactivated, candidate V2 was activated, and n8n then
+rejected deactivation/publishing of the old gateway because its saved graph
+still references the old sender, which was no longer published. The old sender
+was immediately restored; candidate V2 and candidate WA-03 were deactivated.
+RF1 was never activated, no customer matrix started, and no provider send was
+attempted.
+
+FIRST_FAILED_BOUNDARY=`N8N_PROMOTION_DEPENDENCY_VALIDATION_BEFORE_RF1_SWITCH`
+EXACT_ROOT_CAUSE=`OLD_WA01_SAVED_GRAPH_REFERENCES_OLD_SUB1_WHILE_OLD_SUB1_UNPUBLISHED`
+ROLLBACK_VERIFIED=`YES`
+NEXT_SINGLE_ACTION=`Correct only the dependency-safe promotion ordering so the rollback graph remains publishable during cutover; then perform one new authorized acceptance attempt`
+READY_FOR_FINAL_ACCEPTANCE=`NO`
+PUSH_PERFORMED=`NO`

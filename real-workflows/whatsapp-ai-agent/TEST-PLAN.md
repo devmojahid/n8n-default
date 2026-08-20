@@ -1014,3 +1014,20 @@ n8n-local validation currently reports zero errors and warnings for the inactive
 family. The candidate family is not approved for promotion: the final inactive repair changed
 functional content and requires a new exact owner approval. The preflight must pass with a distinct
 non-operator identity and a durable 30-minute window before any live matrix.
+
+## Final acceptance promotion precondition failure — 2026-08-21
+
+The one final acceptance window was opened with runtime-bound identity pending
+and no shell identity values. Prechecks passed. Promotion stopped before RF1
+switch because n8n rejected deactivation/publishing of the old WA-01 graph:
+its saved graph still references old SUB-1 while old SUB-1 was temporarily
+unpublished during the attempted cutover.
+
+No customer matrix, provider send, or candidate content change occurred. The
+old WA-01/SUB-1/WA-03 family was restored and freshly read back active at the
+exact rollback versions. RF1/V2/candidate WA-03/canary/media remain inactive;
+proactive messaging remains disabled.
+
+Current acceptance disposition: `FINAL_ACCEPTANCE_FAILED_SAFE_ROLLBACK`.
+Next action is one deployment-order correction only; do not alter workflow
+logic or create another candidate.

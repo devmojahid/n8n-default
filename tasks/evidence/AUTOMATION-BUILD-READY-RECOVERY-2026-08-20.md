@@ -545,3 +545,46 @@ READY_FOR_FINAL_ACCEPTANCE=`YES`
 SYSTEMIC_LIFECYCLE_DEFECT=`NO_FOR_THIS_INCIDENT; full runtime owner-echo/transactional proof remains unproven and is not claimed`
 FINAL_VERDICT=`STALE_HANDOFF_RECONCILED_READY_FOR_FINAL_ACCEPTANCE`
 PUSH_PERFORMED=`NO`
+
+## Final acceptance attempt opened — 2026-08-21
+
+status: `FINAL_ACCEPTANCE_FAILED_SAFE_ROLLBACK`
+acceptance_attempt_id: `a7db5640-d194-4708-a81f-d8b208316aaf`
+window_utc: `2026-08-20T19:25:15.988Z` to `2026-08-20T19:55:15.988Z`
+window_asia_dhaka: `2026-08-21 01:25:15 +06` to `2026-08-21 01:55:15 +06`
+candidate_versions: RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2`; V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`; WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`; canary
+`8b132283-9cce-4811-aabf-e67662c61e47`
+rollback_versions: WA-01 `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; SUB-1
+`60c0bc9d-5e08-444a-b102-1b05abf6f185`; WA-03
+`68bc2079-0702-493c-95c4-476961998fa6`
+identity_binding: `PENDING_FIRST_SIGNED_INBOUND`
+raw_identity_persisted: `NO`
+preflight: `PASS; WINDOW_OPEN; no shell identity values used`
+
+### Promotion failure and rollback
+
+PROMOTION_STARTED=`YES`
+PROMOTION_SEQUENCE=`candidate WA-03 activated; rollback SUB-1 deactivated; candidate V2 activated; rollback WA-01 deactivation rejected by n8n before any gateway switch`
+FIRST_FAILED_BOUNDARY=`N8N_PROMOTION_DEPENDENCY_VALIDATION_BEFORE_RF1_SWITCH`
+EXACT_ROOT_CAUSE=`OLD_WA01_SAVED_GRAPH_REFERENCES_OLD_SUB1_WHILE_OLD_SUB1_UNPUBLISHED`
+N8N_FAILURE_CLASS=`PUBLISH_DEPENDENCY_VALIDATION_ERROR`
+CUSTOMER_MATRIX_STARTED=`NO`
+PROVIDER_SEND_REACHED=`NO`
+PROVIDER_MESSAGE_ID_PRESENT=`NO`
+PROVIDER_STATUS=`NOT_APPLICABLE_NO_CUSTOMER_EVENT`
+
+The failed deactivation did not mutate the old gateway (`rollbackPerformed=false`).
+Rollback then reactivated the exact old sender and deactivated the candidate V2
+and candidate WA-03. Fresh n8n-local readback verified the old gateway, sender,
+and WA-03 active at exact rollback versions; RF1, V2, candidate WA-03, canary,
+and media inactive; and proactive messaging disabled. No workflow code or
+candidate content was changed.
+
+ROLLBACK_USED=`YES_PARTIAL_PROMOTION_ROLLBACK`
+ROLLBACK_VERIFIED=`YES`
+CANDIDATE_CHANGED=`NO`
+NEXT_SINGLE_ACTION=`Correct only the dependency-safe promotion ordering so the rollback graph remains publishable during cutover; do not alter workflow logic`
+FINAL_VERDICT=`FINAL_ACCEPTANCE_FAILED_SAFE_ROLLBACK`
+PUSH_PERFORMED=`NO`

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-08-21 — Final acceptance blocked by n8n promotion dependency
+
+- The single final acceptance window passed all offline/current prechecks and
+  began the frozen-family cutover. n8n rejected the old gateway deactivation
+  because its saved graph still referenced the old sender after that sender was
+  temporarily unpublished.
+- No RF1 switch, customer matrix, provider send, or candidate-content change
+  occurred. The rollback gateway, sender, and WA-03 were restored at exact
+  versions; candidate RF1/V2/WA-03, canary, and media remain inactive and
+  proactive messaging remains disabled.
+- Final verdict: `FINAL_ACCEPTANCE_FAILED_SAFE_ROLLBACK`. The only next action
+  is a dependency-safe promotion-order correction; historical Prompt-X work
+  remains closed and no push was performed.
+
 ## 2026-08-21 — Final acceptance no-response rollback
 
 - The three signed acceptance messages reached the exact frozen RF1 candidate
