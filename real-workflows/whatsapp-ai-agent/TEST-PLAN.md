@@ -8,17 +8,18 @@ historical evidence and are not execution stages.
 
 Current live target: `https://vibeacademy.cloud` via `n8n-local`; inventory
 21 workflows, 8 active, 13 inactive, 0 archived. The active rollback family
-remains live. The one selected inactive recovery family is RF1
-`adddd2aa-df38-4c61-9239-1cd0a9350cfc`, V2
+remains live after a mandatory customer-acceptance failure. The one corrected
+inactive recovery family is RF1
+`93e9e2dd-52f5-4153-9990-5c6ea29a13a2`, V2
 `5f2080d4-efe4-4c58-8eab-252c0aae1c48`, WA-03
 `09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary
-`fe742cf3-460b-419a-9bb6-0d5b6e007047`; all remain inactive/unpublished.
+`8b132283-9cce-4811-aabf-e67662c61e47`; all remain inactive/unpublished.
 
 Current regression results are `176/176`, `31/31`, `21/21`, `4/4`, `31/31`,
-and `21/21` for controls, candidate stabilization, continuity, context
-runtime, systemic contract, and Aug-20 regressions. n8n runtime validation
+and `25/25` for controls, candidate stabilization, continuity, context
+runtime, systemic contract, and the current Aug-20 regressions. n8n runtime validation
 returned zero errors and zero warnings for the candidate family and active core
-readback. The side-effect-free canary passed one positive and five negative
+readback. The side-effect-free canary passed one positive and four negative
 synthetic cases, then returned inactive.
 
 The candidate-only repair also preserves the exact opaque inbound provider ID
@@ -27,13 +28,15 @@ winner, extraction, admin, and RF1-to-V2 sender boundaries, and rejects V2
 provider responses that contain an explicit error even when an ID is present.
 The active rollback family was not changed.
 
-The active baseline has fresh transport/provider/status activity but retains
-the known current-turn language regression. No candidate execution, provider
-correlation, or distinct-customer acceptance exists. The canonical preflight
-fails closed with `CUSTOMER_TEST_IDENTITY_MISSING`; no acceptance window was
-opened. The only remaining external action is to configure one distinct
-non-operator customer identity through the approved secure mechanism. Do not
-restart old Prompt-X stages or create another candidate family.
+The live acceptance matrix reached the rollback gateway and sender for all
+primary turns, but failed mandatory current-scope language fidelity and
+customer/operator telemetry isolation. The runtime-configured operator
+destination collided with the customer identity, while provider acceptance
+and status callbacks proved transport was working. The candidate was not live
+for that matrix and was not promoted after repair. The canonical preflight in
+the repair process fails closed with `CUSTOMER_TEST_IDENTITY_MISSING`; no new
+acceptance window was opened. Do not restart old Prompt-X stages or create
+another candidate family.
 
 Current evidence: `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`.
 Current handoff: `tasks/AUTOMATION-BUILD-READY-HANDOFF.md`.

@@ -880,3 +880,28 @@ control-character validation. Offline suites pass `176/176`,
 validation is zero errors/warnings. Production was not changed and no candidate
 execution/provider/customer acceptance exists. The previous exact approval is
 invalidated; `P4_ACT_001=READY_FOR_USER_NEW_EXACT_VERSION_APPROVAL`.
+
+## 2026-08-20 — Live acceptance failure and targeted repair freeze
+
+The final customer matrix was stopped after mandatory failures on the active
+rollback baseline: current-turn English/Banglish language fidelity was not
+deterministic, and the runtime operator destination collided with the customer
+recipient, exposing an internal handoff alert. The inbound gateway, sender,
+provider acceptance, and status callbacks were present; this was not a
+transport outage. The repaired candidate was not used for the failed matrix.
+
+The existing inactive family was repaired only for the proven surfaces:
+current-turn language precedence, deterministic identity/policy/unknown-product
+and handoff customer responses, collision-checked operator routing, and
+customer/operator telemetry separation. Final inactive versions are RF1
+`93e9e2dd-52f5-4153-9990-5c6ea29a13a2`, V2
+`5f2080d4-efe4-4c58-8eab-252c0aae1c48`, WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary
+`8b132283-9cce-4811-aabf-e67662c61e47`.
+
+Focused regressions pass `25/25`; the full current suites pass
+`176/176`, `31/31`, `21/21`, `4/4`, and `31/31`; candidate validation is
+zero errors/warnings; and the synthetic canary passed with no provider,
+customer-state, cap, or handoff side effect. Production remains on the exact
+rollback family, canary/media are inactive, proactive messaging is disabled,
+and no third acceptance loop or Git push was performed.

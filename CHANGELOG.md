@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-08-20 — Live customer acceptance failure and targeted repair freeze
+
+- The real customer matrix reached the active rollback gateway/sender and
+  provider status path, but failed mandatory current-turn language fidelity
+  and customer/operator telemetry isolation. The runtime operator destination
+  collided with the customer recipient; the repaired candidate was not live
+  for these failures.
+- Rolled back/kept live the verified baseline: one production gateway, one
+  sender, rollback ready, canary/media inactive, and proactive messaging
+  disabled. No speculative production repair or Git push was performed.
+- Frozen one corrected inactive family for a future final acceptance attempt:
+  RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2`, V2
+  `5f2080d4-efe4-4c58-8eab-252c0aae1c48`, WA-03
+  `09153e30-73fc-4e6f-8caf-a8858b084bad`, canary
+  `8b132283-9cce-4811-aabf-e67662c61e47`.
+- Deterministic regressions pass `25/25`; current suites pass
+  `176/176`, `31/31`, `21/21`, `4/4`, and `31/31`; the no-side-effect
+  canary passed. Current customer acceptance remains failed/not closed.
+
 ## 2026-08-20 — Current-scope recovery handoff
 
 - Reconciled fresh `n8n-local` runtime truth: one active WhatsApp gateway and sender on the rollback family; the latest coherent RF1/V2/WA-03 recovery family remains inactive.

@@ -984,3 +984,25 @@ Full audit (3 agents + live MCP) then fixes. New defects and their lessons — d
   status-side effect when context is invalid.
 - Fixture passes and zero validation warnings do not establish provider correlation; require an
   exact candidate runtime execution plus provider/status evidence before calling P1-18 accepted.
+
+## 2026-08-20 — Current-turn language and alert-surface isolation require runtime proof
+
+- Symptom: the active rollback family returned Bangla or mixed-script text for some English and
+  Banglish turns, and a handoff alert containing internal fields reached the customer chat.
+- Verified root cause: the live path had no deterministic current-turn language decision at ingress;
+  response text followed inconsistent model/history output. The RF1 admin branch read
+  `cfg.adminWaId` from the cached config, and that runtime destination equaled the customer
+  recipient, so an operator alert was delivered on the customer surface. WA-03 was not the source
+  of these two alerts.
+- Why earlier checks missed it: offline validation and green executions did not exercise the real
+  customer-visible language surfaces or compare the runtime alert destination with the customer
+  recipient. Provider acceptance/status evidence proved transport, not UX correctness.
+- Fix principle: classify language from the latest current turn, carry it through state boundaries,
+  produce deterministic customer acknowledgements/fallbacks, and fail closed before any operator
+  send when verification is missing or identities collide. Keep customer, operator, and system
+  telemetry as separate surfaces.
+- Regression coverage: current-turn English/Bangla/Banglish switching, policy after language
+  history, unknown-product safety, clean handoff, collision suppression, and internal-metadata
+  rejection; focused result `25/25 PASS`.
+- Scope: repair is frozen inactive; production remains on the verified rollback family. Evidence:
+  `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`.

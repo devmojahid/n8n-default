@@ -223,3 +223,177 @@ rollback_verified: `YES`
 customer_impact: `Three inbound customer turns were acknowledged by the webhook but received no customer reply; no outbound provider send occurred.`
 final_verdict: `AUTOMATION_SAFE_ROLLBACK_NEEDS_ONE_TARGETED_FIX`
 push_performed: `NO`
+
+## Live Acceptance Failure — Forensic Trace and Targeted Repair — 2026-08-20
+
+This section supersedes the prior acceptance-failure section for the current
+repair state. It does not convert the failed customer matrix into a pass.
+
+### Starting live state
+
+- Target instance: `https://vibeacademy.cloud` through `n8n-local`.
+- Inventory: 21 workflows, 8 active.
+- Production gateway: WA-01 `xMlUjN9d6G1YGAuj`, active published version
+  `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`.
+- Production sender: SUB-1 `UauPWBGKfCHRD2SH`, active published version
+  `60c0bc9d-5e08-444a-b102-1b05abf6f185`.
+- Production error workflow: WA-03 `Mpjm0J2RnXZV1azn`, active published
+  version `68bc2079-0702-493c-95c4-476961998fa6`.
+- Candidate RF1/V2/WA-03 and canary were inactive before targeted repair.
+- SUB-2/media was inactive and proactive messaging was disabled.
+- Exactly one active production inbound gateway and one active production
+  sender were read back.
+
+### Customer-window execution correlation
+
+Provider message identifiers are recorded only as `PRESENT`; raw WAMIDs and
+customer identities are intentionally omitted.
+
+| test | inbound UTC | RF1 execution / runtime | RF1 response boundary | V2 execution / runtime | provider send | status callbacks | WA-03 | customer result |
+|---|---|---|---|---|---|---|---|---|
+| TEST-01 | 14:53:59 | `6923305` / `f63d7e34…` | quick reply → `📨 Send Quick` | `6923312` / `60c0bc9d…` | reached; ID PRESENT | `6923318` sent; `6923319` read | none | English greeting PASS |
+| TEST-02 | 14:54:36 | `6923336` / `f63d7e34…` | AI → `🧾 Extract & Clean` → `📨 Send AI Reply` | `6923342` / `60c0bc9d…` | reached; ID PRESENT | `6923346` sent; `6923347` read | none | English input, MIXED/Bangla output FAIL |
+| TEST-03 | 14:56:09 | `6923405` / `f63d7e34…` | known-product AI/semantic path | `6923413` / `60c0bc9d…` | reached; ID PRESENT | `6923418` sent; `6923422` read | none | known product truth PASS/PARTIAL |
+| TEST-04 | 14:56:52 | `6923435` / `f63d7e34…` | AI → Extract → handoff restore → customer send and alert branch | `6923443` customer; `6923448` admin / `60c0bc9d…` | both reached; IDs PRESENT | `6923451`/`6923452` sent; `6923453`/`6923454` delivered | none | unknown English input, mixed reply and customer telemetry leak FAIL |
+| TEST-05 | 14:57:33 | `6923471` / `f63d7e34…` | known-product semantic path | `6923477` / `60c0bc9d…` | reached; ID PRESENT | `6923468`/`6923469` read | none | authoritative 450 BDT truth PASS |
+| TEST-06 | 14:57:55 | `6923487` / `f63d7e34…` | AI → Extract → `📨 Send AI Reply` | `6923495` / `60c0bc9d…` | reached; ID PRESENT | `6923481` sent; `6923482` delivered; `6923485` read | none | Bangla input, natural Bangla PASS |
+| TEST-07 | 14:58:18 | `6923506` / `f63d7e34…` | AI → Extract → `📨 Send AI Reply` | `6923517` / `60c0bc9d…` | reached; ID PRESENT | `6923501` sent; `6923502` read | none | Banglish input, Bangla-script output FAIL |
+| TEST-08 | 14:58:37 | `6923523` / `f63d7e34…` | AI → Extract → `📨 Send AI Reply` | `6923548` / `60c0bc9d…` | reached; ID PRESENT | `6923522` sent; `6923524` read | none | English after prior non-English, mixed output FAIL |
+| TEST-09 | 14:59:47 | `6923571` / `f63d7e34…` | AI → Extract → handoff restore → customer send and alert branch | `6923576` customer; `6923599` admin / `60c0bc9d…` | both reached; IDs PRESENT | `6923553` sent; later read callbacks observed for both sends | none | English handoff input, Bangla ack and telemetry leak FAIL |
+
+`6923530` was an additional same-window duplicate inbound execution for the
+TEST-08 turn. Its duplicate/idempotency path completed without AI or sender
+nodes; it is not treated as a second customer response.
+
+All primary inbound webhook executions passed the HMAC/signature gate,
+returned HTTP 200, and reached the published rollback gateway. The sender
+returned provider-accepted results with provider IDs. No failed provider
+status was observed. This distinguishes the language/alert failures from a
+transport outage; HTTP 200 and green execution alone were not used as
+acceptance.
+
+### Language producer proof
+
+| surface | producer | ingress mode | model/response evidence | proven cause |
+|---|---|---|---|---|
+| greeting | quick reply → SUB-1 | unset | Latin response | quick path happened to pass |
+| identity | AI Agent → `🧾 Extract & Clean` → SUB-1 | unset | TEST-02 model language `bn`, response MIXED; TEST-07 response MIXED | no deterministic current-turn language contract |
+| known product | AI/`🧾 Extract & Clean` deterministic product gate | unset | product snapshot contained one active P001 at 450 BDT and stock 25; response Latin | product grounding held, language metadata still model-controlled |
+| unknown product | AI → Extract fallback → handoff restore → SUB-1 | unset | response MIXED; `needs_human=true` | unmatched-product fallback inherited non-current language and created a handoff path |
+| policy | AI Agent → Extract → SUB-1 | unset | model language `bn`, response MIXED | memory/model language overrode current English turn |
+| handoff acknowledgement | AI Agent → Extract → handoff restore → SUB-1 | unset | TEST-09 model response BANGLA_SCRIPT while model language was `en` | handoff acknowledgement was not a deterministic customer-language producer |
+
+The rollback baseline did not carry `language_mode` or `language_source` at
+ingress. It relied on the AI Agent output (`bn`/`en`), which was itself
+inconsistent with the current turn and response script. The prior conversation
+history therefore had influence where the current turn had to win.
+
+### Handoff telemetry proof
+
+- TEST-04 and TEST-09 both executed RF1 `📣 Alert Admin`; no WA-03 execution
+  occurred.
+- The alert was passed to old SUB-1 as a separate `admin_alert` send, but the
+  destination was the runtime value copied from
+  `wa_config_cache/__config_snapshot` → `cfg.adminWaId`.
+- Redacted comparison for both tests: runtime config admin destination equals
+  the inbound customer recipient; RF1 alert `to` equals that same recipient.
+- `CUSTOMER_OPERATOR_COLLISION=YES` at the runtime-configured destination.
+- The current Codex process preflight could not read `ENV_ADMIN_IDENTITY`; no
+  environment identity was used to override the runtime collision.
+- The old alert text contained internal `intent=`, `config=`, and `trace=`
+  fields. This is a customer-surface leak caused by destination collision,
+  compounded by an alert payload that was not safe for customer delivery.
+
+### Version truth and rollback
+
+- `RUNTIME_VERSION_MISMATCH=NO` for the failed matrix: every primary RF1
+  execution used published rollback WA-01 `f63d7e34…`; every V2 execution
+  used published rollback SUB-1 `60c0bc9d…`; WA-03 had no execution.
+- The repaired candidate was not live during this matrix. The failure is
+  classified as `ROLLBACK_BASELINE_CURRENT_CONTRACT_FAILURE`, not as proof
+  that the repaired candidate had run in production.
+- `ROLLBACK_USED=YES`: the candidate had already been rolled back before this
+  forensic continuation; no additional production mutation was needed.
+- `ROLLBACK_VERIFIED=YES`: exact active versions, one gateway, one sender,
+  canary inactive, media inactive, and proactive disabled were re-read after
+  repair work. No production gateway or sender was activated.
+
+### Targeted repair frozen inactive
+
+Only the existing inactive family was changed:
+
+1. RF1 `🏁 Winner + Merge` now classifies language from the latest current-turn
+   text instead of concatenated buffered/history text.
+2. RF1 `🧠 Build Prompt` now states a non-negotiable current-turn contract for
+   English, Bangla script, Banglish Latin, explicit switching, and history.
+3. RF1 `🧾 Extract & Clean` now deterministically produces identity, policy,
+   unknown-product fallback, and handoff customer responses in the current
+   language. English policy text is sourced from the authoritative knowledge
+   row; no product facts are hardcoded into the repair.
+4. RF1 exposes `operator_alert_destination` only after verification and
+   customer/operator collision checks; `📣 Alert Admin` uses that canonical
+   field and carries no customer-facing internal diagnostic string.
+5. Existing V2 final context/purpose/collision veto remains in place. No
+   production workflow, media workflow, or proactive path was changed.
+6. The canary was rebound to the final RF1 draft version and left inactive.
+
+Final inactive family:
+
+- RF1 `RF1x7PyBvOOYTB6Z`: `93e9e2dd-52f5-4153-9990-5c6ea29a13a2`
+- V2 `V2mTqvY6wx57jKMg`: `5f2080d4-efe4-4c58-8eab-252c0aae1c48`
+- WA-03 candidate `0Nzkbi3rTdU4Tr6W`: `09153e30-73fc-4e6f-8caf-a8858b084bad`
+- canary `xwa1fKpl0oqvXOKL`: `8b132283-9cce-4811-aabf-e67662c61e47`
+
+### Regression and runtime proof
+
+- Focused acceptance regressions: `25/25`.
+- Full current suites: `176/176`, `31/31`, `21/21`, `4/4`, `31/31`.
+- Candidate RF1/V2/WA-03/canary validation: zero errors and zero warnings.
+- Inactive n8n canary positive: PASS. Negative malformed trace, missing
+  context, provider ID used as internal trace, and wrong candidate binding:
+  PASS (rejected). All reported `provider_side_effect=false`,
+  `customer_state_mutation=false`, `cap_consumed=false`, and
+  `handoff_created=false`.
+- Canary was temporarily active only for the synthetic webhook proof and was
+  immediately restored inactive. No real provider/customer side effect was
+  used.
+
+### Durable state and final status
+
+The release manifest and remediation state were reconciled with current
+candidate/failure overlays; no production pointer was changed to claim
+acceptance. The active baseline remains the rollback family. Historical
+acceptance records remain preserved and are superseded by this section for the
+current targeted-repair state.
+
+SYSTEM_RECOVERY=`SAFE_ROLLBACK_COMPLETE`
+REMEDIATION_LOOP=`CLOSED_CURRENT_SCOPE=NO`
+CURRENT_TEXT_PRODUCT_BASELINE=`PREVIOUS_BASELINE_ACTIVE_NOT_CUSTOMER_ACCEPTED`
+ROLLBACK_READY=`YES`
+READY_FOR_NEW_WORKFLOW_BUILDING=`NO`
+READY_FOR_ONE_FINAL_ACCEPTANCE_ATTEMPT=`YES_AFTER_SECURE_IDENTITY_PREFLIGHT`
+CANARY_ACTIVE=`NO`
+MEDIA_ACTIVE=`NO`
+PROACTIVE_ACTIVE=`NO`
+PUSH_PERFORMED=`NO`
+
+Final targeted-repair verdict:
+
+`TARGETED_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`
+
+The one remaining gate is a fresh secure distinct-identity preflight followed
+by one final bounded customer matrix. Do not promote in this repair session,
+create another candidate, or restart historical Prompt-X stages.
+
+### Reference notes
+
+- n8n’s current environment documentation distinguishes the saved workflow
+  from the published workflow; this record therefore uses live active-version
+  readback for runtime claims: https://docs.n8n.io/source-control-environments/create-environments/
+- n8n execution documentation distinguishes retrying with the current saved
+  workflow from retrying with the original workflow; this is why historical
+  executions are correlated to their runtime version rather than replayed:
+  https://docs.n8n.io/workflows/executions/all-executions/
+- Meta’s maintained WhatsApp examples document the outbound `messages[].id`
+  response shape; provider status callbacks remain the final delivery evidence:
+  https://www.postman.com/meta/whatsapp-business-platform/documentation/wlk6lh4/

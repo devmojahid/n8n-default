@@ -3,8 +3,8 @@
 date: 2026-08-20
 environment: https://vibeacademy.cloud via n8n-local
 release_scope: SUPERVISED_ONE_BUSINESS_TEXT_PRODUCT_SUPPORT
-status: TECHNICAL_RECOVERY_COMPLETE_EXTERNAL_ACTION_REQUIRED
-current_text_product_baseline: NOT_CUSTOMER_ACCEPTED
+status: SAFE_ROLLBACK_AFTER_MANDATORY_CUSTOMER_FAILURE
+current_text_product_baseline: PREVIOUS_BASELINE_ACTIVE_NOT_CUSTOMER_ACCEPTED
 rollback_ready: YES
 push_performed: NO
 
@@ -42,10 +42,10 @@ The one selected inactive family is technically frozen; it is not customer-accep
 
 | component | id | version | state |
 |---|---|---|---|
-| RF1 gateway | `RF1x7PyBvOOYTB6Z` | `adddd2aa-df38-4c61-9239-1cd0a9350cfc` | inactive |
+| RF1 gateway | `RF1x7PyBvOOYTB6Z` | `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` | inactive |
 | V2 sender | `V2mTqvY6wx57jKMg` | `5f2080d4-efe4-4c58-8eab-252c0aae1c48` | inactive |
 | WA-03 candidate | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` | inactive |
-| contract canary | `xwa1fKpl0oqvXOKL` | `fe742cf3-460b-419a-9bb6-0d5b6e007047` | inactive |
+| contract canary | `xwa1fKpl0oqvXOKL` | `8b132283-9cce-4811-aabf-e67662c61e47` | inactive |
 | media SUB-2 | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | inactive |
 
 # Accepted Customer Behavior
@@ -97,16 +97,88 @@ external_observability_and_full_legal_retention: deferred
 
 # Last Recovery
 
-candidate: RF1 `adddd2aa-df38-4c61-9239-1cd0a9350cfc` + V2 `5f2080d4-efe4-4c58-8eab-252c0aae1c48` + WA-03 `09153e30-73fc-4e6f-8caf-a8858b084bad`
-candidate_changes: RF1 exact inbound ID reconstruction and validated context-status propagation; V2 rejects explicit provider errors even when an ID is present and derives breaker success only from validated acceptance; canary rebound to exact versions
-offline_tests: 176/176, 31/31, 21/21, 4/4, 31/31, 21/21
-canary: PASS positive and five negative synthetic cases; restored inactive
-customer_acceptance: NOT_OPENED; distinct identity missing
-result: EXTERNAL_ACTION_REQUIRED_ONCE
+candidate: RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` + V2 `5f2080d4-efe4-4c58-8eab-252c0aae1c48` + WA-03 `09153e30-73fc-4e6f-8caf-a8858b084bad`
+candidate_changes: RF1 current-turn language precedence, deterministic identity/policy/handoff response surfaces, canonical collision-checked operator destination, and V2-bound telemetry isolation; canary rebound to exact versions
+offline_tests: 176/176, 31/31, 21/21, 4/4, 31/31, 25/25
+canary: PASS positive and four negative synthetic cases after final version rebinding; restored inactive
+customer_acceptance: FAILED_MANDATORY_CURRENT_SCOPE_BEHAVIOR; candidate was not live
+result: TARGETED_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE
 evidence_file: `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`
 state_file: `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`
 manifest: `release-manifest.json`
 commit: e34f0fc (recovery handoff and evidence baseline)
+
+## Current Superseding State — Live Acceptance Forensic + Targeted Repair
+
+updated: `2026-08-20`
+status: `TARGETED_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`
+production_state: `SAFE_ROLLBACK_BASELINE_ACTIVE`
+customer_acceptance: `FAILED_MANDATORY_CURRENT_SCOPE_BEHAVIOR`
+
+The live customer matrix was stopped after TEST-09. The failing executions were
+on the verified rollback baseline, not on the inactive candidate. All primary
+inbound turns reached the published WA-01 gateway and the old SUB-1 sender;
+provider acceptance and status callbacks were present. This was a candidate
+logic/contract defect plus a runtime-configured operator/customer collision,
+not an inbound transport outage.
+
+### Proven causes
+
+- Language: the rollback baseline had no deterministic `language_mode` at
+  ingress. The AI Agent and `🧾 Extract & Clean` allowed memory/model language
+  output to determine the customer response. Current English turns therefore
+  produced Bangla/mixed output, Banglish produced Bangla script, and an English
+  handoff received Bangla.
+- Handoff telemetry: TEST-04 and TEST-09 executed RF1 `📣 Alert Admin`, which
+  called old SUB-1 with `purpose=admin_alert`. Its destination came from
+  `wa_config_cache/__config_snapshot` → `cfg.adminWaId` and matched the
+  customer recipient. The internal alert consequently appeared in the
+  customer chat. WA-03 did not execute.
+
+### Frozen corrected family
+
+| component | workflow | exact inactive draft version |
+|---|---|---|
+| RF1 gateway | `RF1x7PyBvOOYTB6Z` | `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` |
+| V2 sender | `V2mTqvY6wx57jKMg` | `5f2080d4-efe4-4c58-8eab-252c0aae1c48` |
+| WA-03 candidate | `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` |
+| canary | `xwa1fKpl0oqvXOKL` | `8b132283-9cce-4811-aabf-e67662c61e47` |
+
+RF1 now classifies language from the latest current-turn text, carries that
+decision through context boundaries, uses deterministic identity/policy and
+handoff customer surfaces, and exposes an operator destination only after a
+collision/verification gate. V2 independently rejects an invalid or colliding
+admin surface. No candidate was promoted after this repair.
+
+### Verification
+
+- Superseding suites: `176/176`, `31/31`, `21/21`, `4/4`, `31/31`, `25/25`.
+- Candidate validation: RF1, V2, WA-03, and canary all `0 errors / 0 warnings`.
+- Inactive n8n canary: positive PASS; malformed trace, missing context,
+  provider-ID-as-trace, and wrong-binding negatives PASS; no provider side
+  effect, customer-state mutation, cap consumption, or handoff creation.
+- Live rollback readback: one active inbound gateway at
+  `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`, one active sender at
+  `60c0bc9d-5e08-444a-b102-1b05abf6f185`, rollback WA-03 at
+  `68bc2079-0702-493c-95c4-476961998fa6`, canary/media/candidate family
+  inactive, proactive disabled.
+- Current process preflight: `CUSTOMER_TEST_IDENTITY_MISSING`; no new
+  acceptance window was opened during targeted repair.
+
+### State
+
+SYSTEM_RECOVERY=`SAFE_ROLLBACK_COMPLETE`
+REMEDIATION_LOOP=`CLOSED_CURRENT_SCOPE=NO`
+CURRENT_TEXT_PRODUCT_BASELINE=`PREVIOUS_BASELINE_ACTIVE_NOT_CUSTOMER_ACCEPTED`
+ROLLBACK_READY=`YES`
+READY_FOR_NEW_WORKFLOW_BUILDING=`NO`
+READY_FOR_ONE_FINAL_ACCEPTANCE_ATTEMPT=`YES_AFTER_SECURE_IDENTITY_PREFLIGHT`
+PUSH_PERFORMED=`NO`
+
+Next action is one final bounded customer acceptance using the exact frozen
+family after the secure distinct identity preflight is available. Do not
+promote it in the repair session, restart historical Prompt-X work, or create
+another candidate.
 
 ## Current Superseding State — Mandatory Acceptance Failure
 
