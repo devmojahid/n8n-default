@@ -39,7 +39,7 @@ Current live active versions exactly match the historically expected rollback fa
 
 ## LAST_COMMIT
 
-2130a63 docs(wa-p4): update recovery ledger commit pointer (pre-final reconciliation commit)
+313caf2 docs(test): freeze prompt4 inactive approval gate
 
 ## PUSH_PERFORMED
 
@@ -56,3 +56,4 @@ NO
 - 2026-08-20T09:49:00Z: Final read-only sweep passed JSON parsing and diff-check; n8n-local remains healthy with 21 workflows/8 active/13 inactive, all Prompt-4 candidates inactive, and no duplicate gateway. Preflight returned only redacted `CUSTOMER_TEST_IDENTITY_MISSING`. Current tables were preserved (buffer 13/4 synthetic/4 unprocessed, one expired lease, one queued handoff, 49 status rows); no cleanup or production mutation occurred.
 - 2026-08-20T10:26:31Z: Final inactive repair freeze. V2 provider-ID validation was corrected to reject actual control characters, then read back as version `0eacfedb-9a74-475c-b4af-d8eb392c77fb`/history 862/revision 45. The canary was rebound to RF1 `3b549fa3-5003-41d8-ab33-ea8cf3122edb`, V2 `0eacfedb-9a74-475c-b4af-d8eb392c77fb`, and WA-03 `09153e30-73fc-4e6f-8caf-a8858b084bad`; it read back inactive as `b84bfe9d-44f8-4fd6-b115-97a10d5439d9`/history 863/revision 63. RF1/V2/WA-03/canary validation returned zero errors and warnings; all offline suites passed, but no candidate execution occurred. The prior owner approval is invalidated; no promotion/window/customer test was attempted.
 - 2026-08-20T10:27:12Z: The n8n-local synthetic canary trigger refused both positive and negative webhook attempts because the canary is inactive. Activation was deliberately not attempted because the functional candidate family requires new exact owner approval. Current canary evidence remains E0/E1 structural only; no provider/customer side effect occurred.
+- 2026-08-20T10:29:00Z: Bounded state, evidence, test, manifest, plan, human-action, changelog, and reusable-lesson updates committed as `313caf2`. The untracked owner plan `the-latest-plan-prompt.md` was deliberately not staged. Push remains `NO`.
