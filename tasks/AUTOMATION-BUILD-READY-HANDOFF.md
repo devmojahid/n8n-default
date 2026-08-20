@@ -106,4 +106,4 @@ result: EXTERNAL_ACTION_REQUIRED_ONCE
 evidence_file: `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`
 state_file: `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`
 manifest: `release-manifest.json`
-commit: PENDING_LOCAL_COMMIT
+commit: e34f0fc (recovery handoff and evidence baseline)

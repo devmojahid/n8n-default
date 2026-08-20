@@ -6,6 +6,7 @@ target_instance: https://vibeacademy.cloud
 management_route: n8n-local
 release_scope: SUPERVISED_ONE_BUSINESS_TEXT_PRODUCT_SUPPORT
 captured_at_utc: 2026-08-20T13:02:28Z
+commit: e34f0fc
 push_performed: NO
 
 ## Starting Live State
