@@ -1795,15 +1795,21 @@
       "context_contract_runtime": "4/4",
       "systemic_contract": "31/31",
       "aug20_regressions": "25/25",
+      "acceptance_identity": "11/11",
       "n8n_runtime_validation": "RF1/V2/WA03/CANARY and active WA01/SUB1/WA03: zero errors and zero warnings",
       "synthetic_canary": "PASS positive; PASS malformed trace, missing context, provider ID as trace, wrong binding, and provider-ID mismatch negatives; no provider/customer/cap/state side effect"
     },
     "customer_identity_gate": {
-      "admin_test_identity": "APPROVED_DISTINCT_IDENTITY_USED_FOR_FAILED_MATRIX; CURRENT_REPAIR_PROCESS_PREFLIGHT_MISSING",
-      "customer_test_identity": "APPROVED_DISTINCT_IDENTITY_USED_FOR_FAILED_MATRIX; CURRENT_REPAIR_PROCESS_PREFLIGHT_MISSING",
-      "distinct_identity": "USED_FOR_FAILED_MATRIX; RECHECK_REQUIRED_BEFORE_FINAL_ATTEMPT",
-      "preflight": "CUSTOMER_TEST_IDENTITY_MISSING",
-      "acceptance_window": "CLOSED_AFTER_MANDATORY_FAILURE; NO_NEW_WINDOW_OPENED"
+      "identity_source": "SIGNED_RUNTIME_INBOUND",
+      "binding_before_first_message": "PENDING_FIRST_SIGNED_INBOUND_ALLOWED",
+      "customer_test_wa_id": "OPTIONAL_COMPATIBILITY_OVERRIDE_NOT_RUNTIME_SOURCE",
+      "admin_wa_id": "OPTIONAL_COMPATIBILITY_OVERRIDE_NOT_RUNTIME_SOURCE",
+      "operator_identity_source": "wa_config_cache/__config_snapshot.domains.config.adminWaId",
+      "operator_destination_current_runtime_status": "UNVERIFIED; operator alert fails closed",
+      "collision_guard": "RUNTIME_BOUND_FINGERPRINT_COMPARISON_FAIL_CLOSED",
+      "raw_identity_persisted": false,
+      "preflight": "OPEN_WINDOW_ALLOWED_WHILE_IDENTITY_BINDING_PENDING",
+      "acceptance_window": "NO_NEW_WINDOW_OPENED; TOOLING_CONTRACT_UPDATED"
     },
     "state_and_cleanup": "Canary restored inactive; no ambiguous customer/state rows deleted; existing buffer, handoff, status, error, and alert rows preserved",
     "security_change": "Tracked opencode.json credential literals replaced with environment references; no credential rotation",

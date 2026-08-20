@@ -84,7 +84,7 @@ One latest coherent inactive family was selected; no replacement family was crea
 
 - HMAC/signature, opt-out, admin guard, ownership veto, prompt-injection, telemetry isolation, and provider/status contracts pass the current offline suites and structural readback.
 - Meta’s webhook contract uses the signed raw request boundary; the current WhatsApp flow preserves that HMAC gate. [Meta webhook signature reference](https://whatsapp.github.io/WhatsApp-Nodejs-SDK/api-reference/webhooks/start/)
-- `ADMIN_WA_ID` and `CUSTOMER_TEST_WA_ID` were absent from both the process and approved local environment. Canonical preflight result: `CUSTOMER_TEST_IDENTITY_MISSING`.
+- Historical pre-change evidence: `ADMIN_WA_ID` and `CUSTOMER_TEST_WA_ID` were absent from both the process and approved local environment, and the old preflight returned `CUSTOMER_TEST_IDENTITY_MISSING`. This is superseded by the runtime-binding contract recorded below.
 - No real customer acceptance window was opened. No real customer/provider send was initiated by this recovery.
 - Existing audit findings for inactive test/utility webhooks and deferred media paths were not promoted into this text release. The tracked config-secret finding was handled by environment externalization without rotation.
 
@@ -371,7 +371,7 @@ REMEDIATION_LOOP=`CLOSED_CURRENT_SCOPE=NO`
 CURRENT_TEXT_PRODUCT_BASELINE=`PREVIOUS_BASELINE_ACTIVE_NOT_CUSTOMER_ACCEPTED`
 ROLLBACK_READY=`YES`
 READY_FOR_NEW_WORKFLOW_BUILDING=`NO`
-READY_FOR_ONE_FINAL_ACCEPTANCE_ATTEMPT=`YES_AFTER_SECURE_IDENTITY_PREFLIGHT`
+READY_FOR_ONE_FINAL_ACCEPTANCE_ATTEMPT=`YES_AFTER_SIGNED_RUNTIME_IDENTITY_BINDING`
 CANARY_ACTIVE=`NO`
 MEDIA_ACTIVE=`NO`
 PROACTIVE_ACTIVE=`NO`
@@ -381,9 +381,37 @@ Final targeted-repair verdict:
 
 `TARGETED_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`
 
-The one remaining gate is a fresh secure distinct-identity preflight followed
-by one final bounded customer matrix. Do not promote in this repair session,
-create another candidate, or restart historical Prompt-X stages.
+The one remaining gate is one authorized window followed by first-signed-runtime
+identity binding and the final bounded customer matrix. Do not promote in this
+repair session, create another candidate, or restart historical Prompt-X stages.
+
+## Acceptance identity tooling change — 2026-08-20
+
+This bounded change removes the shell identity requirement without changing
+the WhatsApp business workflows or production state.
+
+- `CUSTOMER_TEST_WA_ID` and `ADMIN_WA_ID` are optional compatibility overrides,
+  never runtime identity sources or mandatory gates.
+- The pre-window state is `PENDING_FIRST_SIGNED_INBOUND` and may pass while the
+  acceptance window is open.
+- The first signed runtime message binds the normalized inbound sender and
+  persists only SHA-256 fingerprints plus sanitized status fields.
+- The canonical RF1 operator source was freshly read as
+  `wa_config_cache/__config_snapshot.domains.config.adminWaId`. The current
+  snapshot has an operator value but does not mark the destination explicitly
+  verified, so operator alert dispatch remains fail-closed until a verified
+  runtime destination is present.
+- Collision comparison is fingerprint-based. A collision suppresses the
+  operator alert and leaves the customer acknowledgement as the only customer
+  surface. Internal handoff telemetry is rejected by the customer-surface
+  guard.
+- Deterministic acceptance identity tests: `11/11`; no n8n workflow write,
+  activation, provider send, media change, proactive change, or raw identity
+  persistence occurred.
+- Existing HMAC raw-byte fixtures, policy gate, and owner-state regression
+  suites also passed; the acceptance-only change did not weaken those guards.
+
+Tooling verdict: `ENV_IDENTITY_DEPENDENCY_REMOVED=YES`.
 
 ### Reference notes
 

@@ -48,6 +48,25 @@ The one selected inactive family is technically frozen; it is not customer-accep
 | contract canary | `xwa1fKpl0oqvXOKL` | `8b132283-9cce-4811-aabf-e67662c61e47` | inactive |
 | media SUB-2 | `6Ge4MJ3DgB9xKEYo` | `4039e693-e3ee-434e-a840-6294eb139461` | inactive |
 
+# Acceptance Identity
+
+identity_source: SIGNED_RUNTIME_INBOUND
+identity_binding_before_first_message: PENDING_FIRST_SIGNED_INBOUND
+operator_identity_source: `wa_config_cache/__config_snapshot.domains.config.adminWaId`
+collision_guard: RUNTIME_BOUND_FINGERPRINT_COMPARISON_FAIL_CLOSED
+raw_identity_persisted: NO
+
+`CUSTOMER_TEST_WA_ID` and `ADMIN_WA_ID` are optional compatibility overrides
+only. They are not acceptance gates and are never used as the customer or
+operator identity. An open acceptance window may remain pending until RF1
+produces the first valid signed inbound runtime envelope. The acceptance
+binding stores only identity fingerprints and status fields.
+
+After binding, operator-alert-capable paths require `BOUND`, a verified
+canonical runtime operator destination, and `CUSTOMER_OPERATOR_COLLISION=NO`.
+Missing or unverified operator configuration suppresses the operator alert;
+the clean customer acknowledgement remains a separate surface.
+
 # Accepted Customer Behavior
 
 The following are the target/current-candidate contract results; final customer acceptance is pending one distinct non-operator identity.
@@ -80,9 +99,21 @@ external_observability_and_full_legal_retention: deferred
 - Existing buffer, handoff, status, alert, and error rows were preserved because ownership was not certain.
 - The security scan’s unauthenticated-webhook findings for utilities/test workflows remain separate from the HMAC-protected WhatsApp path and are not activated.
 
-# External Gate — One Action
+# Acceptance Gate — Runtime Binding
 
-`CUSTOMER_TEST_WA_ID` and `ADMIN_WA_ID` are absent from the process and approved local environment. The canonical preflight returns `CUSTOMER_TEST_IDENTITY_MISSING`. Configure one distinct non-operator customer identity through the approved secure launcher/environment mechanism; do not paste values into chat or the repository. Then run the preflight and only the bounded customer matrix.
+Open the authorized window with the current window controls. The canonical
+preflight may return `pass=true` with
+`IDENTITY_BINDING=PENDING_FIRST_SIGNED_INBOUND`; this is expected. After the
+first valid signed inbound reaches the verified RF1 runtime path, pass its
+runtime envelope and the current `wa_config_cache/__config_snapshot` into the
+acceptance binder. Persist only the sanitized fingerprint state, then require
+`IDENTITY_BINDING=BOUND`, `OPERATOR_DESTINATION=VERIFIED`, and
+`CUSTOMER_OPERATOR_COLLISION=NO` before operator-alert-capable tests.
+
+Do not use customer chat text as identity. Do not copy raw WhatsApp identities
+into Git, Markdown, logs, evidence, or chat. If the canonical operator
+destination is missing, unverified, or collides, suppress the operator alert
+and keep only the clean customer acknowledgement.
 
 # New Workflow Development Rules
 
@@ -99,9 +130,10 @@ external_observability_and_full_legal_retention: deferred
 
 candidate: RF1 `93e9e2dd-52f5-4153-9990-5c6ea29a13a2` + V2 `5f2080d4-efe4-4c58-8eab-252c0aae1c48` + WA-03 `09153e30-73fc-4e6f-8caf-a8858b084bad`
 candidate_changes: RF1 current-turn language precedence, deterministic identity/policy/handoff response surfaces, canonical collision-checked operator destination, and V2-bound telemetry isolation; canary rebound to exact versions
-offline_tests: 176/176, 31/31, 21/21, 4/4, 31/31, 25/25
+offline_tests: 176/176, 31/31, 21/21, 4/4, 31/31, 25/25, acceptance_identity 11/11
 canary: PASS positive and four negative synthetic cases after final version rebinding; restored inactive
 customer_acceptance: FAILED_MANDATORY_CURRENT_SCOPE_BEHAVIOR; candidate was not live
+acceptance_identity: SIGNED_RUNTIME_INBOUND; shell identity variables optional
 result: TARGETED_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE
 evidence_file: `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`
 state_file: `tasks/WHATSAPP-PRODUCTION-REMEDIATION-STATE.json`
@@ -162,8 +194,8 @@ admin surface. No candidate was promoted after this repair.
   `60c0bc9d-5e08-444a-b102-1b05abf6f185`, rollback WA-03 at
   `68bc2079-0702-493c-95c4-476961998fa6`, canary/media/candidate family
   inactive, proactive disabled.
-- Current process preflight: `CUSTOMER_TEST_IDENTITY_MISSING`; no new
-  acceptance window was opened during targeted repair.
+- Current acceptance preflight now permits an open window in
+  `PENDING_FIRST_SIGNED_INBOUND`; no raw shell identity is required.
 
 ### State
 
@@ -172,13 +204,14 @@ REMEDIATION_LOOP=`CLOSED_CURRENT_SCOPE=NO`
 CURRENT_TEXT_PRODUCT_BASELINE=`PREVIOUS_BASELINE_ACTIVE_NOT_CUSTOMER_ACCEPTED`
 ROLLBACK_READY=`YES`
 READY_FOR_NEW_WORKFLOW_BUILDING=`NO`
-READY_FOR_ONE_FINAL_ACCEPTANCE_ATTEMPT=`YES_AFTER_SECURE_IDENTITY_PREFLIGHT`
+READY_FOR_ONE_FINAL_ACCEPTANCE_ATTEMPT=`YES_AFTER_SIGNED_RUNTIME_IDENTITY_BINDING`
 PUSH_PERFORMED=`NO`
 
 Next action is one final bounded customer acceptance using the exact frozen
-family after the secure distinct identity preflight is available. Do not
-promote it in the repair session, restart historical Prompt-X work, or create
-another candidate.
+family after the first valid signed runtime inbound binds the acceptance
+identity and the canonical operator collision gate passes. Do not promote it
+in the repair session, restart historical Prompt-X work, or create another
+candidate.
 
 ## Current Superseding State — Mandatory Acceptance Failure
 

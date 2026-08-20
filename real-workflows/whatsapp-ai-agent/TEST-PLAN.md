@@ -16,8 +16,9 @@ inactive recovery family is RF1
 `8b132283-9cce-4811-aabf-e67662c61e47`; all remain inactive/unpublished.
 
 Current regression results are `176/176`, `31/31`, `21/21`, `4/4`, `31/31`,
-and `25/25` for controls, candidate stabilization, continuity, context
-runtime, systemic contract, and the current Aug-20 regressions. n8n runtime validation
+`25/25`, and `11/11` for controls, candidate stabilization, continuity,
+context runtime, systemic contract, current Aug-20 regressions, and the
+acceptance identity contract. n8n runtime validation
 returned zero errors and zero warnings for the candidate family and active core
 readback. The side-effect-free canary passed one positive and four negative
 synthetic cases, then returned inactive.
@@ -33,10 +34,33 @@ primary turns, but failed mandatory current-scope language fidelity and
 customer/operator telemetry isolation. The runtime-configured operator
 destination collided with the customer identity, while provider acceptance
 and status callbacks proved transport was working. The candidate was not live
-for that matrix and was not promoted after repair. The canonical preflight in
-the repair process fails closed with `CUSTOMER_TEST_IDENTITY_MISSING`; no new
-acceptance window was opened. Do not restart old Prompt-X stages or create
-another candidate family.
+for that matrix and was not promoted after repair. Acceptance identity now
+binds from the first valid signed inbound runtime envelope; shell identity
+variables are optional compatibility overrides and are not gates or runtime
+sources. Do not restart old Prompt-X stages or create another candidate family.
+
+## Acceptance identity contract — current
+
+`prompt4-acceptance-preflight.mjs` may pass an open window while reporting
+`identity_binding=PENDING_FIRST_SIGNED_INBOUND`. The first valid signed
+message envelope from the verified RF1 webhook path binds the customer using
+the normalized inbound sender (`from`/`wa_id`/`customer_key`) and stores only a
+SHA-256 fingerprint plus sanitized attempt status. Chat text is never used as
+identity.
+
+The operator destination is read only from
+`wa_config_cache/__config_snapshot.domains.config.adminWaId`, the same runtime
+config path used by RF1. Operator alert dispatch is allowed only when the
+runtime destination is explicitly verified and its fingerprint differs from
+the bound customer fingerprint. Missing or unverified configuration, or a
+collision, fails closed and leaves the customer acknowledgement as a separate
+surface. Raw customer/operator identities are not persisted or printed.
+
+Deterministic coverage: `prompt4-acceptance-identity.mjs` (`11/11`) covers no
+environment variables, first signed inbound binding, first-only binding,
+canonical operator resolution, distinct/colliding identities, missing or
+unverified operator configuration, raw-ID absence, and customer/operator
+surface separation.
 
 Current evidence: `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`.
 Current handoff: `tasks/AUTOMATION-BUILD-READY-HANDOFF.md`.

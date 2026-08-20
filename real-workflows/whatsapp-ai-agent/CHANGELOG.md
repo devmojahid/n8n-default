@@ -1,5 +1,17 @@
 # Changelog — WhatsApp AI Agent
 
+## 2026-08-20 — Acceptance identity bound to verified runtime inbound
+
+- Removed the mandatory acceptance dependency on `CUSTOMER_TEST_WA_ID` and
+  `ADMIN_WA_ID`; both remain optional compatibility overrides only.
+- Added a first-signed-inbound binding contract that stores only customer and
+  provider fingerprints, never raw identities, and reads the RF1 operator
+  destination from `wa_config_cache/__config_snapshot.domains.config.adminWaId`.
+- Added fail-closed collision/unverified-destination decisions and deterministic
+  customer/operator surface-isolation coverage (`11/11`). No WhatsApp business
+  workflow, media path, proactive path, credential, or production activation
+  changed. Push: **NO**.
+
 ## 2026-08-20 — Current-scope recovery handoff
 
 - Fresh `n8n-local` readback confirmed the active rollback family, one active WhatsApp gateway, one active sender, current product snapshot, and exact inactive RF1/V2/WA-03/canary versions.
