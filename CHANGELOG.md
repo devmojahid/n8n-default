@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-08-20 — Prompt-4 Wave-A/B3 gate reconciliation
+
+- Correlated the real Aug-20 baseline executions: transport and provider status
+  are alive, while the legacy active family still shows language-fidelity
+  regressions. The visible internal handoff metadata is classified as an
+  admin/operator identity collision, not accepted as a distinct-customer leak.
+- Re-read the exact approved inactive family, rollback, HMAC/signature,
+  ownership/opt-out vetoes, canary isolation, and duplicate-path state.
+- Protected promotion remains blocked because no distinct non-operator customer
+  identity or durable acceptance window is present. No n8n activation, provider
+  send, or P1-21 work occurred.
+
 ## 2026-08-20 — Fresh Codex Prompt-4 recovery reconciliation
 
 - Reconciled the live n8n-local inventory and confirmed production remains on the verified WA-01,

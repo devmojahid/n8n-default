@@ -283,3 +283,25 @@ until the owner supplies all of the following once, through the approved secure 
 
 Current safe state: active rollback baseline unchanged; candidates and canary inactive; media and
 proactive messaging inactive/out of scope; no provider/customer acceptance claimed; P1-21 not started.
+
+## Current owner action — non-operator identity gate — 2026-08-20T09:47:35Z
+
+`HUMAN_ACTION_REQUIRED_NON_OPERATOR_TEST_IDENTITY`
+
+The Aug-20 signed inbound evidence is real, but every observed sender matched
+the configured admin/operator identity. That identity is intentionally blocked
+by the owner guard and cannot serve as the Prompt-4 customer acceptance
+identity. The current protected preflight also has no `CUSTOMER_TEST_WA_ID`
+or durable acceptance window.
+
+Owner action, once only:
+
+1. Configure one distinct non-operator customer test identity through the
+   approved secure runtime/env mechanism consumed by
+   `prompt4-acceptance-preflight.mjs`.
+2. Do not paste the raw number into chat, Git, Markdown, screenshots, or logs.
+
+After that secure configuration is present, Codex will re-run the Boolean-only
+identity gate, persist one exact 30-minute window, and continue the already
+approved current family if every other gate still matches. No customer matrix
+should be sent until Codex explicitly opens that window.

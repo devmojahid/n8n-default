@@ -1554,6 +1554,14 @@ close E2/E3/E4/E5 gates. The acceptance preflight fails closed because `CUSTOMER
 missing. No production promotion, provider/customer action, media activation, proactive messaging,
 or P1-21 execution is authorized by this run.
 
-Next action: obtain one fresh exact P4-ACT-001 approval for the current RF1/V2/WA-03/canary family,
-one distinct non-operator test identity, and one durable 30-minute window. Then run the signed smoke
-and protected matrix once; stop and roll back on the first mandatory failure.
+Next action: the latest owner packet supplies exact approval for the current RF1/V2/WA-03/canary
+family. Obtain one distinct non-operator test identity and one durable 30-minute window. Then run
+the signed smoke and protected matrix once; stop and roll back on the first mandatory failure.
+
+## Current owner-authorized identity gate — 2026-08-20T09:47:35Z
+
+Wave-A execution correlation confirms that the Aug-20 screenshots came from
+the configured admin/operator identity. The screenshots are baseline
+regression evidence, not customer acceptance evidence. Protected promotion is
+not allowed until the secure non-operator identity gate passes; P1-21 remains
+outside this run.

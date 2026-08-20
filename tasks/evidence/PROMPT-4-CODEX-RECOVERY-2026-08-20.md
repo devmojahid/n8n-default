@@ -90,3 +90,75 @@ no promotion or acceptance attempt was made.
 
 Final state for this record: `PROMPT_4_NEW_VERSION_APPROVAL_REQUIRED`. Production remains on the
 verified rollback baseline; media and proactive messaging remain outside scope; P1-21 was not started.
+
+## Wave-A current Aug-20 baseline addendum — 2026-08-20T09:40:50Z
+
+This addendum supersedes the earlier “no recent execution” observation in this same recovery
+record. It is a sanitized baseline correlation, not Prompt-4 candidate acceptance evidence.
+
+- `LIVE_BASELINE_TRANSPORT=ALIVE`.
+- `LIVE_BASELINE_BEHAVIOR=FAILING_PROMPT4_REGRESSIONS` on the legacy active family.
+- WA-01 inbound executions in the search window: `6908793`, `6908818`, `6908833`, `6908864`,
+  `6908884`, `6908903`, `6908927`, `6908950`, `6908973`.
+- SUB-1 provider-send executions observed for the same sequence included `6908800`, `6908824`,
+  `6908842`, `6908873`, `6908892`, `6908910`, `6908932`, `6908956`, `6908981`, `6908849`,
+  `6908940`, and `6908985`.
+- Async projection executions were observed; no WA-03 production/candidate execution was found in
+  the inspected window. Status callbacks included sent/read records and no observed failed status.
+- All nine observed inbound sender identities matched the configured admin/operator identity. The
+  screenshot-visible internal handoff metadata is therefore classified as
+  `ADMIN_OPERATOR_COLLISION`, not accepted as a distinct-customer telemetry test. The owner/admin
+  guard was not weakened.
+- Legacy baseline language findings: clear English identity/product/return-policy turns produced
+  mixed or Bangla-script output; the Banglish Latin turn produced mixed/Bangla-script output; the
+  English handoff turn produced Bangla-script acknowledgement. These are real baseline regressions
+  and are not candidate acceptance evidence.
+- The authoritative active product cache contains `Sample T-Shirt (Red)` and does not contain
+  Havit H2002D Gaming Headset. Havit behavior must remain unknown/unconfirmed without invention.
+- Provider acceptance/status evidence exists for the legacy sender path, but the accepted operator
+  identity makes it ineligible for current customer matrix evidence. Direct trace-to-status joins
+  remain limited because the status table does not expose an internal trace field.
+
+## Current Wave-A disposition
+
+- Exact user-approved candidate family remains unchanged and inactive:
+  RF1 `356f315b…`, V2 `12c9511d…`, WA-03 `09153e30…`, canary `0c9fdf96…`; SUB-2 `4039e693…`
+  remains inactive.
+- Fresh owner approval is valid for that exact family, but the protected acceptance gate is
+  `BLOCKED_EXTERNAL` until a distinct non-operator customer identity is configured through the
+  approved secure runtime mechanism.
+- No production activation, workflow/table mutation, provider send, acceptance window, destructive
+  cleanup, or P1-21 execution occurred in this wave.
+
+## B3 release/security challenge addendum — 2026-08-20T09:47:35Z
+
+This is a read-only release/security challenge. It does not authorize or perform
+activation, deactivation, promotion, credential, table, or state mutation.
+
+- Exact active production readback still matches the verified rollback family.
+- RF1 current draft `356f315b…` remains inactive; history 854/revision 54 is the
+  base snapshot plus three scoped patch operations that reconstruct the repaired
+  context-contract code. The older raw snapshot identifier is not treated as the
+  current repaired draft.
+- Canary `0c9fdf96…` remains inactive; history 855/revision 60 binds the current
+  RF1/V2/WA-03 family and has no credentials, provider nodes, Data Table writes,
+  or external side-effect nodes.
+- Active/candidate HMAC and signature routing, opt-out routing, admin/owner
+  routing, final ownership veto, and V2 final side-effect veto were structurally
+  re-read. No literal secret value was printed.
+- No duplicate active WhatsApp gateway or shared sender exists. SUB-2, canary,
+  media, and proactive paths remain inactive.
+- `release-manifest.json` still contains historical superseded acceptance fields;
+  the current recovery overlay is the applicable record until reconciled.
+- A pre-existing tracked Bearer credential pattern was detected at
+  `opencode.json:31`; the value was not printed or changed. This requires a
+  separate secure owner decision and is not silently rotated in Prompt 4.
+- Protected promotion is not allowed: `CUSTOMER_TEST_WA_ID` and the required
+  durable acceptance window are absent, and the Aug-20 sender is the configured
+  admin/operator identity.
+- Final read-only table counts: `wa_buffer` 13 rows (4 synthetic Prompt-4 rows,
+  4 unprocessed), one expired lease, one queued handoff, and 49 status rows.
+  No cleanup was performed because identity ownership is not safe to infer.
+
+`B3_DISPOSITION=BLOCKED_EXTERNAL_OPERATOR_IDENTITY`
+`P1_21_EXECUTED=NO`

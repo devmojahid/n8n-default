@@ -914,3 +914,13 @@ Fresh offline results: Prompt-4 controls `176/176`, stabilization `31/31`, conte
 offline evidence. No recent WA-01/SUB-1/WA-03 execution exists for this run, so E2/E3/E4/E5
 acceptance is not claimed. A distinct non-operator customer identity and a durable 30-minute window
 are still required before any protected acceptance attempt.
+
+## Current owner-authorized identity gate — 2026-08-20T09:47:35Z
+
+Wave-A execution correlation confirms the Aug-20 screenshots came from the
+configured admin/operator identity. They are baseline regression evidence, not
+customer acceptance evidence. The active rollback family is healthy at the
+transport level, but current-turn language fidelity remains a legacy-baseline
+regression. Prompt-4 promotion is blocked until a distinct non-operator test
+identity is configured through the secure runtime mechanism. Do not send the
+Prompt-4 matrix or open an acceptance window before the Boolean preflight passes.

@@ -1,5 +1,14 @@
 # Changelog — WhatsApp AI Agent
 
+## 2026-08-20 — Prompt-4 owner-authorized acceptance gate
+
+- Correlated Aug-20 live baseline evidence and recorded the operator/customer
+  identity collision without weakening the owner guard.
+- Verified the current inactive RF1/V2/WA-03/canary family and rollback family;
+  no functional candidate edit was made in this wave.
+- Protected acceptance remains blocked until a distinct secure non-operator
+  test identity and durable 30-minute window exist. P1-21 remains unstarted.
+
 ## Prompt 4 — 2026-08-20 · Fresh Codex recovery stopped at approval gate
 
 Fresh n8n-local readback confirmed the active rollback family and inactive Prompt-4 candidates. The
