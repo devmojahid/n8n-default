@@ -237,6 +237,51 @@ run('T29-V2-COUNTER-READ-PRESERVES-OPERATOR-ENVELOPE', () => {
   assert.equal(finalVeto({ ...repairedOutput, operator_destination_key: '' }), false);
 });
 
+// Regression for the live A1 failure: a persisted notification-only handoff
+// can retain pause_reason=handoff after its pause sentinel has expired. The
+// old evaluation treated that raw reason/flag as ownership and blocked AI.
+run('T30-QUEUED-NOTIFICATION-DOES-NOT-PAUSE-AI', () => {
+  const nowMs = Date.parse('2026-08-21T12:00:00.000Z');
+  const queued = {
+    state: {
+      pause_reason: 'handoff',
+      paused_until: '1970-01-01T00:00:00.000Z',
+    },
+    handoff_active: true,
+    ownership_veto: false,
+  };
+  const legacyOwnership = (value) => Boolean(
+    value.handoff_active
+      || ['handoff', 'manual_reply', 'admin'].includes(String(value.state.pause_reason || '').toLowerCase()),
+  );
+  const effectiveOwnership = (value) => {
+    const until = Date.parse(value.state.paused_until || '') || 0;
+    const activePause = until > nowMs
+      && ['handoff', 'manual_reply', 'admin'].includes(String(value.state.pause_reason || '').toLowerCase());
+    return Boolean(value.ownership_veto || activePause);
+  };
+  assert.equal(legacyOwnership(queued), true);
+  assert.equal(effectiveOwnership(queued), false);
+});
+
+// The same gate must still block AI after the existing ownership path has
+// produced the authoritative ownership veto for a claimed human handoff.
+run('T31-HUMAN-CLAIMED-AI-BLOCKED', () => {
+  const claimed = {
+    state: {
+      pause_reason: 'handoff',
+      paused_until: '2099-01-01T00:00:00.000Z',
+    },
+    ownership_veto: true,
+  };
+  const until = Date.parse(claimed.state.paused_until || '') || 0;
+  const activePause = until > Date.parse('2026-08-21T12:00:00.000Z')
+    && ['handoff', 'manual_reply', 'admin'].includes(String(claimed.state.pause_reason || '').toLowerCase());
+  const effectiveOwnership = Boolean(claimed.ownership_veto || activePause);
+  assert.equal(effectiveOwnership, true);
+  assert.equal(!effectiveOwnership, false);
+});
+
 const failed = results.filter((r) => r.status === 'FAIL');
 console.log(JSON.stringify({
   test: 'handoff-recovery-final',

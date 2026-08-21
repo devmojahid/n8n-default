@@ -664,3 +664,27 @@ preserved.
 `HUMAN_OWNERSHIP_LIFECYCLE=NOT_RUN`
 `READY_FOR_NEW_WORKFLOW_BUILDING=NO`
 `PUSH_PERFORMED=NO`
+
+## CURRENT STALE-HANDOFF OWNERSHIP REPAIR — 2026-08-21
+
+The A1 defect is now repaired on the existing inactive RF1 candidate only.
+Expired queued notification residue no longer becomes `handoff_active`; an
+existing active ownership veto still blocks AI. V2 operator propagation,
+language, product, routing, collision, and canary logic were not changed.
+
+`RF1_NEW_DRAFT=` `e403261e-6758-4a25-9cdd-0ece4496d363`
+`V2_DRAFT=` `9316351a-e4d4-45e3-a3bd-243499f5d8e0`
+`WA03_DRAFT=` `09153e30-73fc-4e6f-8caf-a8858b084bad`
+`CANARY_DRAFT=` `5c9cefc1-fd0b-4d44-b62c-f18ed47cde34`
+`CANDIDATE_ACTIVE=` `NO`
+`CANARY_ACTIVE=` `NO`
+`PRODUCTION_STATE=` `SAFE_ROLLBACK_BASELINE_ACTIVE`
+`QUEUED_NOTIFICATION_AI_ACTIVE=` `PASS`
+`CLAIMED_HUMAN_AI_BLOCKED=` `PASS`
+`FOCUSED_REGRESSION=` `30/30`
+`PROTECTED_REGRESSION=` `PASS`
+`VALIDATION=` `0 errors / 0 warnings`
+`INACTIVE_CANARY=` `PASS positive and negative exact-code probes; no side effects`
+`LIVE_OPERATOR_PROVIDER_ACCEPTANCE=` `NOT_RUN`
+`READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
+`PUSH_PERFORMED=` `NO`

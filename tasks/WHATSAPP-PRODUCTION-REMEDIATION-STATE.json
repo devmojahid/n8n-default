@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-21T07:35:00Z",
-  "last_updated_by": "Codex handoff recovery repair; candidate frozen inactive; verified rollback baseline active",
+  "last_updated_at": "2026-08-21T16:11:26Z",
+  "last_updated_by": "Codex stale queued-handoff ownership repair; RF1 candidate inactive; verified rollback baseline active",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -4373,6 +4373,54 @@
       "validation": "0 errors / 0 warnings"
     },
     "rollback_ready": true,
+    "ready_for_new_workflow_building": false,
+    "push_performed": false,
+    "ledger": "tasks/FINAL-AUTOMATION-RECOVERY-RUN.md"
+  },
+  "current_stale_handoff_ownership_repair_2026_08_21": {
+    "authoritative_current_overlay": true,
+    "status": "STALE_HANDOFF_REPAIR_VALIDATED_INACTIVE",
+    "production_state": "SAFE_ROLLBACK_BASELINE_ACTIVE",
+    "root_cause": "RUN_OWNED_PERSISTED_QUEUED_HANDOFF_STATE_WITHOUT_HUMAN_CLAIM",
+    "exact_change": "RF1_FINAL_OWNERSHIP_VETO_AND_EXTRACT_USE_ACTIVE_OWNERSHIP_ONLY",
+    "candidate_versions": {
+      "RF1": "e403261e-6758-4a25-9cdd-0ece4496d363",
+      "V2": "9316351a-e4d4-45e3-a3bd-243499f5d8e0",
+      "WA03": "09153e30-73fc-4e6f-8caf-a8858b084bad",
+      "CANARY": "5c9cefc1-fd0b-4d44-b62c-f18ed47cde34"
+    },
+    "candidate_active": false,
+    "canary_active": false,
+    "media_active": false,
+    "proactive_active": false,
+    "operator_configuration": {
+      "wa04_sync": "PASS",
+      "operator_destination_present": true,
+      "operator_destination_verified": true,
+      "customer_operator_collision": false
+    },
+    "regression": {
+      "handoff_focused": "30/30",
+      "queued_notification_ai_active": "PASS",
+      "claimed_human_ai_blocked": "PASS",
+      "aug20": "35/35",
+      "controls": "176/176",
+      "candidate_stabilization": "31/31",
+      "context_continuity": "21/21",
+      "context_runtime": "4/4",
+      "systemic": "31/31",
+      "identity": "11/11",
+      "validation": "RF1 0 errors / 0 warnings; canary 0 errors / 0 warnings"
+    },
+    "canary": {
+      "saved_code_positive": "PASS",
+      "negative_cases": "PASS",
+      "side_effect_flags": "NONE",
+      "inactive_after_check": true
+    },
+    "live_customer_operator_acceptance": "NOT_RUN_INACTIVE_ONLY_SCOPE",
+    "provider_submission": "NOT_RUN",
+    "rollback_verified": true,
     "ready_for_new_workflow_building": false,
     "push_performed": false,
     "ledger": "tasks/FINAL-AUTOMATION-RECOVERY-RUN.md"

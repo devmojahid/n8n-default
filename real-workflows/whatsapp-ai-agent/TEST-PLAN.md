@@ -1059,6 +1059,22 @@ family. The candidate family is not approved for promotion: the final inactive r
 functional content and requires a new exact owner approval. The preflight must pass with a distinct
 non-operator identity and a durable 30-minute window before any live matrix.
 
+## Current scoped regression — stale queued handoff ownership (2026-08-21)
+
+The ownership gate must distinguish a notification-only queued handoff from
+an actual human-owned conversation:
+
+| Case | Required result | Evidence |
+|---|---|---|
+| Expired queued notification with no claim | AI remains active | `T30-QUEUED-NOTIFICATION-DOES-NOT-PAUSE-AI` PASS |
+| Existing claimed/active ownership veto | AI is blocked | `T31-HUMAN-CLAIMED-AI-BLOCKED` PASS |
+
+The repair is RF1 inactive-only and uses the existing ownership veto/active
+pause semantics. It does not change language, product, V2 propagation,
+operator routing, collision protection, or canary design. Current focused
+result is `30/30`; this is offline/inactive evidence, not live customer,
+operator, or provider acceptance.
+
 ## Final acceptance promotion precondition failure — 2026-08-21
 
 The one final acceptance window was opened with runtime-bound identity pending

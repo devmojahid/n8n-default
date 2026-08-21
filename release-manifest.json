@@ -2,8 +2,8 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-21T07:35:00Z",
-  "last_updated_by": "Codex handoff recovery repair; candidate frozen inactive; verified rollback baseline active",
+  "last_updated_at": "2026-08-21T16:11:26Z",
+  "last_updated_by": "Codex stale queued-handoff ownership repair; RF1 candidate inactive; verified rollback baseline active",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
@@ -12,7 +12,7 @@
     "current_text_pilot_scope_status": "ACCEPTED_SUPERVISED_SMALL_BUSINESS_TEXT_PILOT_BOUNDED_CLAIMS",
     "full_production_hardening_status": "NOT_COMPLETE_DEFERRED",
     "product_source_status": "LIVE_PRODUCT_SOURCE_VERIFIED; MULTI_FIELD_RENDERER_REPAIR_FROZEN_INACTIVE",
-    "current_scope_recovery_status": "TARGETED_HANDOFF_REPAIR_FROZEN_EXTERNAL_OPERATOR_GATE",
+    "current_scope_recovery_status": "STALE_HANDOFF_REPAIR_VALIDATED_INACTIVE_LIVE_ACCEPTANCE_REQUIRED",
     "current_text_product_baseline": "PREVIOUS_BASELINE_ACTIVE_NOT_CUSTOMER_ACCEPTED",
     "ready_for_new_workflow_building": false,
     "owner_decision": "Do not introduce PostgreSQL, Redis, queue mode, or a new external transactional data plane in the current release. Preserve existing isolated PostgreSQL staging evidence for a future scaling phase.",
@@ -2105,6 +2105,35 @@
       "validation": "0 errors / 0 warnings",
       "canary": "PASS; restored inactive"
     },
+    "rollback_ready": true,
+    "ready_for_new_workflow_building": false,
+    "push_performed": false,
+    "ledger": "tasks/FINAL-AUTOMATION-RECOVERY-RUN.md"
+  },
+  "current_stale_handoff_ownership_repair_2026_08_21": {
+    "authoritative_current_overlay": true,
+    "status": "STALE_HANDOFF_REPAIR_VALIDATED_INACTIVE",
+    "production_state": "SAFE_ROLLBACK_BASELINE_ACTIVE",
+    "root_cause": "RUN_OWNED_PERSISTED_QUEUED_HANDOFF_STATE_WITHOUT_HUMAN_CLAIM",
+    "exact_change": "RF1_FINAL_OWNERSHIP_VETO_AND_EXTRACT_USE_ACTIVE_OWNERSHIP_ONLY",
+    "candidate_versions": {
+      "RF1": "e403261e-6758-4a25-9cdd-0ece4496d363",
+      "V2": "9316351a-e4d4-45e3-a3bd-243499f5d8e0",
+      "WA03": "09153e30-73fc-4e6f-8caf-a8858b084bad",
+      "CANARY": "5c9cefc1-fd0b-4d44-b62c-f18ed47cde34"
+    },
+    "candidate_active": false,
+    "canary_active": false,
+    "media_active": false,
+    "proactive_active": false,
+    "regression": {
+      "handoff_focused": "30/30",
+      "protected_suites": "PASS",
+      "validation": "RF1 0 errors / 0 warnings; canary 0 errors / 0 warnings",
+      "canary": "PASS exact saved code positive and negative probes; inactive"
+    },
+    "live_acceptance": "NOT_RUN_INACTIVE_ONLY_SCOPE",
+    "provider_evidence": "NOT_RUN",
     "rollback_ready": true,
     "ready_for_new_workflow_building": false,
     "push_performed": false,

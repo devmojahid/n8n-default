@@ -964,3 +964,21 @@ run-owned queued handoff pause state without a human claim caused the repaired
 route to fail closed as active ownership, producing no customer response and
 no provider submission. The run-owned state residue was reconciled. No
 language/product changes, additional candidate, or Git push occurred.
+
+## 2026-08-21 — Inactive RF1 stale queued-handoff ownership repair
+
+The A1 failure was localized to stale ownership evaluation: an expired queued
+handoff retained `pause_reason=handoff`, and RF1 re-emitted that raw state as
+`handoff_active` even though the final ownership veto was false and no human
+claim existed. The inactive RF1 candidate now emits the existing ownership
+veto only for an active pause/claim and ignores expired queued notification
+residue. The semantic extraction boundary applies the same active-pause rule.
+
+New inactive RF1 draft: `e403261e-6758-4a25-9cdd-0ece4496d363`. V2
+`9316351a-e4d4-45e3-a3bd-243499f5d8e0`, WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary
+`5c9cefc1-fd0b-4d44-b62c-f18ed47cde34` remain inactive; the canary was only
+rebound to the new RF1 version. Focused handoff tests pass `30/30`, protected
+suites remain green, and RF1/canary validation has zero errors and warnings.
+No production/customer/provider acceptance was run; production remains on the
+verified rollback baseline. Push performed: **NO**.

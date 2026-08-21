@@ -2,22 +2,22 @@
 
 RUN_ID=FINAL-AUTOMATION-RECOVERY-20260821T091025Z
 STARTED_AT_UTC=2026-08-21T09:10:25Z
-CURRENT_PHASE=PHASE_10_SAFE_ROLLBACK_AFTER_FINAL_ACCEPTANCE_FAILURE
-CURRENT_BLOCKER=RUNTIME_STATE_RESIDUE_STALE_HANDOFF_PAUSE_AFTER_ROLLBACK_BASELINE_UNKNOWN_PRODUCT
+CURRENT_PHASE=PHASE_INACTIVE_STALE_HANDOFF_REPAIR_VALIDATION
+CURRENT_BLOCKER=LIVE_CUSTOMER_OPERATOR_ACCEPTANCE_REMAINS_REQUIRED
 CURRENT_PRODUCTION=SAFE_ROLLBACK_BASELINE_ACTIVE
-CURRENT_CANDIDATE=FROZEN_INACTIVE_FAMILY_V2_REPAIRED_LIVE_ACCEPTANCE_FAILED
+CURRENT_CANDIDATE=RF1_INACTIVE_STALE_HANDOFF_REPAIR_VALIDATED
 ROLLBACK_FAMILY=WA-01/SUB-1/WA-03_ACTIVE
 CONFIG_SYNC_STATUS=PASS_SOURCE_CACHE_SNAPSHOT_PARITY_VERIFIED
-OPERATOR_DESTINATION_STATUS=PRESENT_VERIFIED
+OPERATOR_DESTINATION_STATUS=PRESENT_VERIFIED_COLLISION_NO
 CUSTOMER_OPERATOR_COLLISION=NO
-CANARY_STATUS=PASS_NEW_V2_POSITIVE_AND_NEGATIVE_RESTORED_INACTIVE
-LIVE_TEST_STATUS=FAILED_A1_NO_CUSTOMER_RESPONSE_ROLLED_BACK
-PROVIDER_EVIDENCE_STATUS=CUSTOMER_PROVIDER_NOT_REACHED_OPERATOR_NOT_REACHED
-HANDOFF_STATE_STATUS=RUN_OWNED_STALE_ROW_RECONCILED_RESOLVED_NO_OWNER
-REGRESSION_STATUS=PASS_HANDOFF_28_OF_28_AND_CURRENT_PROTECTED_SUITES
-LOCAL_COMMITS=a9f9a2f; V2_REPAIR_AND_ROLLBACK_EVIDENCE_UNCOMMITTED
+CANARY_STATUS=PASS_EXACT_SAVED_CODE_POSITIVE_NEGATIVE_INACTIVE
+LIVE_TEST_STATUS=NOT_RUN_PRODUCTION_INACTIVE_ONLY
+PROVIDER_EVIDENCE_STATUS=NOT_RUN_INACTIVE_SCOPE
+HANDOFF_STATE_STATUS=OFFLINE_QUEUED_ACTIVE_AND_CLAIMED_BLOCKED_REGRESSION
+REGRESSION_STATUS=PASS_HANDOFF_30_OF_30_AND_CURRENT_PROTECTED_SUITES
+LOCAL_COMMITS=BOUNDED_LOCAL_COMMIT_THIS_ACCEPTANCE
 PUSH_PERFORMED=NO
-FINAL_VERDICT=RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK
+FINAL_VERDICT=STALE_HANDOFF_REPAIR_VALIDATED_INACTIVE
 
 ## First live failure and bounded repair — 2026-08-21
 
@@ -221,3 +221,45 @@ fingerprint remained distinct. Configuration was not the failure.
   state was preserved and no rows were deleted.
 - This bounded V2 repair cycle is closed. No new candidate, no additional
   customer message, no ownership/resume acceptance, and no Git push occurred.
+
+## Current stale queued-handoff ownership repair — 2026-08-21
+
+`ROOT_CAUSE=` `RUN_OWNED_PERSISTED_QUEUED_HANDOFF_STATE_WITHOUT_HUMAN_CLAIM`
+
+The live A1 failure was localized to RF1 ownership evaluation. An expired
+`wa_state` handoff pause sentinel still carried `pause_reason=handoff` and a
+stale handoff flag. `🧾 Final Ownership Veto` computed
+`ownership_veto=false`, but re-emitted the stale flag; `🧾 Extract & Clean`
+then rebuilt it from the raw pause reason. V2 correctly treated that envelope
+as active human ownership and failed closed. No human claim, assignment, or
+acknowledgement existed.
+
+`EXACT_CHANGE=` `INACTIVE_RF1_ONLY`
+
+- `🧾 Final Ownership Veto` now emits `handoff_active` from the existing
+  authoritative `ownership_veto` result rather than stale state/context.
+- `🧾 Extract & Clean` now derives the flag from an existing ownership veto or
+  an actually active handoff/manual/admin pause (`paused_until > now`), never
+  from a raw expired pause reason or queued flag.
+- V2 operator propagation, routing/collision checks, language, product,
+  injection, trace, provider-ID, HMAC, WA-03, media, and proactive logic were
+  not changed.
+
+`NEW_RF1_DRAFT_VERSION=` `e403261e-6758-4a25-9cdd-0ece4496d363`
+`V2_VERSION=` `9316351a-e4d4-45e3-a3bd-243499f5d8e0`
+`WA03_VERSION=` `09153e30-73fc-4e6f-8caf-a8858b084bad`
+`CANARY_VERSION=` `5c9cefc1-fd0b-4d44-b62c-f18ed47cde34`
+`CANDIDATE_ACTIVE=` `NO`
+`CANARY_ACTIVE=` `NO`
+`PRODUCTION_MUTATED=` `NO`
+
+The focused suite is `30/30` (including queued-notification AI active and
+claimed-human AI blocked). Protected suites remain `35/35`, `176/176`,
+`31/31`, `21/21`, `4/4`, `31/31`, and `11/11`. RF1 and canary validation are
+zero errors and zero warnings. The exact saved canary code passed one positive
+and four negative version/context probes with all side-effect flags false.
+
+This is inactive/offline validation only. No customer message, operator
+provider submission, provider message ID, status callback, or real ownership
+transition was attempted. Production remains the verified rollback baseline.
+One bounded live acceptance is still required before build-ready status.
