@@ -3,7 +3,7 @@
 RUN_ID=FINAL-AUTOMATION-RECOVERY-20260821T091025Z
 STARTED_AT_UTC=2026-08-21T09:10:25Z
 CURRENT_PHASE=PHASE_2_CONFIGURATION_GATE
-CURRENT_BLOCKER=CONFIG_VALUE_COLLISION
+CURRENT_BLOCKER=CONFIG_VALUE_COLLISION_CASE_A_REAL_COLLISION
 CURRENT_PRODUCTION=SAFE_ROLLBACK_BASELINE_ACTIVE
 CURRENT_CANDIDATE=FROZEN_INACTIVE_CANDIDATE_FAMILY
 ROLLBACK_FAMILY=WA-01/SUB-1/WA-03_ACTIVE
@@ -13,9 +13,9 @@ CUSTOMER_OPERATOR_COLLISION=YES
 CANARY_STATUS=INACTIVE_NOT_RUN_THIS_CONTINUATION
 LIVE_TEST_STATUS=NOT_STARTED
 PROVIDER_EVIDENCE_STATUS=NOT_STARTED
-HANDOFF_STATE_STATUS=NOT_RECHECKED_AFTER_OWNER_CHANGE
+HANDOFF_STATE_STATUS=LIVE_SIGNED_INBOUND_COLLISION_CORRELATED
 REGRESSION_STATUS=NOT_RUN_THIS_CONTINUATION
-LOCAL_COMMITS=dc0046f; CURRENT_COLLISION_EVIDENCE_COMMIT
+LOCAL_COMMITS=dc0046f; e163205; CURRENT_IDENTITY_GATE_EVIDENCE_PENDING
 PUSH_PERFORMED=NO
 FINAL_VERDICT=OPERATOR_CONFIGURATION_REQUIRED
 
@@ -44,6 +44,17 @@ FINAL_VERDICT=OPERATOR_CONFIGURATION_REQUIRED
 - The current snapshot has no `operatorAlertDestinationVerified` or alternate `operatorVerified` field, so RF1's existing verification contract remains unsatisfied.
 - Independent sanitized comparison of the current canonical operator and bound acceptance customer identities matched exactly; the current handoff row remains `QUEUED` with `SUPPRESSED_RECIPIENT_COLLISION`.
 - No production mutation, workflow activation, customer message, provider send, canary execution, or Git push occurred in this continuation.
+
+## Current identity-gate recheck — 2026-08-21
+
+- Latest WA-04 success: execution `6973837`; source → built rows → snapshot → cache parity is PASS.
+- Current runtime snapshot config version: `cfg-mt2rdyej-39fa744d`; canonical source remains `wa_config_cache/__config_snapshot.domains.config.adminWaId`.
+- Source admin fingerprint: `fp_2eecc30f`; snapshot admin fingerprint: `fp_2eecc30f`; verification keys: none.
+- RF1 execution `6961144` passed the HMAC/signature path and produced a normalized inbound sender fingerprint `fp_2eecc30f`.
+- RF1 recorded `admin_recipient_collision=true`, `operator_destination_collision=true`, `operator_alert_allowed=false`, and `operator_alert_destination_verified=false`; the operator branch was correctly suppressed.
+- The latest handoff/state readback was updated by recent signed inbound traffic for the same fingerprint, so this is not a cache-only or normalization comparison. The acceptance preflight artifact still says `PENDING_FIRST_SIGNED_INBOUND` because no separate sanitized runtime-state file is present; that tooling status does not change the live RF1 collision proof.
+- Classification: `CASE_A_REAL_COLLISION`.
+- `CUSTOMER_OPERATOR_COLLISION=YES`; `RAW_CUSTOMER_ID_EXPOSED=NO`; `RAW_OPERATOR_ID_EXPOSED=NO`.
 
 ## Required next action
 
