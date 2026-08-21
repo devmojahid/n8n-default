@@ -123,7 +123,7 @@ rollback was re-read after the failed/unfinished candidate acceptance path.
 
 ## Commit tracking
 
-LOCAL_COMMIT=8d1f2d9
+LOCAL_COMMIT=dc11b02
 FILES_EXPECTED_TO_CHANGE=
 - `real-workflows/whatsapp-ai-agent/scripts/prompt4-systemic-contract.mjs`
 - `real-workflows/whatsapp-ai-agent/TEST-PLAN.md`
