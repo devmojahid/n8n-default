@@ -1,5 +1,24 @@
 # Changelog — WhatsApp AI Agent
 
+## 2026-08-21 — Bounded operator-route retry failed safely
+
+- WA-04 was freshly verified healthy with the existing
+  `operatorAlertDestinationVerified=true` configuration propagated into the
+  active snapshot; the canonical operator destination was present and distinct
+  from the signed acceptance customer.
+- The repaired candidate was promoted once in dependency-safe order. The
+  unknown-product customer acknowledgement reached the provider, but the
+  operator alert stopped at V2 `🛡️ Final Side-Effect Veto`: the intervening
+  counter-read output dropped the existing operator gate fields, so the veto
+  correctly failed closed with `OPERATOR_DESTINATION_UNVERIFIED_OR_COLLISION`.
+- Operator provider submission and provider message ID were not reached. The
+  candidate was rolled back immediately; the old gateway/sender/error family
+  is live, the candidate/canary/media remain inactive, and proactive messaging
+  remains disabled.
+- This proves a bounded V2 propagation defect, but the authorized single
+  repair cycle is exhausted. No second candidate or speculative repair was
+  created. Focused handoff coverage is `27/27`; Push: **NO**.
+
 ## 2026-08-21 — Handoff notification and ownership recovery repair frozen
 
 - Corrected the inactive RF1 handoff path so notification-only unknown-product

@@ -2,34 +2,89 @@
 
 RUN_ID=FINAL-AUTOMATION-RECOVERY-20260821T091025Z
 STARTED_AT_UTC=2026-08-21T09:10:25Z
-CURRENT_PHASE=PHASE_2_OPERATOR_VERIFICATION_GATE
-CURRENT_BLOCKER=EXISTING_OPERATOR_VERIFICATION_FIELD_NOT_VISIBLE_AT_WA04_SOURCE
+CURRENT_PHASE=PHASE_10_SAFE_ROLLBACK_AFTER_BOUNDED_RETRY_FAILURE
+CURRENT_BLOCKER=V2_FINAL_SIDE_EFFECT_VETO_DROPS_OPERATOR_FIELDS_AFTER_READ_COUNTER
 CURRENT_PRODUCTION=SAFE_ROLLBACK_BASELINE_ACTIVE
-CURRENT_CANDIDATE=FROZEN_INACTIVE_CANDIDATE_FAMILY
+CURRENT_CANDIDATE=FROZEN_INACTIVE_FAMILY_BOUNDED_RETRY_FAILED
 ROLLBACK_FAMILY=WA-01/SUB-1/WA-03_ACTIVE
-CONFIG_SYNC_STATUS=PASS_REQUIRED_FIELD_ABSENT_AT_SOURCE
-OPERATOR_DESTINATION_STATUS=PRESENT_UNVERIFIED
+CONFIG_SYNC_STATUS=PASS_SOURCE_CACHE_SNAPSHOT_PARITY_VERIFIED
+OPERATOR_DESTINATION_STATUS=PRESENT_VERIFIED
 CUSTOMER_OPERATOR_COLLISION=NO
-CANARY_STATUS=INACTIVE_NOT_RUN_THIS_CONTINUATION
-LIVE_TEST_STATUS=NOT_STARTED
-PROVIDER_EVIDENCE_STATUS=NOT_STARTED
-HANDOFF_STATE_STATUS=STALE_PREVIOUS_SIGNED_INBOUND_RESIDUE_NOT_CURRENT_COLLISION
-REGRESSION_STATUS=NOT_RUN_THIS_CONTINUATION
-LOCAL_COMMITS=dc596bc; dc0046f; e163205; 5ba13b8; CURRENT_LEDGER_EVIDENCE_COMMITTED
+CANARY_STATUS=PASS_POSITIVE_AND_NEGATIVE_RESTORED_INACTIVE
+LIVE_TEST_STATUS=FAILED_OPERATOR_NOTIFICATION_FINAL_VETO_ROLLED_BACK
+PROVIDER_EVIDENCE_STATUS=CUSTOMER_SUBMISSION_PRESENT_OPERATOR_SUBMISSION_NOT_REACHED
+HANDOFF_STATE_STATUS=RUN_OWNED_ACCEPTANCE_ROW_RECONCILED_RESOLVED_NO_OWNER
+REGRESSION_STATUS=PASS_FOCUSED_AND_CURRENT_PROTECTED_SUITES
+LOCAL_COMMITS=dc596bc; dc0046f; e163205; 5ba13b8; 9914343
 PUSH_PERFORMED=NO
-FINAL_VERDICT=EXTERNAL_ACTION_REQUIRED
+FINAL_VERDICT=RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK
+
+## First live failure and bounded repair — 2026-08-21
+
+- First mandatory failure: RF1 execution `6983444`, `📣 Alert Admin` → V2
+  subexecution `6983457` → `🧮 Prepare Send`.
+- Exact root cause: the frozen V2 `▶️ When Called` Execute Workflow Trigger
+  input schema omitted the existing operator-alert fields. n8n therefore
+  dropped `operator_alert_allowed`, `operator_alert_destination_verified`,
+  `operator_destination_key`, `operator_destination_collision`, and
+  `customer_recipient_key` before V2 validation. Customer reply inputs were
+  unaffected; the operator route failed closed with
+  `P4_TURN_CONTEXT_INVALID_V2_INPUT`.
+- Operator provider submission: `NOT_REACHED`; provider message ID and status
+  callback: `NOT_CREATED` for this failed alert. Customer acknowledgement was
+  recorded, but no claim that an operator was notified was made.
+- Rollback: verified to old WA-01/SUB-1/WA-03; candidate RF1/V2/WA-03 and
+  canary inactive, one inbound owner, one customer sender, media inactive,
+  proactive disabled.
+- Bounded repair: inactive V2 trigger schema now carries only the five
+  already-existing operator gate fields; no RF1 business logic, language,
+  product, provider, HMAC, media, or proactive logic changed.
+- Repaired V2 draft version: `635c1399-0d93-4743-98eb-b1673d6d84c1`.
+  Rebound canary draft version: `1bc4e4bd-cc99-475a-bf71-22b775635902`,
+  inactive. Focused handoff regression is `27/27`; current protected suites
+  remain passing. Canary positive and four negative probes pass with no side
+  effects and is restored inactive.
+- The single failed acceptance handoff row was reconciled to terminal
+  `RESOLVED` with an evidence note after rollback; no customer pause was
+  manufactured or cleared by this cleanup, and no row was deleted.
+
+## Current continuation readback — 2026-08-21
+
+- WA-04 latest successful execution: `6981329`; Google Sheets source read,
+  row build, cache upsert, snapshot build, and snapshot publish all succeeded.
+- Source/cache/snapshot verification key: `operatorAlertDestinationVerified=true`.
+- Canonical operator source: `wa_config_cache/__config_snapshot.domains.config.adminWaId`.
+- Sanitized operator fingerprint: `fp_897b06d8`; signed-customer binding:
+  `fp_2eecc30f`; `CUSTOMER_OPERATOR_COLLISION=NO`.
+- Exact frozen drafts: RF1 `RF1x7PyBvOOYTB6Z @
+  5f5c4233-a965-4c94-b831-bda50634614a`; V2 `V2mTqvY6wx57jKMg @
+  5f2080d4-efe4-4c58-8eab-252c0aae1c48`; WA-03 `0Nzkbi3rTdU4Tr6W @
+  09153e30-73fc-4e6f-8caf-a8858b084bad`; canary
+  `xwa1fKpl0oqvXOKL @ a1a64e86-42c8-418a-b547-6de62e2d5ede`.
+- Rollback family: WA-01 `xMlUjN9d6G1YGAuj @
+  f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`; SUB-1 `UauPWBGKfCHRD2SH @
+  60c0bc9d-5e08-444a-b102-1b05abf6f185`; WA-03 `Mpjm0J2RnXZV1azn @
+  68bc2079-0702-493c-95c4-476961998fa6`.
+- Candidate validations: zero errors and zero warnings. Protected suites:
+  26/26, 11/11, 35/35, 176/176, 31/31, 4/4, 21/21, and 31/31.
+- Current product source contains `Sample T-Shirt (Red)` and
+  `Sample T-Shirt (Black)`; `UltraBass X900 earbuds` is absent and reserved
+  as the bounded unknown-product acceptance input.
+- Compatibility workflow `GUK5cNasnlD1OUpS` is active and remains unchanged;
+  the frozen RF1 graph calls the frozen V2 and its error workflow is the frozen
+  WA-03 candidate. Old SUB-1 remains available for rollback dependency safety.
 
 ## Checklist
 
 - [x] Phase 1 baseline
-- [ ] Phase 2 configuration
-- [ ] Phase 3 candidate/release
-- [ ] Phase 4 regression
-- [ ] Phase 5 bounded promotion
-- [ ] Phase 6 canary
-- [ ] Phase 7 live customer/operator acceptance
+- [x] Phase 2 configuration
+- [x] Phase 3 candidate/release — bounded family promoted and exact rollback verified
+- [x] Phase 4 regression
+- [x] Phase 5 bounded promotion — dependency-safe order and rollback completed
+- [x] Phase 6 canary
+- [x] Phase 7 live customer/operator acceptance — stopped at first mandatory failure
 - [ ] Phase 8 ownership/resume
-- [ ] Phase 9 cleanup
+- [x] Phase 9 cleanup — run-owned handoff row reconciled; safe baseline verified
 - [ ] Phase 10 evidence/commit
 - [ ] Final build-ready decision
 
@@ -68,3 +123,46 @@ FINAL_VERDICT=EXTERNAL_ACTION_REQUIRED
 ## Required next action
 
 Ensure the existing `operatorAlertDestinationVerified` key is present as a key/value row in the exact merchant `Config` tab read by WA-04, with value `true`; allow the approved WA-04 sync to complete and then reply `DONE`. Do not change `adminWaId` again, edit `.env`, or create a new field/workflow repair.
+
+## Superseding bounded retry failure and rollback — 2026-08-21
+
+The owner-provided configuration was freshly verified: WA-04 succeeded,
+`operatorAlertDestinationVerified=true` reached the active snapshot, the
+canonical operator destination was present, and the signed acceptance customer
+fingerprint remained distinct. Configuration was not the failure.
+
+- First mandatory failure in the bounded retry: RF1 execution `6985984`,
+  `📣 Alert Admin` → V2 execution `6986000` → `🛡️ Final Side-Effect Veto`.
+- Exact runtime boundary: V2 `▶️ When Called` showed the existing operator
+  gate fields as present/true, but the intervening `📇 Read Counter` output did
+  not preserve them for `🧮 Prepare Send`. `🧮 Prepare Send` therefore received
+  `operator_alert_allowed`, `operator_alert_destination_verified`,
+  `operator_destination_key`, and `operator_destination_collision` as absent;
+  the final veto correctly failed closed with
+  `OPERATOR_DESTINATION_UNVERIFIED_OR_COLLISION`.
+- Customer handoff acknowledgement submission succeeded with a provider
+  message ID; operator submission was not reached and no operator provider ID
+  or status callback exists. The screenshot/customer response is therefore not
+  operator-delivery proof.
+- This is a newly proven software-controlled propagation defect in the frozen
+  V2 route, but the session's one bounded repair cycle was already used. No
+  second candidate or speculative repair was created.
+- Rollback was completed in dependency-safe order: old SUB-1 activated, repaired
+  RF1 deactivated, old WA-01 activated, repaired SUB-1 deactivated, repaired
+  WA-03 deactivated. Fresh readback shows exactly one production gateway and
+  one customer sender at the rollback versions; old WA-03 support remains
+  active; canary/media are inactive and proactive messaging is disabled.
+- The run-owned acceptance handoff row was reconciled to `RESOLVED` with
+  `ACCEPTANCE_OPERATOR_ROUTE_FAILURE_ROLLBACK_RECONCILED`; no owner was
+  created, no raw identity was recorded, and no unrelated state was deleted.
+
+`FIRST_FAILED_TEST=UNKNOWN_PRODUCT_OPERATOR_NOTIFICATION`
+`FIRST_FAILED_BOUNDARY=V2_FINAL_SIDE_EFFECT_VETO_AFTER_READ_COUNTER`
+`EXACT_ROOT_CAUSE=OPERATOR_GATE_FIELDS_DROPPED_BETWEEN_V2_TRIGGER_AND_PREPARE_SEND`
+`PROVIDER_SEND_REACHED=CUSTOMER_YES_OPERATOR_NO`
+`ROLLBACK_VERIFIED=YES`
+`CUSTOMER_IMPACT=TRUTHFUL_CUSTOMER_ACKNOWLEDGEMENT; NO_INTERNAL_TELEMETRY_OBSERVED`
+`OPERATOR_IMPACT=NO_PROVIDER_SUBMISSION; NO_OPERATOR_MESSAGE_ID`
+`WORKFLOW_REPAIR_REQUIRED=YES_BUT_DEFERRED_AFTER_MAXIMUM_BOUNDED_REPAIR_CYCLE`
+`READY_FOR_NEW_WORKFLOW_BUILDING=NO`
+`PUSH_PERFORMED=NO`

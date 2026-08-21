@@ -518,6 +518,34 @@ restored inactive and read back inactive.
 `FINAL_VERDICT=` `TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`
 `PUSH_PERFORMED=` `NO`
 
+## CURRENT AUTHORITATIVE OVERLAY — 2026-08-21 BOUNDED RETRY FAILURE
+
+`STATUS=` `RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK`
+`PRODUCTION_STATE=` `SAFE_ROLLBACK_BASELINE_ACTIVE`
+`WA04_SYNC=` `PASS`
+`OPERATOR_DESTINATION_PRESENT=` `YES`
+`OPERATOR_DESTINATION_VERIFIED=` `YES`
+`CUSTOMER_OPERATOR_COLLISION=` `NO`
+`FIRST_FAILED_TEST=` `UNKNOWN_PRODUCT_OPERATOR_NOTIFICATION`
+`FIRST_FAILED_BOUNDARY=` `V2_FINAL_SIDE_EFFECT_VETO_AFTER_READ_COUNTER`
+`EXACT_ROOT_CAUSE=` `OPERATOR_GATE_FIELDS_DROPPED_BETWEEN_V2_TRIGGER_AND_PREPARE_SEND`
+`CUSTOMER_PROVIDER_SUBMISSION=` `PASS; provider ID persisted through the existing sanitized context path`
+`OPERATOR_PROVIDER_SUBMISSION=` `NOT_REACHED`
+`OPERATOR_PROVIDER_MESSAGE_ID=` `NOT_PRESENT`
+`STATUS_CALLBACK_CORRELATION=` `NOT_AVAILABLE_FOR_OPERATOR; no operator submission existed`
+`ROLLBACK_VERIFIED=` `YES`
+`READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
+`PUSH_PERFORMED=` `NO`
+
+The owner configuration was not the cause of the retry failure. Runtime
+evidence showed the existing verification and collision fields at the V2
+trigger, then showed them absent at `🧮 Prepare Send` after `📇 Read Counter`.
+The final side-effect veto returned
+`OPERATOR_DESTINATION_UNVERIFIED_OR_COLLISION`, so no operator provider call
+was attempted. The repaired family was rolled back immediately and the
+run-owned acceptance handoff row was reconciled to terminal `RESOLVED` without
+creating human ownership or deleting unrelated state.
+
 ## Promotion ordering and canary result — 2026-08-21
 
 The previous promotion-order defect was corrected by choreography only; no
@@ -883,4 +911,22 @@ inactive.
 `FINAL_ACCEPTANCE=` `NOT_PERFORMED_EXTERNAL_OPERATOR_GATE`
 `READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `NEXT_SINGLE_ACTION=` `Configure one distinct verified operator destination in the canonical merchant config, then perform one bounded live customer/operator acceptance.`
+`PUSH_PERFORMED=` `NO`
+
+## FINAL CURRENT OVERLAY — 2026-08-21 SAFE ROLLBACK AFTER BOUNDED RETRY
+
+`FINAL_CURRENT_STATUS=` `RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK`
+`CURRENT_PRODUCTION_GATEWAY=` `xMlUjN9d6G1YGAuj @ f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`
+`CURRENT_PRODUCTION_SENDER=` `UauPWBGKfCHRD2SH @ 60c0bc9d-5e08-444a-b102-1b05abf6f185`
+`CURRENT_PRODUCTION_WA03=` `Mpjm0J2RnXZV1azn @ 68bc2079-0702-493c-95c4-476961998fa6`
+`CURRENT_CANDIDATE_ACTIVE=` `NO`
+`CANARY_ACTIVE=` `NO`
+`MEDIA_ACTIVE=` `NO`
+`PROACTIVE_ACTIVE=` `NO`
+`OPERATOR_CONFIGURATION=` `PASS`
+`CUSTOMER_OPERATOR_SEPARATION=` `PASS`
+`HANDOFF_ACCEPTANCE=` `FAILED_AT_OPERATOR_PROVIDER_SUBMISSION`
+`FIRST_FAILED_BOUNDARY=` `V2_FINAL_SIDE_EFFECT_VETO_AFTER_READ_COUNTER`
+`ROLLBACK_VERIFIED=` `YES`
+`READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `PUSH_PERFORMED=` `NO`

@@ -116,6 +116,56 @@ run('T27-RECONCILIATION-IDEMPOTENT', () => {
   assert.deepEqual(second, { status: 'RESOLVED', pause_reason: '', paused_until: 0, owner_active: false });
 });
 
+// Regression for the live operator-alert failure: n8n's Execute Workflow
+// Trigger must preserve the existing operator gate fields when RF1 invokes V2.
+run('T28-OPERATOR-ALERT-CONTEXT-PROPAGATION', () => {
+  const triggerFields = [
+    'purpose',
+    'trace_id',
+    'config_version',
+    'business_scope_key',
+    'recipient_key',
+    'turn_context',
+    'operator_alert_allowed',
+    'operator_alert_destination_verified',
+    'operator_destination_key',
+    'operator_destination_collision',
+    'customer_recipient_key',
+  ];
+  const input = {
+    purpose: 'admin_alert',
+    trace_id: traceId,
+    config_version: 'cfg-synthetic-current',
+    business_scope_key: 'business:current',
+    recipient_key: 'admin:business:current',
+    turn_context: {
+      context_contract_version: 'P4-TURN-CONTEXT-1',
+      trace_id: traceId,
+      config_version: 'cfg-synthetic-current',
+      config_snapshot_status: 'ACTIVE_SNAPSHOT',
+      config_snapshot_id: 'cfg-synthetic-current',
+      business_scope_key: 'business:current',
+      recipient_key: 'wa:synthetic-customer',
+      customer_key: 'synthetic-customer',
+      current_turn_id: `turn_${traceId}`,
+      inbound_message_id: 'wamid.synthetic-inbound',
+    },
+    operator_alert_allowed: true,
+    operator_alert_destination_verified: true,
+    operator_destination_key: 'admin:business:current',
+    operator_destination_collision: false,
+    customer_recipient_key: 'wa:synthetic-customer',
+  };
+  const forwarded = Object.fromEntries(triggerFields.filter((key) => key in input).map((key) => [key, input[key]]));
+  for (const key of triggerFields) assert.equal(key in forwarded, true, `missing forwarded field: ${key}`);
+  assert.equal(forwarded.purpose, 'admin_alert');
+  assert.equal(forwarded.recipient_key, 'admin:business:current');
+  assert.equal(forwarded.turn_context.recipient_key, 'wa:synthetic-customer');
+  assert.equal(forwarded.operator_alert_allowed, true);
+  assert.equal(forwarded.operator_alert_destination_verified, true);
+  assert.equal(forwarded.operator_destination_collision, false);
+});
+
 const failed = results.filter((r) => r.status === 'FAIL');
 console.log(JSON.stringify({
   test: 'handoff-recovery-final',

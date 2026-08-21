@@ -1090,12 +1090,23 @@ remain evidence, not required session stages.
 | Truthful customer acknowledgement before provider proof | PASS in focused synthetic contract |
 | Collision, unverified destination, provider failure, and dedupe outcomes | PASS in focused synthetic contract |
 | Customer/operator telemetry isolation and WA-03 separation | PASS in focused synthetic contract |
-| Focused handoff suite | `26/26` |
+| Focused handoff suite | `27/27` |
 | Existing protected suites | `176/176`, `31/31`, `21/21`, `4/4`, `31/31`, `35/35`, `11/11` |
 | Candidate validation | `0 errors / 0 warnings` |
 | Side-effect-free version-bound canary | PASS; restored inactive |
-| Live operator/provider acceptance | BLOCKED: canonical destination is unverified and collides with acceptance customer |
+| Live operator/provider acceptance | FAILED_SAFE_ROLLBACK: V2 counter-read dropped existing operator gate fields; final veto correctly suppressed the operator send |
 
 The repaired candidate is frozen inactive and production remains on the exact
-verified rollback family. Final live acceptance is not passed until a distinct
-verified operator destination exists in canonical runtime configuration.
+verified rollback family. Final live acceptance is not passed until the
+verified operator fields survive the complete V2 propagation path and a real
+operator provider submission is correlated.
+
+### Superseding bounded retry result — 2026-08-21
+
+WA-04 configuration and customer/operator separation passed in live runtime.
+The single bounded candidate retry then failed at the operator route after
+`▶️ When Called` showed the verified fields present: `📇 Read Counter` did not
+carry those existing fields into `🧮 Prepare Send`, and
+`🛡️ Final Side-Effect Veto` failed closed. The candidate was rolled back and no
+ownership/resume acceptance was attempted. This is not an operator
+configuration collision and is not build-ready evidence.

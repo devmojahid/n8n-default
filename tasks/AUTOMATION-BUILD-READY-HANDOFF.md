@@ -480,6 +480,37 @@ Only the inactive RF1 product renderer changed. The new frozen family is:
 `READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `PUSH_PERFORMED=` `NO`
 
+## CURRENT AUTHORITATIVE OVERLAY — 2026-08-21 BOUNDED RETRY FAILED SAFE ROLLBACK
+
+This overlay supersedes the earlier external-configuration gate for the
+current run. The owner configuration is now live-verified, but the one allowed
+candidate retry failed at a separate V2 field-propagation boundary.
+
+`STATUS=` `RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK`
+`PRODUCTION_STATE=` `SAFE_ROLLBACK_BASELINE_ACTIVE`
+`WA04_SYNC=` `PASS`
+`OPERATOR_DESTINATION_PRESENT=` `YES`
+`OPERATOR_DESTINATION_VERIFIED=` `YES`
+`CUSTOMER_OPERATOR_COLLISION=` `NO`
+`FIRST_FAILED_TEST=` `UNKNOWN_PRODUCT_OPERATOR_NOTIFICATION`
+`FIRST_FAILED_BOUNDARY=` `V2_FINAL_SIDE_EFFECT_VETO_AFTER_READ_COUNTER`
+`EXACT_ROOT_CAUSE=` `OPERATOR_GATE_FIELDS_DROPPED_BETWEEN_V2_TRIGGER_AND_PREPARE_SEND`
+`OPERATOR_PROVIDER_SUBMISSION=` `NOT_REACHED`
+`OPERATOR_PROVIDER_MESSAGE_ID=` `NOT_PRESENT`
+`ROLLBACK_VERIFIED=` `YES`
+`CANDIDATE_ACTIVE=` `NO`
+`CANARY_ACTIVE=` `NO`
+`MEDIA_ACTIVE=` `NO`
+`PROACTIVE_ACTIVE=` `NO`
+`READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
+`PUSH_PERFORMED=` `NO`
+
+The candidate trigger received the existing operator gate fields, but the
+intervening `📇 Read Counter` output was the first point where they were absent
+from the downstream input. The final veto therefore correctly protected the
+customer/operator boundary. No second candidate or speculative repair was
+created after the single bounded repair cycle was exhausted.
+
 ## CURRENT FINAL ACCEPTANCE ATTEMPT — 2026-08-21
 
 `STATUS=` `PROMOTED_PENDING_PHASE_A`
@@ -551,4 +582,22 @@ restored inactive. No live operator/provider acceptance was claimed.
 `FINAL_ACCEPTANCE_STATE=` `BLOCKED_UNTIL_DISTINCT_VERIFIED_OPERATOR_DESTINATION`
 `READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `EXTERNAL_ACTION_REQUIRED=` `Configure one distinct verified operator destination in the canonical merchant config and propagate the existing verification flag; do not paste the raw identity into chat.`
+`PUSH_PERFORMED=` `NO`
+
+## FINAL CURRENT OVERLAY — 2026-08-21 SAFE ROLLBACK AFTER BOUNDED RETRY
+
+`FINAL_CURRENT_STATUS=` `RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK`
+`CURRENT_PRODUCTION_GATEWAY=` `xMlUjN9d6G1YGAuj @ f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`
+`CURRENT_PRODUCTION_SENDER=` `UauPWBGKfCHRD2SH @ 60c0bc9d-5e08-444a-b102-1b05abf6f185`
+`CURRENT_PRODUCTION_WA03=` `Mpjm0J2RnXZV1azn @ 68bc2079-0702-493c-95c4-476961998fa6`
+`CURRENT_CANDIDATE_ACTIVE=` `NO`
+`CANARY_ACTIVE=` `NO`
+`MEDIA_ACTIVE=` `NO`
+`PROACTIVE_ACTIVE=` `NO`
+`OPERATOR_CONFIGURATION=` `PASS`
+`CUSTOMER_OPERATOR_SEPARATION=` `PASS`
+`HANDOFF_ACCEPTANCE=` `FAILED_AT_OPERATOR_PROVIDER_SUBMISSION`
+`FIRST_FAILED_BOUNDARY=` `V2_FINAL_SIDE_EFFECT_VETO_AFTER_READ_COUNTER`
+`ROLLBACK_VERIFIED=` `YES`
+`READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `PUSH_PERFORMED=` `NO`
