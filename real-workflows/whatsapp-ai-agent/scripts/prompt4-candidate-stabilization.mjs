@@ -79,12 +79,12 @@ export function customerFallback(mode, kind = 'semantic') {
     return 'I could not connect you with our team right now. Please try again.';
   }
   if (normalized === 'BANGLA_SCRIPT' || normalized === 'MIXED') {
-    return 'এই বিষয়টি নিশ্চিত করার জন্য আমাদের একজন প্রতিনিধি আপনার অনুরোধটি যাচাই করবেন।';
+    return 'এই পণ্যটির বিষয়ে আমার কাছে এখনো নিশ্চিত তথ্য নেই। টিমের নিশ্চিতকরণের জন্য আপনার অনুরোধটি নথিভুক্ত করেছি; এর মধ্যে অন্য প্রশ্নে আপনাকে সাহায্য করতে পারি।';
   }
   if (normalized === 'BANGLISH_LATIN') {
-    return 'Ei bishoyti confirm korar jonno amader ekjon representative apnar request-ta check korben.';
+    return 'Ei product-er bishoye amar kache ekhono nishchit tothyo nei. Team-er confirmation-er jonno apnar request-ta record korechi; er moddhe onno proshne shahajjo korte pari.';
   }
-  return 'I will have our team confirm that for you.';
+  return 'I don’t have confirmed information for that item yet. I’ve recorded your request for team confirmation, and I can still help with other questions.';
 }
 
 export function assertLanguageOutput(mode, output) {
@@ -123,27 +123,58 @@ export function simulateBufferWinner({ event, priorMode = '' } = {}) {
   };
 }
 
-export function buildHandoffSurface({ mode, businessScope = 'business:current', traceId, adminId, customerKey, existingActive = false }) {
+export function buildHandoffSurface({ mode, businessScope = 'business:current', traceId, adminId, customerKey, existingActive = false, operatorVerified = true, providerOutcome = 'not_attempted' }) {
   let hash = 0x811c9dc5;
   for (const ch of `${businessScope}|${traceId}`) { hash ^= ch.charCodeAt(0); hash = Math.imul(hash, 16777619); }
   const caseRef = `HND-${(hash >>> 0).toString(16).padStart(8, '0')}`;
   const collision = Boolean(adminId && customerKey && String(adminId) === String(customerKey));
   const ackNeeded = !existingActive;
-  const operatorAlertAllowed = Boolean(adminId && !collision && ackNeeded);
+  const operatorAlertAllowed = Boolean(adminId && operatorVerified && !collision && ackNeeded);
   const customerText = ackNeeded ? customerFallback(mode) : '';
   const operatorText = operatorAlertAllowed
     ? `Human support requested | Case: ${caseRef} | Reason: CUSTOMER_REQUESTED_HUMAN | Customer language: ${mode} | Status: Waiting for human | Action: Review the handoff queue.`
     : '';
+  const alertStatus = !ackNeeded
+    ? 'DEDUPED_ACTIVE_CASE'
+    : collision
+      ? 'SUPPRESSED_RECIPIENT_COLLISION'
+      : !adminId
+        ? 'DESTINATION_MISSING'
+        : !operatorVerified
+          ? 'DESTINATION_UNVERIFIED'
+          : providerOutcome === 'accepted'
+            ? 'SUBMITTED'
+            : providerOutcome === 'failed'
+              ? 'PROVIDER_FAILED'
+              : 'PENDING';
   return {
     caseRef,
     collision,
     ackNeeded,
     operatorAlertAllowed,
+    alertStatus,
+    ownerActive: Boolean(existingActive),
     customerText,
     operatorText,
     customerRecipient: customerKey,
     operatorRecipient: operatorAlertAllowed ? `admin:${businessScope}` : null,
   };
+}
+
+export function handoffOwnershipTransition({ action = 'request', nowMs = 1_000, prior = {} } = {}) {
+  const activePause = Number(prior.paused_until || 0) > nowMs
+    && ['handoff', 'manual_reply', 'admin'].includes(String(prior.pause_reason || '').toLowerCase());
+  if (action === 'assign' || action === 'ack') {
+    return { status: action === 'assign' ? 'ASSIGNED' : 'ACKNOWLEDGED', pause_reason: 'handoff', paused_until: nowMs, owner_active: true };
+  }
+  if (action === 'resolve' || action === 'resume') {
+    return { status: action === 'resolve' ? 'RESOLVED' : 'BOT_RESUMED', pause_reason: '', paused_until: 0, owner_active: false };
+  }
+  return { status: 'QUEUED', pause_reason: activePause ? String(prior.pause_reason) : '', paused_until: activePause ? Number(prior.paused_until) : 0, owner_active: activePause };
+}
+
+export function assertCleanCustomerSurface(value) {
+  return !/(?:intent|config|trace|workflow|node|execution|debug|stack|error telemetry)\s*=/i.test(String(value || ''));
 }
 
 export function buildGlobalErrorAlertDecision({ config = {}, duplicate = false } = {}) {
@@ -202,8 +233,8 @@ export function runCandidateStabilizationTests() {
   run('HANDOFF-C-03', () => assert.equal(collision.customerText.includes('intent='), false));
   run('HANDOFF-C-04', () => assert.equal(collision.customerText.includes('trace='), false));
   run('HANDOFF-C-05', () => assert.equal(collision.operatorText, ''));
-  run('HANDOFF-C-06', () => assert.equal(buildHandoffSurface({ mode: 'BANGLA_SCRIPT', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a' }).customerText.includes('প্রতিনিধি'), true));
-  run('HANDOFF-C-07', () => assert.equal(buildHandoffSurface({ mode: 'BANGLISH_LATIN', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a' }).customerText.includes('representative'), true));
+  run('HANDOFF-C-06', () => assert.equal(buildHandoffSurface({ mode: 'BANGLA_SCRIPT', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a' }).customerText.includes('নথিভুক্ত'), true));
+  run('HANDOFF-C-07', () => assert.equal(buildHandoffSurface({ mode: 'BANGLISH_LATIN', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a' }).customerText.includes('record'), true));
   run('HANDOFF-C-08', () => assert.equal(buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a' }).operatorRecipient, 'admin:business:current'));
   run('HANDOFF-C-09', () => assert.equal(buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a', existingActive: true }).ackNeeded, false));
   run('HANDOFF-C-10', () => assert.equal(buildHandoffSurface({ mode: 'ENGLISH', traceId: event.trace_id, adminId: 'synthetic-admin', customerKey: 'synthetic-customer-a', existingActive: true }).operatorAlertAllowed, false));

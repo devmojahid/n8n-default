@@ -1,5 +1,20 @@
 # Changelog — WhatsApp AI Agent
 
+## 2026-08-21 — Handoff notification and ownership recovery repair frozen
+
+- Corrected the inactive RF1 handoff path so notification-only unknown-product
+  cases do not create a permanent customer AI pause before human ownership.
+- Made customer acknowledgements truthful until operator submission is proven,
+  separated alert outcomes, and synchronized the existing admin
+  assign/acknowledge/resolve/resume ownership state.
+- Preserved the collision guard and canonical operator source
+  `wa_config_cache/__config_snapshot.domains.config.adminWaId`; live operator
+  acceptance remains blocked because the current destination is unverified and
+  collides with the acceptance customer.
+- Focused handoff tests passed `26/26`; protected suites and side-effect-free
+  canary passed. Production remains on the verified rollback baseline; the
+  repaired candidate is inactive. Push: **NO**.
+
 ## 2026-08-20 — Acceptance identity bound to verified runtime inbound
 
 - Removed the mandatory acceptance dependency on `CUSTOMER_TEST_WA_ID` and

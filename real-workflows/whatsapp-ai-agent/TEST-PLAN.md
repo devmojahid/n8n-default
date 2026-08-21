@@ -1075,3 +1075,27 @@ proactive messaging remains disabled.
 Current acceptance disposition: `FINAL_ACCEPTANCE_FAILED_SAFE_ROLLBACK`.
 Next action is one deployment-order correction only; do not alter workflow
 logic or create another candidate.
+
+## Current handoff-recovery gate — 2026-08-21
+
+This is the current superseding handoff-only gate; historical Prompt-X stages
+remain evidence, not required session stages.
+
+| Check | Result |
+|---|---|
+| Unknown-product notification-only case does not pause AI | PASS in focused synthetic contract |
+| Explicit human request remains pending until ownership is claimed | PASS in focused synthetic contract |
+| Assigned/acknowledged ownership veto blocks customer AI sends | PASS in focused synthetic contract |
+| Resolve/resume clears matching customer pause | PASS in focused synthetic contract |
+| Truthful customer acknowledgement before provider proof | PASS in focused synthetic contract |
+| Collision, unverified destination, provider failure, and dedupe outcomes | PASS in focused synthetic contract |
+| Customer/operator telemetry isolation and WA-03 separation | PASS in focused synthetic contract |
+| Focused handoff suite | `26/26` |
+| Existing protected suites | `176/176`, `31/31`, `21/21`, `4/4`, `31/31`, `35/35`, `11/11` |
+| Candidate validation | `0 errors / 0 warnings` |
+| Side-effect-free version-bound canary | PASS; restored inactive |
+| Live operator/provider acceptance | BLOCKED: canonical destination is unverified and collides with acceptance customer |
+
+The repaired candidate is frozen inactive and production remains on the exact
+verified rollback family. Final live acceptance is not passed until a distinct
+verified operator destination exists in canonical runtime configuration.

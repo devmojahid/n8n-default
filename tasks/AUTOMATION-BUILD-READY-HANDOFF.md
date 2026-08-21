@@ -479,3 +479,76 @@ Only the inactive RF1 product renderer changed. The new frozen family is:
 `READY_FOR_FINAL_ACCEPTANCE=` `YES`
 `READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `PUSH_PERFORMED=` `NO`
+
+## CURRENT FINAL ACCEPTANCE ATTEMPT — 2026-08-21
+
+`STATUS=` `PROMOTED_PENDING_PHASE_A`
+`ACCEPTANCE_ATTEMPT_ID=` `6f9996c2-29aa-4380-9bfd-9f4bbcdf22f8`
+`WINDOW_UTC=` `2026-08-21T03:58:01.612Z` to `2026-08-21T04:28:01.612Z`
+`WINDOW_ASIA_DHAKA=` `2026-08-21 09:58:01 +06` to `2026-08-21 10:28:01 +06`
+`CANDIDATE_VERSIONS=` `RF1 4906893c-7398-430e-9f1a-30105328f4d6; V2 5f2080d4-efe4-4c58-8eab-252c0aae1c48; WA-03 09153e30-73fc-4e6f-8caf-a8858b084bad; canary 7a4a8b22-f1aa-45f3-997c-5bd4d433e91f`
+`ROLLBACK_VERSIONS=` `WA-01 f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e; SUB-1 60c0bc9d-5e08-444a-b102-1b05abf6f185; WA-03 68bc2079-0702-493c-95c4-476961998fa6`
+`IDENTITY_BINDING=` `PENDING_FIRST_SIGNED_INBOUND`
+`RAW_IDENTITY_PERSISTED=` `NO`
+`PROMOTION_ORDERING=` `PASS; dependency-first, gateway last`
+`PUBLISHED_READBACK=` `RF1 4906893c-7398-430e-9f1a-30105328f4d6; V2 5f2080d4-efe4-4c58-8eab-252c0aae1c48; WA-03 09153e30-73fc-4e6f-8caf-a8858b084bad`
+`OLD_SUB1_RETAINED_PUBLISHED=` `YES; rollback dependency only`
+`CANARY=` `PASS; positive and negative cases; restored inactive`
+`MEDIA_ACTIVE=` `NO`
+`PROACTIVE_ACTIVE=` `NO`
+`CURRENT_PRODUCT_SOURCE=` `wa_config_cache/__config_snapshot`
+`CURRENT_VERIFIED_PRODUCT=` `P001 / Sample T-Shirt (Red) / 450 BDT / stock 25`
+`VERIFIED_UNKNOWN_PRODUCT=` `UltraBass X900 absent from active product list`
+`UNKNOWN_PRODUCT_POLICY=` `ESCALATION_ON; policy-conformant handoff`
+`CUSTOMER_MATRIX=` `PHASE_A_NOT_STARTED`
+`CANDIDATE_CHANGED=` `NO`
+`PUSH_PERFORMED=` `NO`
+
+## CURRENT AUTHORITATIVE OVERLAY — 2026-08-21 HANDOFF RECOVERY REPAIR
+
+This overlay supersedes earlier acceptance-attempt status for the current
+handoff repair run. Production is intentionally on the verified rollback
+baseline; the repaired family is frozen inactive and has not received live
+customer/operator acceptance.
+
+`STATUS=` `TARGETED_HANDOFF_REPAIR_FROZEN_EXTERNAL_OPERATOR_GATE`
+`PRODUCTION_STATE=` `SAFE_ROLLBACK_BASELINE_ACTIVE`
+`ROLLBACK_VERIFIED=` `YES`
+`ROLLBACK_GATEWAY=` `xMlUjN9d6G1YGAuj @ f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`
+`ROLLBACK_SENDER=` `UauPWBGKfCHRD2SH @ 60c0bc9d-5e08-444a-b102-1b05abf6f185`
+`ROLLBACK_WA03=` `Mpjm0J2RnXZV1azn @ 68bc2079-0702-493c-95c4-476961998fa6`
+
+Frozen inactive repair:
+
+- RF1 draft: `RF1x7PyBvOOYTB6Z @ 5f5c4233-a965-4c94-b831-bda50634614a`
+- V2 unchanged: `V2mTqvY6wx57jKMg @ 5f2080d4-efe4-4c58-8eab-252c0aae1c48`
+- WA-03 unchanged: `0Nzkbi3rTdU4Tr6W @ 09153e30-73fc-4e6f-8caf-a8858b084bad`
+- Canary draft: `xwa1fKpl0oqvXOKL @ a1a64e86-42c8-418a-b547-6de62e2d5ede`, inactive
+- Media `6Ge4MJ3DgB9xKEYo`: inactive; proactive messaging: disabled
+
+Proven handoff repair:
+
+- queued notification-only cases no longer write a customer AI pause;
+- customer acknowledgement is neutral/truthful until operator submission is
+  proven;
+- collision, unverified destination, provider failure, and deduplication are
+  distinct outcomes;
+- admin assignment/acknowledgement synchronizes ownership state; resolve/resume
+  clears only the matching customer pause; the ownership veto remains intact;
+- normal handoff remains separate from WA-03 system-error handling.
+
+The canonical operator destination is read from
+`wa_config_cache/__config_snapshot.domains.config.adminWaId`. Fresh live
+readback found it present but unverified and equal to the acceptance-customer
+fingerprint `fp_2eecc30f`; the fail-closed collision guard correctly suppresses
+operator dispatch. No raw identity is recorded.
+
+Focused handoff tests passed `26/26`; protected suites passed `176/176`,
+`31/31`, `21/21`, `4/4`, `31/31`, `35/35`, and `11/11`. The side-effect-free
+candidate canary passed positive and negative binding/context checks and was
+restored inactive. No live operator/provider acceptance was claimed.
+
+`FINAL_ACCEPTANCE_STATE=` `BLOCKED_UNTIL_DISTINCT_VERIFIED_OPERATOR_DESTINATION`
+`READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
+`EXTERNAL_ACTION_REQUIRED=` `Configure one distinct verified operator destination in the canonical merchant config and propagate the existing verification flag; do not paste the raw identity into chat.`
+`PUSH_PERFORMED=` `NO`

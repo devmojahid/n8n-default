@@ -816,3 +816,71 @@ READY_FOR_FINAL_ACCEPTANCE=`YES`
 READY_FOR_NEW_WORKFLOW_BUILDING=`NO`
 PUSH_PERFORMED=`NO`
 FINAL_VERDICT=`TARGETED_LIVE_DEFECT_REPAIR_FROZEN_READY_FOR_FINAL_ACCEPTANCE`
+
+## CURRENT FINAL ACCEPTANCE ATTEMPT — 2026-08-21
+
+`STATUS=` `PROMOTED_PENDING_PHASE_A`
+`ACCEPTANCE_ATTEMPT_ID=` `6f9996c2-29aa-4380-9bfd-9f4bbcdf22f8`
+`WINDOW_UTC=` `2026-08-21T03:58:01.612Z` to `2026-08-21T04:28:01.612Z`
+`WINDOW_ASIA_DHAKA=` `2026-08-21 09:58:01 +06` to `2026-08-21 10:28:01 +06`
+`CANDIDATE_VERSIONS=` `RF1 4906893c-7398-430e-9f1a-30105328f4d6; V2 5f2080d4-efe4-4c58-8eab-252c0aae1c48; WA-03 09153e30-73fc-4e6f-8caf-a8858b084bad; canary 7a4a8b22-f1aa-45f3-997c-5bd4d433e91f`
+`ROLLBACK_VERSIONS=` `WA-01 f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e; SUB-1 60c0bc9d-5e08-444a-b102-1b05abf6f185; WA-03 68bc2079-0702-493c-95c4-476961998fa6`
+`IDENTITY_BINDING=` `PENDING_FIRST_SIGNED_INBOUND`
+`RAW_IDENTITY_PERSISTED=` `NO`
+`PROMOTION_ORDERING=` `PASS; dependency-first, gateway last`
+`PUBLISHED_READBACK=` `RF1 4906893c-7398-430e-9f1a-30105328f4d6; V2 5f2080d4-efe4-4c58-8eab-252c0aae1c48; WA-03 09153e30-73fc-4e6f-8caf-a8858b084bad`
+`OLD_SUB1_RETAINED_PUBLISHED=` `YES; rollback dependency only`
+`CANARY=` `PASS; positive and negative cases; restored inactive`
+`MEDIA_ACTIVE=` `NO`
+`PROACTIVE_ACTIVE=` `NO`
+`CURRENT_PRODUCT_SOURCE=` `wa_config_cache/__config_snapshot`
+`CURRENT_VERIFIED_PRODUCT=` `P001 / Sample T-Shirt (Red) / 450 BDT / stock 25`
+`VERIFIED_UNKNOWN_PRODUCT=` `UltraBass X900 absent from active product list`
+`UNKNOWN_PRODUCT_POLICY=` `ESCALATION_ON; policy-conformant handoff`
+`CUSTOMER_MATRIX=` `PHASE_A_NOT_STARTED`
+`CANDIDATE_CHANGED=` `NO`
+`PUSH_PERFORMED=` `NO`
+
+## CURRENT AUTHORITATIVE OVERLAY — 2026-08-21 HANDOFF RECOVERY REPAIR
+
+`STATUS=` `TARGETED_HANDOFF_REPAIR_FROZEN_EXTERNAL_OPERATOR_GATE`
+`PRODUCTION_STATE=` `SAFE_ROLLBACK_BASELINE_ACTIVE`
+`ROLLBACK_VERIFIED=` `YES`
+
+The current live readback is one relevant active inbound gateway and sender at
+the verified rollback versions:
+
+- WA-01 `xMlUjN9d6G1YGAuj @ f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`
+- SUB-1 `UauPWBGKfCHRD2SH @ 60c0bc9d-5e08-444a-b102-1b05abf6f185`
+- WA-03 `Mpjm0J2RnXZV1azn @ 68bc2079-0702-493c-95c4-476961998fa6`
+
+The repaired inactive family is RF1 draft `5f5c4233-a965-4c94-b831-bda50634614a`,
+V2 `5f2080d4-efe4-4c58-8eab-252c0aae1c48`, WA-03
+`09153e30-73fc-4e6f-8caf-a8858b084bad`, and canary draft
+`a1a64e86-42c8-418a-b547-6de62e2d5ede`. Candidate, canary, and media are
+inactive; proactive messaging is disabled.
+
+Proven causes and repairs are limited to the handoff scope: queued
+notification-only cases no longer set the customer AI pause; acknowledgement
+text no longer claims operator notification before provider submission; alert
+outcomes are explicit; admin assignment/acknowledgement synchronizes the
+existing ownership state; resolve/resume clears only the matching customer
+pause; WA-03 remains reserved for system errors. Language, product, injection,
+HMAC, trace, provider-ID, and unrelated workflow behavior were not changed.
+
+The actual operator destination source is
+`wa_config_cache/__config_snapshot.domains.config.adminWaId`. It is present but
+unverified and collides with the acceptance-customer fingerprint
+`fp_2eecc30f`; collision suppression is therefore a PASS/fail-closed result.
+No raw identity, credential, or provider identifier is persisted here.
+
+Focused handoff tests: `26/26`. Existing protected suites: `176/176`, `31/31`,
+`21/21`, `4/4`, `31/31`, `35/35`, `11/11`. Candidate validation: `0 errors / 0
+warnings`. Synthetic version-bound canary: PASS for positive and negative
+cases with no provider/customer/production side effect; canary restored
+inactive.
+
+`FINAL_ACCEPTANCE=` `NOT_PERFORMED_EXTERNAL_OPERATOR_GATE`
+`READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
+`NEXT_SINGLE_ACTION=` `Configure one distinct verified operator destination in the canonical merchant config, then perform one bounded live customer/operator acceptance.`
+`PUSH_PERFORMED=` `NO`

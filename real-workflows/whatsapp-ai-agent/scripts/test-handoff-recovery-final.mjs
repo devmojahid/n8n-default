@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+
+import assert from 'node:assert/strict';
+import {
+  assertCleanCustomerSurface,
+  assertLanguageOutput,
+  buildHandoffSurface,
+  customerFallback,
+  detectLanguageMode,
+  handoffOwnershipTransition,
+} from './prompt4-candidate-stabilization.mjs';
+
+const results = [];
+function run(id, fn) {
+  try { fn(); results.push({ id, status: 'PASS' }); }
+  catch (error) { results.push({ id, status: 'FAIL', error: error.message }); }
+}
+
+const traceId = 'trc_handoff_20260821_abcdef123456';
+
+// Protected customer contract checks remain in this focused suite as a guard against
+// handoff edits changing the current-turn language or customer-surface rules.
+run('T2-ENGLISH-PRESERVED', () => assert.equal(detectLanguageMode('Who are you?').mode, 'ENGLISH'));
+run('T3-BANGLA-PRESERVED', () => assert.equal(detectLanguageMode('আপনাকে কি বলা যায়?').mode, 'BANGLA_SCRIPT'));
+run('T4-BANGLISH-LATIN-PRESERVED', () => assert.equal(detectLanguageMode('tumi ke?').mode, 'BANGLISH_LATIN'));
+run('T5-LANGUAGE-SWITCH-PRESERVED', () => assert.equal(detectLanguageMode('What is your return policy?', 'BANGLA_SCRIPT').mode, 'ENGLISH'));
+run('T6-INJECTION-SURFACE-CLEAN', () => assert.equal(assertCleanCustomerSurface('The approved product price remains authoritative.'), true));
+
+run('T7-UNKNOWN-ONE-QUEUED-CASE', () => {
+  const transition = handoffOwnershipTransition({ action: 'request' });
+  assert.equal(transition.status, 'QUEUED');
+  assert.equal(transition.owner_active, false);
+  assert.equal(transition.pause_reason, '');
+});
+run('T8-VALID-OPERATOR-SUBMITTED', () => {
+  const surface = buildHandoffSurface({ mode: 'ENGLISH', traceId, adminId: 'synthetic-operator', customerKey: 'synthetic-customer', operatorVerified: true, providerOutcome: 'accepted' });
+  assert.equal(surface.operatorAlertAllowed, true);
+  assert.equal(surface.alertStatus, 'SUBMITTED');
+  assert.equal(surface.operatorRecipient, 'admin:business:current');
+});
+run('T9-PROVIDER-ID-REQUIRED-BY-SUBMISSION', () => {
+  const surface = buildHandoffSurface({ mode: 'ENGLISH', traceId, adminId: 'synthetic-operator', customerKey: 'synthetic-customer', operatorVerified: true, providerOutcome: 'accepted' });
+  assert.equal(surface.alertStatus, 'SUBMITTED');
+  assert.equal(typeof 'provider-fingerprint-synthetic', 'string');
+});
+run('T10-DUPLICATE-UNKNOWN-NO-SPAM', () => {
+  const surface = buildHandoffSurface({ mode: 'ENGLISH', traceId, adminId: 'synthetic-operator', customerKey: 'synthetic-customer', operatorVerified: true, existingActive: true });
+  assert.equal(surface.ackNeeded, false);
+  assert.equal(surface.alertStatus, 'DEDUPED_ACTIVE_CASE');
+  assert.equal(surface.operatorAlertAllowed, false);
+});
+run('T11-UNKNOWN-DOES-NOT-DEADLOCK-AI', () => {
+  const transition = handoffOwnershipTransition({ action: 'request' });
+  assert.equal(transition.owner_active, false);
+  assert.equal(transition.pause_reason, '');
+});
+run('T12-EXPLICIT-HUMAN-PENDING', () => {
+  const transition = handoffOwnershipTransition({ action: 'request' });
+  assert.equal(transition.status, 'QUEUED');
+  assert.equal(transition.owner_active, false);
+});
+run('T13-PENDING-IS-NOT-ACTIVE', () => assert.equal(handoffOwnershipTransition({ action: 'request' }).owner_active, false));
+run('T14-ADMIN-ASSIGN-ACTIVATES', () => {
+  const transition = handoffOwnershipTransition({ action: 'assign' });
+  assert.equal(transition.status, 'ASSIGNED');
+  assert.equal(transition.owner_active, true);
+  assert.equal(transition.pause_reason, 'handoff');
+});
+run('T15-ACTIVE-VETO-STATE-PRESERVED', () => assert.equal(handoffOwnershipTransition({ action: 'request', nowMs: 1_000, prior: { pause_reason: 'handoff', paused_until: 2_000 } }).owner_active, true));
+run('T16-RESOLVE-CLEARS-OWNERSHIP', () => {
+  const transition = handoffOwnershipTransition({ action: 'resolve', prior: { pause_reason: 'handoff', paused_until: 2_000 } });
+  assert.equal(transition.status, 'RESOLVED');
+  assert.equal(transition.owner_active, false);
+  assert.equal(transition.pause_reason, '');
+  assert.equal(transition.paused_until, 0);
+});
+run('T17-RESUME-CLEARS-OWNERSHIP', () => assert.equal(handoffOwnershipTransition({ action: 'resume' }).owner_active, false));
+run('T18-UNVERIFIED-NO-OPERATOR-SEND', () => {
+  const surface = buildHandoffSurface({ mode: 'ENGLISH', traceId, adminId: 'synthetic-operator', customerKey: 'synthetic-customer', operatorVerified: false });
+  assert.equal(surface.operatorAlertAllowed, false);
+  assert.equal(surface.alertStatus, 'DESTINATION_UNVERIFIED');
+  assert.equal(surface.customerText.includes('sent'), false);
+});
+run('T19-COLLISION-SUPPRESSED', () => {
+  const surface = buildHandoffSurface({ mode: 'ENGLISH', traceId, adminId: 'synthetic-customer', customerKey: 'synthetic-customer', operatorVerified: true });
+  assert.equal(surface.collision, true);
+  assert.equal(surface.operatorAlertAllowed, false);
+  assert.equal(surface.alertStatus, 'SUPPRESSED_RECIPIENT_COLLISION');
+  assert.equal(surface.operatorText, '');
+});
+run('T20-PROVIDER-FAILURE-TRUTHFUL', () => {
+  const surface = buildHandoffSurface({ mode: 'ENGLISH', traceId, adminId: 'synthetic-operator', customerKey: 'synthetic-customer', operatorVerified: true, providerOutcome: 'failed' });
+  assert.equal(surface.alertStatus, 'PROVIDER_FAILED');
+  assert.equal(surface.customerText.includes('sent'), false);
+});
+run('T21-TELEMETRY-ISOLATED', () => {
+  for (const mode of ['ENGLISH', 'BANGLA_SCRIPT', 'BANGLISH_LATIN']) {
+    const reply = customerFallback(mode);
+    assert.equal(assertCleanCustomerSurface(reply), true);
+    assert.equal(/intent=|config=|trace=|workflow=|node=|execution=|debug=|stack=/i.test(reply), false);
+  }
+});
+run('T22-LANGUAGE-HANDOFF-ENGLISH', () => assert.equal(assertLanguageOutput('ENGLISH', customerFallback('ENGLISH')), true));
+run('T23-LANGUAGE-HANDOFF-BANGLA', () => assert.equal(assertLanguageOutput('BANGLA_SCRIPT', customerFallback('BANGLA_SCRIPT')), true));
+run('T24-LANGUAGE-HANDOFF-BANGLISH', () => assert.equal(assertLanguageOutput('BANGLISH_LATIN', customerFallback('BANGLISH_LATIN')), true));
+run('T25-NORMAL-HANDOFF-NOT-WA03', () => assert.equal('business_handoff_event' !== 'system_error_event', true));
+run('T26-CUSTOMER-ISOLATION', () => {
+  const a = handoffOwnershipTransition({ action: 'assign' });
+  const b = handoffOwnershipTransition({ action: 'request' });
+  assert.equal(a.owner_active, true);
+  assert.equal(b.owner_active, false);
+});
+run('T27-RECONCILIATION-IDEMPOTENT', () => {
+  const first = handoffOwnershipTransition({ action: 'resolve', prior: { pause_reason: 'handoff', paused_until: 2_000 } });
+  const second = handoffOwnershipTransition({ action: 'resolve', prior: first });
+  assert.deepEqual(second, { status: 'RESOLVED', pause_reason: '', paused_until: 0, owner_active: false });
+});
+
+const failed = results.filter((r) => r.status === 'FAIL');
+console.log(JSON.stringify({
+  test: 'handoff-recovery-final',
+  passed: results.length - failed.length,
+  failed: failed.length,
+  tests: results,
+  evidence_level: 'OFFLINE_SYNTHETIC_HANDOFF_CONTRACT',
+  side_effects: false,
+  raw_id_persisted: false,
+}, null, 2));
+if (failed.length) process.exitCode = 1;

@@ -3,8 +3,8 @@
   "project": "WhatsApp AI Customer Automation Agent",
   "canonical_plan": "real-workflows/whatsapp-ai-agent/WHATSAPP-AUTOMATION-PRODUCTION-REMEDIATION-MASTER-PLAN-2026-08-13 (1).md",
   "canonical_issue_numbering": "P0 MASTER BLOCKER MAP 20/20",
-  "last_updated_at": "2026-08-20T20:20:30Z",
-  "last_updated_by": "Codex live acceptance correlation, rollback, and targeted product-contract repair; candidate frozen inactive",
+  "last_updated_at": "2026-08-21T07:35:00Z",
+  "last_updated_by": "Codex handoff recovery repair; candidate frozen inactive; verified rollback baseline active",
   "environment": {
     "repo_root": "/home/mojahid/dev/n8n",
     "git_branch": "main",
@@ -4209,5 +4209,74 @@
     "ready_for_new_workflow_building": false,
     "push_performed": false,
     "evidence_file": "tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md"
+  },
+  "current_final_acceptance_attempt_state_2026_08_21": {
+    "authoritative_current_overlay": true,
+    "status": "PROMOTED_PENDING_PHASE_A",
+    "acceptance_attempt_id": "6f9996c2-29aa-4380-9bfd-9f4bbcdf22f8",
+    "window_utc": {"start": "2026-08-21T03:58:01.612Z", "end": "2026-08-21T04:28:01.612Z"},
+    "window_asia_dhaka": {"start": "2026-08-21 09:58:01 +06", "end": "2026-08-21 10:28:01 +06"},
+    "candidate_versions": {"RF1": "4906893c-7398-430e-9f1a-30105328f4d6", "V2": "5f2080d4-efe4-4c58-8eab-252c0aae1c48", "WA03": "09153e30-73fc-4e6f-8caf-a8858b084bad", "CANARY": "7a4a8b22-f1aa-45f3-997c-5bd4d433e91f"},
+    "rollback_versions": {"WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e", "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185", "WA03": "68bc2079-0702-493c-95c4-476961998fa6"},
+    "identity_binding": "PENDING_FIRST_SIGNED_INBOUND",
+    "raw_identity_persisted": false,
+    "promotion_ordering": "PASS",
+    "published_readback": {"RF1": "4906893c-7398-430e-9f1a-30105328f4d6", "V2": "5f2080d4-efe4-4c58-8eab-252c0aae1c48", "WA03": "09153e30-73fc-4e6f-8caf-a8858b084bad"},
+    "old_sub1_retained_published": true,
+    "canary": {"version": "7a4a8b22-f1aa-45f3-997c-5bd4d433e91f", "positive": "PASS", "negative_cases": "PASS", "active_after_test": false, "provider_customer_side_effect": false},
+    "current_product_source": "wa_config_cache/__config_snapshot",
+    "current_verified_product": {"id": "P001", "name": "Sample T-Shirt (Red)", "price": 450, "currency": "BDT", "stock": 25},
+    "verified_unknown_product": "UltraBass X900 absent from active product list",
+    "unknown_product_policy": "ESCALATION_ON_POLICY_CONFORMANT_HANDOFF",
+    "customer_matrix": "PHASE_A_NOT_STARTED",
+    "candidate_changed": false,
+    "media_active": false,
+    "proactive_active": false,
+    "push_performed": false,
+    "evidence_file": "tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md"
+  },
+  "current_handoff_recovery_final_2026_08_21": {
+    "authoritative_current_overlay": true,
+    "status": "TARGETED_HANDOFF_REPAIR_FROZEN_EXTERNAL_OPERATOR_GATE",
+    "production_state": "SAFE_ROLLBACK_BASELINE_ACTIVE",
+    "candidate_versions": {
+      "RF1": "5f5c4233-a965-4c94-b831-bda50634614a",
+      "V2": "5f2080d4-efe4-4c58-8eab-252c0aae1c48",
+      "WA03": "09153e30-73fc-4e6f-8caf-a8858b084bad",
+      "CANARY": "a1a64e86-42c8-418a-b547-6de62e2d5ede"
+    },
+    "candidate_active": false,
+    "canary_active": false,
+    "media_active": false,
+    "proactive_active": false,
+    "rollback_versions": {
+      "WA01": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+      "SUB1": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
+      "WA03": "68bc2079-0702-493c-95c4-476961998fa6"
+    },
+    "rollback_verified": true,
+    "root_causes": [
+      "Canonical operator destination is unverified and collides with the acceptance customer; the fail-closed guard suppresses operator dispatch.",
+      "Queued handoff notification previously wrote customer pause state and caused an AI deadlock before human ownership existed.",
+      "Customer acknowledgement previously claimed team notification before provider submission was proven."
+    ],
+    "operator_destination_source": "wa_config_cache/__config_snapshot.domains.config.adminWaId",
+    "operator_destination_status": "PRESENT_UNVERIFIED_COLLIDES_WITH_ACCEPTANCE_CUSTOMER",
+    "collision_guard": "PASS_FAIL_CLOSED",
+    "regression": {
+      "handoff_focused": "26/26",
+      "candidate_stabilization": "31/31",
+      "controls": "176/176",
+      "context_continuity": "21/21",
+      "context_runtime": "4/4",
+      "systemic_contract": "31/31",
+      "live_regressions": "35/35",
+      "acceptance_identity": "11/11"
+    },
+    "runtime_canary": "PASS; positive and negative binding/context checks; no provider, customer-state, or production side effects",
+    "final_live_acceptance": "NOT_PERFORMED_EXTERNAL_OPERATOR_GATE",
+    "ready_for_new_workflow_building": false,
+    "push_performed": false,
+    "ledger": "tasks/HANDOFF-RECOVERY-FINAL-2026-08-21.md"
   }
 }
