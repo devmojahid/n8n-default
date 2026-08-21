@@ -2,20 +2,20 @@
 
 RUN_ID=FINAL-AUTOMATION-RECOVERY-20260821T091025Z
 STARTED_AT_UTC=2026-08-21T09:10:25Z
-CURRENT_PHASE=PHASE_2_CONFIGURATION_GATE
-CURRENT_BLOCKER=CONFIG_VALUE_COLLISION_CASE_A_REAL_COLLISION
+CURRENT_PHASE=PHASE_2_OPERATOR_VERIFICATION_GATE
+CURRENT_BLOCKER=EXISTING_OPERATOR_VERIFICATION_FIELD_REQUIRED
 CURRENT_PRODUCTION=SAFE_ROLLBACK_BASELINE_ACTIVE
 CURRENT_CANDIDATE=FROZEN_INACTIVE_CANDIDATE_FAMILY
 ROLLBACK_FAMILY=WA-01/SUB-1/WA-03_ACTIVE
 CONFIG_SYNC_STATUS=PASS
-OPERATOR_DESTINATION_STATUS=PRESENT_UNVERIFIED
-CUSTOMER_OPERATOR_COLLISION=YES
+OPERATOR_DESTINATION_STATUS=PRESENT_UNVERIFIED_DISTINCT
+CUSTOMER_OPERATOR_COLLISION=NO
 CANARY_STATUS=INACTIVE_NOT_RUN_THIS_CONTINUATION
 LIVE_TEST_STATUS=NOT_STARTED
 PROVIDER_EVIDENCE_STATUS=NOT_STARTED
-HANDOFF_STATE_STATUS=LIVE_SIGNED_INBOUND_COLLISION_CORRELATED
+HANDOFF_STATE_STATUS=STALE_PREVIOUS_SIGNED_INBOUND_RESIDUE_NOT_CURRENT_COLLISION
 REGRESSION_STATUS=NOT_RUN_THIS_CONTINUATION
-LOCAL_COMMITS=dc0046f; e163205; CURRENT_IDENTITY_GATE_EVIDENCE_PENDING
+LOCAL_COMMITS=dc596bc; dc0046f; e163205; 5ba13b8; CURRENT_LEDGER_EVIDENCE_COMMITTED
 PUSH_PERFORMED=NO
 FINAL_VERDICT=OPERATOR_CONFIGURATION_REQUIRED
 
@@ -39,23 +39,23 @@ FINAL_VERDICT=OPERATOR_CONFIGURATION_REQUIRED
 - Live inventory: 21 workflows, 8 active, 13 inactive, 0 archived.
 - Production gateway/sender/error family remains active; frozen RF1/V2/WA-03 candidate and canary remain inactive.
 - Git worktree preserved; pre-existing untracked `the-latest-plan-prompt.md` was not staged or changed.
-- Latest WA-04 scheduled execution: `6973199` completed successfully after the owner credential reconnection.
+- Latest WA-04 scheduled execution: `6974995` completed successfully after the owner credential reconnection.
 - WA-04 read the merchant Config source, built the cache rows, built `__config_snapshot`, and published it; source → cache → snapshot admin fingerprints matched.
 - The current snapshot has no `operatorAlertDestinationVerified` or alternate `operatorVerified` field, so RF1's existing verification contract remains unsatisfied.
-- Independent sanitized comparison of the current canonical operator and bound acceptance customer identities matched exactly; the current handoff row remains `QUEUED` with `SUPPRESSED_RECIPIENT_COLLISION`.
+- The current canonical operator fingerprint is distinct from the customer fingerprint bound by the valid signed inbound. The old `SUPPRESSED_RECIPIENT_COLLISION` handoff row is residue from the pre-sync execution and is not current proof of collision.
 - No production mutation, workflow activation, customer message, provider send, canary execution, or Git push occurred in this continuation.
 
 ## Current identity-gate recheck — 2026-08-21
 
-- Latest WA-04 success: execution `6973837`; source → built rows → snapshot → cache parity is PASS.
-- Current runtime snapshot config version: `cfg-mt2rdyej-39fa744d`; canonical source remains `wa_config_cache/__config_snapshot.domains.config.adminWaId`.
-- Source admin fingerprint: `fp_2eecc30f`; snapshot admin fingerprint: `fp_2eecc30f`; verification keys: none.
-- RF1 execution `6961144` passed the HMAC/signature path and produced a normalized inbound sender fingerprint `fp_2eecc30f`.
-- RF1 recorded `admin_recipient_collision=true`, `operator_destination_collision=true`, `operator_alert_allowed=false`, and `operator_alert_destination_verified=false`; the operator branch was correctly suppressed.
-- The latest handoff/state readback was updated by recent signed inbound traffic for the same fingerprint, so this is not a cache-only or normalization comparison. The acceptance preflight artifact still says `PENDING_FIRST_SIGNED_INBOUND` because no separate sanitized runtime-state file is present; that tooling status does not change the live RF1 collision proof.
-- Classification: `CASE_A_REAL_COLLISION`.
-- `CUSTOMER_OPERATOR_COLLISION=YES`; `RAW_CUSTOMER_ID_EXPOSED=NO`; `RAW_OPERATOR_ID_EXPOSED=NO`.
+- Latest WA-04 success: execution `6974995`; source → built rows → snapshot → cache parity is PASS.
+- Current runtime snapshot config version: `cfg-mt2sgjma-d24cdac6`; canonical source remains `wa_config_cache/__config_snapshot.domains.config.adminWaId`.
+- Current source, snapshot, and cache operator fingerprint: `fp_897b06d8`; verification keys: none.
+- The valid signed inbound binding is sourced from RF1 execution `6961144` and has customer fingerprint `fp_2eecc30f`. That execution used the older snapshot/config version and correctly recorded the old collision; it predates the successful WA-04 sync.
+- Fresh comparison is `fp_897b06d8 != fp_2eecc30f`: `CASE_E_NO_COLLISION`. The state table also contains unrelated historical/operator-side rows; those are not acceptance-customer bindings and were excluded from the comparison.
+- Current RF1 `🧾 Extract & Clean` reads the existing `cfg.operatorAlertDestinationVerified` contract, `📣 Admin Configured?` requires `operator_alert_allowed=true`, and `📣 Alert Admin` carries the verification/collision gates. WA-04 maps the merchant Config rows generically and the current snapshot contains no verification field.
+- The current acceptance identity contract test passed `11/11`, including canonical runtime source, signed-inbound binding, distinct-customer pass, collision suppression, and raw-identity protection.
+- `OPERATOR_DESTINATION_PRESENT=YES`; `OPERATOR_DESTINATION_VERIFIED=NO`; `CUSTOMER_OPERATOR_COLLISION=NO`; `RAW_CUSTOMER_ID_EXPOSED=NO`; `RAW_OPERATOR_ID_EXPOSED=NO`.
 
 ## Required next action
 
-Change the existing `adminWaId` value in the merchant Google Sheet Config tab to a real business-controlled operator destination that is different from the acceptance customer identity. Do not edit `.env` or invent a verification field; then reply `DONE`.
+Set the existing `Config.operatorAlertDestinationVerified` field to `true` in the merchant Google Sheet Config tab, allow the approved WA-04 sync to complete, and then reply `DONE`. Do not change `adminWaId` again, edit `.env`, or create a new field/workflow repair.
