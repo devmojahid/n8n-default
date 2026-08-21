@@ -3,12 +3,12 @@
 RUN_ID=FINAL-AUTOMATION-RECOVERY-20260821T091025Z
 STARTED_AT_UTC=2026-08-21T09:10:25Z
 CURRENT_PHASE=PHASE_2_OPERATOR_VERIFICATION_GATE
-CURRENT_BLOCKER=EXISTING_OPERATOR_VERIFICATION_FIELD_REQUIRED
+CURRENT_BLOCKER=EXISTING_OPERATOR_VERIFICATION_FIELD_NOT_VISIBLE_AT_WA04_SOURCE
 CURRENT_PRODUCTION=SAFE_ROLLBACK_BASELINE_ACTIVE
 CURRENT_CANDIDATE=FROZEN_INACTIVE_CANDIDATE_FAMILY
 ROLLBACK_FAMILY=WA-01/SUB-1/WA-03_ACTIVE
-CONFIG_SYNC_STATUS=PASS
-OPERATOR_DESTINATION_STATUS=PRESENT_UNVERIFIED_DISTINCT
+CONFIG_SYNC_STATUS=PASS_REQUIRED_FIELD_ABSENT_AT_SOURCE
+OPERATOR_DESTINATION_STATUS=PRESENT_UNVERIFIED
 CUSTOMER_OPERATOR_COLLISION=NO
 CANARY_STATUS=INACTIVE_NOT_RUN_THIS_CONTINUATION
 LIVE_TEST_STATUS=NOT_STARTED
@@ -17,7 +17,7 @@ HANDOFF_STATE_STATUS=STALE_PREVIOUS_SIGNED_INBOUND_RESIDUE_NOT_CURRENT_COLLISION
 REGRESSION_STATUS=NOT_RUN_THIS_CONTINUATION
 LOCAL_COMMITS=dc596bc; dc0046f; e163205; 5ba13b8; CURRENT_LEDGER_EVIDENCE_COMMITTED
 PUSH_PERFORMED=NO
-FINAL_VERDICT=OPERATOR_CONFIGURATION_REQUIRED
+FINAL_VERDICT=EXTERNAL_ACTION_REQUIRED
 
 ## Checklist
 
@@ -39,11 +39,20 @@ FINAL_VERDICT=OPERATOR_CONFIGURATION_REQUIRED
 - Live inventory: 21 workflows, 8 active, 13 inactive, 0 archived.
 - Production gateway/sender/error family remains active; frozen RF1/V2/WA-03 candidate and canary remain inactive.
 - Git worktree preserved; pre-existing untracked `the-latest-plan-prompt.md` was not staged or changed.
-- Latest WA-04 scheduled execution: `6974995` completed successfully after the owner credential reconnection.
+- Latest WA-04 scheduled execution: `6975987` completed successfully after the owner credential reconnection.
 - WA-04 read the merchant Config source, built the cache rows, built `__config_snapshot`, and published it; source → cache → snapshot admin fingerprints matched.
 - The current snapshot has no `operatorAlertDestinationVerified` or alternate `operatorVerified` field, so RF1's existing verification contract remains unsatisfied.
 - The current canonical operator fingerprint is distinct from the customer fingerprint bound by the valid signed inbound. The old `SUPPRESSED_RECIPIENT_COLLISION` handoff row is residue from the pre-sync execution and is not current proof of collision.
 - No production mutation, workflow activation, customer message, provider send, canary execution, or Git push occurred in this continuation.
+
+## Superseding operator-verification propagation check — 2026-08-21
+
+- Fresh WA-04 execution `6975987` succeeded; the Google Sheets read node returned 54 rows.
+- The source read contained `adminWaId`, `adminCommandsOn`, `adminCommandPrefix`, and `verifyToken`, but did not contain `operatorAlertDestinationVerified`.
+- The generic row builder and cache upsert also did not contain `operatorAlertDestinationVerified`; the snapshot was published without that field. Current snapshot version: `cfg-mt2t2dje-d24cdac6`.
+- Therefore the exact boundary is `Google Sheets Config read → WA-04 row builder`; the required key has not reached the runtime source input. This is not an RF1/V2/WA-03 software defect and no workflow repair is authorized.
+- `adminWaId` remains present with fingerprint `fp_897b06d8`; the customer/operator comparison remains `NO_COLLISION` against the signed customer binding fingerprint `fp_2eecc30f`.
+- Candidate/release promotion, canary, customer messaging, provider sends, and ownership tests were correctly not started.
 
 ## Current identity-gate recheck — 2026-08-21
 
@@ -58,4 +67,4 @@ FINAL_VERDICT=OPERATOR_CONFIGURATION_REQUIRED
 
 ## Required next action
 
-Set the existing `Config.operatorAlertDestinationVerified` field to `true` in the merchant Google Sheet Config tab, allow the approved WA-04 sync to complete, and then reply `DONE`. Do not change `adminWaId` again, edit `.env`, or create a new field/workflow repair.
+Ensure the existing `operatorAlertDestinationVerified` key is present as a key/value row in the exact merchant `Config` tab read by WA-04, with value `true`; allow the approved WA-04 sync to complete and then reply `DONE`. Do not change `adminWaId` again, edit `.env`, or create a new field/workflow repair.
