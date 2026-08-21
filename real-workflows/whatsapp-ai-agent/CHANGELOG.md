@@ -951,3 +951,16 @@ zero errors/warnings; and the synthetic canary passed with no provider,
 customer-state, cap, or handoff side effect. Production remains on the exact
 rollback family, canary/media are inactive, proactive messaging is disabled,
 and no third acceptance loop or Git push was performed.
+
+## 2026-08-21 — V2 operator envelope repair reached live acceptance but rolled back on state residue
+
+Applied one inactive-only V2 `Prepare Send` propagation fix so the existing
+verified operator envelope survives the counter read. Focused handoff
+regression `28/28`, protected suites, validation, and the version-bound canary
+passed with no side effects.
+
+The single bounded live attempt was rolled back at A1 (`Who are you?`) because
+run-owned queued handoff pause state without a human claim caused the repaired
+route to fail closed as active ownership, producing no customer response and
+no provider submission. The run-owned state residue was reconciled. No
+language/product changes, additional candidate, or Git push occurred.

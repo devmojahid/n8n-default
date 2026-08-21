@@ -4314,5 +4314,67 @@
     "ready_for_new_workflow_building": false,
     "push_performed": false,
     "ledger": "tasks/FINAL-AUTOMATION-RECOVERY-RUN.md"
+  },
+  "current_v2_repair_final_acceptance_failure_2026_08_21": {
+    "authoritative_current_overlay": true,
+    "status": "RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK",
+    "acceptance_attempt_id": "ACPT-20260821-V2-OPERATOR-01",
+    "window_utc": {"start": "2026-08-21T15:19:11Z", "end": "2026-08-21T15:49:11Z"},
+    "production_state": "SAFE_ROLLBACK_BASELINE_ACTIVE",
+    "config": {
+      "wa04_sync": "PASS",
+      "operator_destination_present": true,
+      "operator_destination_verified": true,
+      "customer_operator_collision": false
+    },
+    "first_failed_test": "A1_ENGLISH_IDENTITY_WHO_ARE_YOU",
+    "first_failed_execution": {"RF1": "6989843", "V2": "6989850"},
+    "repeated_failure_execution": {"RF1": "6989878", "V2": "6989888"},
+    "first_failed_boundary": "V2_PREPARE_SEND_TO_RETURN_BLOCKED_HUMAN_OWNERSHIP_ACTIVE",
+    "exact_root_cause": "RUN_OWNED_PERSISTED_QUEUED_HANDOFF_STATE_CARRIED_HANDOFF_PAUSE_INTO_CUSTOMER_TURN_WITHOUT_HUMAN_CLAIM",
+    "failure_classification": "RUNTIME_STATE_RESIDUE",
+    "customer_visible_outcome": "NO_CUSTOMER_RESPONSE",
+    "provider_send_reached": false,
+    "provider_message_id_present": false,
+    "status_callback_present": false,
+    "operator_provider_submission": "NOT_REACHED",
+    "rollback": {
+      "used": true,
+      "verified": true,
+      "gateway": "f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e",
+      "sender": "60c0bc9d-5e08-444a-b102-1b05abf6f185",
+      "wa03": "68bc2079-0702-493c-95c4-476961998fa6"
+    },
+    "candidate_versions": {
+      "RF1": "5f5c4233-a965-4c94-b831-bda50634614a",
+      "V2": "9316351a-e4d4-45e3-a3bd-243499f5d8e0",
+      "WA03": "09153e30-73fc-4e6f-8caf-a8858b084bad",
+      "CANARY": "706f7758-dea8-43a7-8393-09e4d29cab6e"
+    },
+    "candidate_active": false,
+    "canary_active": false,
+    "media_active": false,
+    "proactive_active": false,
+    "cleanup": {
+      "wa_state_row_reconciled": true,
+      "wa_handoff_row_reconciled": true,
+      "rows_deleted": 0,
+      "unrelated_state_preserved": true
+    },
+    "regression": {
+      "handoff_focused": "28/28",
+      "aug20": "35/35",
+      "controls": "176/176",
+      "context_runtime": "4/4",
+      "context_continuity": "21/21",
+      "systemic": "31/31",
+      "candidate_stabilization": "31/31",
+      "identity": "11/11",
+      "validation": "0 errors / 0 warnings"
+    },
+    "rollback_ready": true,
+    "ready_for_new_workflow_building": false,
+    "push_performed": false,
+    "ledger": "tasks/FINAL-AUTOMATION-RECOVERY-RUN.md"
   }
 }

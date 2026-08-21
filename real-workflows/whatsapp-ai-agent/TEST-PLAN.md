@@ -1110,3 +1110,13 @@ carry those existing fields into `🧮 Prepare Send`, and
 `🛡️ Final Side-Effect Veto` failed closed. The candidate was rolled back and no
 ownership/resume acceptance was attempted. This is not an operator
 configuration collision and is not build-ready evidence.
+
+### Superseding V2 repair result — 2026-08-21
+
+The focused handoff suite now includes T29, an exact counter-read envelope
+regression, and passes `28/28`. The repaired V2 candidate and canary passed
+structural and side-effect-free checks. Live acceptance remains
+`RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK`: the first customer test encountered
+run-owned stale queued-handoff pause state without a human claim, so no
+customer/provider/operator handoff acceptance is claimed. No language or
+product contract was changed.

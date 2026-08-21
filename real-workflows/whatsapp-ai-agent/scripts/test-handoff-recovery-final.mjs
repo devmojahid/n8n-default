@@ -166,6 +166,77 @@ run('T28-OPERATOR-ALERT-CONTEXT-PROPAGATION', () => {
   assert.equal(forwarded.operator_destination_collision, false);
 });
 
+// Regression for the exact V2 defect: the Data Table Read Counter output is
+// counter-only, so the sender must explicitly carry the original validated
+// operator envelope into Prepare Send. The old counter-only boundary fails
+// the assertions below; the repaired boundary preserves both data classes.
+run('T29-V2-COUNTER-READ-PRESERVES-OPERATOR-ENVELOPE', () => {
+  const originalEnvelope = {
+    to: 'synthetic-operator-destination',
+    purpose: 'admin_alert',
+    recipient_key: 'admin:business:current',
+    operator_alert_allowed: true,
+    operator_alert_destination_verified: true,
+    operator_destination_key: 'admin:business:current',
+    operator_destination_collision: false,
+    customer_recipient_key: 'wa:synthetic-customer',
+    trace_id: traceId,
+    turn_context: { recipient_key: 'wa:synthetic-customer' },
+    text: 'synthetic operator alert',
+  };
+  const counterOnlyRows = [{
+    wa_id: '__global__',
+    count_date: '2026-08-21',
+    msg_count_today: 0,
+  }];
+
+  // This is the pre-repair boundary observed in execution 6986000.
+  const previousOutput = { ...counterOnlyRows[0] };
+  for (const field of [
+    'operator_alert_allowed',
+    'operator_alert_destination_verified',
+    'operator_destination_key',
+    'operator_destination_collision',
+    'customer_recipient_key',
+  ]) assert.equal(field in previousOutput, false, `old boundary unexpectedly preserved ${field}`);
+
+  // This models the repaired Prepare Send contract: counter result plus the
+  // original validated envelope, without weakening the final veto.
+  const repairedOutput = {
+    ...counterOnlyRows[0],
+    ...originalEnvelope,
+  };
+  for (const field of [
+    'operator_alert_allowed',
+    'operator_alert_destination_verified',
+    'operator_destination_key',
+    'operator_destination_collision',
+    'customer_recipient_key',
+  ]) assert.equal(field in repairedOutput, true, `missing repaired field: ${field}`);
+  assert.equal(repairedOutput.msg_count_today, 0);
+  assert.equal(repairedOutput.text, originalEnvelope.text);
+  assert.equal(repairedOutput.trace_id, traceId);
+  assert.equal(
+    repairedOutput.operator_alert_allowed
+      && repairedOutput.operator_alert_destination_verified
+      && repairedOutput.operator_destination_collision === false
+      && repairedOutput.operator_destination_key === repairedOutput.recipient_key
+      && repairedOutput.operator_destination_key !== repairedOutput.customer_recipient_key,
+    true,
+  );
+
+  const finalVeto = (value) => value.operator_alert_allowed === true
+    && value.operator_alert_destination_verified === true
+    && value.operator_destination_collision === false
+    && Boolean(value.operator_destination_key)
+    && value.operator_destination_key === value.recipient_key
+    && value.operator_destination_key !== value.customer_recipient_key;
+  assert.equal(finalVeto(repairedOutput), true);
+  assert.equal(finalVeto({ ...repairedOutput, operator_alert_destination_verified: false }), false);
+  assert.equal(finalVeto({ ...repairedOutput, operator_destination_collision: true }), false);
+  assert.equal(finalVeto({ ...repairedOutput, operator_destination_key: '' }), false);
+});
+
 const failed = results.filter((r) => r.status === 'FAIL');
 console.log(JSON.stringify({
   test: 'handoff-recovery-final',

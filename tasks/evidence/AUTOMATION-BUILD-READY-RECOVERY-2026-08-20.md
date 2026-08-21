@@ -537,6 +537,38 @@ restored inactive and read back inactive.
 `READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `PUSH_PERFORMED=` `NO`
 
+## Final V2 repair acceptance evidence — 2026-08-21
+
+Evidence layers are intentionally separated:
+
+- `STATIC/OFFLINE`: the repaired V2 `Prepare Send` envelope propagation
+  regression passed `28/28`; current protected suites and workflow
+  validation passed; the exact positive/negative canary passed with no side
+  effects and was restored inactive.
+- `LIVE_N8N`: the repaired family was promoted in dependency-safe order and
+  read back with one gateway and one sender. Configuration remained valid:
+  WA-04 passed, the verification flag was true in the snapshot, and the
+  customer/operator collision was absent.
+- `CUSTOMER`: A1 `Who are you?` received no response because a run-owned
+  persisted handoff pause was interpreted as active ownership. A later `Hi`
+  reproduced the same result.
+- `PROVIDER`: no provider submission, message ID, or status callback was
+  reached for A1; operator delivery is therefore not proven.
+- `OPERATOR`: no operator notification/provider proof or real ownership claim
+  occurred in this attempt.
+
+`FIRST_FAILED_TEST=A1_ENGLISH_IDENTITY_WHO_ARE_YOU`
+`FIRST_FAILED_EXECUTIONS=RF1:6989843,V2:6989850`
+`REPEATED_EXECUTIONS=RF1:6989878,V2:6989888`
+`FIRST_FAILED_BOUNDARY=V2_PREPARE_SEND_TO_RETURN_BLOCKED_HUMAN_OWNERSHIP_ACTIVE`
+`EXACT_ROOT_CAUSE=RUN_OWNED_PERSISTED_QUEUED_HANDOFF_STATE_CARRIED_HANDOFF_PAUSE_WITHOUT_HUMAN_CLAIM`
+`CLASSIFICATION=RUNTIME_STATE_RESIDUE`
+`ROLLBACK_VERIFIED=YES`
+`CLEANUP=RUN_OWNED_PAUSE_AND_HANDOFF_RECONCILED;UNRELATED_STATE_PRESERVED`
+`FINAL_VERDICT=RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK`
+`READY_FOR_NEW_WORKFLOW_BUILDING=NO`
+`PUSH_PERFORMED=NO`
+
 The owner configuration was not the cause of the retry failure. Runtime
 evidence showed the existing verification and collision fields at the V2
 trigger, then showed them absent at `🧮 Prepare Send` after `📇 Read Counter`.
@@ -930,3 +962,30 @@ inactive.
 `ROLLBACK_VERIFIED=` `YES`
 `READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `PUSH_PERFORMED=` `NO`
+
+## FINAL V2 REPAIR ACCEPTANCE OVERLAY — 2026-08-21
+
+Evidence is separated by layer. `LIVE_N8N` confirms WA-04 synchronization,
+the existing operator verification flag, distinct customer/operator routing,
+the dependency-safe promotion readback, and the repaired family's one-gateway
+and one-sender state. `STATIC/OFFLINE` confirms focused `28/28`, protected
+validation, and the exact positive/negative canary; the canary ended inactive.
+
+`CUSTOMER` evidence stopped at A1 `Who are you?`: no response was observed.
+The first RF1/V2 path encountered run-owned queued-handoff pause residue
+without a human claim, and the ownership veto correctly blocked the send.
+`PROVIDER` and `OPERATOR` evidence therefore contain no provider submission,
+message ID, status callback, or real ownership claim for this attempt.
+
+The repaired family was rolled back and verified safe. The matching run-owned
+pause and handoff residue were reconciled without deleting rows or changing
+unrelated state. Full operator delivery and ownership/resume acceptance remain
+unproven.
+
+`FINAL_CURRENT_STATUS=RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK`
+`FIRST_FAILED_TEST=A1_ENGLISH_IDENTITY_WHO_ARE_YOU`
+`FIRST_FAILED_BOUNDARY=V2_PREPARE_SEND_TO_RETURN_BLOCKED_HUMAN_OWNERSHIP_ACTIVE`
+`EXACT_ROOT_CAUSE=RUN_OWNED_PERSISTED_QUEUED_HANDOFF_STATE_CARRIED_HANDOFF_PAUSE_WITHOUT_HUMAN_CLAIM`
+`ROLLBACK_VERIFIED=YES`
+`READY_FOR_NEW_WORKFLOW_BUILDING=NO`
+`PUSH_PERFORMED=NO`

@@ -2,20 +2,20 @@
 
 RUN_ID=FINAL-AUTOMATION-RECOVERY-20260821T091025Z
 STARTED_AT_UTC=2026-08-21T09:10:25Z
-CURRENT_PHASE=PHASE_10_SAFE_ROLLBACK_AFTER_BOUNDED_RETRY_FAILURE
-CURRENT_BLOCKER=V2_FINAL_SIDE_EFFECT_VETO_DROPS_OPERATOR_FIELDS_AFTER_READ_COUNTER
+CURRENT_PHASE=PHASE_10_SAFE_ROLLBACK_AFTER_FINAL_ACCEPTANCE_FAILURE
+CURRENT_BLOCKER=RUNTIME_STATE_RESIDUE_STALE_HANDOFF_PAUSE_AFTER_ROLLBACK_BASELINE_UNKNOWN_PRODUCT
 CURRENT_PRODUCTION=SAFE_ROLLBACK_BASELINE_ACTIVE
-CURRENT_CANDIDATE=FROZEN_INACTIVE_FAMILY_BOUNDED_RETRY_FAILED
+CURRENT_CANDIDATE=FROZEN_INACTIVE_FAMILY_V2_REPAIRED_LIVE_ACCEPTANCE_FAILED
 ROLLBACK_FAMILY=WA-01/SUB-1/WA-03_ACTIVE
 CONFIG_SYNC_STATUS=PASS_SOURCE_CACHE_SNAPSHOT_PARITY_VERIFIED
 OPERATOR_DESTINATION_STATUS=PRESENT_VERIFIED
 CUSTOMER_OPERATOR_COLLISION=NO
-CANARY_STATUS=PASS_POSITIVE_AND_NEGATIVE_RESTORED_INACTIVE
-LIVE_TEST_STATUS=FAILED_OPERATOR_NOTIFICATION_FINAL_VETO_ROLLED_BACK
-PROVIDER_EVIDENCE_STATUS=CUSTOMER_SUBMISSION_PRESENT_OPERATOR_SUBMISSION_NOT_REACHED
-HANDOFF_STATE_STATUS=RUN_OWNED_ACCEPTANCE_ROW_RECONCILED_RESOLVED_NO_OWNER
-REGRESSION_STATUS=PASS_FOCUSED_AND_CURRENT_PROTECTED_SUITES
-LOCAL_COMMITS=dc596bc; dc0046f; e163205; 5ba13b8; 9914343
+CANARY_STATUS=PASS_NEW_V2_POSITIVE_AND_NEGATIVE_RESTORED_INACTIVE
+LIVE_TEST_STATUS=FAILED_A1_NO_CUSTOMER_RESPONSE_ROLLED_BACK
+PROVIDER_EVIDENCE_STATUS=CUSTOMER_PROVIDER_NOT_REACHED_OPERATOR_NOT_REACHED
+HANDOFF_STATE_STATUS=RUN_OWNED_STALE_ROW_RECONCILED_RESOLVED_NO_OWNER
+REGRESSION_STATUS=PASS_HANDOFF_28_OF_28_AND_CURRENT_PROTECTED_SUITES
+LOCAL_COMMITS=a9f9a2f; V2_REPAIR_AND_ROLLBACK_EVIDENCE_UNCOMMITTED
 PUSH_PERFORMED=NO
 FINAL_VERDICT=RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK
 
@@ -73,6 +73,30 @@ FINAL_VERDICT=RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK
 - Compatibility workflow `GUK5cNasnlD1OUpS` is active and remains unchanged;
   the frozen RF1 graph calls the frozen V2 and its error workflow is the frozen
   WA-03 candidate. Old SUB-1 remains available for rollback dependency safety.
+
+## Current V2 repair cycle — 2026-08-21
+
+- Root cause reconfirmed from current V2 runtime/source: `📇 Read Counter`
+  returns counter rows only; `🧮 Prepare Send` did not re-emit the existing
+  operator authorization/destination/collision/customer-recipient fields.
+- One inactive-only V2 patch was applied to carry those existing fields from
+  the verified `▶️ When Called` envelope into the prepared send envelope.
+  RF1, WA-03, language, product, provider, HMAC, media, and proactive logic
+  were not changed.
+- New V2 draft: `V2mTqvY6wx57jKMg @
+  9316351a-e4d4-45e3-a3bd-243499f5d8e0`; candidate RF1 and WA-03 remain the
+  existing frozen versions. Canary was rebound to the new V2 and is
+  `xwa1fKpl0oqvXOKL @ 706f7758-dea8-43a7-8393-09e4d29cab6e`, inactive.
+- Validation: RF1, V2, WA-03, and canary each returned valid with zero
+  structural errors and zero warnings. Focused handoff regression is 28/28;
+  current protected suites remain passing.
+- Canary positive and malformed-trace/provider-as-trace/wrong-scope/missing-
+  snapshot probes passed with zero customer/provider side effects; canary was
+  restored inactive.
+- Acceptance attempt reserved: `ACPT-20260821-V2-OPERATOR-01`, window
+  `2026-08-21T15:19:11Z` through `2026-08-21T15:49:11Z` (Asia/Dhaka
+  `2026-08-21 21:19:11` through `2026-08-21 21:49:11`). Customer binding and
+  provider evidence remain pending until the next signed live inbound.
 
 ## Checklist
 
@@ -166,3 +190,34 @@ fingerprint remained distinct. Configuration was not the failure.
 `WORKFLOW_REPAIR_REQUIRED=YES_BUT_DEFERRED_AFTER_MAXIMUM_BOUNDED_REPAIR_CYCLE`
 `READY_FOR_NEW_WORKFLOW_BUILDING=NO`
 `PUSH_PERFORMED=NO`
+
+## Final V2 repair acceptance failure and rollback — 2026-08-21
+
+- Acceptance attempt `ACPT-20260821-V2-OPERATOR-01` was opened for
+  `2026-08-21T15:19:11Z`–`2026-08-21T15:49:11Z`. The repaired family was
+  promoted in the dependency-safe order: candidate WA-03 support, release old
+  RF1, release old SUB-1, candidate V2, candidate RF1 last. Stable readback
+  showed one gateway and one sender at candidate versions; rollback preserved
+  the old published family.
+- First mandatory failure: TEST A1 `Who are you?`; RF1 execution `6989843`
+  completed successfully and V2 execution `6989850` reached `🧮 Prepare Send`
+  then `🧾 Return Blocked`. A later `Hi` reproduced the same boundary (RF1
+  `6989878`, V2 `6989888`).
+- Exact root cause: the acceptance customer's run-owned persisted `wa_state`
+  had `pause_reason=handoff` with the epoch pause sentinel, and the sole
+  matching `wa_handoffs` row had `status=QUEUED`, `alert_status=RESOLVED`, no
+  assignee/claim, and source execution `6987807`. RF1 carried
+  `handoff_active=true`; V2 correctly failed closed as
+  `HUMAN_OWNERSHIP_ACTIVE`. No human ownership existed. This is runtime state
+  residue, not a new V2 field-propagation defect.
+- Customer visible result: no reply. Provider send was not reached; no
+  customer/operator provider ID or status callback exists for A1.
+- Rollback was completed and re-read: old RF1 `f63d…`, old V2 `60c…`, old
+  WA-03 `68bc…` active; candidate RF1/V2/WA-03/canary/media inactive;
+  proactive disabled; exactly one gateway and one sender.
+- Scoped cleanup reconciled only the run-owned acceptance residue: the
+  matching `wa_state` pause was cleared with its counter preserved, and the
+  matching handoff row moved to `RESOLVED/RESOLVED` with no owner; unrelated
+  state was preserved and no rows were deleted.
+- This bounded V2 repair cycle is closed. No new candidate, no additional
+  customer message, no ownership/resume acceptance, and no Git push occurred.

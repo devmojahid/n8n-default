@@ -480,6 +480,42 @@ Only the inactive RF1 product renderer changed. The new frozen family is:
 `READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `PUSH_PERFORMED=` `NO`
 
+## Current V2 repair acceptance failure — 2026-08-21
+
+status: `RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK`
+
+The existing operator configuration is now valid in live runtime: WA-04
+sync passed, `operatorAlertDestinationVerified=true` reached the snapshot,
+and the canonical operator destination remained distinct from the signed
+acceptance customer. The one inactive V2 repair preserved the verified
+operator envelope across `📇 Read Counter`; focused regression was `28/28`,
+protected suites passed, and the exact canary passed with zero side effects and
+was restored inactive.
+
+The single bounded live attempt failed at A1 `Who are you?`: RF1 `6989843`
+called V2 `6989850`, which correctly returned a blocked result because a
+run-owned queued handoff pause was still persisted for the acceptance customer.
+There was no owner claim; the corresponding handoff was `QUEUED` with a
+resolved alert marker. The customer received no reply, and no provider send or
+operator notification proof exists for this failed test. A later `Hi` repeated
+the same state boundary.
+
+The repaired family was rolled back and re-read: rollback RF1 `f63d…`, sender
+`60c…`, and WA-03 `68bc…` are active; repaired RF1/V2/WA-03 and canary are
+inactive; media is inactive; proactive messaging is disabled; one gateway and
+one customer sender remain. Only the run-owned stale pause and handoff row
+were reconciled, with counters and unrelated state preserved.
+
+`FIRST_FAILED_TEST=A1_ENGLISH_IDENTITY_WHO_ARE_YOU`
+`FIRST_FAILED_BOUNDARY=V2_PREPARE_SEND_TO_RETURN_BLOCKED_HUMAN_OWNERSHIP_ACTIVE`
+`EXACT_ROOT_CAUSE=RUN_OWNED_PERSISTED_QUEUED_HANDOFF_STATE_CARRIED_HANDOFF_PAUSE_WITHOUT_HUMAN_CLAIM`
+`WORKFLOW_REPAIR_REQUIRED=NO_FOR_THIS_FAILURE`
+`OPERATOR_PROVIDER_PROOF=NOT_PROVEN`
+`HUMAN_OWNERSHIP_LIFECYCLE=NOT_RUN`
+`ROLLBACK_VERIFIED=YES`
+`READY_FOR_NEW_WORKFLOW_BUILDING=NO`
+`PUSH_PERFORMED=NO`
+
 ## CURRENT AUTHORITATIVE OVERLAY — 2026-08-21 BOUNDED RETRY FAILED SAFE ROLLBACK
 
 This overlay supersedes the earlier external-configuration gate for the
@@ -601,3 +637,30 @@ restored inactive. No live operator/provider acceptance was claimed.
 `ROLLBACK_VERIFIED=` `YES`
 `READY_FOR_NEW_WORKFLOW_BUILDING=` `NO`
 `PUSH_PERFORMED=` `NO`
+
+## FINAL V2 REPAIR ACCEPTANCE OVERLAY — 2026-08-21
+
+This is the latest current handoff result and supersedes earlier overlays.
+WA-04 sync and the existing operator verification contract passed; the
+canonical operator destination was present and distinct from the signed
+acceptance customer. The one V2 repair preserved the verified send envelope
+after the counter read. Focused regression was `28/28`; protected validation
+and the exact canary passed, with the canary restored inactive.
+
+The single bounded live attempt failed at A1 `Who are you?` because run-owned
+persisted queued-handoff state carried a handoff pause into the customer turn
+without a human claim. V2 correctly failed closed as active ownership, so the
+customer received no response and no provider or operator delivery proof was
+created. The repaired family was rolled back and re-read; one gateway, one
+sender, media inactive, proactive disabled, and rollback readiness are
+confirmed. Only run-owned residue was reconciled; unrelated state was
+preserved.
+
+`FINAL_CURRENT_STATUS=RECOVERY_NOT_ACCEPTED_SAFE_ROLLBACK`
+`FIRST_FAILED_TEST=A1_ENGLISH_IDENTITY_WHO_ARE_YOU`
+`FIRST_FAILED_BOUNDARY=V2_PREPARE_SEND_TO_RETURN_BLOCKED_HUMAN_OWNERSHIP_ACTIVE`
+`EXACT_ROOT_CAUSE=RUN_OWNED_PERSISTED_QUEUED_HANDOFF_STATE_CARRIED_HANDOFF_PAUSE_WITHOUT_HUMAN_CLAIM`
+`OPERATOR_PROVIDER_PROOF=NOT_PROVEN`
+`HUMAN_OWNERSHIP_LIFECYCLE=NOT_RUN`
+`READY_FOR_NEW_WORKFLOW_BUILDING=NO`
+`PUSH_PERFORMED=NO`
