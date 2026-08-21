@@ -1,5 +1,42 @@
 # Test & Verification Plan — current recovery overlay 2026-08-21
 
+## Final production-completion audit — current 2026-08-21
+
+This is the current superseding state for the final acceptance mission. It is
+based on fresh read-only `n8n-local` evidence captured at
+`2026-08-21T16:50Z`; older current-overlay and Prompt-X sections below remain
+historical evidence and must not be used as live pointers.
+
+The verified rollback family is active and published: WA-01
+`xMlUjN9d6G1YGAuj` / `f63d7e34-b1fc-4b4e-9cf6-d372ad044a9e`, SUB-1
+`UauPWBGKfCHRD2SH` / `60c0bc9d-5e08-444a-b102-1b05abf6f185`, and WA-03
+`Mpjm0J2RnXZV1azn` / `68bc2079-0702-493c-95c4-476961998fa6`. The repaired
+candidate family is inactive and unpublished: RF1
+`RF1x7PyBvOOYTB6Z` / draft `e403261e-6758-4a25-9cdd-0ece4496d363`, V2
+`V2mTqvY6wx57jKMg` / draft `9316351a-e4d4-45e3-a3bd-243499f5d8e0`, WA-03
+`0Nzkbi3rTdU4Tr6W` / draft `09153e30-73fc-4e6f-8caf-a8858b084bad`, and
+canary `xwa1fKpl0oqvXOKL` / draft
+`5c9cefc1-fd0b-4d44-b62c-f18ed47cde34`.
+
+Offline and structural evidence is strong but does not close live acceptance:
+controls `176/176`, stabilization `31/31`, continuity `21/21`, context
+runtime `4/4`, current behavior `35/35`, identity contract `11/11`, and the
+systemic trace/provider suite `32/32` after the deterministic fixture repair.
+The n8n-local candidate and rollback validations returned zero errors and zero
+warnings for the checked release family/core (WA-04 retained two advisory
+execute-once warnings). The deployment-lock check remains intentionally
+blocked because the repository manifest/parity artifact contains stale draft
+pointers; it was not rewritten without a new approved release packet.
+
+The acceptance preflight is closed (`ACCEPTANCE_WINDOW_NOT_SET`), so there is
+no authorized customer identity or live observation window. The remaining
+owner-controlled gate is one fresh bounded acceptance using a distinct,
+verified operator destination. Operator notification is not proven by the
+current evidence: a customer acknowledgement or an HTTP acceptance alone is
+insufficient; the operator path needs its own provider submission ID and
+status evidence. No workflow activation, publication, credential/config
+mutation, provider send, or customer message was performed in this audit.
+
 ## Current superseding recovery baseline — 2026-08-20
 
 This section is the day-to-day verification entry for the bounded supervised

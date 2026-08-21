@@ -48,10 +48,17 @@ function digest(value) {
   return createHash('sha256').update(String(value)).digest('hex');
 }
 
+function canonicalToken(value) {
+  // Keep opaque trace components alphanumeric while preventing a random
+  // hexadecimal segment from looking like a phone-number run to the
+  // deliberately defensive canonical-trace validator.
+  return String(value).toLowerCase().replace(/[0-9]/g, (digit) => String.fromCharCode(97 + Number(digit)));
+}
+
 export function createInternalTraceId({ eventKey = randomUUID() } = {}) {
-  const stamp = Date.now().toString(36);
-  const entropy = randomUUID().replaceAll('-', '').slice(0, 12).toLowerCase();
-  const stable = digest(`${eventKey}:${entropy}`).slice(0, 12);
+  const stamp = canonicalToken(Date.now().toString(36));
+  const entropy = canonicalToken(randomUUID().replaceAll('-', '').slice(0, 12));
+  const stable = canonicalToken(digest(`${eventKey}:${entropy}`).slice(0, 12));
   return `trc_${stamp}_${entropy}_${stable}`;
 }
 
@@ -212,6 +219,12 @@ export function runSystemicContractTests({ workflowSources = [] } = {}) {
   run('TRACE-ARCH-07-missing-trace-fails', () => assert.equal(validateTurnContext({ ...context, trace_id: '' }).ok, false));
   run('TRACE-ARCH-08-missing-snapshot-fails', () => assert.equal(validateTurnContext({ ...context, config_snapshot_id: '' }).ok, false));
   run('TRACE-ARCH-09-current-turn-binds-trace', () => assert.equal(validateTurnContext({ ...context, current_turn_id: 'turn_wrong' }).ok, false));
+  run('TRACE-ARCH-10-generated-corpus-safe', () => {
+    for (let index = 0; index < 200; index += 1) {
+      const generated = createInternalTraceId({ eventKey: `synthetic:p4:trace-corpus-${index}` });
+      assert.equal(isCanonicalInternalTraceId(generated), true);
+    }
+  });
 
   for (const [index, providerId] of PROVIDER_ID_FIXTURES.entries()) {
     run(`PROVIDER-ID-OPAQUE-${String(index + 1).padStart(2, '0')}`, () => {
