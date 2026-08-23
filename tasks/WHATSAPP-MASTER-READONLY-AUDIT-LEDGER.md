@@ -467,3 +467,69 @@ absent and no provider/customer test was authorized in this run.
 - Release guardian: `BLOCKED_BY_EVIDENCE`
 
 `BLOCKED: current Golden remediation has no authorized controlled-write/editor-safety window, no approved compliant alert template, no approved transactional live data plane, incomplete approved business/policy data, HTTP 403 security metadata coverage, and no current provider/customer execution evidence | OWNER ACTION: close or hard-refresh every Golden editor tab; provide the approved template and current business/config source; decide the transactional data-plane or accepted lower guarantee; grant read-only credential/audit capability; authorize a redacted test recipient and bounded acceptance window | AFTER THAT: re-read version 70136b15-813b-4ab5-8a57-dfa714eb42a3, apply the smallest draft-only repair, and run one controlled evidence-preserving acceptance sequence`
+
+## Single-agent resume `WA-GOLDEN-SINGLE-AGENT-RESUME-20260823`
+
+### Run control
+
+- `SINGLE_AGENT_RUN=true`
+- `MULTI_AGENT_USED=false`
+- Session model/effort: `SESSION_MODEL_UNVERIFIABLE`; this client did not expose
+  a trustworthy current model/effort identifier, so this run does not claim
+  `gpt-5.6-sol` or `medium`.
+- Branch: `main`
+- Pre-resume HEAD: `5e2a8d9fa138a07c7c6b0a83f6fe8ce26460ddae`
+- Existing modified and untracked user files were preserved and were not staged.
+- Mandatory routes: `n8n-local`, `n8n-docs`, and Context7 all responded.
+- No subagent, background-agent server, `codex agents`, hosted n8n MCP, workflow
+  mutation, provider request, customer message, activation, publish, rollback,
+  credential operation, or remote push was performed.
+
+### Targeted W0 resume readback
+
+- `n8n-local` health: `status=ok`, target `https://vibeacademy.cloud`.
+- Golden identity: `2pCu0eK2LPUGQngX`, `WA · Customer Automation Control
+  Plane — v1.0.0 (CANDIDATE)`.
+- Saved and active version pointers remain
+  `70136b15-813b-4ab5-8a57-dfa714eb42a3`; `active=true`; `updatedAt` remains
+  `2026-08-22T12:08:53.989Z`.
+- Current graph remains 98 canvas nodes and 78 connection sources. Instance
+  validation remains `valid=true`: 92 enabled nodes, 108 valid connections,
+  0 invalid connections, 0 errors, and 0 warnings.
+- No runtime drift trigger was found. The exact W0 Golden rollback artifact was
+  reused; its SHA-256 re-read remains
+  `51b010276104569f049d6fbd83c775370e1d89e6f905cef9d5168c4e73261aa4`.
+- Server-side Golden rollback reference remains history ID `1013`. No restore
+  was executed, so recovery remains `FIXED_OFFLINE`, not `VERIFIED_LIVE`.
+
+### Sequential W1-W7 disposition
+
+| Wave | Result | Current evidence and gate |
+|---|---|---|
+| W1 | `BLOCKED_EXTERNAL` | Existing WA-04 `9nj2rDvOxQkRP0IO` is inactive (`activeVersionId=null`), version `7c69bebf-0748-4cd8-8529-122c3eba9c7e`. Its 16-node draft includes Config, Quick_Replies, Knowledge, Products, and snapshot build/publish paths, but no snapshot expiry/max-age/last-success/last-error enforcement was found. It still references inactive legacy error workflow `Mpjm0J2RnXZV1azn`. No approved harmless source mutation/restoration value or controlled write window was supplied. |
+| W2 | `BLOCKED_EXTERNAL` | Current Golden readback still contains cross-item `.first()` references on the affected handoff/log/reply paths; `Admin Reply` remains soft-success capable. No editor-safety confirmation, approved outside-window template, authorized test recipient, or provider acceptance window was supplied. |
+| W3 | `BLOCKED_EXTERNAL` | No approved current business/policy source was supplied. The existing offline grounding, multilingual, injection, HMAC, and unsupported-media evidence was not promoted to runtime evidence and was not repeated without a changed surface. |
+| W4 | `BLOCKED_EXTERNAL` | No approved transactional production data plane or explicit accepted lower-guarantee decision was supplied. The isolated PostgreSQL harness remains offline evidence only; no production database/table mutation was attempted. |
+| W5 | `BLOCKED_EXTERNAL` | Credential inventory still returns HTTP 403 `NOT_SUPPORTED`; the built-in audit portion also reports HTTP 403. The custom heuristic scan completed but is partial evidence only and cannot establish credential or built-in security PASS. Async projection `GUK5cNasnlD1OUpS` remains active on `1ff4350a-a9c4-4745-a911-12032f368089` while pointing to inactive legacy handler `Mpjm0J2RnXZV1azn`; current active handler remains `0Nzkbi3rTdU4Tr6W`. The previously exposed Context7 bearer token is treated as compromised; no token value was accessed or printed, and no rotation authority was available. |
+| W6 | `BLOCKED_EVIDENCE` | Targeted validation/readback passed, but the Golden execution query returned zero retained executions. No current provider/customer/operator acceptance was authorized; unchanged offline suites were not rerun merely to manufacture fresh-looking evidence. |
+| W7 | `BLOCKED_EXTERNAL` | No publish, activation, cutover, provider, customer, webhook, or data-mutation approval was supplied. Safe previous runtime state was left unchanged. |
+
+### Resume decision
+
+- Remediation task counts remain: total `20`; `OPEN=8`, `IN_PROGRESS=0`,
+  `FIXED_OFFLINE=2`, `VERIFIED_STAGING=0`, `VERIFIED_LIVE=0`,
+  `BLOCKED_EXTERNAL=8`, `BLOCKED_EVIDENCE=1`, `ROLLED_BACK=0`, `CLOSED=1`.
+- Existing offline test evidence remains historical/current-worktree evidence at
+  its recorded level; no unchanged test family was re-labelled as new runtime
+  proof.
+- Custom security scan: 22 workflows scanned and 23 heuristic findings
+  reported (3 high, 19 medium, 1 low). These require review; they are not a
+  built-in audit result and no automatic fix was authorized.
+- Future media, follow-up, campaign, multi-tenant, queue-scale, and enterprise
+  work remains `DEFERRED_NOT_CURRENT_SCOPE`.
+- Final status: `BLOCKED_EXTERNAL_APPROVAL`
+- `READY_FOR_FEATURE_DEVELOPMENT=false`
+- Evidence commit: `PENDING_THIS_COMMIT`
+- Push: `NO_PUSH=true`
+
+`BLOCKED: protected remediation requires owner-controlled editor/write safety, approved business/config data and compliant template, an approved transactional data-plane decision, read-only credential/audit permission, rotation of the exposed Context7 bearer token, and an authorized redacted acceptance recipient/window | OWNER ACTION: revoke and rotate the exposed Context7 bearer token through its provider account without sharing the replacement value | AFTER THAT: verify the Context7 route succeeds with redacted configuration before opening the controlled W1 write gate`
