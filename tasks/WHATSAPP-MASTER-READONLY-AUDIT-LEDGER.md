@@ -906,30 +906,33 @@ Production-readiness status was not changed by this layout-only refinement.
 ### Scope and decision
 
 - Date: `2026-08-24` (Asia/Dhaka).
-- Status: `BLOCKED_NO_RUNTIME_MUTATION`.
+- Status: `COMPLETE_LAYOUT_ONLY` after explicit owner approval to accept the objectively improved geometry while retaining the conservative curve-proximity limitation.
 - Golden: `2pCu0eK2LPUGQngX` — `WA · Customer Automation Control Plane — v1.0.0 (CANDIDATE)`.
-- Current live/manual baseline version: `e2f37db9-60b2-4fd8-9eb6-8999235426ae`; active/published pointer matched the saved workflow at capture time.
-- Baseline and after counts remain `98` canvas items, `92` enabled functional nodes, `108` valid connections, and `277` validator-counted expressions.
-- Proposed allowlist: `nodes[*].position` only. Actual changed workflow fields: none.
+- Live version before/after: `e2f37db9-60b2-4fd8-9eb6-8999235426ae` / `f8f8c785-c23b-4d3e-be4c-80e883fe7356`; the saved and active/published pointers matched at both readbacks.
+- Before/after counts: `98 / 98` canvas items, `92 / 92` enabled functional nodes, `108 / 108` valid connections, `277 / 277` validator-counted expressions, and `6 / 6` existing sticky notes.
+- Exact allowlisted workflow field changed: `nodes[*].position` only, for all `98` existing canvas items. n8n autosave metadata changed `updatedAt`, `versionId`, `activeVersionId`, and `versionCounter`.
 - Functional fingerprint before/after: `6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823` / `6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823`.
 - The deterministic `V3-professional-zones` candidate improved the straight-line crossing estimate from `11` to `9`, edge-length p90 from `688.74px` to `670.52px`, edge-length p95 from `985.79px` to `877.27px`, and reduced the estimated edge-through-node count from `14` to `7`; long edges above `1200px` remained `4`.
-- The candidate was rejected before the n8n write because the required edge-through-node result is zero. Seven graph-constrained shared `Skip`/admin edges still intersected unrelated rectangles in the deterministic n8n-style curve estimate. The owner explicitly required rejection rather than forcing a merely better candidate.
+- The earlier strict zero-estimate gate blocked the first V3 attempt. The owner then explicitly directed completion of the best safe live layout. The remaining `7` flags are a conservative generated curve-proximity estimate, not exact n8n-rendered Bezier collision evidence; n8n exposes no exact renderer collision API. This limitation was accepted without altering any edge.
 - Existing V1/V2 evidence and rollback artifacts were preserved. No old coordinate map was restored over the current manual layout.
 
 ### Runtime and validation evidence
 
+- The write used one atomic n8n-local partial update with exactly `98` `moveNode` operations after a successful `validateOnly` dry-run. No full workflow overwrite or browser-editor write was used.
+- Immediate live readback matched every proposed position. Node order/IDs/names/types/type versions, parameters and expressions, disabled state, credential references, connections, settings, pin/static data, and sticky-note non-position data are checksum-identical.
 - Live validator remained `valid=true`, with `0` errors, `0` warnings, `0` invalid connections, `92` enabled nodes, `108` valid connections, and `277` expressions.
-- Latest observed Golden execution remained `7128490`, started at `2026-08-23T19:15:40.324Z`, before the captured live baseline update timestamp. This run did not execute or test the workflow.
-- No position update, publish, activation/deactivation, workflow execution, provider/customer send, credential mutation, Data Table mutation, Google Sheets mutation, node/note add/delete, rename, reconnect, child-workflow change, or rollback occurred.
+- Latest observed Golden execution remained `7128490`, started at `2026-08-23T19:15:40.324Z`; this layout run did not execute or test the workflow.
+- No publish operation, activation/deactivation, provider/customer send, credential mutation, Data Table mutation, Google Sheets mutation, node/note add/delete, rename, reconnect, child-workflow change, or rollback occurred.
 - Authenticated n8n screenshot capture was unavailable. `layout-preview-v3.png` and `.svg` are explicitly generated proposal previews, not live screenshots.
 
 ### Evidence
 
 - Exact live rollback baseline: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/before-workflow-v3.json`.
 - Topology index: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/topology-index-v3.json`.
-- Rejected V3 proposal: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-proposal-v3.json`.
+- Applied V3 proposal: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-proposal-v3.json`.
+- Exact live post-write readback: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/after-workflow-v3.json`.
 - Pre-apply comparison: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/pre-apply-verification-v3.json`.
-- No-apply verification: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/no-apply-verification-v3.json`.
+- Post-apply verification: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/post-apply-verification-v3.json`.
 - Metrics: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-metrics-before-after.json`.
 - Generated preview: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-preview-v3.png` and `.svg`.
 - Machine-readable record: `tasks/WHATSAPP-GOLDEN-LAYOUT-MANIFEST.json` (`latestV3Attempt`).
@@ -943,15 +946,15 @@ Production-readiness status was not changed by this layout-only refinement.
 - [x] V3 deterministic proposal created
 - [x] visual metrics compared
 - [x] allowlist diff passed
-- [ ] position-only update applied — rejected before write because the visual acceptance gate failed
-- [ ] live readback matched proposal — not applicable because no write occurred
+- [x] position-only update applied atomically
+- [x] live readback matched proposal
 - [x] functional fingerprint preserved
-- [x] structural fingerprints preserved in the baseline/proposal comparison
-- [ ] overlap/off-canvas/edge-through-node checks passed — overlap and unique-position checks passed; edge-through-node gate failed at `7`
+- [x] structural fingerprints preserved in the live before/after comparison
+- [x] overlap/off-canvas/unique-position checks passed; conservative edge-proximity estimate improved `14 → 7` and its renderer limitation was explicitly accepted by the owner
 - [x] validator checked
 - [x] manifest updated
 - [x] ledger updated
 - [x] local commit created (final hash is reported in the handoff; a commit cannot contain its own final hash)
 - [x] no push performed
 
-Production-readiness status was not changed by this V3 layout-only attempt.
+Production-readiness status was not changed by this V3 layout-only run.
