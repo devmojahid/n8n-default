@@ -58,8 +58,8 @@
 - Confirmed issue roots: `15`
 - Fixed with current live evidence: `0`
 - Offline-only check families: `3`
-- Blocked tasks: `9`
-- Inconclusive/partial tasks: `5`
+- Blocked tasks: `10`
+- Inconclusive/partial tasks: `4`
 - Historical evidence families: `6`
 - Deferred task areas: `1` (with multiple future features)
 - Duplicate findings merged: `4`
@@ -363,6 +363,9 @@ One separately approved, bounded P0 remediation gate: first restore and verify `
   result `valid=true`, 0 errors, 0 warnings
 - Active dependency family: sender `V2mTqvY6wx57jKMg`, error workflow
   `0Nzkbi3rTdU4Tr6W`, async projection `GUK5cNasnlD1OUpS`
+- Dependency error-routing defect: active async projection
+  `GUK5cNasnlD1OUpS` still points `settings.errorWorkflow` to inactive legacy
+  `Mpjm0J2RnXZV1azn`; this remains `AUD-ERROR-001 OPEN`
 - Current execution detail: no retained Golden executions returned
 - Credential inventory: `BLOCKED_EXTERNAL`, HTTP 403 `NOT_SUPPORTED`
 - Built-in security audit: `BLOCKED_EXTERNAL`, HTTP 403; custom scan is not a
@@ -432,6 +435,13 @@ absent and no provider/customer test was authorized in this run.
   workflows while the stale manifest contained six. The manifest now carries a
   current four-workflow runtime overlay and exact readbacks; the corrected
   recovery harness passes 12 checks and validates all four exports.
+- The legacy `deployment_lock` remains intentionally fail-closed and does not
+  pass protected preflight: it contains superseded 21-workflow/8-active parity,
+  stale RF1/canary pointers, and expired parity evidence. Its status is marked
+  historical; the current runtime overlay is not a deployment authorization.
+- `test-handoff-recovery-final.mjs` was already modified in the user worktree
+  before this run. Its 33/33 result is current-worktree offline evidence only;
+  the file was not staged or committed by this remediation run.
 
 ### Protected gates and release decision
 
@@ -450,5 +460,10 @@ absent and no provider/customer test was authorized in this run.
   features remain `DEFERRED_NOT_CURRENT_SCOPE` and inactive.
 - Final status: `BLOCKED_BY_EVIDENCE`
 - `READY_FOR_FEATURE_DEVELOPMENT = false`
+- W0 baseline commit: `64f3f9f0cb2a6e6aa077c5dda962864cf6b5c089`
+- Independent challenger: `CHALLENGED_WITH_BLOCKERS`; exact artifact/live graph
+  parity passed, while error routing, legacy deployment lock, live restore,
+  security permissions, and runtime/provider/customer evidence remain blocked
+- Release guardian: `BLOCKED_BY_EVIDENCE`
 
 `BLOCKED: current Golden remediation has no authorized controlled-write/editor-safety window, no approved compliant alert template, no approved transactional live data plane, incomplete approved business/policy data, HTTP 403 security metadata coverage, and no current provider/customer execution evidence | OWNER ACTION: close or hard-refresh every Golden editor tab; provide the approved template and current business/config source; decide the transactional data-plane or accepted lower guarantee; grant read-only credential/audit capability; authorize a redacted test recipient and bounded acceptance window | AFTER THAT: re-read version 70136b15-813b-4ab5-8a57-dfa714eb42a3, apply the smallest draft-only repair, and run one controlled evidence-preserving acceptance sequence`

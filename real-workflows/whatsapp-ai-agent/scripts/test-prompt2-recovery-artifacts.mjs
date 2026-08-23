@@ -11,7 +11,6 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'release-manifest.js
 const lock = manifest.deployment_lock;
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const resolveRepo = (file) => path.join(root, file);
-const production = manifest.production_workflows;
 const current = manifest.current_runtime_overlay;
 assert.ok(current, 'missing current runtime overlay');
 assert.equal(current.single_golden_workflow_id, '2pCu0eK2LPUGQngX');

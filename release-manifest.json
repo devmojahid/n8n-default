@@ -1536,7 +1536,7 @@
   },
   "deployment_lock": {
     "schema_version": 1,
-    "status": "CURRENT_PARITY_VERIFIED_PROTECTED_GATE",
+    "status": "HISTORICAL_SUPERSEDED_BY_CURRENT_RUNTIME_OVERLAY_FAIL_CLOSED",
     "release_id": "wa-prompt1-golden-baseline-2026-08-13",
     "target_environment": "https://vibeacademy.cloud",
     "approved_management_route": "n8n-local",
