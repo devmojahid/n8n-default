@@ -346,3 +346,109 @@ One separately approved, bounded P0 remediation gate: first restore and verify `
 | Audit run ID | Date | Result | Master version | Notes |
 |---|---|---|---|---|
 | `WA-MASTER-AUDIT-20260823-2007-BDT` | 2026-08-23 | `BLOCKED` | `70136b15-813b-4ab5-8a57-dfa714eb42a3` | First single-master forensic ledger; read-only; current P0 structural and evidence gates remain open. |
+
+## Remediation run `WA-GOLDEN-REMEDIATION-20260823-W0`
+
+### Run control and current baseline
+
+- Branch: `main`
+- Pre-run HEAD: `30bbed079ae9994079efd8b9a141ae917c356915`
+- Worktree at start: unrelated modified and untracked files existed; none were
+  staged, overwritten, or included by assumption.
+- Target verified through `n8n-local`: `https://vibeacademy.cloud`
+- Golden workflow: `2pCu0eK2LPUGQngX`
+- Golden version: `70136b15-813b-4ab5-8a57-dfa714eb42a3`
+- Golden state: active/published; saved draft and published pointer identical
+- Golden graph: 98 canvas nodes; 78 connection sources; current validator
+  result `valid=true`, 0 errors, 0 warnings
+- Active dependency family: sender `V2mTqvY6wx57jKMg`, error workflow
+  `0Nzkbi3rTdU4Tr6W`, async projection `GUK5cNasnlD1OUpS`
+- Current execution detail: no retained Golden executions returned
+- Credential inventory: `BLOCKED_EXTERNAL`, HTTP 403 `NOT_SUPPORTED`
+- Built-in security audit: `BLOCKED_EXTERNAL`, HTTP 403; custom scan is not a
+  substitute for built-in or credential coverage
+- Project-local `real-workflows/whatsapp-ai-agent/AGENTS.md`: missing after
+  repository search; root `AGENTS.md` remains authoritative
+- n8n mutation/publish/activation/test execution: none
+- Provider/customer message or side effect: none
+- Push: none
+
+### W0 rollback artifacts
+
+| Workflow | Version | SHA-256 | Artifact |
+|---|---|---|---|
+| Golden `2pCu0eK2LPUGQngX` | `70136b15-813b-4ab5-8a57-dfa714eb42a3` | `51b010276104569f049d6fbd83c775370e1d89e6f905cef9d5168c4e73261aa4` | `tasks/backups/whatsapp-remediation-2026-08-23/2pCu0eK2LPUGQngX-70136b15-813b-4ab5-8a57-dfa714eb42a3.json` |
+| Sender `V2mTqvY6wx57jKMg` | `9316351a-e4d4-45e3-a3bd-243499f5d8e0` | `27122d5ef725cb1d512fa04a3cb029bacc9f3eb4f1cb832ce7cd02140b099af4` | `tasks/backups/whatsapp-remediation-2026-08-23/V2mTqvY6wx57jKMg-9316351a-e4d4-45e3-a3bd-243499f5d8e0.json` |
+| Error `0Nzkbi3rTdU4Tr6W` | `09153e30-73fc-4e6f-8caf-a8858b084bad` | `b83ba162a1d46b743cf1bd5327bfee62e0606006c41a108c2b0b229a4be005ca` | `tasks/backups/whatsapp-remediation-2026-08-23/0Nzkbi3rTdU4Tr6W-09153e30-73fc-4e6f-8caf-a8858b084bad.json` |
+| Projection `GUK5cNasnlD1OUpS` | `1ff4350a-a9c4-4745-a911-12032f368089` | `d67d72d22127ac327786dcff0698996a5d239ec15e2206d6ef5dc6d9197fd3f7` | `tasks/backups/whatsapp-remediation-2026-08-23/GUK5cNasnlD1OUpS-1ff4350a-a9c4-4745-a911-12032f368089.json` |
+
+Server-side Golden history ID `1013` is the exact version-history rollback
+reference. Repository artifacts parsed and matched their recorded checksums.
+No restore or production rollback was executed; `AUD-RECOVERY-001` is therefore
+`FIXED_OFFLINE`, not `VERIFIED_LIVE`.
+
+### Remediation task state
+
+- Total tasks: `20`
+- `OPEN`: `8`
+- `IN_PROGRESS`: `0`
+- `FIXED_OFFLINE`: `2`
+- `VERIFIED_STAGING`: `0` newly integrated into the current n8n release
+- `VERIFIED_LIVE`: `0`
+- `BLOCKED_EXTERNAL`: `8`
+- `BLOCKED_EVIDENCE`: `1`
+- `ROLLED_BACK`: `0`
+- `CLOSED`: `1` (`AUD-MEDIA-002` closed only as
+  `DEFERRED_NOT_CURRENT_SCOPE`; media capability is not implemented or accepted)
+
+`FIXED_OFFLINE`: `AUD-RECOVERY-001` (fresh readback family and checksums) and
+`P0-01` (12/12 raw-byte HMAC regression fixtures). The HMAC label does not
+assert a new live negative test.
+
+`BLOCKED_EXTERNAL`: `AUD-HANDOFF-004` (approved template contract),
+`AUD-CONFIG-001` (approved source change and controlled WA-04 runtime gate),
+`P0-02`, `P0-03`, and `P1-03` (approved transactional data plane or explicit
+lower-guarantee decision), `P0-09` (owner/legal retention periods and protected
+activation review), `AUD-SEC-001` (credential/built-in audit permission), and
+`AUD-CONFIG-002` (approved current business/policy source data).
+
+`BLOCKED_EVIDENCE`: `AUD-EVIDENCE-001`; current Golden execution detail is
+absent and no provider/customer test was authorized in this run.
+
+### Offline and staging test record
+
+- HMAC raw-byte fixtures: `12/12 PASS`
+- Isolated PostgreSQL data-plane harness: `34/34 PASS`; not connected to n8n
+- Owner state contract: `7/7 PASS`; design contract only
+- Outbound policy contract: `10/10 PASS`; design contract only
+- Grounding guard: `8/8 PASS`; design contract only
+- Prompt-injection corpus: `18 checks PASS` across 19 corpus cases
+- Single-business isolation contract: `9/9 PASS`; not multi-tenant proof
+- Handoff recovery harness: `33/33 PASS`; offline synthetic only
+- Prompt-4 regression harness: `35/35 PASS`; offline synthetic only
+- E2E matrix integrity: `PASS`; matrix evidence is not a new runtime test
+- Monitoring simulator: `10/10 PASS`; independent alerting remains unproven
+- Recovery harness initially failed because it hardcoded five legacy production
+  workflows while the stale manifest contained six. The manifest now carries a
+  current four-workflow runtime overlay and exact readbacks; the corrected
+  recovery harness passes 12 checks and validates all four exports.
+
+### Protected gates and release decision
+
+- Stale browser-editor absence was not independently provable. No API workflow
+  write was attempted.
+- W1 through W5 current-production repairs require controlled workflow writes,
+  source/credential/owner inputs, or a transactional resource that is not yet
+  approved. They remain open or externally blocked; offline harnesses do not
+  close them.
+- W6 stopped before live acceptance because mandatory current execution,
+  provider, customer/operator, configuration-source, and security evidence is
+  unavailable.
+- W7 publish/activation/cutover was not attempted and remains explicit-approval
+  gated.
+- W8 future media, follow-up, campaign, multi-tenant, queue-scale, and enterprise
+  features remain `DEFERRED_NOT_CURRENT_SCOPE` and inactive.
+- Final status: `BLOCKED_BY_EVIDENCE`
+- `READY_FOR_FEATURE_DEVELOPMENT = false`
+
+`BLOCKED: current Golden remediation has no authorized controlled-write/editor-safety window, no approved compliant alert template, no approved transactional live data plane, incomplete approved business/policy data, HTTP 403 security metadata coverage, and no current provider/customer execution evidence | OWNER ACTION: close or hard-refresh every Golden editor tab; provide the approved template and current business/config source; decide the transactional data-plane or accepted lower guarantee; grant read-only credential/audit capability; authorize a redacted test recipient and bounded acceptance window | AFTER THAT: re-read version 70136b15-813b-4ab5-8a57-dfa714eb42a3, apply the smallest draft-only repair, and run one controlled evidence-preserving acceptance sequence`

@@ -2,9 +2,64 @@
   "schema_version": 1,
   "release_id": "wa-prompt1-golden-baseline-2026-08-13",
   "captured_at": "2026-08-13T09:46:25.836Z",
-  "last_updated_at": "2026-08-21T16:11:26Z",
-  "last_updated_by": "Codex stale queued-handoff ownership repair; RF1 candidate inactive; verified rollback baseline active",
+  "last_updated_at": "2026-08-23T15:15:00Z",
+  "last_updated_by": "Codex W0 remediation baseline readback; repository evidence only; no n8n mutation",
   "purpose": "Secret-free Prompt 1 golden baseline, approved current-pilot changes, and rollback record.",
+  "current_runtime_overlay": {
+    "status": "BLOCKED_BY_EVIDENCE",
+    "remediation_run_id": "WA-GOLDEN-REMEDIATION-20260823-W0",
+    "captured_at": "2026-08-23T15:15:00Z",
+    "target_instance": "https://vibeacademy.cloud",
+    "management_route": "n8n-local",
+    "single_golden_workflow_id": "2pCu0eK2LPUGQngX",
+    "single_golden_version_id": "70136b15-813b-4ab5-8a57-dfa714eb42a3",
+    "draft_published_parity": true,
+    "runtime_executions_retained": 0,
+    "workflow_mutation_performed": false,
+    "publish_or_activation_performed": false,
+    "provider_or_customer_test_performed": false,
+    "legacy_production_workflows_field": "HISTORICAL_SUPERSEDED_BY_CURRENT_RUNTIME_OVERLAY",
+    "production_workflows": [
+      {
+        "workflow_id": "2pCu0eK2LPUGQngX",
+        "role": "single Golden customer-facing control plane",
+        "active": true,
+        "version_id": "70136b15-813b-4ab5-8a57-dfa714eb42a3",
+        "export_file": "tasks/backups/whatsapp-remediation-2026-08-23/2pCu0eK2LPUGQngX-70136b15-813b-4ab5-8a57-dfa714eb42a3.json",
+        "sha256": "51b010276104569f049d6fbd83c775370e1d89e6f905cef9d5168c4e73261aa4"
+      },
+      {
+        "workflow_id": "V2mTqvY6wx57jKMg",
+        "role": "active paced sender dependency",
+        "active": true,
+        "version_id": "9316351a-e4d4-45e3-a3bd-243499f5d8e0",
+        "export_file": "tasks/backups/whatsapp-remediation-2026-08-23/V2mTqvY6wx57jKMg-9316351a-e4d4-45e3-a3bd-243499f5d8e0.json",
+        "sha256": "27122d5ef725cb1d512fa04a3cb029bacc9f3eb4f1cb832ce7cd02140b099af4"
+      },
+      {
+        "workflow_id": "0Nzkbi3rTdU4Tr6W",
+        "role": "active error workflow dependency",
+        "active": true,
+        "version_id": "09153e30-73fc-4e6f-8caf-a8858b084bad",
+        "export_file": "tasks/backups/whatsapp-remediation-2026-08-23/0Nzkbi3rTdU4Tr6W-09153e30-73fc-4e6f-8caf-a8858b084bad.json",
+        "sha256": "b83ba162a1d46b743cf1bd5327bfee62e0606006c41a108c2b0b229a4be005ca"
+      },
+      {
+        "workflow_id": "GUK5cNasnlD1OUpS",
+        "role": "active asynchronous projection dependency",
+        "active": true,
+        "version_id": "1ff4350a-a9c4-4745-a911-12032f368089",
+        "export_file": "tasks/backups/whatsapp-remediation-2026-08-23/GUK5cNasnlD1OUpS-1ff4350a-a9c4-4745-a911-12032f368089.json",
+        "sha256": "d67d72d22127ac327786dcff0698996a5d239ec15e2206d6ef5dc6d9197fd3f7"
+      }
+    ],
+    "rollback": {
+      "exact_n8n_history_id": 1013,
+      "repository_export_readback_verified": true,
+      "restore_or_rollback_executed": false,
+      "production_restore_requires_explicit_approval": true
+    }
+  },
   "current_release_scope": {
     "CURRENT_RELEASE_SCOPE": "SUPERVISED_SMALL_BUSINESS_PILOT",
     "CURRENT_STORAGE_STRATEGY": "Google Sheets plus existing n8n Data Tables for lightweight configuration, knowledge, control data, and existing pilot state.",

@@ -12,7 +12,13 @@ const lock = manifest.deployment_lock;
 const sha256 = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const resolveRepo = (file) => path.join(root, file);
 const production = manifest.production_workflows;
-assert.equal(production.length, 5);
+const current = manifest.current_runtime_overlay;
+assert.ok(current, 'missing current runtime overlay');
+assert.equal(current.single_golden_workflow_id, '2pCu0eK2LPUGQngX');
+assert.equal(current.draft_published_parity, true);
+assert.equal(current.workflow_mutation_performed, false);
+assert.equal(current.publish_or_activation_performed, false);
+assert.equal(current.production_workflows.length, 4);
 assert.equal(manifest.rollback.readable_and_parsed, true);
 assert.equal(manifest.rollback.workflow_version_history_read, true);
 assert.equal(manifest.approval_status.credential_changed, false);
@@ -20,7 +26,7 @@ assert.equal(manifest.approval_status.webhook_configuration_changed, false);
 assert.equal(lock.protected_write_rules.automatic_activation, false);
 assert.equal(lock.protected_write_rules.automatic_publish, false);
 
-for (const entry of production) {
+for (const entry of current.production_workflows) {
   const file = resolveRepo(entry.export_file);
   assert.ok(fs.existsSync(file), `missing production recovery export ${entry.workflow_id}`);
   const workflow = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -53,7 +59,7 @@ assert.equal(rollbackPlan.approval_required, true);
 console.log(JSON.stringify({
   test: 'P0-11 recovery artifact and inactive rollback drill',
   passed: 12,
-  production_exports_validated: production.length,
+  production_exports_validated: current.production_workflows.length,
   isolated_restore: 'PASS_METADATA_AND_CLASSIFICATION',
   rollback: 'PASS_INACTIVE_ONLY_APPROVAL_GATED',
   measured_artifact_restore_ms: 'reported_by_test_process_not_full_n8n_restore',
