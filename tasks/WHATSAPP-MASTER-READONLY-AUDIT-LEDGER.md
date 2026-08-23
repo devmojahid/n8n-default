@@ -632,3 +632,40 @@ preceding resume section. It does not rewrite or upgrade historical evidence.
 - `NO_PUSH=true`.
 
 `BLOCKED: the current source contains conflicting real-versus-sample business data, no A/B transactional-store decision is recorded for this run, human_support_request language/sender compatibility is unverified, security metadata remains HTTP 403, retention periods are unset, and no bounded live-test authorization exists | OWNER ACTION: open tasks/OWNER-APPROVAL-PACKET.local.md and fill the six short decision sections without adding any phone number or token | AFTER THAT: re-read the approved packet and run the WA-04/source/template/data-plane preflight once`
+
+## Owner-input reconciliation `WA-GOLDEN-SINGLE-AGENT-20260824-R3`
+
+- Owner approved the MojarSoft electronics BusinessInfo supplied in the current
+  session as the intended business source and approved replacing the sample
+  Products data with the matching electronics catalog.
+- Owner selected data-plane option `B`: retain the lightweight current store
+  for supervised-only operation without no-loss/exactly-once claims.
+- Owner accepted retention targets: execution evidence 30 days, dedupe evidence
+  14 days, resolved handoffs 90 days, and error/audit evidence 90 days. These
+  are approved targets, not proof that inactive maintenance currently enforces
+  them.
+- Owner supplied current WhatsApp Manager screenshots showing
+  `human_support_request`, Utility, English, `Active - Quality pending`, in the
+  intended WhatsApp account. The screenshot renders a customer-reference
+  example but does not show whether it is a variable or fixed text; no raw
+  reference was copied to this ledger. Exact variable order remains
+  `BLOCKED_EXTERNAL` until checked in Edit template or supported provider
+  metadata.
+- Owner approved a maximum of five live-test messages to their Meta test
+  recipient and approved restoration in principle. No exact start/end window
+  was supplied, so `AUTHORIZED_LIVE_TEST` remains incomplete and no send was
+  attempted.
+- Owner approved read-only credential/security metadata access. Immediate
+  re-test still returned credential HTTP 403 `NOT_SUPPORTED` and built-in audit
+  HTTP 403; `AUD-SEC-001` remains `BLOCKED_EXTERNAL` by effective capability.
+- A direct read of the current Google Sheet was attempted through the available
+  Google Sheets connector. It returned `USER_NOT_LOGGED_IN`; therefore the
+  sample Products rows were not changed and no cache-only workaround was used.
+- `tasks/OWNER-APPROVAL-PACKET.local.md` was updated with these decisions and
+  remains local/Git-ignored. It contains no token or raw phone number.
+- No workflow, Sheet, Data Table, credential, provider, customer, activation,
+  publication, or webhook state changed. `NO_PUSH=true`.
+- Final status remains `BLOCKED_EXTERNAL_APPROVAL`; task counts remain unchanged.
+- Evidence commit: `PENDING_THIS_COMMIT`.
+
+`BLOCKED: Google Sheets connector is not connected, the human_support_request customer-reference variable contract is not visible, the n8n security routes still return HTTP 403, and the live-test start/end window is missing | OWNER ACTION: connect the Google Drive/Sheets connector used by this Codex session | AFTER THAT: re-read Products and replace only the approved sample rows with the MojarSoft electronics catalog, then verify WA-04 source-to-cache restoration`
