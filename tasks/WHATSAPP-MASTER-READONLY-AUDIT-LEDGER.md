@@ -666,6 +666,7 @@ preceding resume section. It does not rewrite or upgrade historical evidence.
 - No workflow, Sheet, Data Table, credential, provider, customer, activation,
   publication, or webhook state changed. `NO_PUSH=true`.
 - Final status remains `BLOCKED_EXTERNAL_APPROVAL`; task counts remain unchanged.
-- Evidence commit: `PENDING_THIS_COMMIT`.
+- Evidence commit: `64bd47e46bbc94fdb26377d71c6b05d4e8b3695b`,
+  `docs(whatsapp): record owner remediation approvals`.
 
 `BLOCKED: Google Sheets connector is not connected, the human_support_request customer-reference variable contract is not visible, the n8n security routes still return HTTP 403, and the live-test start/end window is missing | OWNER ACTION: connect the Google Drive/Sheets connector used by this Codex session | AFTER THAT: re-read Products and replace only the approved sample rows with the MojarSoft electronics catalog, then verify WA-04 source-to-cache restoration`
