@@ -1,0 +1,39 @@
+{
+  "runId": "WA-GOLDEN-LAYOUT-20260824-V2",
+  "result": "PASS_PRE_APPLY",
+  "baselineVersion": "c4d14fcb-73bf-456e-b603-325f882589db",
+  "allowlistedWorkflowChange": [
+    "nodes[*].position"
+  ],
+  "nonPositionDiffs": [],
+  "counts": {
+    "canvasNodes": 98,
+    "enabledFunctionalNodes": 92,
+    "connections": 108
+  },
+  "checks": {
+    "allNodesAssignedOnce": true,
+    "uniquePositions": true,
+    "estimatedRectangleOverlaps": 0,
+    "functionalChecksumPreserved": true
+  },
+  "canvasBounds": {
+    "minX": 0,
+    "minY": 0,
+    "maxX": 7010,
+    "maxY": 2200
+  },
+  "straightLineCrossingsEstimate": 11,
+  "checksums": {
+    "canonicalBefore": "c63d5dc9c03d3ebfd9d83ec11e2b2224ea41eb936e180bf4778633f131db28f3",
+    "canonicalProposal": "afb8e0c3d2838c5c1d9041e383e69f03ebb242075992dd1d7282817f04737cc8",
+    "functionalBefore": "08795182d94c5de02ef7775cb9e2e57426d272cb4e076a5c2379d03cc59d4429",
+    "functionalProposal": "08795182d94c5de02ef7775cb9e2e57426d272cb4e076a5c2379d03cc59d4429",
+    "nodeIds": "da9f14a75d06e0694efb245654c4a498b76d94c480c52105b1c16a565892b30e",
+    "nodeNamesTypes": "320c78861664be21543031437cd99a8b8c10b2f47cacadcae283e9c5fa771e72",
+    "connections": "09ddc066ff88ab968c41afb6ace153635047c03f2dcf95a2aeb5aecd4d702baf",
+    "credentials": "5956a4bb14a0e196221c86df550e7619393c2a7484ccd42d172c59024a1aa681",
+    "settings": "a48147592127e1e8ef71b59656fb201eaa4e5f264ada3c803622041bd2b0a81a",
+    "webhooks": "589b618875d80fabd9acd596d9a806654b7b7504b8bd0f099da36174d1d96f46"
+  }
+}

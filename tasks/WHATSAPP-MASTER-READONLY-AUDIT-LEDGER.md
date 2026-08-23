@@ -858,3 +858,45 @@ preceding resume section. It does not rewrite or upgrade historical evidence.
 ### Release boundary
 
 This run changed canvas organization only. It did not close or alter any production-readiness, provider, customer, operator-lifecycle, security, configuration, data-plane, media, follow-up, or acceptance gate.
+
+### Visual refinement V2 — `WA-GOLDEN-LAYOUT-20260824-V2`
+
+- Date: `2026-08-24` (Asia/Dhaka)
+- Reason: owner review of the actual editor screenshot showed that V1 was technically overlap-free but visually too panoramic, with shared terminal nodes placed too far from their consumers and excessive empty canvas.
+- Reference interpretation: compact stage blocks, `160px` horizontal rhythm, close fan-out/fan-in rows, nearby shared terminals, stacked admin/AI/handoff lanes, and no copied external architecture or node content.
+- Before version: `c4d14fcb-73bf-456e-b603-325f882589db`; after version: `a5d8f199-3d84-40e2-9142-8b68e8577d72`.
+- Server history: atomic partial update history ID `1015`, `98` `moveNode` operations. No publish, activate/deactivate, execute, test, provider/customer send, credential, Data Table, Google Sheet, or connection operation was sent.
+- Exact intentional workflow field changed: `nodes[*].position` only. Server autosave metadata changed: `updatedAt`, `versionId`, `activeVersionId`, and `versionCounter`.
+- Before/after canvas nodes: `98 / 98`; enabled functional nodes: `92 / 92`; valid connections: `108 / 108`; expressions: `277 / 277`.
+- Canvas bounds improved from `14110 × 3300` to `7010 × 2200`; width reduced by about `50%` and total bounding area by about `67%`.
+- Established functional checksum before/after: `f39149600eca7aaca0391299b5a5d1863f39b361ea2b74d35713330cdb6e8a36`.
+- V2 verifier functional checksum before/after: `08795182d94c5de02ef7775cb9e2e57426d272cb4e076a5c2379d03cc59d4429`.
+- Readback equivalence: `PASS`; node order/IDs/names/types/type versions, parameters, expressions, disabled state, credential references, connections, settings, webhook, error workflow, static data, pin data, node groups, tags, and existing sticky-note content are unchanged.
+- Validator: `valid=true`, `0` errors, `0` warnings, `0` invalid connections.
+- Visual checks: `98` unique positions, `0` estimated rectangle overlaps, `0` off-canvas nodes, compact semantic rows, and `11` straight-segment crossing estimates. Exact n8n Bezier crossing measurement is not exposed; no edge was altered to reduce crossings.
+- Runtime safety: latest observed execution remained `7125303` at `2026-08-23T18:03:54.327Z`, before the V2 write at `2026-08-23T19:09:18.817Z`; no later execution was observed.
+- Rollback artifact: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/after-workflow.json`.
+- V2 proposal: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v2/layout-proposal-v2.json`.
+- V2 post-write readback: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v2/after-workflow-v2.json`.
+- V2 verification: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v2/post-apply-verification-v2.json`.
+- V2 zoom-to-fit preview: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v2/layout-preview-v2.png`.
+- Machine-readable manifest: `tasks/WHATSAPP-GOLDEN-LAYOUT-MANIFEST.json`.
+- Actual authenticated n8n screenshot remains unavailable to the runtime MCP; the deterministic preview was produced from exact applied positions. The owner must hard-refresh the already-open editor before any manual edit to avoid stale-editor overwrite.
+
+V2 checklist:
+
+- [x] current Golden readback captured
+- [x] rollback artifact captured
+- [x] deterministic compact proposal created
+- [x] allowlist diff passed
+- [x] position-only update applied atomically
+- [x] draft and active readback matched proposal
+- [x] node/connection/function checksums preserved
+- [x] overlap/visibility checks passed
+- [x] validator checked
+- [x] manifest updated
+- [x] ledger updated
+- [x] local commit created (final hash is reported in the handoff; a commit cannot embed its own final hash without changing it)
+- [x] no push performed
+
+Production-readiness status was not changed by this layout-only refinement.
