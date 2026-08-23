@@ -627,7 +627,8 @@ preceding resume section. It does not rewrite or upgrade historical evidence.
 - Final status: `BLOCKED_EXTERNAL_APPROVAL`.
 - `READY_FOR_FEATURE_DEVELOPMENT=false`.
 - Context7 rotation and editor-tab closure are no longer blockers.
-- Evidence commit: `PENDING_THIS_COMMIT`.
+- Evidence commit: `11e512eb60f374514ea5dffcc7720e7e3a4d937f`,
+  `docs(whatsapp): reconcile remediation approval gates`.
 - `NO_PUSH=true`.
 
 `BLOCKED: the current source contains conflicting real-versus-sample business data, no A/B transactional-store decision is recorded for this run, human_support_request language/sender compatibility is unverified, security metadata remains HTTP 403, retention periods are unset, and no bounded live-test authorization exists | OWNER ACTION: open tasks/OWNER-APPROVAL-PACKET.local.md and fill the six short decision sections without adding any phone number or token | AFTER THAT: re-read the approved packet and run the WA-04/source/template/data-plane preflight once`
