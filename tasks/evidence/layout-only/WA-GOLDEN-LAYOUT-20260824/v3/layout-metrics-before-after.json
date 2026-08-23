@@ -1,0 +1,289 @@
+{
+  "runId": "WA-GOLDEN-LAYOUT-20260824-V3",
+  "baseline": {
+    "bounds": {
+      "minX": -256,
+      "minY": -848,
+      "maxX": 7010,
+      "maxY": 2212,
+      "width": 7266,
+      "height": 3060,
+      "aspectRatio": 2.375
+    },
+    "uniquePositions": 98,
+    "overlaps": [],
+    "minimumClearancePx": 15,
+    "edgeThroughNodes": [
+      {
+        "source": "⚡ WhatsApp Webhook",
+        "target": "🔐 HMAC (App Secret)",
+        "kind": "main",
+        "output": 1,
+        "input": 0,
+        "hit": "📦 Raw→Text"
+      },
+      {
+        "source": "🚦 Route Events",
+        "target": "🚨 Account Event (Phase 7)",
+        "kind": "main",
+        "output": 3,
+        "input": 0,
+        "hit": "🛑 Owner Echo (Phase 4)"
+      },
+      {
+        "source": "🚦 Route Events",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 4,
+        "input": 0,
+        "hit": "🆔 New wamid?"
+      },
+      {
+        "source": "🆔 New wamid?",
+        "target": "🆕 Record wamid",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "🤖 Bot On?"
+      },
+      {
+        "source": "🤖 Bot On?",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 1,
+        "input": 0,
+        "hit": "📇 Read State"
+      },
+      {
+        "source": "🚥 Route Gate",
+        "target": "🚫 Save Opt-Out",
+        "kind": "main",
+        "output": 1,
+        "input": 0,
+        "hit": "📥 Buffer Insert"
+      },
+      {
+        "source": "🚥 Route Gate",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 4,
+        "input": 0,
+        "hit": "📥 Buffer Insert"
+      },
+      {
+        "source": "🏁 Winner + Merge",
+        "target": "✔️ Mark Merged",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "📖 Read Customer Lease"
+      },
+      {
+        "source": "📊 Log Quick",
+        "target": "🗂️ Touch State",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "📨 Send AI Reply"
+      },
+      {
+        "source": "🔴 Status Failed?",
+        "target": "📊 Status (Phase 2)",
+        "kind": "main",
+        "output": 1,
+        "input": 0,
+        "hit": "💾 Log Failed Status"
+      },
+      {
+        "source": "🗃️ Record Lease DLQ",
+        "target": "📊 Status (Phase 2)",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "🧾 Decide Customer Lease"
+      },
+      {
+        "source": "🔐 Confirmation Accepted?",
+        "target": "📝 Write Override",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "🔀 Admin Action"
+      },
+      {
+        "source": "🛑 Human Ownership Veto?",
+        "target": "💾 Log Ownership Veto",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "🔀 Quick or Brain"
+      },
+      {
+        "source": "💾 Log Ownership Veto",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "🧠 Brain Model"
+      }
+    ],
+    "straightLineCrossingsEstimate": 11,
+    "edgeLengthPx": {
+      "median": 208,
+      "p90": 688.74,
+      "p95": 985.79,
+      "max": 2242.97
+    },
+    "longEdgeThresholdPx": 1200,
+    "longEdgeCount": 4,
+    "longEdges": [
+      {
+        "source": "🚦 Route Events",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 4,
+        "input": 0,
+        "length": 2242.97
+      },
+      {
+        "source": "📊 Log Quick",
+        "target": "🗂️ Touch State",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "length": 2084.3
+      },
+      {
+        "source": "🤖 Bot On?",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 1,
+        "input": 0,
+        "length": 1857.45
+      },
+      {
+        "source": "🚥 Route Gate",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 4,
+        "input": 0,
+        "length": 1405.54
+      }
+    ]
+  },
+  "candidate": {
+    "bounds": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 7170,
+      "maxY": 2340,
+      "width": 7170,
+      "height": 2340,
+      "aspectRatio": 3.064
+    },
+    "uniquePositions": 98,
+    "overlaps": [],
+    "minimumClearancePx": 15,
+    "edgeThroughNodes": [
+      {
+        "source": "🤖 Bot On?",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 1,
+        "input": 0,
+        "hit": "🆕 Record wamid"
+      },
+      {
+        "source": "🚥 Route Gate",
+        "target": "🧾 Capture Admin Event",
+        "kind": "main",
+        "output": 3,
+        "input": 0,
+        "hit": "🚫 Save Opt-Out"
+      },
+      {
+        "source": "🚥 Route Gate",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 4,
+        "input": 0,
+        "hit": "🆕 Record wamid"
+      },
+      {
+        "source": "📝 Write Pause",
+        "target": "📨 Admin Reply",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "📝 Consume Confirmation"
+      },
+      {
+        "source": "💾 Log Ownership Veto",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "🚫 Save Opt-Out"
+      },
+      {
+        "source": "🧾 Handoff Action?",
+        "target": "🔀 Admin Action",
+        "kind": "main",
+        "output": 1,
+        "input": 0,
+        "hit": "📝 Write Override"
+      },
+      {
+        "source": "🛡️ Sync Handoff Ownership",
+        "target": "📨 Admin Reply",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "hit": "📝 Consume Confirmation"
+      }
+    ],
+    "straightLineCrossingsEstimate": 9,
+    "edgeLengthPx": {
+      "median": 200,
+      "p90": 670.52,
+      "p95": 877.27,
+      "max": 3361.49
+    },
+    "longEdgeThresholdPx": 1200,
+    "longEdgeCount": 4,
+    "longEdges": [
+      {
+        "source": "💾 Log Ownership Veto",
+        "target": "⏭️ Skip",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "length": 3361.49
+      },
+      {
+        "source": "📊 Log Quick",
+        "target": "🗂️ Touch State",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "length": 1879.54
+      },
+      {
+        "source": "🔴 Status Failed?",
+        "target": "📊 Status (Phase 2)",
+        "kind": "main",
+        "output": 1,
+        "input": 0,
+        "length": 1663.73
+      },
+      {
+        "source": "💾 Log Failed Status",
+        "target": "📊 Status (Phase 2)",
+        "kind": "main",
+        "output": 0,
+        "input": 0,
+        "length": 1493.45
+      }
+    ]
+  }
+}

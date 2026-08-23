@@ -1,0 +1,3643 @@
+{
+  "runId": "WA-GOLDEN-LAYOUT-20260824-V3",
+  "nodes": [
+    {
+      "id": "a0e1b2c3-0001-4a01-8a01-000000000001",
+      "name": "🗒️ READ ME",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "currentPosition": [
+        -208,
+        -768
+      ],
+      "proposedPosition": [
+        0,
+        0
+      ],
+      "estimatedDimensions": [
+        680,
+        420
+      ],
+      "incoming": [],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0002-4a02-8a02-000000000002",
+      "name": "🗒️ 1 · Verify (GET)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "currentPosition": [
+        640,
+        -784
+      ],
+      "proposedPosition": [
+        720,
+        0
+      ],
+      "estimatedDimensions": [
+        620,
+        140
+      ],
+      "incoming": [],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0003-4a03-8a03-000000000003",
+      "name": "🗒️ 2 · Signature",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "currentPosition": [
+        640,
+        -496
+      ],
+      "proposedPosition": [
+        720,
+        180
+      ],
+      "estimatedDimensions": [
+        620,
+        150
+      ],
+      "incoming": [],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0004-4a04-8a04-000000000004",
+      "name": "⚡ WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "currentPosition": [
+        -256,
+        768
+      ],
+      "proposedPosition": [
+        0,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [],
+      "outgoing": [
+        {
+          "source": "⚡ WhatsApp Webhook",
+          "target": "📖 Get Verify Token",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "⚡ WhatsApp Webhook",
+          "target": "📦 Raw→Text",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "⚡ WhatsApp Webhook",
+          "target": "🔐 HMAC (App Secret)",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0005-4a05-8a05-000000000005",
+      "name": "📖 Get Verify Token",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        -32,
+        544
+      ],
+      "proposedPosition": [
+        0,
+        500
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "⚡ WhatsApp Webhook",
+          "target": "📖 Get Verify Token",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📖 Get Verify Token",
+          "target": "🔎 Verify OK?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0006-4a06-8a06-000000000006",
+      "name": "🔎 Verify OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        144,
+        544
+      ],
+      "proposedPosition": [
+        160,
+        500
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "📖 Get Verify Token",
+          "target": "🔎 Verify OK?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🔎 Verify OK?",
+          "target": "✅ Respond Challenge",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🔎 Verify OK?",
+          "target": "⛔ Respond 403",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0007-4a07-8a07-000000000007",
+      "name": "✅ Respond Challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "currentPosition": [
+        336,
+        448
+      ],
+      "proposedPosition": [
+        480,
+        420
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔎 Verify OK?",
+          "target": "✅ Respond Challenge",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0008-4a08-8a08-000000000008",
+      "name": "⛔ Respond 403",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "currentPosition": [
+        336,
+        608
+      ],
+      "proposedPosition": [
+        480,
+        580
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔎 Verify OK?",
+          "target": "⛔ Respond 403",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0009-4a09-8a09-000000000009",
+      "name": "📦 Raw→Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "currentPosition": [
+        -32,
+        784
+      ],
+      "proposedPosition": [
+        0,
+        920
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "⚡ WhatsApp Webhook",
+          "target": "📦 Raw→Text",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0010-4a10-8a10-000000000010",
+      "name": "🔐 HMAC (App Secret)",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "currentPosition": [
+        144,
+        784
+      ],
+      "proposedPosition": [
+        160,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "⚡ WhatsApp Webhook",
+          "target": "🔐 HMAC (App Secret)",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🔐 HMAC (App Secret)",
+          "target": "🛂 Signature Gate",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0011-4a11-8a11-000000000011",
+      "name": "🛂 Signature Gate",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "currentPosition": [
+        336,
+        768
+      ],
+      "proposedPosition": [
+        320,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔐 HMAC (App Secret)",
+          "target": "🛂 Signature Gate",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🛂 Signature Gate",
+          "target": "📨 Respond 200",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🛂 Signature Gate",
+          "target": "⛔ Respond 401",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "🛂 Signature Gate",
+          "target": "⛔ Respond 401",
+          "kind": "main",
+          "output": 2,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0012-4a12-8a12-000000000012",
+      "name": "📨 Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "currentPosition": [
+        544,
+        768
+      ],
+      "proposedPosition": [
+        480,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🛂 Signature Gate",
+          "target": "📨 Respond 200",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📨 Respond 200",
+          "target": "📖 Load Config",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0013-4a13-8a13-000000000013",
+      "name": "⛔ Respond 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "currentPosition": [
+        544,
+        976
+      ],
+      "proposedPosition": [
+        320,
+        920
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🛂 Signature Gate",
+          "target": "⛔ Respond 401",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "🛂 Signature Gate",
+          "target": "⛔ Respond 401",
+          "kind": "main",
+          "output": 2,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0014-4a14-8a14-000000000014",
+      "name": "📖 Load Config",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        704,
+        768
+      ],
+      "proposedPosition": [
+        640,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "📨 Respond 200",
+          "target": "📖 Load Config",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📖 Load Config",
+          "target": "🧩 Config + Parse Events",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0015-4a15-8a15-000000000015",
+      "name": "🧩 Config + Parse Events",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        864,
+        768
+      ],
+      "proposedPosition": [
+        800,
+        720
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📖 Load Config",
+          "target": "🧩 Config + Parse Events",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧩 Config + Parse Events",
+          "target": "🚦 Route Events",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0016-4a16-8a16-000000000016",
+      "name": "🚦 Route Events",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "currentPosition": [
+        1040,
+        720
+      ],
+      "proposedPosition": [
+        960,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧩 Config + Parse Events",
+          "target": "🚦 Route Events",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🚦 Route Events",
+          "target": "🆔 New wamid?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🚦 Route Events",
+          "target": "🧾 Capture Status Event",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "🚦 Route Events",
+          "target": "🛑 Owner Echo (Phase 4)",
+          "kind": "main",
+          "output": 2,
+          "input": 0
+        },
+        {
+          "source": "🚦 Route Events",
+          "target": "🚨 Account Event (Phase 7)",
+          "kind": "main",
+          "output": 3,
+          "input": 0
+        },
+        {
+          "source": "🚦 Route Events",
+          "target": "⏭️ Skip",
+          "kind": "main",
+          "output": 4,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0017-4a17-8a17-000000000017",
+      "name": "🆔 New wamid?",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        1280,
+        720
+      ],
+      "proposedPosition": [
+        1320,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚦 Route Events",
+          "target": "🆔 New wamid?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🆔 New wamid?",
+          "target": "🆕 Record wamid",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🆔 New wamid?",
+          "target": "🤖 Bot On?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0018-4a18-8a18-000000000018",
+      "name": "🆕 Record wamid",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        1440,
+        912
+      ],
+      "proposedPosition": [
+        1320,
+        920
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🆔 New wamid?",
+          "target": "🆕 Record wamid",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0019-4a19-8a19-000000000019",
+      "name": "🤖 Bot On?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        1440,
+        720
+      ],
+      "proposedPosition": [
+        1480,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🆔 New wamid?",
+          "target": "🤖 Bot On?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🤖 Bot On?",
+          "target": "📇 Read State",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🤖 Bot On?",
+          "target": "⏭️ Skip",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0022-4a22-8a22-000000000022",
+      "name": "🗂️ Touch State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        6720,
+        704
+      ],
+      "proposedPosition": [
+        6880,
+        300
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🎯 Lead?",
+          "target": "🗂️ Touch State",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "🧾 Save Lead",
+          "target": "🗂️ Touch State",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "📊 Log Quick",
+          "target": "🗂️ Touch State",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🗂️ Touch State",
+          "target": "🔓 Release Customer Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "a0e1b2c3-0023-4a23-8a23-000000000023",
+      "name": "📊 Status (Phase 2)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "currentPosition": [
+        2400,
+        368
+      ],
+      "proposedPosition": [
+        3400,
+        260
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔴 Status Failed?",
+          "target": "📊 Status (Phase 2)",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "💾 Log Failed Status",
+          "target": "📊 Status (Phase 2)",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🗃️ Record Lease DLQ",
+          "target": "📊 Status (Phase 2)",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0024-4a24-8a24-000000000024",
+      "name": "🛑 Owner Echo (Phase 4)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "currentPosition": [
+        1280,
+        304
+      ],
+      "proposedPosition": [
+        800,
+        180
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚦 Route Events",
+          "target": "🛑 Owner Echo (Phase 4)",
+          "kind": "main",
+          "output": 2,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0025-4a25-8a25-000000000025",
+      "name": "🚨 Account Event (Phase 7)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "currentPosition": [
+        1440,
+        304
+      ],
+      "proposedPosition": [
+        1120,
+        360
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚦 Route Events",
+          "target": "🚨 Account Event (Phase 7)",
+          "kind": "main",
+          "output": 3,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "a0e1b2c3-0026-4a26-8a26-000000000026",
+      "name": "⏭️ Skip",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "currentPosition": [
+        3216,
+        1264
+      ],
+      "proposedPosition": [
+        1160,
+        1080
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚦 Route Events",
+          "target": "⏭️ Skip",
+          "kind": "main",
+          "output": 4,
+          "input": 0
+        },
+        {
+          "source": "🤖 Bot On?",
+          "target": "⏭️ Skip",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "🚥 Route Gate",
+          "target": "⏭️ Skip",
+          "kind": "main",
+          "output": 4,
+          "input": 0
+        },
+        {
+          "source": "💾 Log Ownership Veto",
+          "target": "⏭️ Skip",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "f1a2b3c4-0030-4e30-9e30-400000000030",
+      "name": "🗒️ 3 · Gates & Buffer",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "currentPosition": [
+        1728,
+        -736
+      ],
+      "proposedPosition": [
+        1920,
+        0
+      ],
+      "estimatedDimensions": [
+        700,
+        150
+      ],
+      "incoming": [],
+      "outgoing": []
+    },
+    {
+      "id": "f1a2b3c4-0031-4e31-9e31-400000000031",
+      "name": "🗒️ 4 · Brain",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "currentPosition": [
+        4176,
+        -816
+      ],
+      "proposedPosition": [
+        4160,
+        0
+      ],
+      "estimatedDimensions": [
+        760,
+        170
+      ],
+      "incoming": [],
+      "outgoing": []
+    },
+    {
+      "id": "f1a2b3c4-0032-4e32-9e32-400000000032",
+      "name": "📇 Read State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        1600,
+        720
+      ],
+      "proposedPosition": [
+        1640,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🤖 Bot On?",
+          "target": "📇 Read State",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📇 Read State",
+          "target": "🚻 Gatekeeper",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0033-4e33-9e33-400000000033",
+      "name": "🚻 Gatekeeper",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        1760,
+        720
+      ],
+      "proposedPosition": [
+        1800,
+        720
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📇 Read State",
+          "target": "🚻 Gatekeeper",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🚻 Gatekeeper",
+          "target": "🚥 Route Gate",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0034-4e34-9e34-400000000034",
+      "name": "🚥 Route Gate",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "currentPosition": [
+        1920,
+        720
+      ],
+      "proposedPosition": [
+        1960,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚻 Gatekeeper",
+          "target": "🚥 Route Gate",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🚥 Route Gate",
+          "target": "📥 Buffer Insert",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🚥 Route Gate",
+          "target": "🚫 Save Opt-Out",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "🚥 Route Gate",
+          "target": "✅ Clear Opt-Out",
+          "kind": "main",
+          "output": 2,
+          "input": 0
+        },
+        {
+          "source": "🚥 Route Gate",
+          "target": "🧾 Capture Admin Event",
+          "kind": "main",
+          "output": 3,
+          "input": 0
+        },
+        {
+          "source": "🚥 Route Gate",
+          "target": "⏭️ Skip",
+          "kind": "main",
+          "output": 4,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0035-4e35-9e35-400000000035",
+      "name": "🚫 Save Opt-Out",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2080,
+        1088
+      ],
+      "proposedPosition": [
+        1960,
+        1040
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚥 Route Gate",
+          "target": "🚫 Save Opt-Out",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🚫 Save Opt-Out",
+          "target": "📨 Confirm Opt-Out",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0036-4e36-9e36-400000000036",
+      "name": "📨 Confirm Opt-Out",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "currentPosition": [
+        2240,
+        1088
+      ],
+      "proposedPosition": [
+        2120,
+        1040
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🚫 Save Opt-Out",
+          "target": "📨 Confirm Opt-Out",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "f1a2b3c4-0037-4e37-9e37-400000000037",
+      "name": "✅ Clear Opt-Out",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2080,
+        1264
+      ],
+      "proposedPosition": [
+        1800,
+        1220
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚥 Route Gate",
+          "target": "✅ Clear Opt-Out",
+          "kind": "main",
+          "output": 2,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "✅ Clear Opt-Out",
+          "target": "📨 Confirm Opt-In",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0038-4e38-9e38-400000000038",
+      "name": "📨 Confirm Opt-In",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "currentPosition": [
+        2240,
+        1264
+      ],
+      "proposedPosition": [
+        1960,
+        1220
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "✅ Clear Opt-Out",
+          "target": "📨 Confirm Opt-In",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "f1a2b3c4-0039-4e39-9e39-400000000039",
+      "name": "🛠️ Admin Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        2400,
+        1648
+      ],
+      "proposedPosition": [
+        2120,
+        1620
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📖 Read Admin Confirmation",
+          "target": "🛠️ Admin Command",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🛠️ Admin Command",
+          "target": "🔐 Confirmation Needed?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0040-4e40-9e40-400000000040",
+      "name": "🔀 Admin Action",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "currentPosition": [
+        3040,
+        1648
+      ],
+      "proposedPosition": [
+        3080,
+        1620
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Handoff Action?",
+          "target": "🔀 Admin Action",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🔀 Admin Action",
+          "target": "📝 Write Override",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🔀 Admin Action",
+          "target": "📝 Write Pause",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "🔀 Admin Action",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 2,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0041-4e41-9e41-400000000041",
+      "name": "📝 Write Override",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        3200,
+        1472
+      ],
+      "proposedPosition": [
+        2920,
+        1800
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔀 Admin Action",
+          "target": "📝 Write Override",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🔐 Confirmation Accepted?",
+          "target": "📝 Write Override",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📝 Write Override",
+          "target": "📝 Consume Confirmation",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0042-4e42-9e42-400000000042",
+      "name": "📝 Write Pause",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        3200,
+        1792
+      ],
+      "proposedPosition": [
+        3080,
+        1980
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔀 Admin Action",
+          "target": "📝 Write Pause",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📝 Write Pause",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0043-4e43-9e43-400000000043",
+      "name": "📨 Admin Reply",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "currentPosition": [
+        3680,
+        1648
+      ],
+      "proposedPosition": [
+        3400,
+        1620
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🔀 Admin Action",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 2,
+          "input": 0
+        },
+        {
+          "source": "📝 Write Pause",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "📝 Consume Confirmation",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "📝 Write Confirmation",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🛡️ Sync Handoff Ownership",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📨 Admin Reply",
+          "target": "📝 Admin Audit",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0044-4e44-9e44-400000000044",
+      "name": "📥 Buffer Insert",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2080,
+        720
+      ],
+      "proposedPosition": [
+        2120,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚥 Route Gate",
+          "target": "📥 Buffer Insert",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📥 Buffer Insert",
+          "target": "⏳ Debounce",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0045-4e45-9e45-400000000045",
+      "name": "⏳ Debounce",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2240,
+        720
+      ],
+      "proposedPosition": [
+        2280,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "📥 Buffer Insert",
+          "target": "⏳ Debounce",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "⏳ Debounce",
+          "target": "📤 Drain Buffer",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0046-4e46-9e46-400000000046",
+      "name": "📤 Drain Buffer",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2400,
+        720
+      ],
+      "proposedPosition": [
+        2440,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "⏳ Debounce",
+          "target": "📤 Drain Buffer",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📤 Drain Buffer",
+          "target": "🏁 Winner + Merge",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0047-4e47-9e47-400000000047",
+      "name": "🏁 Winner + Merge",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        2560,
+        720
+      ],
+      "proposedPosition": [
+        2600,
+        720
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📤 Drain Buffer",
+          "target": "🏁 Winner + Merge",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🏁 Winner + Merge",
+          "target": "✔️ Mark Merged",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🏁 Winner + Merge",
+          "target": "📖 Read Customer Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0048-4e48-9e48-400000000048",
+      "name": "✔️ Mark Merged",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2720,
+        912
+      ],
+      "proposedPosition": [
+        2440,
+        920
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🏁 Winner + Merge",
+          "target": "✔️ Mark Merged",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "f1a2b3c4-0049-4e49-9e49-400000000049",
+      "name": "⚡ Quick Match",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        3520,
+        656
+      ],
+      "proposedPosition": [
+        3880,
+        660
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Restore Turn Context After Lease",
+          "target": "⚡ Quick Match",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "⚡ Quick Match",
+          "target": "📖 Final State Recheck",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0050-4e50-9e50-400000000050",
+      "name": "🔀 Quick or Brain",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        4320,
+        656
+      ],
+      "proposedPosition": [
+        4680,
+        660
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🛑 Human Ownership Veto?",
+          "target": "🔀 Quick or Brain",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🔀 Quick or Brain",
+          "target": "📨 Send Quick",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🔀 Quick or Brain",
+          "target": "🧠 Build Prompt",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0051-4e51-9e51-400000000051",
+      "name": "📨 Send Quick",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "currentPosition": [
+        4480,
+        480
+      ],
+      "proposedPosition": [
+        4840,
+        460
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🔀 Quick or Brain",
+          "target": "📨 Send Quick",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📨 Send Quick",
+          "target": "📊 Log Quick",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0053-4e53-9e53-400000000053",
+      "name": "🧠 Build Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        4480,
+        704
+      ],
+      "proposedPosition": [
+        4840,
+        700
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🔀 Quick or Brain",
+          "target": "🧠 Build Prompt",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧠 Build Prompt",
+          "target": "🤖 AI Agent",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0054-4e54-9e54-400000000054",
+      "name": "🤖 AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "currentPosition": [
+        4640,
+        704
+      ],
+      "proposedPosition": [
+        5000,
+        700
+      ],
+      "estimatedDimensions": [
+        220,
+        130
+      ],
+      "incoming": [
+        {
+          "source": "🧠 Build Prompt",
+          "target": "🤖 AI Agent",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🧠 Brain Model",
+          "target": "🤖 AI Agent",
+          "kind": "ai_languageModel",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "💾 Memory",
+          "target": "🤖 AI Agent",
+          "kind": "ai_memory",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "📐 Output Schema",
+          "target": "🤖 AI Agent",
+          "kind": "ai_outputParser",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🤖 AI Agent",
+          "target": "🧾 Extract & Clean",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0055-4e55-9e55-400000000055",
+      "name": "🧠 Brain Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "currentPosition": [
+        4480,
+        992
+      ],
+      "proposedPosition": [
+        4840,
+        980
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [],
+      "outgoing": [
+        {
+          "source": "🧠 Brain Model",
+          "target": "🤖 AI Agent",
+          "kind": "ai_languageModel",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0056-4e56-9e56-400000000056",
+      "name": "💾 Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "currentPosition": [
+        4640,
+        992
+      ],
+      "proposedPosition": [
+        5000,
+        980
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [],
+      "outgoing": [
+        {
+          "source": "💾 Memory",
+          "target": "🤖 AI Agent",
+          "kind": "ai_memory",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0057-4e57-9e57-400000000057",
+      "name": "📐 Output Schema",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "currentPosition": [
+        4800,
+        992
+      ],
+      "proposedPosition": [
+        5160,
+        980
+      ],
+      "estimatedDimensions": [
+        170,
+        110
+      ],
+      "incoming": [
+        {
+          "source": "🩹 Fixer Model",
+          "target": "📐 Output Schema",
+          "kind": "ai_languageModel",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📐 Output Schema",
+          "target": "🤖 AI Agent",
+          "kind": "ai_outputParser",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0058-4e58-9e58-400000000058",
+      "name": "🩹 Fixer Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "currentPosition": [
+        4960,
+        1152
+      ],
+      "proposedPosition": [
+        5160,
+        1160
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [],
+      "outgoing": [
+        {
+          "source": "🩹 Fixer Model",
+          "target": "📐 Output Schema",
+          "kind": "ai_languageModel",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0059-4e59-9e59-400000000059",
+      "name": "🧾 Extract & Clean",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        4928,
+        704
+      ],
+      "proposedPosition": [
+        5280,
+        700
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🤖 AI Agent",
+          "target": "🧾 Extract & Clean",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Extract & Clean",
+          "target": "🔎 Pre-Handoff?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0060-4e60-9e60-400000000060",
+      "name": "📨 Send AI Reply",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "currentPosition": [
+        5920,
+        704
+      ],
+      "proposedPosition": [
+        6240,
+        700
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🔎 Pre-Handoff?",
+          "target": "📨 Send AI Reply",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "🧾 Restore Handoff Context",
+          "target": "📨 Send AI Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🧾 Handoff Fallback Reply",
+          "target": "📨 Send AI Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📨 Send AI Reply",
+          "target": "📊 Log AI Chat",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0062-4e62-9e62-400000000062",
+      "name": "🚨 Needs Human?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        6240,
+        704
+      ],
+      "proposedPosition": [
+        6560,
+        700
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "📊 Log AI Chat",
+          "target": "🚨 Needs Human?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🚨 Needs Human?",
+          "target": "🛑 Flag Handoff",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🚨 Needs Human?",
+          "target": "🎯 Lead?",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0063-4e63-9e63-400000000063",
+      "name": "🛑 Flag Handoff",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        6240,
+        1040
+      ],
+      "proposedPosition": [
+        6560,
+        1000
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚨 Needs Human?",
+          "target": "🛑 Flag Handoff",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🛑 Flag Handoff",
+          "target": "📣 Admin Configured?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0064-4e64-9e64-400000000064",
+      "name": "📣 Admin Configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        6400,
+        1040
+      ],
+      "proposedPosition": [
+        6720,
+        1000
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🛑 Flag Handoff",
+          "target": "📣 Admin Configured?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📣 Admin Configured?",
+          "target": "📣 Alert Admin",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "📣 Admin Configured?",
+          "target": "🎯 Lead?",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0065-4e65-9e65-400000000065",
+      "name": "📣 Alert Admin",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "currentPosition": [
+        6560,
+        1040
+      ],
+      "proposedPosition": [
+        6880,
+        1000
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📣 Admin Configured?",
+          "target": "📣 Alert Admin",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📣 Alert Admin",
+          "target": "🎯 Lead?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0066-4e66-9e66-400000000066",
+      "name": "🎯 Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        6400,
+        704
+      ],
+      "proposedPosition": [
+        6720,
+        700
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🚨 Needs Human?",
+          "target": "🎯 Lead?",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "📣 Admin Configured?",
+          "target": "🎯 Lead?",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        },
+        {
+          "source": "📣 Alert Admin",
+          "target": "🎯 Lead?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🎯 Lead?",
+          "target": "🧾 Save Lead",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🎯 Lead?",
+          "target": "🗂️ Touch State",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0067-4e67-9e67-400000000067",
+      "name": "🧾 Save Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "currentPosition": [
+        6560,
+        544
+      ],
+      "proposedPosition": [
+        6880,
+        500
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🎯 Lead?",
+          "target": "🧾 Save Lead",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Save Lead",
+          "target": "🗂️ Touch State",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0052-4e52-9e52-400000000052",
+      "name": "📊 Log Quick",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "currentPosition": [
+        4640,
+        480
+      ],
+      "proposedPosition": [
+        5000,
+        460
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📨 Send Quick",
+          "target": "📊 Log Quick",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📊 Log Quick",
+          "target": "🗂️ Touch State",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "f1a2b3c4-0061-4e61-9e61-400000000061",
+      "name": "📊 Log AI Chat",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "currentPosition": [
+        6080,
+        704
+      ],
+      "proposedPosition": [
+        6400,
+        700
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📨 Send AI Reply",
+          "target": "📊 Log AI Chat",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📊 Log AI Chat",
+          "target": "🚨 Needs Human?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3st-0001-4d01-9d01-600000000001",
+      "name": "🧾 Capture Status Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        1280,
+        512
+      ],
+      "proposedPosition": [
+        1120,
+        540
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🚦 Route Events",
+          "target": "🧾 Capture Status Event",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Capture Status Event",
+          "target": "📖 Read Message Status",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3st-0002-4d02-9d02-600000000002",
+      "name": "📖 Read Message Status",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        1440,
+        512
+      ],
+      "proposedPosition": [
+        1280,
+        540
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Capture Status Event",
+          "target": "📖 Read Message Status",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📖 Read Message Status",
+          "target": "🧾 Reconcile Status",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3st-0003-4d03-9d03-600000000003",
+      "name": "🧾 Reconcile Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        1600,
+        512
+      ],
+      "proposedPosition": [
+        1440,
+        540
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📖 Read Message Status",
+          "target": "🧾 Reconcile Status",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Reconcile Status",
+          "target": "💾 Upsert Message Status",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3st-0004-4d04-9d04-600000000004",
+      "name": "💾 Upsert Message Status",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        1760,
+        512
+      ],
+      "proposedPosition": [
+        1600,
+        540
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Reconcile Status",
+          "target": "💾 Upsert Message Status",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "💾 Upsert Message Status",
+          "target": "🔴 Status Failed?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3st-0005-4d05-9d05-600000000005",
+      "name": "🔴 Status Failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        1920,
+        512
+      ],
+      "proposedPosition": [
+        1760,
+        540
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "💾 Upsert Message Status",
+          "target": "🔴 Status Failed?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🔴 Status Failed?",
+          "target": "💾 Log Failed Status",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🔴 Status Failed?",
+          "target": "📊 Status (Phase 2)",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3st-0006-4d06-9d06-600000000006",
+      "name": "💾 Log Failed Status",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2080,
+        432
+      ],
+      "proposedPosition": [
+        1920,
+        460
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔴 Status Failed?",
+          "target": "💾 Log Failed Status",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "💾 Log Failed Status",
+          "target": "📊 Status (Phase 2)",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3lease-0001-4d01-9d01-700000000001",
+      "name": "📖 Read Customer Lease",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2720,
+        720
+      ],
+      "proposedPosition": [
+        2920,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🏁 Winner + Merge",
+          "target": "📖 Read Customer Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📖 Read Customer Lease",
+          "target": "🧾 Decide Customer Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3lease-0002-4d02-9d02-700000000002",
+      "name": "🧾 Decide Customer Lease",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        2880,
+        720
+      ],
+      "proposedPosition": [
+        3080,
+        720
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📖 Read Customer Lease",
+          "target": "🧾 Decide Customer Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Decide Customer Lease",
+          "target": "🔒 Lease Available?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3lease-0003-4d03-9d03-700000000003",
+      "name": "🔒 Lease Available?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        3040,
+        720
+      ],
+      "proposedPosition": [
+        3240,
+        720
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Decide Customer Lease",
+          "target": "🔒 Lease Available?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🔒 Lease Available?",
+          "target": "💾 Acquire Customer Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🔒 Lease Available?",
+          "target": "🗃️ Record Lease DLQ",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3lease-0004-4d04-9d04-700000000004",
+      "name": "💾 Acquire Customer Lease",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        3200,
+        656
+      ],
+      "proposedPosition": [
+        3560,
+        660
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔒 Lease Available?",
+          "target": "💾 Acquire Customer Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "💾 Acquire Customer Lease",
+          "target": "🧾 Restore Turn Context After Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3lease-0005-4d05-9d05-700000000005",
+      "name": "🗃️ Record Lease DLQ",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        3200,
+        944
+      ],
+      "proposedPosition": [
+        3400,
+        1080
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔒 Lease Available?",
+          "target": "🗃️ Record Lease DLQ",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🗃️ Record Lease DLQ",
+          "target": "📊 Status (Phase 2)",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3lease-0006-4d06-9d06-700000000006",
+      "name": "🔓 Release Customer Lease",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        6880,
+        704
+      ],
+      "proposedPosition": [
+        7040,
+        300
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🗂️ Touch State",
+          "target": "🔓 Release Customer Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "p3admin-0001-4d01-9d01-800000000001",
+      "name": "🧾 Capture Admin Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        2080,
+        1648
+      ],
+      "proposedPosition": [
+        1800,
+        1620
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🚥 Route Gate",
+          "target": "🧾 Capture Admin Event",
+          "kind": "main",
+          "output": 3,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Capture Admin Event",
+          "target": "📖 Read Admin Confirmation",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3admin-0002-4d02-9d02-800000000002",
+      "name": "📖 Read Admin Confirmation",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2240,
+        1648
+      ],
+      "proposedPosition": [
+        1960,
+        1620
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Capture Admin Event",
+          "target": "📖 Read Admin Confirmation",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📖 Read Admin Confirmation",
+          "target": "🛠️ Admin Command",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3admin-0003-4d03-9d03-800000000003",
+      "name": "🔐 Confirmation Needed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        2560,
+        1648
+      ],
+      "proposedPosition": [
+        2280,
+        1620
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🛠️ Admin Command",
+          "target": "🔐 Confirmation Needed?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🔐 Confirmation Needed?",
+          "target": "📝 Write Confirmation",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🔐 Confirmation Needed?",
+          "target": "🔐 Confirmation Accepted?",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3admin-0004-4d04-9d04-800000000004",
+      "name": "📝 Write Confirmation",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        2720,
+        1472
+      ],
+      "proposedPosition": [
+        2920,
+        1420
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔐 Confirmation Needed?",
+          "target": "📝 Write Confirmation",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📝 Write Confirmation",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3admin-0005-4d05-9d05-800000000005",
+      "name": "🔐 Confirmation Accepted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        2720,
+        1824
+      ],
+      "proposedPosition": [
+        2760,
+        1860
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔐 Confirmation Needed?",
+          "target": "🔐 Confirmation Accepted?",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🔐 Confirmation Accepted?",
+          "target": "📝 Write Override",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🔐 Confirmation Accepted?",
+          "target": "🧾 Handoff Action?",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3admin-0006-4d06-9d06-800000000006",
+      "name": "📝 Consume Confirmation",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        3360,
+        1472
+      ],
+      "proposedPosition": [
+        3240,
+        1800
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "📝 Write Override",
+          "target": "📝 Consume Confirmation",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📝 Consume Confirmation",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3admin-0007-4d07-9d07-800000000007",
+      "name": "📝 Admin Audit",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        3840,
+        1648
+      ],
+      "proposedPosition": [
+        3560,
+        1620
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "📨 Admin Reply",
+          "target": "📝 Admin Audit",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "id": "p3owner-0001-4d01-9d01-900000000001",
+      "name": "📖 Final State Recheck",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        3680,
+        656
+      ],
+      "proposedPosition": [
+        4040,
+        660
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "⚡ Quick Match",
+          "target": "📖 Final State Recheck",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📖 Final State Recheck",
+          "target": "🧾 Restore Turn Context After State Recheck",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3owner-0002-4d02-9d02-900000000002",
+      "name": "🧾 Final Ownership Veto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        4000,
+        656
+      ],
+      "proposedPosition": [
+        4360,
+        660
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Restore Turn Context After State Recheck",
+          "target": "🧾 Final Ownership Veto",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Final Ownership Veto",
+          "target": "🛑 Human Ownership Veto?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3owner-0003-4d03-9d03-900000000003",
+      "name": "🛑 Human Ownership Veto?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        4160,
+        656
+      ],
+      "proposedPosition": [
+        4520,
+        660
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Final Ownership Veto",
+          "target": "🛑 Human Ownership Veto?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🛑 Human Ownership Veto?",
+          "target": "💾 Log Ownership Veto",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🛑 Human Ownership Veto?",
+          "target": "🔀 Quick or Brain",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3owner-0004-4d04-9d04-900000000004",
+      "name": "💾 Log Ownership Veto",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        4320,
+        992
+      ],
+      "proposedPosition": [
+        4520,
+        980
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🛑 Human Ownership Veto?",
+          "target": "💾 Log Ownership Veto",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "💾 Log Ownership Veto",
+          "target": "⏭️ Skip",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3handoff-0001-4d01-9d01-a00000000001",
+      "name": "🔎 Pre-Handoff?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        5088,
+        704
+      ],
+      "proposedPosition": [
+        5440,
+        700
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Extract & Clean",
+          "target": "🔎 Pre-Handoff?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🔎 Pre-Handoff?",
+          "target": "📖 Read Handoff Case",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🔎 Pre-Handoff?",
+          "target": "📨 Send AI Reply",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3handoff-0002-4d02-9d02-a00000000002",
+      "name": "📖 Read Handoff Case",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        5120,
+        1392
+      ],
+      "proposedPosition": [
+        5440,
+        1320
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔎 Pre-Handoff?",
+          "target": "📖 Read Handoff Case",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📖 Read Handoff Case",
+          "target": "🧾 Prepare Handoff Case",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3handoff-0003-4d03-9d03-a00000000003",
+      "name": "🧾 Prepare Handoff Case",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        5280,
+        1392
+      ],
+      "proposedPosition": [
+        5600,
+        1320
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📖 Read Handoff Case",
+          "target": "🧾 Prepare Handoff Case",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Prepare Handoff Case",
+          "target": "💾 Upsert Handoff Case",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3handoff-0004-4d04-9d04-a00000000004",
+      "name": "💾 Upsert Handoff Case",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        5440,
+        1392
+      ],
+      "proposedPosition": [
+        5760,
+        1320
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Prepare Handoff Case",
+          "target": "💾 Upsert Handoff Case",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "💾 Upsert Handoff Case",
+          "target": "✅ Handoff Created?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3handoff-0005-4d05-9d05-a00000000005",
+      "name": "✅ Handoff Created?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        5600,
+        1392
+      ],
+      "proposedPosition": [
+        5920,
+        1320
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "💾 Upsert Handoff Case",
+          "target": "✅ Handoff Created?",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "✅ Handoff Created?",
+          "target": "🧾 Restore Handoff Context",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "✅ Handoff Created?",
+          "target": "🧾 Handoff Fallback Reply",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3handoff-0006-4d06-9d06-a00000000006",
+      "name": "🧾 Restore Handoff Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        5760,
+        1264
+      ],
+      "proposedPosition": [
+        6080,
+        1220
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "✅ Handoff Created?",
+          "target": "🧾 Restore Handoff Context",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Restore Handoff Context",
+          "target": "📨 Send AI Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3handoff-0007-4d07-9d07-a00000000007",
+      "name": "🧾 Handoff Fallback Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        5760,
+        1504
+      ],
+      "proposedPosition": [
+        6080,
+        1440
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "✅ Handoff Created?",
+          "target": "🧾 Handoff Fallback Reply",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Handoff Fallback Reply",
+          "target": "📨 Send AI Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3handoff-0008-4d08-9d08-a00000000008",
+      "name": "🧾 Handoff Action?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "currentPosition": [
+        2880,
+        1984
+      ],
+      "proposedPosition": [
+        2760,
+        2140
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🔐 Confirmation Accepted?",
+          "target": "🧾 Handoff Action?",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Handoff Action?",
+          "target": "📝 Update Handoff Case",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        },
+        {
+          "source": "🧾 Handoff Action?",
+          "target": "🔀 Admin Action",
+          "kind": "main",
+          "output": 1,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p3handoff-0009-4d09-9d09-a00000000009",
+      "name": "📝 Update Handoff Case",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        3040,
+        2112
+      ],
+      "proposedPosition": [
+        2920,
+        2240
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "🧾 Handoff Action?",
+          "target": "📝 Update Handoff Case",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "📝 Update Handoff Case",
+          "target": "🛡️ Sync Handoff Ownership",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p4ctx-lease-20260817",
+      "name": "🧾 Restore Turn Context After Lease",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        3360,
+        656
+      ],
+      "proposedPosition": [
+        3720,
+        660
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "💾 Acquire Customer Lease",
+          "target": "🧾 Restore Turn Context After Lease",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Restore Turn Context After Lease",
+          "target": "⚡ Quick Match",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "p4ctx-state-20260817",
+      "name": "🧾 Restore Turn Context After State Recheck",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "currentPosition": [
+        3840,
+        656
+      ],
+      "proposedPosition": [
+        4200,
+        660
+      ],
+      "estimatedDimensions": [
+        145,
+        105
+      ],
+      "incoming": [
+        {
+          "source": "📖 Final State Recheck",
+          "target": "🧾 Restore Turn Context After State Recheck",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🧾 Restore Turn Context After State Recheck",
+          "target": "🧾 Final Ownership Veto",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "8334829c-cb70-4143-9d90-7e601ceecc9c",
+      "name": "🛡️ Sync Handoff Ownership",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "currentPosition": [
+        3200,
+        2112
+      ],
+      "proposedPosition": [
+        3080,
+        2240
+      ],
+      "estimatedDimensions": [
+        130,
+        100
+      ],
+      "incoming": [
+        {
+          "source": "📝 Update Handoff Case",
+          "target": "🛡️ Sync Handoff Ownership",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "🛡️ Sync Handoff Ownership",
+          "target": "📨 Admin Reply",
+          "kind": "main",
+          "output": 0,
+          "input": 0
+        }
+      ]
+    },
+    {
+      "id": "c0a744b9-2e8f-4f34-b257-7590a2c42872",
+      "name": "🗒️ 5 · Handoff & Observability",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "currentPosition": [
+        5072,
+        -848
+      ],
+      "proposedPosition": [
+        4960,
+        0
+      ],
+      "estimatedDimensions": [
+        1500,
+        190
+      ],
+      "incoming": [],
+      "outgoing": []
+    }
+  ]
+}

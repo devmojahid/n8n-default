@@ -1,0 +1,40 @@
+{
+  "runId": "WA-GOLDEN-LAYOUT-20260824-V3",
+  "status": "BLOCKED_NO_RUNTIME_MUTATION",
+  "goldenId": "2pCu0eK2LPUGQngX",
+  "baselineVersion": "e2f37db9-60b2-4fd8-9eb6-8999235426ae",
+  "afterVersion": "e2f37db9-60b2-4fd8-9eb6-8999235426ae",
+  "candidate": "V3-professional-zones",
+  "candidateDecision": "REJECTED_BEFORE_APPLY",
+  "exactBlocker": "The deterministic n8n-style curve estimate still intersects seven unrelated node rectangles; the V3 acceptance rule requires zero edge-through-node failures.",
+  "runtimeMutation": false,
+  "positionUpdateApplied": false,
+  "publishCalled": false,
+  "activationCalled": false,
+  "workflowExecuted": false,
+  "providerOrCustomerSendCalled": false,
+  "credentialMutation": false,
+  "dataTableMutation": false,
+  "googleSheetsMutation": false,
+  "latestObservedExecution": {
+    "id": "7128490",
+    "startedAt": "2026-08-23T19:15:40.324Z",
+    "stoppedAt": "2026-08-23T19:15:40.472Z",
+    "status": "success",
+    "beforeBaselineUpdatedAt": true
+  },
+  "liveValidation": {
+    "valid": true,
+    "totalNodes": 92,
+    "enabledNodes": 92,
+    "validConnections": 108,
+    "invalidConnections": 0,
+    "expressionsValidated": 277,
+    "errorCount": 0,
+    "warningCount": 0
+  },
+  "functionalFingerprintBefore": "6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823",
+  "functionalFingerprintAfter": "6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823",
+  "noSecrets": true,
+  "noRawCustomerData": true
+}

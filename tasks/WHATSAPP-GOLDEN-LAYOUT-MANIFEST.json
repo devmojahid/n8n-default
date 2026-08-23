@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "runId": "WA-GOLDEN-LAYOUT-20260824-V2",
   "date": "2026-08-24",
   "golden": {
@@ -1825,5 +1825,104 @@
     "v2AfterWorkflow": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v2/after-workflow-v2.json",
     "v2ZoomToFitPreview": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v2/layout-preview-v2.png",
     "v2VectorPreview": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v2/layout-preview-v2.svg"
+  },
+  "latestV3Attempt": {
+    "runId": "WA-GOLDEN-LAYOUT-20260824-V3",
+    "date": "2026-08-24",
+    "status": "BLOCKED_NO_RUNTIME_MUTATION",
+    "goldenId": "2pCu0eK2LPUGQngX",
+    "verifiedLiveVersionBefore": "e2f37db9-60b2-4fd8-9eb6-8999235426ae",
+    "verifiedLiveVersionAfter": "e2f37db9-60b2-4fd8-9eb6-8999235426ae",
+    "currentBaseline": "current live/manual layout read through n8n-local",
+    "candidate": "V3-professional-zones",
+    "layoutAlgorithm": {
+      "name": "semantic-professional-zones-fixed-grid",
+      "version": "3.0.0-candidate",
+      "deterministic": true,
+      "geometryOnlyZones": true
+    },
+    "allowlistedFieldsProposed": [
+      "nodes[*].position"
+    ],
+    "allowlistedFieldsActuallyChanged": [],
+    "counts": {
+      "canvasItemsBefore": 98,
+      "canvasItemsAfter": 98,
+      "enabledNodesBefore": 92,
+      "enabledNodesAfter": 92,
+      "connectionsBefore": 108,
+      "connectionsAfter": 108,
+      "expressionsBefore": 277,
+      "expressionsAfter": 277
+    },
+    "functionalFingerprintBefore": "6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823",
+    "functionalFingerprintAfter": "6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823",
+    "baselineMetrics": {
+      "canvasBounds": {
+        "minX": -256,
+        "minY": -848,
+        "maxX": 7010,
+        "maxY": 2212,
+        "width": 7266,
+        "height": 3060,
+        "aspectRatio": 2.375
+      },
+      "overlaps": 0,
+      "uniquePositions": 98,
+      "straightLineCrossingsEstimate": 11,
+      "edgeLengthP90Px": 688.74,
+      "edgeLengthP95Px": 985.79,
+      "longEdgeThresholdPx": 1200,
+      "longEdgeCount": 4,
+      "estimatedEdgeThroughNodeCount": 14
+    },
+    "candidateMetrics": {
+      "canvasBounds": {
+        "minX": 0,
+        "minY": 0,
+        "maxX": 7170,
+        "maxY": 2340,
+        "width": 7170,
+        "height": 2340,
+        "aspectRatio": 3.064
+      },
+      "overlaps": 0,
+      "uniquePositions": 98,
+      "straightLineCrossingsEstimate": 9,
+      "edgeLengthP90Px": 670.52,
+      "edgeLengthP95Px": 877.27,
+      "longEdgeThresholdPx": 1200,
+      "longEdgeCount": 4,
+      "estimatedEdgeThroughNodeCount": 7
+    },
+    "rejectionReason": "Seven estimated curve paths still intersect unrelated node rectangles; the V3 acceptance gate requires zero.",
+    "liveValidation": {
+      "valid": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "invalidConnections": 0
+    },
+    "evidencePaths": {
+      "baselineRollback": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/before-workflow-v3.json",
+      "topologyIndex": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/topology-index-v3.json",
+      "rejectedProposal": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-proposal-v3.json",
+      "preApplyVerification": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/pre-apply-verification-v3.json",
+      "noApplyVerification": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/no-apply-verification-v3.json",
+      "metrics": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-metrics-before-after.json",
+      "generatedPreviewPng": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-preview-v3.png",
+      "generatedPreviewSvg": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-preview-v3.svg",
+      "authenticatedN8nAfterScreenshot": null
+    },
+    "declarations": {
+      "layoutOnly": true,
+      "noSecrets": true,
+      "noRawCustomerData": true,
+      "noRuntimeMutation": true,
+      "noExecution": true,
+      "noPublish": true,
+      "noActivationChange": true,
+      "noProviderOrCustomerMutation": true,
+      "noPush": true
+    }
   }
 }
