@@ -161,6 +161,42 @@ export function buildHandoffSurface({ mode, businessScope = 'business:current', 
   };
 }
 
+export function isActiveHandoffRecord(prior = {}) {
+  const status = String(prior?.status || '').trim().toUpperCase();
+  const activeStates = new Set(['QUEUED', 'ASSIGNED', 'ACKNOWLEDGED', 'HUMAN_ACTIVE']);
+  const terminalStates = new Set(['RESOLVED', 'BOT_RESUMED', 'CLOSED', 'CANCELLED']);
+  const hasTerminalEvidence = terminalStates.has(status)
+    || Boolean(String(prior?.resolved_at || '').trim());
+  return activeStates.has(status) && !hasTerminalEvidence;
+}
+
+export function duplicateHandoffAcknowledgement(languageMode = 'ENGLISH') {
+  const mode = String(languageMode || 'ENGLISH').trim().toUpperCase();
+  if (mode === 'BANGLA_SCRIPT' || mode === 'MIXED') {
+    return 'আপনার মানব সহায়তার অনুরোধটি ইতোমধ্যে অপেক্ষমাণ আছে। টিমের একজন সদস্য এটি পর্যালোচনা করবেন।';
+  }
+  if (mode === 'BANGLISH_LATIN') {
+    return 'Apnar human help-er request-ta already queue-te ache. Team-er ekjon member eta review korben.';
+  }
+  return 'Your request for human assistance is already queued. A team member will review it.';
+}
+
+export function authoritativeCatalogCount({ products = [], languageMode = 'ENGLISH' } = {}) {
+  const approved = Array.isArray(products)
+    ? products.filter((product) => product && product.active !== false
+      && String(product.id || '').trim() && String(product.name || '').trim())
+    : [];
+  const count = approved.length;
+  const mode = String(languageMode || 'ENGLISH').trim().toUpperCase();
+  if (mode === 'BANGLA_SCRIPT' || mode === 'MIXED') {
+    return { count, text: `আমাদের অনুমোদিত পণ্য তালিকায় বর্তমানে ${count}টি পণ্য আছে।` };
+  }
+  if (mode === 'BANGLISH_LATIN') {
+    return { count, text: `Amader approved product list-e ekhon ${count} ta product ache.` };
+  }
+  return { count, text: `We currently have ${count} product${count === 1 ? '' : 's'} listed in our approved product source.` };
+}
+
 export function handoffOwnershipTransition({ action = 'request', nowMs = 1_000, prior = {} } = {}) {
   const activePause = Number(prior.paused_until || 0) > nowMs
     && ['handoff', 'manual_reply', 'admin'].includes(String(prior.pause_reason || '').toLowerCase());

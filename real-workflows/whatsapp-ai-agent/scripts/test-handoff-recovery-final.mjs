@@ -8,6 +8,9 @@ import {
   customerFallback,
   detectLanguageMode,
   handoffOwnershipTransition,
+  isActiveHandoffRecord,
+  duplicateHandoffAcknowledgement,
+  authoritativeCatalogCount,
 } from './prompt4-candidate-stabilization.mjs';
 
 const results = [];
@@ -280,6 +283,53 @@ run('T31-HUMAN-CLAIMED-AI-BLOCKED', () => {
   const effectiveOwnership = Boolean(claimed.ownership_veto || activePause);
   assert.equal(effectiveOwnership, true);
   assert.equal(!effectiveOwnership, false);
+});
+
+// Regression for Golden execution 7043277: a row can retain the legacy
+// QUEUED status while carrying terminal resolved_at evidence. It must reopen
+// instead of suppressing both the customer acknowledgement and operator alert.
+run('T32-STALE-QUEUED-RESOLVED-ROW-REOPENS', () => {
+  assert.equal(isActiveHandoffRecord({
+    status: 'QUEUED',
+    resolved_at: '2026-08-21T15:37:09.000Z',
+    alert_status: 'RESOLVED',
+  }), false);
+  assert.equal(isActiveHandoffRecord({ status: 'QUEUED', resolved_at: '' }), true);
+  assert.equal(isActiveHandoffRecord({ status: 'ASSIGNED', resolved_at: '' }), true);
+  assert.equal(isActiveHandoffRecord({ status: 'RESOLVED', resolved_at: '' }), false);
+});
+
+// Regression for Golden execution 7044646: suppressing a duplicate handoff by
+// returning zero items stranded the acquired customer lease, so later turns
+// were routed to the lease DLQ. A duplicate request must produce a truthful
+// customer acknowledgement and continue through the normal lease-release path.
+run('T33-DUPLICATE-HANDOFF-ACK-CONTINUES-TO-LEASE-RELEASE', () => {
+  const english = duplicateHandoffAcknowledgement('ENGLISH');
+  const bangla = duplicateHandoffAcknowledgement('BANGLA_SCRIPT');
+  const banglish = duplicateHandoffAcknowledgement('BANGLISH_LATIN');
+  assert.match(english, /already queued/i);
+  assert.ok(bangla.length > 20);
+  assert.match(banglish, /already queue-te ache/i);
+  assert.doesNotMatch(english, /trace|workflow|execution|config/i);
+});
+
+// Regression for Golden execution 7045478: a catalog-count question was
+// answered correctly by the model from cfg.products, but the deterministic
+// product guard treated the absence of a single product_match as unsupported
+// and escalated it. Catalog-wide facts must be derived from the approved list.
+run('T34-AUTHORITATIVE-CATALOG-COUNT-DOES-NOT-HANDOFF', () => {
+  const products = [
+    { id: 'P001', name: 'Sample T-Shirt', active: true },
+    { id: 'P002', name: 'Disabled item', active: false },
+  ];
+  const english = authoritativeCatalogCount({ products, languageMode: 'ENGLISH' });
+  const bangla = authoritativeCatalogCount({ products, languageMode: 'BANGLA_SCRIPT' });
+  const banglish = authoritativeCatalogCount({ products, languageMode: 'BANGLISH_LATIN' });
+  assert.equal(english.count, 1);
+  assert.match(english.text, /1 product listed/i);
+  assert.match(bangla.text, /১|1/u);
+  assert.match(banglish.text, /1 ta product ache/i);
+  assert.doesNotMatch(english.text, /human|representative|queued/i);
 });
 
 const failed = results.filter((r) => r.status === 'FAIL');

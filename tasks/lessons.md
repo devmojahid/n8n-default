@@ -1006,3 +1006,34 @@ Full audit (3 agents + live MCP) then fixes. New defects and their lessons — d
   rejection; focused result `25/25 PASS`.
 - Scope: repair is frozen inactive; production remains on the verified rollback family. Evidence:
   `tasks/evidence/AUTOMATION-BUILD-READY-RECOVERY-2026-08-20.md`.
+
+## 2026-08-22 — Zero-item terminal branches can strand customer leases
+
+- Symptom: one WhatsApp turn replied successfully, then later turns were green in n8n but produced
+  no customer response; repeated human-handoff requests were also silent.
+- Verified root cause: Golden execution `7044646` acquired the customer lease, then the duplicate
+  handoff guard returned zero items from `Restore Handoff Context`. No downstream terminal node ran,
+  so `Release Customer Lease` was skipped. Executions `7044715` and `7044750` then observed
+  `LEASE_BUSY` and were routed to the lease DLQ without a customer response.
+- Why earlier tests missed it: handoff tests checked deduplication and alert suppression, but did not
+  assert that every zero/no-op branch still reaches lease release. Workflow validation cannot prove
+  this runtime liveness property.
+- Fix principle: never implement a customer-level no-op by returning zero items before required
+  cleanup. Emit a truthful no-op/duplicate acknowledgement (or route through an explicit finalize
+  node), suppress only the duplicate side effect, and preserve cleanup/release execution.
+- Regression: `T33-DUPLICATE-HANDOFF-ACK-CONTINUES-TO-LEASE-RELEASE`; focused suite `32/32 PASS`.
+- Scope: Golden only. Legacy workflows remain inactive; no Data Table row or credential was edited.
+
+## 2026-08-22 — Catalog-wide facts are not single-product matches
+
+- Symptom: the model correctly answered an approved catalog-count question, but the deterministic
+  product guard replaced it with a human-handoff acknowledgement.
+- Verified root cause: execution `7045478` had `intent=product_catalog_size`, `needs_human=false`,
+  and the correct count from the active Products snapshot. `Extract & Clean` treated every product
+  question without one `product_match` as `AUTHORITATIVE_PRODUCT_FACT_MISSING`.
+- Fix principle: distinguish catalog-wide questions from single-product fact questions. Derive
+  counts deterministically from active, identified products in the approved snapshot; continue to
+  fail closed for unsupported price, stock, or specific-product claims.
+- Regression: `T34-AUTHORITATIVE-CATALOG-COUNT-DOES-NOT-HANDOFF`; focused suite `33/33 PASS`.
+- Scope: Golden `Extract & Clean` only. Backup version `1012` is the rollback pointer; no credential,
+  external configuration, customer state, or stored product data was changed.

@@ -49,3 +49,10 @@ approval_mode = "prompt"
 [features]
 multi_agent = true
 memories = true
+
+[mcp_servers.context7]
+type = "http"
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.context7.http_headers]
+Authorization = "Bearer ctx7sk-f635d424-891b-4621-a646-8c5a406e1733"

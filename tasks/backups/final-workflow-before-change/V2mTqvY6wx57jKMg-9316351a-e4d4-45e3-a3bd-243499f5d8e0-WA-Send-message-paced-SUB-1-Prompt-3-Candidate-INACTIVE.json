@@ -1,0 +1,1908 @@
+{
+  "id": "V2mTqvY6wx57jKMg",
+  "name": "WA: Send message (paced) — SUB-1 Prompt 3 Candidate (INACTIVE)",
+  "versionId": "9316351a-e4d4-45e3-a3bd-243499f5d8e0",
+  "activeVersionId": null,
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SUB-1 · WA: Send message (paced)\nEVERY outbound WhatsApp message goes through here — the anti-ban chokepoint.\n\n**Inputs:** to, phone_number_id, graph_version, kind (text|image|audio), text, media_id, media_link, read_wamid (mark-read+typing if set), delay_seconds (human pause), daily_cap (per-customer/day).\n**Returns:** { ok, message_id, error, error_code }.\n\nDoes: daily-cap check → read+typing → human delay → send (7s retry covers the 1-msg/6s pair limit, error 131056) → counter update. Failures are logged to wa_errors — never silent.\n\nCall with mode=each (one message per run).",
+        "height": 360,
+        "width": 440,
+        "color": 7
+      },
+      "id": "e0f1a2b3-0001-4d01-9d01-300000000001",
+      "name": "🗒️ Send contract",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "to",
+              "type": "string"
+            },
+            {
+              "name": "phone_number_id",
+              "type": "string"
+            },
+            {
+              "name": "graph_version",
+              "type": "string"
+            },
+            {
+              "name": "kind",
+              "type": "string"
+            },
+            {
+              "name": "text",
+              "type": "string"
+            },
+            {
+              "name": "media_id",
+              "type": "string"
+            },
+            {
+              "name": "media_link",
+              "type": "string"
+            },
+            {
+              "name": "read_wamid",
+              "type": "string"
+            },
+            {
+              "name": "delay_seconds",
+              "type": "number"
+            },
+            {
+              "name": "daily_cap",
+              "type": "number"
+            },
+            {
+              "name": "global_daily_cap",
+              "type": "number"
+            },
+            {
+              "name": "config_version",
+              "type": "string"
+            },
+            {
+              "name": "trace_id",
+              "type": "string"
+            },
+            {
+              "name": "purpose",
+              "type": "string"
+            },
+            {
+              "name": "business_scope_key",
+              "type": "string"
+            },
+            {
+              "name": "recipient_key",
+              "type": "string"
+            },
+            {
+              "name": "semantic_action",
+              "type": "string"
+            },
+            {
+              "name": "emergency_kill_switch",
+              "type": "boolean"
+            },
+            {
+              "name": "opt_out_active",
+              "type": "boolean"
+            },
+            {
+              "name": "handoff_active",
+              "type": "boolean"
+            },
+            {
+              "name": "turn_context",
+              "type": "object"
+            },
+            {
+              "name": "context_contract_status",
+              "type": "string"
+            },
+            {
+              "name": "operator_alert_allowed",
+              "type": "boolean"
+            },
+            {
+              "name": "operator_alert_destination_verified",
+              "type": "boolean"
+            },
+            {
+              "name": "operator_destination_key",
+              "type": "string"
+            },
+            {
+              "name": "operator_destination_collision",
+              "type": "boolean"
+            },
+            {
+              "name": "customer_recipient_key",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "e0f1a2b3-0002-4d02-9d02-300000000002",
+      "name": "▶️ When Called",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "anyCondition",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $json.to }}"
+            },
+            {
+              "keyName": "wa_id",
+              "keyValue": "__global__"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "e0f1a2b3-0003-4d03-9d03-300000000003",
+      "name": "📇 Read Counter",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        304
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prompt-3 sender contract: deterministic cap disposition plus correlation metadata.\n// Data Tables are not transactional here; this candidate is fail-closed when cap state is required but unavailable.\nconst inp = $('▶️ When Called').first().json || {};\nconst turnContext = inp.turn_context && typeof inp.turn_context === 'object' ? inp.turn_context : null;\nconst purposeHint = String(inp.purpose || 'customer_reply');\nconst adminSurface = ['admin_alert','admin_reply'].includes(purposeHint);\nconst contextContractVersion = String(turnContext?.context_contract_version || inp.context_contract_version || '').trim();\nconst contextContractStatus = String(inp.context_contract_status || turnContext?.context_contract_status || '').trim();\nconst contextTrace = String(turnContext?.trace_id || '').trim();\nconst traceFormatValid = /^trc_[a-z0-9]+_[a-z0-9]{1,24}_[a-z0-9]{6,24}$/.test(contextTrace);\nconst contextConfig = String(turnContext?.config_version || '').trim();\nconst contextSnapshotStatus = String(turnContext?.config_snapshot_status || '').trim();\nconst contextSnapshotId = String(turnContext?.config_snapshot_id || '').trim();\nconst contextScope = String(turnContext?.business_scope_key || '').trim();\nconst contextRecipient = String(turnContext?.recipient_key || '').trim();\nconst contextCustomer = String(turnContext?.customer_key || '').trim();\nconst contextCurrentTurnId = String(turnContext?.current_turn_id || '').trim();\nconst contextInboundMessageId = String(turnContext?.inbound_message_id || inp.inbound_message_id || '').trim();\nconst normalizeRecipient = (value) => String(value || '').trim().replace(/^wa:/, '');\nconst customerRecipientKey = String(inp.customer_recipient_key || contextRecipient).trim();\nconst operatorAlertAllowed = inp.operator_alert_allowed === true || String(inp.operator_alert_allowed || '').toLowerCase() === 'true';\nconst operatorDestinationVerified = inp.operator_alert_destination_verified === true || String(inp.operator_alert_destination_verified || '').toLowerCase() === 'true';\nconst operatorDestinationKey = String(inp.operator_destination_key || '').trim();\nconst destinationCollision = adminSurface && Boolean(customerRecipientKey && String(inp.to || '').trim())\n  && normalizeRecipient(inp.to) === normalizeRecipient(customerRecipientKey);\nconst adminContractValid = !adminSurface || (\n  operatorAlertAllowed\n  && operatorDestinationVerified\n  && inp.operator_destination_collision !== true\n  && String(inp.operator_destination_collision || '').toLowerCase() !== 'true'\n  && !destinationCollision\n  && Boolean(operatorDestinationKey)\n  && String(inp.recipient_key || '') === operatorDestinationKey\n);\nconst contextValid = Boolean(turnContext)\n  && contextContractVersion === 'P4-TURN-CONTEXT-1'\n  && contextContractStatus.startsWith('VALIDATED_')\n  && traceFormatValid\n  && contextTrace === String(inp.trace_id || '')\n  && contextConfig && contextConfig !== 'legacy-unpinned'\n  && contextConfig === String(inp.config_version || '')\n  && contextSnapshotStatus === 'ACTIVE_SNAPSHOT'\n  && contextSnapshotId === contextConfig\n  && contextScope === String(inp.business_scope_key || '')\n  && contextScope === 'business:current'\n  && contextCustomer\n  && contextRecipient === 'wa:' + contextCustomer\n  && contextCurrentTurnId === 'turn_' + contextTrace\n  && contextInboundMessageId\n  && (adminSurface ? String(inp.recipient_key || '').startsWith('admin:') : String(inp.recipient_key || '') === contextRecipient)\n  && adminContractValid;\nif (!contextValid) throw new Error('P4_TURN_CONTEXT_INVALID_V2_INPUT');\nconst rawTrace = String(inp.trace_id || '').trim();\nconst traceValid = Boolean(traceFormatValid && rawTrace && contextContractVersion === 'P4-TURN-CONTEXT-1' && rawTrace === contextTrace);\nconst traceId = traceValid ? rawTrace : '';\nconst configVersion = String(inp.config_version || '').trim();\nconst configValid = Boolean(configVersion && configVersion !== 'legacy-unpinned');\nconst businessScopeKey = String(inp.business_scope_key || '').trim();\nconst scopeValid = businessScopeKey === 'business:current';\nconst recipientKey = String(inp.recipient_key || '').trim();\nconst recipientValid = Boolean(recipientKey || String(inp.to || '').trim());\nconst semanticBlock = ['BLOCK','NO_AUTOREPLY'].includes(String(inp.semantic_action || '').toUpperCase());\nconst purpose = String(inp.purpose || 'customer_reply');\nconst customerSideEffect = !['admin_alert','policy_confirmation','handoff_ack'].includes(purpose);\nconst isBooleanLike = (value) => typeof value === 'boolean' || ['true', 'false'].includes(String(value).toLowerCase());\nconst optOutActive = String(inp.opt_out_active).toLowerCase() === 'true' || inp.opt_out_active === true;\nconst handoffActive = String(inp.handoff_active).toLowerCase() === 'true' || inp.handoff_active === true;\nconst policyContextValid = !customerSideEffect || (isBooleanLike(inp.opt_out_active) && isBooleanLike(inp.handoff_active));\nconst policyBlock = customerSideEffect && (!policyContextValid || optOutActive || handoffActive);\nconst emergencyKillSwitch = String(inp.emergency_kill_switch).toLowerCase() === 'true' || inp.emergency_kill_switch === true;\nconst rows = $input.all().map(i => i.json || {});\nconst state = rows.find(r => r.wa_id === inp.to) || {};\nconst gstate = rows.find(r => r.wa_id === '__global__') || {};\nconst counterReadFailed = rows.some(r => r && r.error !== undefined);\nconst today = $now.toFormat('yyyy-MM-dd');\nconst count = state.count_date === today ? Number(state.msg_count_today || 0) : 0;\nconst gcount = gstate.count_date === today ? Number(gstate.msg_count_today || 0) : 0;\nconst cap = Number(inp.daily_cap || 0);\nconst gcap = Number(inp.global_daily_cap || 0);\nconst consumesCap = inp.purpose !== 'admin_alert';\nconst capStateRequired = consumesCap && (cap > 0 || gcap > 0);\nconst customerBlocked = cap > 0 && count >= cap;\nconst globalBlocked = gcap > 0 && gcount >= gcap;\nlet capDisposition = 'CAP_ALLOWED';\nif (capStateRequired && counterReadFailed) capDisposition = 'CAP_STATE_UNAVAILABLE';\nelse if (customerBlocked) capDisposition = 'CUSTOMER_CAP_BLOCK';\nelse if (globalBlocked) capDisposition = 'GLOBAL_CAP_BLOCK';\nconst blockReason = emergencyKillSwitch ? 'EMERGENCY_KILL_SWITCH' : semanticBlock ? 'SEMANTIC_POLICY_BLOCK' : policyBlock ? (!policyContextValid ? 'POLICY_CONTEXT_MISSING' : optOutActive ? 'OPT_OUT_ACTIVE' : 'HUMAN_OWNERSHIP_ACTIVE') : !traceValid ? 'TRACE_INVALID_OR_MISSING' : !configValid ? 'CONFIG_VERSION_INVALID_OR_MISSING' : !scopeValid ? 'BUSINESS_SCOPE_INVALID_OR_MISSING' : !recipientValid ? 'RECIPIENT_INVALID_OR_MISSING' : capDisposition !== 'CAP_ALLOWED' ? capDisposition : '';\nconst blocked = Boolean(blockReason);\nconst t = String(inp.text || '');\nlet payload;\nif (inp.kind === 'image') {\n  const media = inp.media_id ? {id:inp.media_id} : {link:inp.media_link};\n  if (t) media.caption = t.slice(0, 1024);\n  payload = {messaging_product:'whatsapp',to:inp.to,type:'image',image:media};\n} else if (inp.kind === 'audio') {\n  payload = {messaging_product:'whatsapp',to:inp.to,type:'audio',audio:inp.media_id ? {id:inp.media_id,voice:true} : {link:inp.media_link}};\n} else {\n  payload = {messaging_product:'whatsapp',to:inp.to,type:'text',text:{body:t.slice(0,4096)}};\n}\nreturn [{json:{\n  to:inp.to,\n  phone_number_id:inp.phone_number_id,\n  graph_version:inp.graph_version || 'v25.0',\n  kind:inp.kind || 'text',\n  purpose,\n  turn_context:turnContext,\n  context_contract_status:'VALIDATED_V2_INPUT',\n  config_snapshot_status:contextSnapshotStatus,\n  config_snapshot_id:contextSnapshotId,\n  opt_out_active:optOutActive,\n  handoff_active:handoffActive,\n  policy_context_valid:policyContextValid,\n  config_version:configVersion,\n  trace_id:traceId,\n  trace_valid:traceValid,\n  business_scope_key:businessScopeKey,\n  scope_valid:scopeValid,\n  recipient_key:recipientKey || String(inp.to || ''),\n  operator_alert_allowed:inp.operator_alert_allowed,\n  operator_alert_destination_verified:inp.operator_alert_destination_verified,\n  operator_destination_key:operatorDestinationKey,\n  operator_destination_collision:inp.operator_destination_collision,\n  customer_recipient_key:customerRecipientKey,\n  semantic_action:String(inp.semantic_action || 'ALLOW'),\n  emergency_kill_switch:emergencyKillSwitch,\n  read_wamid:inp.read_wamid || '',\n  delay_seconds:Math.max(0, Number(inp.delay_seconds || 0)),\n  cap_unit:'provider_accepted_submission',\n  cap_disposition:capDisposition,\n  cap_state_available:!counterReadFailed,\n  customer_count:count,\n  global_count:gcount,\n  customer_cap:cap,\n  global_cap:gcap,\n  blocked,\n  new_count:!consumesCap ? count : (blocked ? count : count + 1),\n  new_gcount:!consumesCap ? gcount : (blocked ? gcount : gcount + 1),\n  today,\n  payload_json:JSON.stringify(payload),\n  cosmetic_error:null,\n  provider_message_id:'',\n  provider_status:'pending',\n  disposition:blocked ? 'POLICY_BLOCK' : 'PENDING_PROVIDER_ACCEPTANCE',\n  block_reason:blockReason,\n  final_side_effect_allowed:!blocked,\n  retryability:'none'\n}}];"
+      },
+      "id": "e0f1a2b3-0004-4d04-9d04-300000000004",
+      "name": "🧮 Prepare Send",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cap1",
+              "leftValue": "={{ $json.blocked }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e0f1a2b3-0005-4d05-9d05-300000000005",
+      "name": "⛔ Capped?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rb1",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "rb2",
+              "name": "message_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "rb3",
+              "name": "error",
+              "value": "={{ $('🧮 Prepare Send').first().json.block_reason || $('🧮 Prepare Send').first().json.cap_disposition || 'POLICY_BLOCK' }}",
+              "type": "string"
+            },
+            {
+              "id": "rb4",
+              "name": "error_code",
+              "value": "CAP_POLICY_BLOCK",
+              "type": "string"
+            },
+            {
+              "id": "rb5",
+              "name": "to",
+              "value": "={{ $('🧮 Prepare Send').first().json.to }}",
+              "type": "string"
+            },
+            {
+              "id": "rb6",
+              "name": "disposition",
+              "value": "POLICY_BLOCK",
+              "type": "string"
+            },
+            {
+              "id": "rb7",
+              "name": "retryability",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "id": "rb8",
+              "name": "provider_status",
+              "value": "not_attempted",
+              "type": "string"
+            },
+            {
+              "id": "rb9",
+              "name": "provider_message_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "rb10",
+              "name": "config_version",
+              "value": "={{ $('🧮 Prepare Send').first().json.config_version || 'legacy-unpinned' }}",
+              "type": "string"
+            },
+            {
+              "id": "rb11",
+              "name": "trace_id",
+              "value": "={{ $('🧮 Prepare Send').first().json.trace_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "rb12",
+              "name": "cap_unit",
+              "value": "provider_accepted_submission",
+              "type": "string"
+            },
+            {
+              "id": "rb13",
+              "name": "customer_count",
+              "value": "={{ $('🧮 Prepare Send').first().json.customer_count }}",
+              "type": "number"
+            },
+            {
+              "id": "rb14",
+              "name": "global_count",
+              "value": "={{ $('🧮 Prepare Send').first().json.global_count }}",
+              "type": "number"
+            },
+            {
+              "id": "rb15",
+              "name": "customer_cap",
+              "value": "={{ $('🧮 Prepare Send').first().json.customer_cap }}",
+              "type": "number"
+            },
+            {
+              "id": "rb16",
+              "name": "global_cap",
+              "value": "={{ $('🧮 Prepare Send').first().json.global_cap }}",
+              "type": "number"
+            },
+            {
+              "id": "rb17",
+              "name": "cap_state_available",
+              "value": "={{ $('🧮 Prepare Send').first().json.cap_state_available }}",
+              "type": "boolean"
+            },
+            {
+              "id": "rb18",
+              "name": "counter_commit_disposition",
+              "value": "NOT_ATTEMPTED_POLICY_BLOCK",
+              "type": "string"
+            },
+            {
+              "id": "rb19",
+              "name": "business_scope_key",
+              "value": "={{ $('🧮 Prepare Send').first().json.business_scope_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "rb20",
+              "name": "recipient_key",
+              "value": "={{ $('🧮 Prepare Send').first().json.recipient_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "p4-block-retry-after",
+              "name": "retry_after_ms",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "p4-block-terminal-record",
+              "name": "terminal_record",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "p4-block-replay-eligible",
+              "name": "replay_eligible",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "p4-block-final-allowed",
+              "name": "final_side_effect_allowed",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "p4-turn-context-17",
+              "name": "turn_context",
+              "value": "={{ $('🧮 Prepare Send').first().json.turn_context || {} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e0f1a2b3-0006-4d06-9d06-300000000006",
+      "name": "🧾 Return Blocked",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        144
+      ],
+      "notes": "Anti-ban: never exceed maxMsgsPerCustomerPerDay."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ty1",
+              "leftValue": "={{ ($json.read_wamid || '') !== '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e0f1a2b3-0007-4d07-9d07-300000000007",
+      "name": "⌨️ Typing?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $json.graph_version }}/{{ $json.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', status: 'read', message_id: $json.read_wamid, typing_indicator: { type: 'text' } }) }}",
+        "options": {
+          "timeout": 2000
+        }
+      },
+      "id": "e0f1a2b3-0008-4d08-9d08-300000000008",
+      "name": "⌨️ Read + Typing",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1344,
+        304
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "eL36ihFfPyij7xSw",
+          "name": "WhatsApp Token"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Blue ticks + typing bubble (max 25s). Never blocks the send. SELECT the 'WhatsApp Token' credential.",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "amount": "={{ Math.max(0, Number($('🧮 Prepare Send').first().json.delay_seconds || 0)) }}"
+      },
+      "id": "e0f1a2b3-0009-4d09-9d09-300000000009",
+      "name": "⏳ Human Delay",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1568,
+        400
+      ],
+      "webhookId": "5533d1f7-3f9c-4e2e-ab2a-cafa3ce2e3de"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('🧮 Prepare Send').first().json.graph_version }}/{{ $('🧮 Prepare Send').first().json.phone_number_id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $('🧮 Prepare Send').first().json.payload_json }}",
+        "options": {
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "id": "e0f1a2b3-0010-4d10-9d10-300000000010",
+      "name": "📤 Send",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1792,
+        400
+      ],
+      "retryOnFail": false,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "eL36ihFfPyij7xSw",
+          "name": "WhatsApp Token"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Single-attempt candidate by design: no automatic resend after an ambiguous Meta outcome. Classification and status reconciliation remain separate; do not claim exactly-once."
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $('🧮 Prepare Send').first().json.to }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wa_id": "={{ $('🧮 Prepare Send').first().json.to }}",
+            "msg_count_today": "={{ $('🧮 Prepare Send').first().json.new_count }}",
+            "count_date": "={{ $('🧮 Prepare Send').first().json.today }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "e0f1a2b3-0011-4d11-9d11-300000000011",
+      "name": "🔢 Update Counter",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2016,
+        304
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ro1",
+              "name": "ok",
+              "value": "={{ Boolean($('🧾 Validate Provider Response').first().json.provider_message_id) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "ro2",
+              "name": "message_id",
+              "value": "={{ $('🧾 Validate Provider Response').first().json.provider_message_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ro3",
+              "name": "error",
+              "value": "={{ $('🧾 Validate Provider Response').first().json.error_message || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ro4",
+              "name": "error_code",
+              "value": "={{ $('🧾 Validate Provider Response').first().json.error_code || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ro5",
+              "name": "to",
+              "value": "={{ $('🧮 Prepare Send').first().json.to }}",
+              "type": "string"
+            },
+            {
+              "id": "ro6",
+              "name": "disposition",
+              "value": "PROVIDER_ACCEPTED",
+              "type": "string"
+            },
+            {
+              "id": "ro7",
+              "name": "retryability",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "id": "ro8",
+              "name": "provider_status",
+              "value": "accepted",
+              "type": "string"
+            },
+            {
+              "id": "ro9",
+              "name": "provider_message_id",
+              "value": "={{ $('🧾 Validate Provider Response').first().json.provider_message_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ro10",
+              "name": "cap_disposition",
+              "value": "={{ $('🧮 Prepare Send').first().json.cap_disposition || 'CAP_ALLOWED' }}",
+              "type": "string"
+            },
+            {
+              "id": "ro11",
+              "name": "config_version",
+              "value": "={{ $('🧮 Prepare Send').first().json.config_version || 'legacy-unpinned' }}",
+              "type": "string"
+            },
+            {
+              "id": "ro12",
+              "name": "trace_id",
+              "value": "={{ $('🧮 Prepare Send').first().json.trace_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ro13",
+              "name": "cosmetic_disposition",
+              "value": "={{ $('🧾 Validate Provider Response').first().json.cosmetic_disposition || 'COSMETIC_NOT_RUN' }}",
+              "type": "string"
+            },
+            {
+              "id": "ro14",
+              "name": "cap_unit",
+              "value": "provider_accepted_submission",
+              "type": "string"
+            },
+            {
+              "id": "ro15",
+              "name": "cap_state_available",
+              "value": "={{ $('🧮 Prepare Send').first().json.cap_state_available }}",
+              "type": "boolean"
+            },
+            {
+              "id": "ro16",
+              "name": "customer_count",
+              "value": "={{ $('🧮 Prepare Send').first().json.customer_count }}",
+              "type": "number"
+            },
+            {
+              "id": "ro17",
+              "name": "global_count",
+              "value": "={{ $('🧮 Prepare Send').first().json.global_count }}",
+              "type": "number"
+            },
+            {
+              "id": "ro18",
+              "name": "customer_cap",
+              "value": "={{ $('🧮 Prepare Send').first().json.customer_cap }}",
+              "type": "number"
+            },
+            {
+              "id": "ro19",
+              "name": "global_cap",
+              "value": "={{ $('🧮 Prepare Send').first().json.global_cap }}",
+              "type": "number"
+            },
+            {
+              "id": "ro20",
+              "name": "counter_commit_disposition",
+              "value": "COUNTER_WRITE_ATTEMPTED_BEST_EFFORT",
+              "type": "string"
+            },
+            {
+              "id": "ro21",
+              "name": "business_scope_key",
+              "value": "={{ $('🧮 Prepare Send').first().json.business_scope_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ro22",
+              "name": "recipient_key",
+              "value": "={{ $('🧮 Prepare Send').first().json.recipient_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "p4-ok-retry-after",
+              "name": "retry_after_ms",
+              "value": "={{ Number($('🧾 Validate Provider Response').first().json.retry_after_ms || 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "p4-ok-terminal-record",
+              "name": "terminal_record",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "p4-ok-replay-eligible",
+              "name": "replay_eligible",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "p4-turn-context-12",
+              "name": "turn_context",
+              "value": "={{ $('🧮 Prepare Send').first().json.turn_context || {} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e0f1a2b3-0012-4d12-9d12-300000000012",
+      "name": "🧾 Return OK",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2240,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "l3Nl1jHAhkUGtrdF",
+          "cachedResultName": "wa_errors"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "workflow_name": "SUB-1 Send",
+            "node": "📤 Send",
+            "error_message": "={{ ('terminal_disposition=' + String($json.disposition || 'BUSINESS_SEND_FAILURE') + ' code=' + String($json.error_code || '') + ' scope=' + String($json.business_scope_key || $('🧮 Prepare Send').first().json.business_scope_key || '') + ' trace=' + String($json.trace_id || $('🧮 Prepare Send').first().json.trace_id || '') + ' attempt=1 max_attempts=1 replay_eligible=false category=' + String($json.error_message || 'provider_send_failed')).slice(0, 480) }}",
+            "execution_id": "={{ $execution.id }}",
+            "execution_url": "",
+            "ts": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "e0f1a2b3-0013-4d13-9d13-300000000013",
+      "name": "💾 Log Send Failure",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2016,
+        528
+      ],
+      "onError": "continueRegularOutput",
+      "notes": "No silent send failures - every failed send is queryable in wa_errors."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rf1",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "rf2",
+              "name": "message_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "rf3",
+              "name": "error",
+              "value": "={{ $('🧾 Classify Provider Outcome').first().json.error_message || 'provider_send_failed' }}",
+              "type": "string"
+            },
+            {
+              "id": "rf4",
+              "name": "error_code",
+              "value": "={{ $('🧾 Classify Provider Outcome').first().json.error_code || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "rf5",
+              "name": "to",
+              "value": "={{ $('🧮 Prepare Send').first().json.to }}",
+              "type": "string"
+            },
+            {
+              "id": "rf6",
+              "name": "disposition",
+              "value": "={{ $('🧾 Classify Provider Outcome').first().json.disposition || 'BUSINESS_SEND_FAILURE' }}",
+              "type": "string"
+            },
+            {
+              "id": "rf7",
+              "name": "retryability",
+              "value": "={{ $('🧾 Classify Provider Outcome').first().json.retryability || 'permanent' }}",
+              "type": "string"
+            },
+            {
+              "id": "rf8",
+              "name": "provider_status",
+              "value": "={{ $('🧾 Classify Provider Outcome').first().json.provider_status || 'unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "rf9",
+              "name": "provider_message_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "rf10",
+              "name": "config_version",
+              "value": "={{ $('🧮 Prepare Send').first().json.config_version || 'legacy-unpinned' }}",
+              "type": "string"
+            },
+            {
+              "id": "rf11",
+              "name": "trace_id",
+              "value": "={{ $('🧮 Prepare Send').first().json.trace_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "rf12",
+              "name": "cosmetic_disposition",
+              "value": "={{ $json.cosmetic_disposition || 'COSMETIC_NOT_RUN' }}",
+              "type": "string"
+            },
+            {
+              "id": "rf13",
+              "name": "cap_disposition",
+              "value": "={{ $('🧮 Prepare Send').first().json.cap_disposition || 'CAP_UNKNOWN' }}",
+              "type": "string"
+            },
+            {
+              "id": "rf14",
+              "name": "cap_unit",
+              "value": "provider_accepted_submission",
+              "type": "string"
+            },
+            {
+              "id": "rf15",
+              "name": "counter_commit_disposition",
+              "value": "NOT_COMMITTED_PROVIDER_FAILURE",
+              "type": "string"
+            },
+            {
+              "id": "p4-business-scope",
+              "name": "business_scope_key",
+              "value": "={{ $('🧮 Prepare Send').first().json.business_scope_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "p4-recipient-key",
+              "name": "recipient_key",
+              "value": "={{ $('🧮 Prepare Send').first().json.recipient_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "p4-retry-after",
+              "name": "retry_after_ms",
+              "value": "={{ Number($('🧾 Classify Provider Outcome').first().json.retry_after_ms || 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "p4-terminal-record",
+              "name": "terminal_record",
+              "value": "={{ $('🧾 Classify Provider Outcome').first().json.terminal_record || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "p4-replay-eligible",
+              "name": "replay_eligible",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "p4-turn-context-23",
+              "name": "turn_context",
+              "value": "={{ $('🧮 Prepare Send').first().json.turn_context || {} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e0f1a2b3-0014-4d14-9d14-300000000014",
+      "name": "🧾 Terminal Send Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2240,
+        528
+      ]
+    },
+    {
+      "id": "88a1bb72-a116-4b54-8002-e6e9d94d19c5",
+      "name": "🌐 Update Global Count",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2016,
+        144
+      ],
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "__global__"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "wa_id": "__global__",
+            "msg_count_today": "={{ $('🧮 Prepare Send').first().json.new_gcount }}",
+            "count_date": "={{ $('🧮 Prepare Send').first().json.today }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "notes": "Instance-wide daily send counter (wa_state row wa_id='__global__'). Parallel side branch - never blocks the reply path.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e0f1a2b3-0015-4d15-9d15-300000000015",
+      "name": "🧾 Classify Cosmetic Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        260
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const base = $('🧮 Prepare Send').first().json || {};\nconst response = $input.first()?.json || {};\nconst failed = Boolean(response.error || response.errorMessage || (Number(response.statusCode || response.status || 0) >= 400));\nreturn [{json:{...base,cosmetic_error:failed ? {type:'COSMETIC_READ_TYPING_FAILURE',retryability:'none'} : null,cosmetic_disposition:failed ? 'COSMETIC_READ_TYPING_FAILURE' : 'COSMETIC_OK'}}];"
+      }
+    },
+    {
+      "id": "e0f1a2b3-0016-4d16-9d16-300000000016",
+      "name": "🧾 Validate Provider Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        260
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const base = $('🧮 Prepare Send').first().json || {};\nlet cosmetic = {};\ntry { cosmetic = $('🧾 Classify Cosmetic Outcome').first().json || {}; } catch {}\nconst rawResponse = $input.first()?.json || {};\n\nfunction asObject(value) {\n  if (value && typeof value === 'object' && !Array.isArray(value)) return value;\n  if (typeof value === 'string') {\n    try {\n      const parsed = JSON.parse(value);\n      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};\n    } catch {}\n  }\n  return {};\n}\n\nconst response = asObject(rawResponse);\nconst directBody = asObject(response.body);\nconst nestedErrorBody = asObject(response.error?.response?.body);\nconst providerBody = Object.keys(directBody).length\n  ? directBody\n  : Object.keys(nestedErrorBody).length\n    ? nestedErrorBody\n    : response;\nconst id = providerBody.messages?.[0]?.id || response.messages?.[0]?.id;\nconst providerId = typeof id === 'string' ? id.trim() : '';\nconst providerIdValid = providerId.length > 0\n  && providerId.length <= 512\n  && !/[\\u0000-\\u001F\\u007F]/.test(providerId);\nconst numericStatus = Number(response.statusCode ?? response.httpCode ?? response.status ?? 0);\nconst rawCode = providerBody.error?.code\n  ?? response.error?.code\n  ?? response.httpCode\n  ?? response.statusCode\n  ?? '';\nconst explicitError = Boolean(\n  providerBody.error\n  || response.error\n  || response.errorMessage\n  || (Number.isFinite(numericStatus) && numericStatus >= 400)\n  || Number(rawCode) >= 400\n);\nconst accepted = providerIdValid && !explicitError;\nconst safeCode = explicitError\n  ? String(rawCode || '').replace(/[^A-Za-z0-9_.:-]/g, '').slice(0, 32)\n  : '';\nconst headers = response.headers\n  || response.error?.response?.headers\n  || response.error?.headers\n  || {};\nconst retryAfterRaw = Object.entries(headers).find(([key]) => String(key).toLowerCase() === 'retry-after')?.[1] ?? '';\nconst retryAfterMs = (() => {\n  if (retryAfterRaw === '' || retryAfterRaw === null || retryAfterRaw === undefined) return null;\n  const numeric = Number(retryAfterRaw);\n  if (Number.isFinite(numeric) && numeric >= 0) return Math.min(86400000, Math.round(numeric * 1000));\n  const parsed = Date.parse(String(retryAfterRaw));\n  return Number.isFinite(parsed) ? Math.max(0, Math.min(86400000, parsed - Date.now())) : null;\n})();\nconst errorText = providerBody.error?.message\n  || response.error?.message\n  || response.errorMessage\n  || '';\n\nreturn [{json:{\n  ...base,\n  provider_message_id: accepted ? providerId : '',\n  provider_status: accepted ? 'accepted' : explicitError ? 'provider_error' : 'malformed_success',\n  provider_http_status: Number.isFinite(numericStatus) && numericStatus > 0 ? numericStatus : '',\n  disposition: accepted ? 'PROVIDER_ACCEPTED' : 'BUSINESS_SEND_FAILURE',\n  retryability: accepted ? 'none' : explicitError ? 'unclassified' : 'ambiguous',\n  retry_after_ms: retryAfterMs,\n  error_message: accepted ? '' : explicitError ? String(errorText || 'provider_error').slice(0, 240) : 'provider_message_id_missing',\n  error_code: accepted ? '' : safeCode || (explicitError ? 'PROVIDER_ERROR' : 'MALFORMED_PROVIDER_RESPONSE'),\n  cosmetic_disposition: cosmetic.cosmetic_disposition || base.cosmetic_disposition || 'COSMETIC_NOT_RUN'\n}}];"
+      }
+    },
+    {
+      "id": "e0f1a2b3-0017-4d17-9d17-300000000017",
+      "name": "✅ Provider Accepted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1660,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "provider-accepted-condition",
+              "leftValue": "={{ $json.provider_status }}",
+              "rightValue": "accepted",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e0f1a2b3-0018-4d18-9d18-300000000018",
+      "name": "🧾 Classify Provider Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1900,
+        420
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const base = $('🧮 Prepare Send').first().json || {};\nconst provider = $('📤 Send').first().json || {};\nlet validation = {};\ntry { validation = $('🧾 Validate Provider Response').first().json || {}; } catch {}\nlet cosmetic = {};\ntry { cosmetic = $('🧾 Classify Cosmetic Outcome').first().json || {}; } catch {}\nconst rawCode = validation.error_code || provider.error?.code || provider.httpCode || provider.statusCode || '';\nconst code = String(rawCode || '').trim();\nconst numericCode = Number(rawCode || 0);\nconst safeCode = code.replace(/[^A-Za-z0-9_.:-]/g, '').slice(0, 32);\nconst marker = String(validation.error_message || provider.error?.message || provider.message || '').toLowerCase();\nconst ambiguousMarker = /(timeout|timed out|socket|econn|network|fetch|reset)/.test(marker);\nconst retryAfterMs = validation.retry_after_ms ?? null;\nlet disposition = 'BUSINESS_SEND_FAILURE';\nlet retryability = 'permanent';\nlet providerStatus = 'rejected';\nif (validation.error_code === 'MALFORMED_PROVIDER_RESPONSE') {\n  disposition = 'AMBIGUOUS_SEND_OUTCOME'; retryability = 'ambiguous'; providerStatus = 'malformed_success';\n} else if (ambiguousMarker) {\n  disposition = 'AMBIGUOUS_SEND_OUTCOME'; retryability = 'ambiguous'; providerStatus = 'unknown';\n} else if (!code && /(timeout|timed out|socket|econn|network|fetch|reset)/.test(marker)) {\n  disposition = 'AMBIGUOUS_SEND_OUTCOME'; retryability = 'ambiguous'; providerStatus = 'unknown';\n} else if (code === '190') {\n  disposition = 'AUTH_OR_CONFIG_FAILURE'; retryability = 'permanent'; providerStatus = 'rejected';\n} else if (new Set(['131049','131050','132015']).has(code)) {\n  disposition = 'POLICY_BLOCK'; retryability = 'permanent'; providerStatus = 'rejected';\n} else if (new Set(['130429','131056']).has(code) || numericCode === 429) {\n  disposition = 'RETRYABLE_PROVIDER_FAILURE'; retryability = 'retryable'; providerStatus = 'retryable_failure';\n} else if (new Set(['100','131030','131047']).has(code)) {\n  disposition = 'PROVIDER_REJECTION'; retryability = 'permanent'; providerStatus = 'rejected';\n} else if (numericCode === 408 || numericCode >= 500) {\n  disposition = 'RETRYABLE_PROVIDER_FAILURE'; retryability = 'retryable'; providerStatus = 'retryable_failure';\n} else if (numericCode >= 400) {\n  disposition = 'PROVIDER_REJECTION'; retryability = 'permanent'; providerStatus = 'rejected';\n}\nconst terminal_record = {operation:'meta_send',attempt:1,max_attempts:1,elapsed_budget_ms:10000,trace_id:String(base.trace_id || ''),business_scope_key:String(base.business_scope_key || ''),recipient_key:String(base.recipient_key || base.to || ''),classification:disposition,replay_eligible:false,provider_code:safeCode,retry_after_ms:retryAfterMs};\nreturn [{json:{...base,provider_message_id:'',provider_status:providerStatus,disposition,retryability,error_message:disposition==='AUTH_OR_CONFIG_FAILURE'?'provider_auth_or_config_failure':disposition==='POLICY_BLOCK'?'provider_policy_block':disposition==='PROVIDER_REJECTION'?'provider_rejected':disposition==='RETRYABLE_PROVIDER_FAILURE'?'provider_retryable_failure':disposition==='AMBIGUOUS_SEND_OUTCOME'?'provider_outcome_ambiguous':'provider_send_failed',error_code:safeCode,retry_after_ms:retryAfterMs,terminal_record:JSON.stringify(terminal_record).slice(0,400),cosmetic_disposition:cosmetic.cosmetic_disposition || base.cosmetic_disposition || 'COSMETIC_UNKNOWN'}}];"
+      }
+    },
+    {
+      "id": "2da38e43-dc1f-4b9e-848c-56edced07514",
+      "name": "🔴 Final Kill Switch Read",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        620
+      ],
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "__p4_emergency_kill_switch"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "notes": "Final side-effect boundary read. Missing key means kill=false; read errors fail closed in the following Code node.",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b2a6b53f-3326-4c4a-a7a6-6c381089e68f",
+      "name": "🛡️ Final Side-Effect Veto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        620
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const base = $('🧮 Prepare Send').first().json || {};\nconst adminSurface = ['admin_alert','admin_reply'].includes(String(base.purpose || ''));\nconst normalizeRecipient = (value) => String(value || '').trim().replace(/^wa:/, '');\nconst customerRecipientKey = String(base.customer_recipient_key || base.turn_context?.recipient_key || '').trim();\nconst destinationCollision = adminSurface && Boolean(customerRecipientKey && base.to)\n  && normalizeRecipient(base.to) === normalizeRecipient(customerRecipientKey);\nconst operatorAlertAllowed = base.operator_alert_allowed === true || String(base.operator_alert_allowed || '').toLowerCase() === 'true';\nconst operatorDestinationVerified = base.operator_alert_destination_verified === true || String(base.operator_alert_destination_verified || '').toLowerCase() === 'true';\nconst operatorSafety = !adminSurface || (\n  operatorAlertAllowed\n  && operatorDestinationVerified\n  && base.operator_destination_collision !== true\n  && String(base.operator_destination_collision || '').toLowerCase() !== 'true'\n  && !destinationCollision\n  && Boolean(String(base.operator_destination_key || '').trim())\n  && String(base.recipient_key || '') === String(base.operator_destination_key || '')\n);\nconst policyRows = $input.all().map(i => i.json || {});\nconst policyReadFailed = policyRows.some(r => r && r.error !== undefined);\nconst policyState = policyRows.find(r => String(r.wa_id || '') === String(base.to || '')) || {};\nconst pauseReason = String(policyState.pause_reason || '').toLowerCase();\nconst pausedUntil = Date.parse(policyState.paused_until || '') || 0;\nconst liveOptOut = String(policyState.opt_out).toLowerCase() === 'true' || policyState.opt_out === true;\nconst liveHandoff = policyState.handoff_active === true || ['handoff', 'manual_reply', 'admin'].includes(pauseReason) && (!policyState.paused_until || pausedUntil > Date.now());\nconst killRows = $('🔴 Final Kill Switch Read').all().map(i => i.json || {});\nconst killReadFailed = killRows.some(r => r && r.error !== undefined);\nconst killMatches = killRows.filter(r => String(r.key || '') === '__p4_emergency_kill_switch');\nconst killRow = killMatches.length === 1 ? killMatches[0] : {};\nconst killValue = killRow.value;\nconst normalizedKillValue = typeof killValue === 'boolean' ? String(killValue) : String(killValue ?? '').trim().toLowerCase();\nconst killValueValid = killMatches.length === 0 || (killMatches.length === 1 && ['true', 'false'].includes(normalizedKillValue));\nconst killStateMalformed = !killValueValid;\nconst liveKill = killReadFailed || killStateMalformed || normalizedKillValue === 'true';\nconst killBlockReason = killReadFailed\n  ? 'EMERGENCY_KILL_SWITCH_READ_FAILED'\n  : killStateMalformed\n    ? 'EMERGENCY_KILL_SWITCH_MALFORMED'\n    : 'EMERGENCY_KILL_SWITCH_LIVE';\nconst customerSideEffect = !['admin_alert','policy_confirmation','handoff_ack'].includes(String(base.purpose || 'customer_reply'));\nconst livePolicyBlock = customerSideEffect && (policyReadFailed || liveOptOut || liveHandoff);\nconst allowed = !Boolean(base.blocked) && !liveKill && !livePolicyBlock && operatorSafety;\nreturn [{json:{\n  ...base,\n  emergency_kill_switch:liveKill,\n  final_side_effect_allowed:allowed,\n  blocked:!allowed,\n  block_reason:liveKill ? killBlockReason : livePolicyBlock ? (policyReadFailed ? 'POLICY_STATE_READ_FAILED' : liveOptOut ? 'OPT_OUT_ACTIVE_LIVE' : 'HUMAN_OWNERSHIP_ACTIVE_LIVE') : !operatorSafety ? 'OPERATOR_DESTINATION_UNVERIFIED_OR_COLLISION' : (base.block_reason || ''),\n  opt_out_active:liveOptOut || Boolean(base.opt_out_active),\n  handoff_active:liveHandoff || Boolean(base.handoff_active),\n  policy_state_checked_at:$now.toISO(),\n  veto_checked_at:$now.toISO()\n}}];"
+      },
+      "notes": "Restores the Prepare Send envelope after the Data Table read. Never sends or changes customer state."
+    },
+    {
+      "id": "b484d2d0-c9d8-4629-bdd2-af43bbcf8d95",
+      "name": "⛔ Final Veto?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2240,
+        620
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "final-veto-allowed",
+              "leftValue": "={{ $json.final_side_effect_allowed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "True reaches Meta. False returns a typed policy block without a provider call."
+    },
+    {
+      "id": "e1ecffbd-a6bd-45f6-850b-a3735fbe10e0",
+      "name": "🧾 Return Final Veto",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2464,
+        760
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fv1",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "fv2",
+              "name": "message_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "fv3",
+              "name": "error",
+              "value": "={{ $json.block_reason || 'EMERGENCY_KILL_SWITCH' }}",
+              "type": "string"
+            },
+            {
+              "id": "fv4",
+              "name": "error_code",
+              "value": "FINAL_SIDE_EFFECT_VETO",
+              "type": "string"
+            },
+            {
+              "id": "fv5",
+              "name": "to",
+              "value": "={{ $json.to || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "fv6",
+              "name": "disposition",
+              "value": "POLICY_BLOCK",
+              "type": "string"
+            },
+            {
+              "id": "fv7",
+              "name": "retryability",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "id": "fv8",
+              "name": "provider_status",
+              "value": "not_attempted",
+              "type": "string"
+            },
+            {
+              "id": "fv9",
+              "name": "provider_message_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "fv10",
+              "name": "config_version",
+              "value": "={{ $json.config_version || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "fv11",
+              "name": "trace_id",
+              "value": "={{ $json.trace_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "fv12",
+              "name": "business_scope_key",
+              "value": "={{ $json.business_scope_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "fv13",
+              "name": "recipient_key",
+              "value": "={{ $json.recipient_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "fv14",
+              "name": "final_side_effect_allowed",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "p4-veto-retry-after",
+              "name": "retry_after_ms",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "p4-veto-terminal-record",
+              "name": "terminal_record",
+              "value": "FINAL_SIDE_EFFECT_VETO",
+              "type": "string"
+            },
+            {
+              "id": "p4-veto-replay-eligible",
+              "name": "replay_eligible",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "p4-turn-context-20",
+              "name": "turn_context",
+              "value": "={{ $('🧮 Prepare Send').first().json.turn_context || {} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "No provider request is made when the final kill/policy veto is active."
+    },
+    {
+      "id": "a1b2c3d4-1111-4a11-8b11-111111111111",
+      "name": "🧱 Breaker State Read",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        760
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "condition": "eq",
+              "keyValue": "={{ '__p4_breaker_meta_send_' + String($('🧮 Prepare Send').first().json.business_scope_key || 'business:current').replace(/[^A-Za-z0-9._:-]/g, '_').slice(0, 80) }}"
+            }
+          ]
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "notes": "Pilot-bounded provider breaker read. Missing row is CLOSED; malformed/read-error state fails closed. Reuses wa_config_cache and does not add infrastructure.",
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "a1b2c3d4-1112-4a12-8b12-111111111112",
+      "name": "🛡️ Breaker Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        760
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function safeFirst(name) {\n  try { return $(name).first()?.json || {}; } catch { return {}; }\n}\nconst base = safeFirst('🧮 Prepare Send');\nconst rows = $input.all().map((item) => item.json || {});\nconst now = Date.now();\nconst scope = String(base.business_scope_key || 'business:current')\n  .replace(/[^A-Za-z0-9._:-]/g, '_')\n  .slice(0, 80) || 'business_current';\nconst breakerKey = '__p4_breaker_meta_send_' + scope;\nconst readFailed = rows.some((row) => Object.prototype.hasOwnProperty.call(row, 'error'));\nconst row = rows.find((item) => String(item.key || '') === breakerKey);\nconst defaults = {\n  key: breakerKey, state: 'CLOSED', failure_threshold: 3, window_ms: 60000,\n  open_ms: 30000, max_half_open_probes: 1, failure_timestamps: [],\n  opened_at: null, next_probe_at: null, last_success_at: null,\n  last_failure_at: null, last_failure_class: null, probe_in_flight: false,\n};\nlet state = { ...defaults };\nlet invalid = false;\nif (row) {\n  try {\n    const parsed = JSON.parse(String(row.value || ''));\n    if (!parsed || typeof parsed !== 'object' || !['CLOSED', 'OPEN', 'HALF_OPEN'].includes(String(parsed.state || '').toUpperCase())) {\n      invalid = true;\n    } else {\n      state = {\n        ...defaults, ...parsed, key: breakerKey, state: String(parsed.state).toUpperCase(),\n        failure_threshold: Math.max(1, Number(parsed.failure_threshold) || defaults.failure_threshold),\n        window_ms: Math.max(1000, Number(parsed.window_ms) || defaults.window_ms),\n        open_ms: Math.max(1000, Number(parsed.open_ms) || defaults.open_ms),\n        max_half_open_probes: 1,\n        failure_timestamps: Array.isArray(parsed.failure_timestamps)\n          ? parsed.failure_timestamps.filter((value) => Number.isFinite(Number(value))).map(Number).slice(-10) : [],\n        probe_in_flight: parsed.probe_in_flight === true,\n      };\n    }\n  } catch { invalid = true; }\n}\nlet allowed = true;\nlet probe = false;\nlet reason = '';\nif (readFailed) {\n  allowed = false; reason = 'BREAKER_STATE_READ_FAILED'; state.state = 'UNKNOWN';\n} else if (invalid) {\n  allowed = false; reason = 'BREAKER_STATE_INVALID'; state.state = 'UNKNOWN';\n} else if (state.state === 'OPEN' && Number(state.next_probe_at || 0) > now) {\n  allowed = false; reason = 'BREAKER_OPEN';\n} else if (state.state === 'OPEN') {\n  state.state = 'HALF_OPEN'; state.probe_in_flight = false;\n  allowed = true; probe = true; reason = 'BREAKER_HALF_OPEN_PROBE';\n} else if (state.state === 'HALF_OPEN' && state.probe_in_flight && Number(state.next_probe_at || 0) > now) {\n  allowed = false; reason = 'HALF_OPEN_PROBE_LIMIT';\n} else if (state.state === 'HALF_OPEN') {\n  allowed = true; probe = true; reason = 'BREAKER_HALF_OPEN_PROBE';\n}\nreturn [{json:{\n  ...base, breaker_key:breakerKey, breaker_allowed:allowed, breaker_blocked:!allowed,\n  breaker_probe:probe, breaker_state:state.state, breaker_reason:reason,\n  breaker_checked_at:new Date(now).toISOString(),\n}}];"
+      },
+      "notes": "Suppresses Meta calls while the scoped breaker is OPEN. HALF_OPEN is best-effort because Data Table compare-and-set/distributed atomicity is not proven."
+    },
+    {
+      "id": "a1b2c3d4-1113-4a13-8b13-111111111113",
+      "name": "⛔ Breaker Allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2240,
+        760
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "breaker-allowed-condition",
+              "leftValue": "={{ $json.breaker_allowed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a1b2c3d4-1114-4a14-8b14-111111111114",
+      "name": "🧾 Return Breaker Blocked",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2464,
+        900
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bb1",
+              "name": "ok",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "bb2",
+              "name": "message_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "bb3",
+              "name": "error",
+              "value": "={{ $json.breaker_reason || 'BREAKER_OPEN' }}",
+              "type": "string"
+            },
+            {
+              "id": "bb4",
+              "name": "error_code",
+              "value": "BREAKER_BLOCK",
+              "type": "string"
+            },
+            {
+              "id": "bb5",
+              "name": "to",
+              "value": "={{ $json.to || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "bb6",
+              "name": "disposition",
+              "value": "DEPENDENCY_UNAVAILABLE",
+              "type": "string"
+            },
+            {
+              "id": "bb7",
+              "name": "retryability",
+              "value": "retryable",
+              "type": "string"
+            },
+            {
+              "id": "bb8",
+              "name": "provider_status",
+              "value": "not_attempted",
+              "type": "string"
+            },
+            {
+              "id": "bb9",
+              "name": "provider_message_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "bb10",
+              "name": "config_version",
+              "value": "={{ $json.config_version || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "bb11",
+              "name": "trace_id",
+              "value": "={{ $json.trace_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "bb12",
+              "name": "business_scope_key",
+              "value": "={{ $json.business_scope_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "bb13",
+              "name": "recipient_key",
+              "value": "={{ $json.recipient_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "bb14",
+              "name": "breaker_key",
+              "value": "={{ $json.breaker_key || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "bb15",
+              "name": "breaker_state",
+              "value": "={{ $json.breaker_state || 'UNKNOWN' }}",
+              "type": "string"
+            },
+            {
+              "id": "bb16",
+              "name": "final_side_effect_allowed",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "p4-breaker-retry-after",
+              "name": "retry_after_ms",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "p4-breaker-terminal-record",
+              "name": "terminal_record",
+              "value": "BREAKER_BLOCK",
+              "type": "string"
+            },
+            {
+              "id": "p4-breaker-replay-eligible",
+              "name": "replay_eligible",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "p4-turn-context-25",
+              "name": "turn_context",
+              "value": "={{ $('🧮 Prepare Send').first().json.turn_context || {} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Truthful no-send disposition when the dependency breaker is open or state cannot be safely read."
+    },
+    {
+      "id": "a1b2c3d4-1115-4a15-8b15-111111111115",
+      "name": "🧮 Build Breaker State",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2144,
+        420
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function safeFirst(name) {\n  try { return $(name).first()?.json || {}; } catch { return {}; }\n}\nfunction safeAll(name) {\n  try { return $(name).all().map((item) => item.json || {}); } catch { return []; }\n}\nconst base = safeFirst('🧮 Prepare Send');\nconst input = $input.first()?.json || {};\nconst validation = safeFirst('🧾 Validate Provider Response');\nconst provider = safeFirst('📤 Send');\nconst stateRows = safeAll('🧱 Breaker State Read');\nconst now = Date.now();\nconst scope = String(base.business_scope_key || 'business:current')\n  .replace(/[^A-Za-z0-9._:-]/g, '_').slice(0, 80) || 'business_current';\nconst breakerKey = '__p4_breaker_meta_send_' + scope;\nconst row = stateRows.find((item) => String(item.key || '') === breakerKey);\nconst defaults = {\n  key:breakerKey, state:'CLOSED', failure_threshold:3, window_ms:60000, open_ms:30000,\n  max_half_open_probes:1, failure_timestamps:[], opened_at:null, next_probe_at:null,\n  last_success_at:null, last_failure_at:null, last_failure_class:null, probe_in_flight:false,\n};\nlet state = {...defaults};\nif (row) {\n  try {\n    const parsed = JSON.parse(String(row.value || ''));\n    if (parsed && typeof parsed === 'object' && ['CLOSED','OPEN','HALF_OPEN'].includes(String(parsed.state || '').toUpperCase())) {\n      state = {\n        ...defaults, ...parsed, key:breakerKey, state:String(parsed.state).toUpperCase(),\n        failure_threshold:Math.max(1, Number(parsed.failure_threshold) || defaults.failure_threshold),\n        window_ms:Math.max(1000, Number(parsed.window_ms) || defaults.window_ms),\n        open_ms:Math.max(1000, Number(parsed.open_ms) || defaults.open_ms),\n        max_half_open_probes:1,\n        failure_timestamps:Array.isArray(parsed.failure_timestamps)\n          ? parsed.failure_timestamps.filter((value) => Number.isFinite(Number(value))).map(Number).slice(-10) : [],\n      };\n    }\n  } catch {}\n}\nconst providerMessageId = String(input.provider_message_id || validation.provider_message_id || provider.messages?.[0]?.id || '').trim();\nconst accepted = String(validation.provider_status || '').toLowerCase() === 'accepted' && Boolean(validation.provider_message_id);\nconst rawCode = input.error_code || validation.error_code || provider.error?.code || provider.httpCode || provider.statusCode || '';\nconst numericCode = Number(rawCode || 0);\nconst retryability = String(input.retryability || validation.retryability || '').toLowerCase();\nlet classification = 'PERMANENT_FAILURE';\nif (accepted) classification = 'SUCCESS';\nelse if (numericCode === 429) classification = 'RATE_LIMITED';\nelse if (retryability === 'retryable' || numericCode === 408 || numericCode >= 500) classification = 'RETRYABLE_TRANSIENT';\nelse if (retryability === 'ambiguous' || String(input.disposition || '').includes('AMBIGUOUS')) classification = 'AMBIGUOUS_OUTCOME';\nconst eligible = new Set(['RATE_LIMITED','RETRYABLE_TRANSIENT','DEPENDENCY_UNAVAILABLE']).has(classification);\nif (accepted) {\n  state.state = 'CLOSED'; state.failure_timestamps = []; state.opened_at = null;\n  state.next_probe_at = null; state.probe_in_flight = false; state.last_success_at = now;\n  state.last_failure_class = null;\n} else {\n  state.last_failure_at = now; state.last_failure_class = classification; state.probe_in_flight = false;\n  if (eligible) {\n    state.failure_timestamps = state.failure_timestamps\n      .filter((timestamp) => now - Number(timestamp) <= state.window_ms).concat(now).slice(-10);\n    if (state.state === 'HALF_OPEN' || state.failure_timestamps.length >= state.failure_threshold) {\n      state.state = 'OPEN'; state.opened_at = now; state.next_probe_at = now + state.open_ms;\n    }\n  }\n}\nconst disposition = accepted ? 'BREAKER_CLOSED_AFTER_SUCCESS'\n  : eligible && state.state === 'OPEN' ? 'BREAKER_OPENED_OR_REOPENED'\n  : eligible ? 'BREAKER_FAILURE_RECORDED' : 'BREAKER_FAILURE_IGNORED';\nreturn [{json:{\n  ...base, ...input, breaker_key:breakerKey, breaker_state:state.state,\n  breaker_update_classification:classification, breaker_update_disposition:disposition,\n  breaker_state_value:JSON.stringify(state).slice(0,1800),\n}}];"
+      },
+      "notes": "Projects only dependency-health outcomes into the bounded scoped breaker row. Policy/permanent/ambiguous outcomes do not trip the dependency breaker."
+    },
+    {
+      "id": "a1b2c3d4-1116-4a16-8b16-111111111116",
+      "name": "💾 Upsert Breaker State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2368,
+        420
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "condition": "eq",
+              "keyValue": "={{ $json.breaker_key }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "={{ $json.breaker_key }}",
+            "value": "={{ $json.breaker_state_value }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "notes": "Best-effort bounded state projection. A failed projection must not create another Meta retry layer; distributed atomicity is not claimed.",
+      "onError": "continueRegularOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "7ea51408-fd5a-4f87-831b-d9be068a2b09",
+      "name": "🔎 Final Policy State Read",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        900
+      ],
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "xu57AN4YfBMPqKLo",
+          "cachedResultName": "wa_state"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "keyValue": "={{ $('🧮 Prepare Send').first().json.to }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "fe23c171-f4ca-4811-a2af-614084d5aa76",
+      "name": "💾 Upsert Provider Context",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2016,
+        40
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "XrndhSPHLnpj98EJ",
+          "cachedResultName": "wa_provider_context_p4"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "provider_message_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.provider_message_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "provider_message_id": "={{ $json.provider_message_id }}",
+            "trace_id": "={{ $json.trace_id }}",
+            "context_contract_version": "={{ $json.turn_context.context_contract_version }}",
+            "config_version": "={{ $json.config_version }}",
+            "config_snapshot_status": "={{ $json.config_snapshot_status }}",
+            "config_snapshot_id": "={{ $json.config_snapshot_id }}",
+            "business_scope_key": "={{ $json.business_scope_key }}",
+            "recipient_key": "={{ $json.recipient_key }}",
+            "current_turn_id": "={{ $json.turn_context.current_turn_id }}",
+            "inbound_message_id": "={{ $json.turn_context.inbound_message_id }}",
+            "phone_number_id": "={{ $json.phone_number_id }}",
+            "status": "accepted",
+            "recipient_id": "={{ $json.to }}",
+            "error_code": "",
+            "error_title": "",
+            "event_timestamp": "",
+            "received_at": "={{ $now.toISO() }}",
+            "created_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "▶️ When Called": {
+      "main": [
+        [
+          {
+            "node": "📇 Read Counter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📇 Read Counter": {
+      "main": [
+        [
+          {
+            "node": "🧮 Prepare Send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧮 Prepare Send": {
+      "main": [
+        [
+          {
+            "node": "⛔ Capped?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⛔ Capped?": {
+      "main": [
+        [
+          {
+            "node": "🧾 Return Blocked",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⌨️ Typing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⌨️ Typing?": {
+      "main": [
+        [
+          {
+            "node": "⌨️ Read + Typing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⏳ Human Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📤 Send": {
+      "main": [
+        [
+          {
+            "node": "🧾 Validate Provider Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "💾 Log Send Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔢 Update Counter": {
+      "main": [
+        [
+          {
+            "node": "🧾 Return OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⌨️ Read + Typing": {
+      "main": [
+        [
+          {
+            "node": "🧾 Classify Cosmetic Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Classify Cosmetic Outcome": {
+      "main": [
+        [
+          {
+            "node": "⏳ Human Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Validate Provider Response": {
+      "main": [
+        [
+          {
+            "node": "✅ Provider Accepted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ Provider Accepted?": {
+      "main": [
+        [
+          {
+            "node": "🔢 Update Counter",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "🌐 Update Global Count",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "🧮 Build Breaker State",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "💾 Upsert Provider Context",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "💾 Log Send Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "💾 Log Send Failure": {
+      "main": [
+        [
+          {
+            "node": "🧾 Classify Provider Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧾 Classify Provider Outcome": {
+      "main": [
+        [
+          {
+            "node": "🧾 Terminal Send Result",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "🧮 Build Breaker State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛡️ Final Side-Effect Veto": {
+      "main": [
+        [
+          {
+            "node": "⛔ Final Veto?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⛔ Final Veto?": {
+      "main": [
+        [
+          {
+            "node": "📤 Send",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧾 Return Final Veto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏳ Human Delay": {
+      "main": [
+        [
+          {
+            "node": "🧱 Breaker State Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧱 Breaker State Read": {
+      "main": [
+        [
+          {
+            "node": "🛡️ Breaker Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛡️ Breaker Gate": {
+      "main": [
+        [
+          {
+            "node": "⛔ Breaker Allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⛔ Breaker Allowed?": {
+      "main": [
+        [
+          {
+            "node": "🔴 Final Kill Switch Read",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "🧾 Return Breaker Blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧮 Build Breaker State": {
+      "main": [
+        [
+          {
+            "node": "💾 Upsert Breaker State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔴 Final Kill Switch Read": {
+      "main": [
+        [
+          {
+            "node": "🔎 Final Policy State Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔎 Final Policy State Read": {
+      "main": [
+        [
+          {
+            "node": "🛡️ Final Side-Effect Veto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveManualExecutions": true,
+    "errorWorkflow": "0Nzkbi3rTdU4Tr6W"
+  }
+}
