@@ -1,0 +1,348 @@
+# WhatsApp Master Read-Only Audit Ledger
+
+## Current authority
+
+- Master workflow ID: `2pCu0eK2LPUGQngX`
+- Master workflow name: `WA · Customer Automation Control Plane — v1.0.0 (CANDIDATE)`
+- Target instance: `https://vibeacademy.cloud`
+- Audit date: `2026-08-23` (`Asia/Dhaka`)
+- Audit run ID: `WA-MASTER-AUDIT-20260823-2007-BDT`
+- Current runtime version: `70136b15-813b-4ab5-8a57-dfa714eb42a3` (draft and published are identical)
+- Current scope: read-only forensic audit of the single master and its runtime dependencies
+- Current audit status: `BLOCKED`
+- Pre-audit Git HEAD: `97970bf3c1581a7a537e18bc9fc69f2aac09be1a`
+- Audit commit: recorded by the Git commit containing this ledger; an exact commit hash cannot be embedded in the same commit because that would change the hash recursively. The authoritative hash is in `git log` and the audit handoff.
+
+## Safety lock
+
+- Read-only n8n: `PASS`
+- No provider sends: `PASS`
+- No customer mutation: `PASS`
+- No credential mutation: `PASS`
+- No webhook mutation: `PASS`
+- No workflow activation/publish: `PASS`
+- No push: `PASS`
+- No workflow execution triggered: `PASS`
+- No Data Table or Google Sheets row mutation: `PASS`
+- Secret or raw phone-number disclosure: `PASS` (none disclosed)
+
+## Task scoreboard
+
+| Task ID | Area | Status | Evidence | Issue IDs | Last checked |
+|---|---|---|---|---|---|
+| AUD-001 | Source and runtime truth | `PASS` | Exact `n8n-local` target healthy; current master and 22-workflow inventory read | `AUD-EVIDENCE-001` | 2026-08-23 |
+| AUD-002 | Single master identity and topology | `PASS` | Only active Webhook owner is `2pCu0eK2LPUGQngX`; three active support dependencies | `AUD-DOC-001` | 2026-08-23 |
+| AUD-003 | Full graph and reachability | `PARTIAL` | 98 nodes, 108 connections, no cycle/orphan after AI links; unsafe cross-item expressions exist | `AUD-HANDOFF-001`, `AUD-TOPOLOGY-001`, `AUD-TOPOLOGY-002` | 2026-08-23 |
+| AUD-004 | Webhook and HMAC | `PARTIAL` | Current raw-byte credential HMAC is structurally correct; negative executions are historical-only | `P0-01`, `P0-02` | 2026-08-23 |
+| AUD-005 | Event parsing and batching | `BLOCKED` | Parser loops all entries/changes/messages, but downstream `.first()` breaks multi-customer isolation | `AUD-HANDOFF-001` | 2026-08-23 |
+| AUD-006 | Configuration and cache | `BLOCKED` | Master consumes cache; scheduled sync is inactive; no freshness enforcement | `AUD-CONFIG-001` | 2026-08-23 |
+| AUD-007 | Products, knowledge, and business source precedence | `BLOCKED` | Product snapshot guard exists; non-English policy is hardcoded; business content approval missing | `AUD-AI-001`, `AUD-CONFIG-002` | 2026-08-23 |
+| AUD-008 | Maintenance and retention | `BLOCKED` | Maintenance schedule is inactive; coverage and effective retention are incomplete/unknown | `P0-09` | 2026-08-23 |
+| AUD-009 | Data plane and concurrency | `BLOCKED` | ACK precedes persistence; dedupe/lease/caps non-atomic; no durable inbox/outbox | `P0-02`, `P0-03`, `P1-03` | 2026-08-23 |
+| AUD-010 | Outbound provider and delivery | `BLOCKED` | Direct sender; soft-failure parent paths; no durable retry/DLQ/template fallback | `P0-03`, `AUD-TOPOLOGY-001`, `AUD-HANDOFF-004` | 2026-08-23 |
+| AUD-011 | AI grounding and business quality | `BLOCKED` | Structured prompt/parser present; non-English policy contradiction and current model execution proof missing | `AUD-AI-001`, `AUD-EVIDENCE-001` | 2026-08-23 |
+| AUD-012 | Human handoff and owner control | `BLOCKED` | Batch isolation, ownership veto, reply path, and notification contract fail current structural checks | `AUD-HANDOFF-001`–`AUD-HANDOFF-004` | 2026-08-23 |
+| AUD-013 | Media scope | `DEFERRED` | Media not implemented in current master; inactive candidate evidence only | `AUD-MEDIA-002` | 2026-08-23 |
+| AUD-014 | Monitoring and error handling | `PARTIAL` | Error workflow attached; soft failures bypass it; async projection points to inactive old handler | `P0-08`, `AUD-ERROR-001` | 2026-08-23 |
+| AUD-015 | Security and privacy | `PARTIAL` | Current HMAC/secret structure passed; credential inventory and built-in audit returned 403 | `AUD-SEC-001`, `AUD-HANDOFF-001` | 2026-08-23 |
+| AUD-016 | Test and acceptance evidence | `BLOCKED` | One current execution metadata row exists but detail is pruned; historical IDs not retrievable | `AUD-EVIDENCE-001` | 2026-08-23 |
+| AUD-017 | Cutover and rollback | `BLOCKED` | Master already published; repository backup/checksum is for older version | `AUD-RECOVERY-001` | 2026-08-23 |
+| AUD-018 | Future feature gates | `COMPLETE` | Gates classified; no future feature authorized or started | — | 2026-08-23 |
+
+## Summary counts
+
+- Total tasks: `18`
+- Completed/inspected: `18` (area touched; this does not mean evidence-complete)
+- Evidence-complete tasks: `13/18` (`72.2%`)
+- Passed tasks: `2`
+- Confirmed issue roots: `15`
+- Fixed with current live evidence: `0`
+- Offline-only check families: `3`
+- Blocked tasks: `9`
+- Inconclusive/partial tasks: `5`
+- Historical evidence families: `6`
+- Deferred task areas: `1` (with multiple future features)
+- Duplicate findings merged: `4`
+- Missing sources: `1` (`real-workflows/whatsapp-ai-agent/AGENTS.md`)
+- Unavailable/permission-blocked tool capabilities: `2` (credential inventory; built-in instance security audit)
+- `AUDIT_COVERAGE`: all 18 defined areas inspected; `13/18` were evidence-complete
+- `SYSTEM_COMPLETION`: `NOT_100_PERCENT_PROVEN`
+- Current release scope: supervised, single-business, low-volume text only
+- Unsupported claims: no-loss, exact-once, arbitrary-concurrency FIFO, full handoff, media, follow-up, scaling, enterprise, disaster recovery
+
+## Current major issues
+
+### `AUD-HANDOFF-001` — Cross-customer batch context leakage
+
+- Severity: `P0`
+- Category: human handoff / item linking / privacy
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: downstream handoff, lead, and logging nodes repeatedly use `$('🧾 Extract & Clean').first()` even when the parser emits multiple customer/message items.
+- Why it matters: the first customer's handoff decision, identity, or content can control or contaminate another customer's item.
+- Affected workflow/version: `2pCu0eK2LPUGQngX` / `70136b15-813b-4ab5-8a57-dfa714eb42a3`
+- Affected nodes: `🔎 Pre-Handoff?`, `📖 Read Handoff Case`, `🧾 Prepare Handoff Case`, `🧾 Restore Handoff Context`, `🛑 Flag Handoff`, `📣 Admin Configured?`, `📣 Alert Admin`, `🚨 Needs Human?`, `🎯 Lead?`, `🧾 Save Lead`, `📊 Log AI Chat`
+- Affected table/execution: `wa_handoffs` and downstream logs; no authorized reproduction execution
+- Source: fresh published workflow readback; repository backup expressions around the handoff section
+- Historical evidence: multi-customer live acceptance was never proven
+- Current evidence: static current published graph
+- Reproduction status: structurally proven; live reproduction not run
+- Customer/operator/security/data impact: wrong response or missed handoff; wrong operator case; privacy and data-integrity risk
+- Recommended next decision: block handoff, unattended production, and multi-customer acceptance
+- Future mutation required: `YES`
+
+### `AUD-HANDOFF-002` — Human ownership veto expires immediately
+
+- Severity: `P0`
+- Category: human ownership veto
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: `🛡️ Sync Handoff Ownership` writes `paused_until=$now.toISO()` for `ASSIGNED`/`ACKNOWLEDGED`; both final vetoes require a future timestamp.
+- Why it matters: AI/customer side effects are not reliably stopped while a human owns the case.
+- Affected workflow/version: master `70136b15-813b-4ab5-8a57-dfa714eb42a3`; sender `9316351a-e4d4-45e3-a3bd-243499f5d8e0`
+- Affected nodes/table: `🛡️ Sync Handoff Ownership`, `🧾 Final Ownership Veto`, `🛡️ Final Side-Effect Veto`; `wa_state`
+- Affected execution: none retained/currently reproducible
+- Source/current evidence: fresh current node parameters
+- Historical evidence: older offline handoff suites did not establish this complete live lifecycle
+- Reproduction status: static current proof
+- Impact: AI can respond during claimed human ownership; customer and operator control conflict
+- Recommended next decision: human handoff remains blocked
+- Future mutation required: `YES`
+
+### `AUD-HANDOFF-003` — No operator-to-customer reply path
+
+- Severity: `P0`
+- Category: operator control
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: commands cover `assign`, `ack`, `resolve`, and `resume`; `📨 Admin Reply` responds to the admin; `🛑 Owner Echo (Phase 4)` is a no-op.
+- Why it matters: the advertised handoff lifecycle cannot deliver a human reply to the customer inside this system.
+- Affected workflow/version: `2pCu0eK2LPUGQngX` / `70136b15-813b-4ab5-8a57-dfa714eb42a3`
+- Affected node/table/execution: `📨 Admin Reply`, `🛑 Owner Echo (Phase 4)`, `wa_handoffs`; no current execution retained
+- Source/current evidence: fresh current graph and command parser
+- Historical evidence: claim/resolve/resume remained pending in prior release records
+- Reproduction status: static current proof
+- Impact: customer waits without an in-system operator reply; lifecycle/business acceptance impossible
+- Recommended next decision: do not release handoff
+- Future mutation required: `YES`
+
+### `AUD-HANDOFF-004` — Operator alert has no template fallback
+
+- Severity: `P0`
+- Category: operator notification delivery
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH` structurally; `MEDIUM` for present provider recurrence
+- Exact current truth: `📣 Alert Admin` sends free-form text; sender supports only text/image/audio; `131047` is permanent and no template branch exists.
+- Why it matters: outside the service window, a queued case may exist while the operator is never notified.
+- Affected workflow/version: master current version; sender `9316351a-e4d4-45e3-a3bd-243499f5d8e0`
+- Affected nodes/table/execution: `📣 Alert Admin`, `📤 Send`, `wa_handoffs`; historical chain `6997397`–`6997400`
+- Source: current graphs; historical provider status `131047 Re-engagement message`
+- Current evidence: structural; no retained current provider execution
+- Reproduction status: historical provider failure, not re-run
+- Impact: invisible/unclaimed handoff
+- Recommended next decision: approve a compliant notification contract before live handoff acceptance
+- Future mutation required: `YES`
+
+### `AUD-AI-001` — Non-English return policy is hardcoded
+
+- Severity: `P0`
+- Category: AI/business grounding
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: English uses a Knowledge answer, but Bangla/Banglish/mixed branches emit a fixed seven-day policy and conditions.
+- Why it matters: the bot can make stale or unauthorized customer-visible policy/legal claims.
+- Affected workflow/version/node: master current version; `🧾 Extract & Clean`
+- Affected table/execution: `wa_config_cache` Knowledge domain; no current execution retained
+- Source/current evidence: fresh current node code
+- Historical evidence: prior business matrices did not prove source parity across languages
+- Reproduction status: static current proof
+- Impact: customer correctness and business/legal risk
+- Recommended next decision: block non-English policy acceptance until source-grounded
+- Future mutation required: `YES`
+
+### `AUD-CONFIG-001` — Configuration synchronization is stopped
+
+- Severity: `P0`
+- Category: configuration/control plane
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: master reads `wa_config_cache`; `9nj2rDvOxQkRP0IO` and Products candidate `zmfxTteR1sTrjvvX` are inactive; master has no replacement schedule and does not enforce snapshot age.
+- Why it matters: Sheets changes are not guaranteed to reach production, while an old structurally valid snapshot can remain active indefinitely.
+- Affected workflow/version/table: master current version; `9nj2rDvOxQkRP0IO @ 7c69bebf-0748-4cd8-8529-122c3eba9c7e`; `wa_config_cache`
+- Affected nodes/execution: `🗃️ Load Config`; no current sync execution
+- Source: fresh workflow inventory/readback; conflicts with older final-state docs
+- Historical evidence: last-known-good guards exist only in inactive sync logic
+- Current evidence: current inactive state plus cache metadata snapshot dated 2026-08-22
+- Reproduction status: runtime metadata proof
+- Impact: stale business/product/knowledge/operator configuration
+- Recommended next decision: this is the first separate remediation gate
+- Future mutation required: `YES`
+
+### `P0-02` — ACK before durable inbox and non-atomic dedupe
+
+- Severity: `P0`
+- Category: data plane
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: `📨 Respond 200` precedes config, parsing, dedupe, and persistence; `🆔 New wamid?` plus `🆕 Record wamid` is a separate read/write and the write can continue on error.
+- Why it matters: a crash after ACK can lose the message; concurrent duplicates can both proceed.
+- Affected workflow/version/table: master current version; `wa_dedupe`
+- Affected execution: none authorized; historical decision file preserves the risk
+- Source: fresh topology; `tasks/evidence/P0-02-inbox-decision.md`
+- Historical evidence: PostgreSQL staging contract `34/34` is isolated only
+- Current evidence: current graph
+- Reproduction status: structural
+- Impact: data loss/duplicate processing under failure or concurrency
+- Recommended next decision: supervised low-volume only; no no-loss claim
+- Future mutation required: `YES`
+
+### `P0-03` — No durable outbox/replay contract
+
+- Severity: `P0`
+- Category: outbound data plane
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: sender calls Graph directly; no intent/outbox table, retry consumer, DLQ consumer, or ambiguous-send reconciliation exists; `📤 Send` has no node retry.
+- Why it matters: timeout/429/5xx/restart can lose or duplicate sends; counters and ordering are not atomic.
+- Affected workflow/version: `V2mTqvY6wx57jKMg` / `9316351a-e4d4-45e3-a3bd-243499f5d8e0`
+- Affected table/node/execution: `wa_provider_context_p4`; `📤 Send`; no current retained execution
+- Source/current evidence: fresh sender graph
+- Historical evidence: isolated PostgreSQL `34/34` only
+- Reproduction status: structural
+- Impact: delivery reliability, caps, ordering, replay
+- Recommended next decision: no unattended/scale claim
+- Future mutation required: `YES`
+
+### `P1-03` — Customer lease is not atomic
+
+- Severity: `P1`
+- Category: concurrency
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: lease uses read → decide → upsert, not compare-and-set; acquisition error can continue as a regular item.
+- Why it matters: concurrent turns or storage errors can proceed without proven exclusive ownership.
+- Affected workflow/version/table: master current version; `wa_customer_leases_p3`
+- Affected nodes: `💾 Acquire Customer Lease`, `🧾 Restore Turn Context After Lease`
+- Affected execution: historical lease-liveness IDs exist but are no longer retrievable
+- Source/current evidence: current graph
+- Historical evidence: `7045405`, `7045437`, `7045478`, `7045524` documented release for observed turns only
+- Reproduction status: structural; arbitrary concurrency not run
+- Impact: ordering/duplicate/customer-state risk
+- Recommended next decision: do not call lease atomic or crash-proof
+- Future mutation required: `YES`
+
+### `P0-09` — Maintenance and retention are stopped/incomplete
+
+- Severity: `P0` for unattended acceptance; `P1` for the declared supervised pilot
+- Category: maintenance/privacy
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: `SFTYrhPr2xQKvFuf` is inactive and master has no schedule; planned cleanup omits several PII-capable/audit/state tables and its dedupe boundary is shorter than the documented retry horizon.
+- Why it matters: data/executions may grow or be retained incorrectly; future activation without review could remove dedupe evidence too early.
+- Affected workflow/table: `SFTYrhPr2xQKvFuf @ 18a9d1d4-50b6-4fdb-ba53-2979cc7e9ab0`; all 12 `wa_*` tables
+- Affected nodes/execution: `⏰ Hourly`; no current execution
+- Source/current evidence: fresh inactive state and workflow body
+- Historical evidence: older docs incorrectly say published
+- Reproduction status: runtime metadata/static
+- Impact: privacy, capacity, recovery evidence
+- Recommended next decision: separate dry-reviewed retention gate; do not run cleanup in this audit
+- Future mutation required: `YES`
+
+### `P0-08` / `AUD-TOPOLOGY-001` — Soft failures can appear green
+
+- Severity: `P1` for supervised scope; `P0` for unattended acceptance
+- Category: error handling/observability
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: many Data Table and all outbound Execute Workflow nodes use `continueRegularOutput`; handled soft failures do not necessarily invoke the workflow-level error handler.
+- Why it matters: a successful parent execution can coexist with no provider send, no operator alert, or missing logs.
+- Affected workflows/versions: master current version; active dependencies
+- Affected nodes/table/execution: outbound call nodes and state/log writes; historical `7044103`, `7044145`
+- Source/current evidence: fresh node settings
+- Historical evidence: sender-unpublished failure class occurred live
+- Reproduction status: structural current plus historical live
+- Impact: silent customer/operator/business failure
+- Recommended next decision: keep supervision and require result/status correlation
+- Future mutation required: `YES`
+
+### `AUD-EVIDENCE-001` — Current execution detail is unavailable
+
+- Severity: `P0` acceptance blocker
+- Category: test/acceptance evidence
+- Status: `BLOCKED_BY_MISSING_EVIDENCE`
+- Confidence: `HIGH`
+- Exact current truth: workflow-specific list returned metadata for `7062683` (`success`, webhook); immediate detail read returned `Not Found`; sampled historical IDs also returned `Not Found`.
+- Why it matters: node output, child IDs, provider IDs/status, and customer/operator-visible results cannot be independently re-read.
+- Affected workflow/version/execution: master current version; `7062683` plus documented `704*`/`699*` evidence
+- Affected node/table: all behavioral acceptance paths
+- Source/current evidence: fresh n8n-local execution API
+- Historical evidence: repository evidence index below
+- Reproduction status: no new tests authorized
+- Impact: current live/business acceptance cannot be claimed
+- Recommended next decision: preserve historical labels; require a separately approved bounded acceptance run after remediation
+- Future mutation required: `NO` for this audit; later external-effect test requires approval
+
+### `AUD-RECOVERY-001` — Backup/checksum does not match current master
+
+- Severity: `P1`
+- Category: cutover/rollback
+- Status: `CONFIRMED_EXISTS`
+- Confidence: `HIGH`
+- Exact current truth: repository export is version `e89e3de8-7830-41ff-a444-396da8295215`, while current published version is `70136b15-813b-4ab5-8a57-dfa714eb42a3`.
+- Why it matters: the checked backup cannot be represented as an exact rollback artifact for the current graph.
+- Affected workflow/version: master current version
+- Affected file/hash: `tasks/backups/final-release/2pCu0eK2LPUGQngX-e89e3de8-7830-41ff-a444-396da8295215-WA-Customer-Automation-Control-Plane-v1.0.0-CANDIDATE.json`; `d23ace1b3bef4c3774118ceb47ab46e30abbccd4be3445417ff65e78f3aa01b0`
+- Affected node/table/execution: full graph; n8n version history remains available
+- Source/current evidence: fresh version/hash reconciliation
+- Historical evidence: version-history records `1013`–`999`
+- Reproduction status: checksum comparison
+- Impact: rollback/cutover confidence reduced
+- Recommended next decision: current sanitized export/checksum only in a separately approved repository workflow
+- Future mutation required: `YES` (documentation/backup only)
+
+### `AUD-SEC-001` — Full credential/instance security attestation blocked
+
+- Severity: `P1`
+- Category: security/tooling
+- Status: `BLOCKED_BY_MISSING_TOOL`
+- Confidence: `HIGH`
+- Exact current truth: credential list returned `403 NOT_SUPPORTED`; built-in audit returned `403 Forbidden`; workflow reference metadata and custom scan were still available.
+- Why it matters: unused credentials, instance hardening, and effective secret posture cannot be fully attested.
+- Affected workflow/version: instance-wide; master current version
+- Affected credentials: names/types/IDs referenced only; no values read
+- Source/current evidence: fresh n8n-local API responses
+- Reproduction status: tool capability check
+- Impact: security evidence is partial, not a proven secret exposure
+- Recommended next decision: obtain supported read-only security metadata in a later audit
+- Future mutation required: `NO`
+
+### Other bounded findings
+
+- `AUD-MEDIA-002` — `P1`, `CONFIRMED_EXISTS`, `HIGH`: media types are parsed but not processed or deterministically rejected; keep media stopped.
+- `AUD-ERROR-001` — `P1`, `INCONCLUSIVE`, `MEDIUM`: async projection points its workflow-level errors to inactive `Mpjm0J2RnXZV1azn`.
+- `AUD-DOC-001` — `P3`, `CONFIRMED_EXISTS`, `HIGH`: active dependencies and Sticky Notes still say `(INACTIVE)`/unpublished.
+- `AUD-TOPOLOGY-002` — `P3`, `CONFIRMED_EXISTS`, `HIGH`: `📦 Raw→Text` is a reachable terminal parallel branch; no direct runtime defect proven.
+- `AUD-CONFIG-002` — `P0`, `BLOCKED_BY_MISSING_EVIDENCE`, `MEDIUM`: structured delivery/opening/policy fields were not proved current/approved; `businessInfo` contains example-like text.
+- `P0-01` — `NOT_FOUND_IN_CURRENT_MASTER`, `HIGH` structural confidence: the old `$env`/decoded-body HMAC defect is absent; current live negative evidence is historical-only.
+
+## Current decision
+
+- New feature development: `STOP`
+- Current supervised text pilot: `BLOCKED`
+- Unattended production: `BLOCKED`
+- Human handoff: `BLOCKED`
+- Media: `DEFERRED`
+- Follow-up: `BLOCKED`
+- Scale: `BLOCKED`
+- Cutover: `BLOCKED`
+- `CUTOVER_STATUS = BLOCKED_BY_EVIDENCE`
+
+## Next approved audit or engineering gate
+
+One separately approved, bounded P0 remediation gate: first restore and verify `WA-04` configuration synchronization/freshness without changing customer-visible behavior, then repair the proven handoff isolation/ownership/reply/notification contract before any live acceptance. No new feature begins from this audit.
+
+## Previous run history
+
+| Audit run ID | Date | Result | Master version | Notes |
+|---|---|---|---|---|
+| `WA-MASTER-AUDIT-20260823-2007-BDT` | 2026-08-23 | `BLOCKED` | `70136b15-813b-4ab5-8a57-dfa714eb42a3` | First single-master forensic ledger; read-only; current P0 structural and evidence gates remain open. |
