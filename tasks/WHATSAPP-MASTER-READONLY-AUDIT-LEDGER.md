@@ -529,7 +529,8 @@ absent and no provider/customer test was authorized in this run.
   work remains `DEFERRED_NOT_CURRENT_SCOPE`.
 - Final status: `BLOCKED_EXTERNAL_APPROVAL`
 - `READY_FOR_FEATURE_DEVELOPMENT=false`
-- Evidence commit: `PENDING_THIS_COMMIT`
+- Evidence commit: `fcc01938d3be45d79f76a1b387be3273aeff92d4`,
+  `docs(whatsapp): record single-agent remediation blockers`
 - Push: `NO_PUSH=true`
 
 `BLOCKED: protected remediation requires owner-controlled editor/write safety, approved business/config data and compliant template, an approved transactional data-plane decision, read-only credential/audit permission, rotation of the exposed Context7 bearer token, and an authorized redacted acceptance recipient/window | OWNER ACTION: revoke and rotate the exposed Context7 bearer token through its provider account without sharing the replacement value | AFTER THAT: verify the Context7 route succeeds with redacted configuration before opening the controlled W1 write gate`
