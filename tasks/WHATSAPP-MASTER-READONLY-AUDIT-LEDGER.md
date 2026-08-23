@@ -670,3 +670,191 @@ preceding resume section. It does not rewrite or upgrade historical evidence.
   `docs(whatsapp): record owner remediation approvals`.
 
 `BLOCKED: Google Sheets connector is not connected, the human_support_request customer-reference variable contract is not visible, the n8n security routes still return HTTP 403, and the live-test start/end window is missing | OWNER ACTION: connect the Google Drive/Sheets connector used by this Codex session | AFTER THAT: re-read Products and replace only the approved sample rows with the MojarSoft electronics catalog, then verify WA-04 source-to-cache restoration`
+
+
+## LAYOUT_ONLY_RUN — `WA-GOLDEN-LAYOUT-20260824`
+
+### Scope and result
+
+- Date: `2026-08-24` (Asia/Dhaka)
+- Result: `COMPLETE_LAYOUT_ONLY`
+- Target: `https://vibeacademy.cloud`
+- Golden: `2pCu0eK2LPUGQngX` — `WA · Customer Automation Control Plane — v1.0.0 (CANDIDATE)`
+- Before saved/published pointer: `70136b15-813b-4ab5-8a57-dfa714eb42a3`
+- After saved/active pointer: `c4d14fcb-73bf-456e-b603-325f882589db`
+- Server history: position-only partial update created history ID `1014`; no publish or activation operation was sent.
+- Before/after canvas nodes: `98 / 98`; enabled functional nodes: `92 / 92`; valid connections: `108 / 108`; expressions: `277 / 277`.
+- Exact intentional workflow field changed: `nodes[*].position` only.
+- n8n server metadata changed through autosave: `updatedAt`, `versionId`, `activeVersionId`, and `versionCounter`. Active/published booleans remained unchanged.
+- Functional checksum before/after: `f39149600eca7aaca0391299b5a5d1863f39b361ea2b74d35713330cdb6e8a36`
+- Connection checksum before/after: `5ba90e49c84607400f8a59ad7a544aca5d21249c07e17805b59fdeacf40aa2e7`
+- Node-ID-list checksum before/after: `2ca54a472c1c0833b0a2e2b1751f8023f1c7f4671371f2532b57074f845e98a5`
+- Node-name/type-list checksum before/after: `05ae2d702cf6d8e3593dee07c758cdec3c895942503d189af82cc5db399658b9`
+- Credential-reference checksum before/after: `53b6b1a4b9e600a43d22c6bb997d7407479d3e5d42431cbf1d9500e4fba3e2c0`
+- Webhook checksum before/after: `d84fda4bbf45957d2d2599baf3aa7677f44d4f51b39d02706172450455e8629a`
+
+### Verification
+
+- Allowlist diff: `PASS`; proposal changed no non-position workflow field.
+- Readback: `PASS`; every applied coordinate matched the deterministic proposal.
+- Functional equivalence: `PASS`; parameters, expressions, credentials, connections, settings, error-workflow reference, webhook ID/path/method, static data, pin data, node groups, tags, node order, and existing note/sticky content remained equal.
+- Validator before/after: `valid=true`, 0 errors, 0 warnings, 0 invalid connections.
+- Visual: 98 unique positions, 0 estimated rectangle overlaps, 0 off-canvas nodes; main path is left-to-right and major branches are separated.
+- Crossing limitation: n8n exposes no exact Bezier crossing metric or authenticated screenshot route here. Shared terminal fan-in/fan-out edges remain graph-constrained; no connection was changed. The deterministic zoom-to-fit preview is the review artifact.
+- Runtime safety: no workflow test/execute, provider/customer send, credential, Data Table, Google Sheet, webhook, activation, or publish operation was invoked. Latest observed execution `7125303` started at `2026-08-23T18:03:54.327Z`, before the layout write at `2026-08-23T18:42:24.235Z`; no later execution was observed.
+- Stale-editor safety: the supplied screenshot showed an editor tab. Repeated n8n-local readback still matched version `c4d14fcb-73bf-456e-b603-325f882589db`; owner must hard-refresh/open fresh before manual editing.
+
+### Semantic region map
+
+#### ingress_security
+
+- `a0e1b2c3-0001-4a01-8a01-000000000001` — 🗒️ READ ME
+- `a0e1b2c3-0002-4a02-8a02-000000000002` — 🗒️ 1 · Verify (GET)
+- `a0e1b2c3-0003-4a03-8a03-000000000003` — 🗒️ 2 · Signature
+- `a0e1b2c3-0004-4a04-8a04-000000000004` — ⚡ WhatsApp Webhook
+- `a0e1b2c3-0005-4a05-8a05-000000000005` — 📖 Get Verify Token
+- `a0e1b2c3-0006-4a06-8a06-000000000006` — 🔎 Verify OK?
+- `a0e1b2c3-0009-4a09-8a09-000000000009` — 📦 Raw→Text
+- `a0e1b2c3-0010-4a10-8a10-000000000010` — 🔐 HMAC (App Secret)
+- `a0e1b2c3-0011-4a11-8a11-000000000011` — 🛂 Signature Gate
+- `a0e1b2c3-0012-4a12-8a12-000000000012` — 📨 Respond 200
+
+#### event_normalization
+
+- `a0e1b2c3-0014-4a14-8a14-000000000014` — 📖 Load Config
+- `a0e1b2c3-0015-4a15-8a15-000000000015` — 🧩 Config + Parse Events
+
+#### event_routing
+
+- `a0e1b2c3-0016-4a16-8a16-000000000016` — 🚦 Route Events
+- `a0e1b2c3-0017-4a17-8a17-000000000017` — 🆔 New wamid?
+- `a0e1b2c3-0018-4a18-8a18-000000000018` — 🆕 Record wamid
+
+#### state_policy
+
+- `f1a2b3c4-0030-4e30-9e30-400000000030` — 🗒️ 3 · Gates & Buffer
+- `a0e1b2c3-0019-4a19-8a19-000000000019` — 🤖 Bot On?
+- `f1a2b3c4-0032-4e32-9e32-400000000032` — 📇 Read State
+- `f1a2b3c4-0033-4e33-9e33-400000000033` — 🚻 Gatekeeper
+- `f1a2b3c4-0034-4e34-9e34-400000000034` — 🚥 Route Gate
+- `f1a2b3c4-0035-4e35-9e35-400000000035` — 🚫 Save Opt-Out
+- `f1a2b3c4-0037-4e37-9e37-400000000037` — ✅ Clear Opt-Out
+- `p3lease-0001-4d01-9d01-700000000001` — 📖 Read Customer Lease
+- `p3lease-0002-4d02-9d02-700000000002` — 🧾 Decide Customer Lease
+- `p3lease-0003-4d03-9d03-700000000003` — 🔒 Lease Available?
+- `p3lease-0004-4d04-9d04-700000000004` — 💾 Acquire Customer Lease
+- `p3lease-0005-4d05-9d05-700000000005` — 🗃️ Record Lease DLQ
+- `p3owner-0001-4d01-9d01-900000000001` — 📖 Final State Recheck
+- `p3owner-0002-4d02-9d02-900000000002` — 🧾 Final Ownership Veto
+- `p3owner-0003-4d03-9d03-900000000003` — 🛑 Human Ownership Veto?
+- `p3owner-0004-4d04-9d04-900000000004` — 💾 Log Ownership Veto
+- `p3admin-0001-4d01-9d01-800000000001` — 🧾 Capture Admin Event
+- `p3admin-0002-4d02-9d02-800000000002` — 📖 Read Admin Confirmation
+- `f1a2b3c4-0039-4e39-9e39-400000000039` — 🛠️ Admin Command
+- `p3admin-0003-4d03-9d03-800000000003` — 🔐 Confirmation Needed?
+- `p3admin-0004-4d04-9d04-800000000004` — 📝 Write Confirmation
+- `p3admin-0005-4d05-9d05-800000000005` — 🔐 Confirmation Accepted?
+- `p3handoff-0008-4d08-9d08-a00000000008` — 🧾 Handoff Action?
+- `p3handoff-0009-4d09-9d09-a00000000009` — 📝 Update Handoff Case
+- `8334829c-cb70-4143-9d90-7e601ceecc9c` — 🛡️ Sync Handoff Ownership
+- `f1a2b3c4-0040-4e40-9e40-400000000040` — 🔀 Admin Action
+- `f1a2b3c4-0041-4e41-9e41-400000000041` — 📝 Write Override
+- `f1a2b3c4-0042-4e42-9e42-400000000042` — 📝 Write Pause
+- `p3admin-0006-4d06-9d06-800000000006` — 📝 Consume Confirmation
+- `f1a2b3c4-0043-4e43-9e43-400000000043` — 📨 Admin Reply
+
+#### message_processing
+
+- `f1a2b3c4-0031-4e31-9e31-400000000031` — 🗒️ 4 · Brain
+- `f1a2b3c4-0044-4e44-9e44-400000000044` — 📥 Buffer Insert
+- `f1a2b3c4-0045-4e45-9e45-400000000045` — ⏳ Debounce
+- `f1a2b3c4-0046-4e46-9e46-400000000046` — 📤 Drain Buffer
+- `f1a2b3c4-0047-4e47-9e47-400000000047` — 🏁 Winner + Merge
+- `p4ctx-lease-20260817` — 🧾 Restore Turn Context After Lease
+- `f1a2b3c4-0049-4e49-9e49-400000000049` — ⚡ Quick Match
+- `p4ctx-state-20260817` — 🧾 Restore Turn Context After State Recheck
+- `f1a2b3c4-0050-4e50-9e50-400000000050` — 🔀 Quick or Brain
+- `f1a2b3c4-0053-4e53-9e53-400000000053` — 🧠 Build Prompt
+- `f1a2b3c4-0054-4e54-9e54-400000000054` — 🤖 AI Agent
+- `f1a2b3c4-0055-4e55-9e55-400000000055` — 🧠 Brain Model
+- `f1a2b3c4-0056-4e56-9e56-400000000056` — 💾 Memory
+- `f1a2b3c4-0057-4e57-9e57-400000000057` — 📐 Output Schema
+- `f1a2b3c4-0058-4e58-9e58-400000000058` — 🩹 Fixer Model
+- `f1a2b3c4-0059-4e59-9e59-400000000059` — 🧾 Extract & Clean
+- `p3handoff-0001-4d01-9d01-a00000000001` — 🔎 Pre-Handoff?
+- `p3handoff-0006-4d06-9d06-a00000000006` — 🧾 Restore Handoff Context
+- `p3handoff-0007-4d07-9d07-a00000000007` — 🧾 Handoff Fallback Reply
+- `f1a2b3c4-0062-4e62-9e62-400000000062` — 🚨 Needs Human?
+
+#### outbound_boundary
+
+- `f1a2b3c4-0051-4e51-9e51-400000000051` — 📨 Send Quick
+- `f1a2b3c4-0060-4e60-9e60-400000000060` — 📨 Send AI Reply
+- `f1a2b3c4-0065-4e65-9e65-400000000065` — 📣 Alert Admin
+
+#### persistence_observability
+
+- `c0a744b9-2e8f-4f34-b257-7590a2c42872` — 🗒️ 5 · Handoff & Observability
+- `p3st-0001-4d01-9d01-600000000001` — 🧾 Capture Status Event
+- `p3st-0002-4d02-9d02-600000000002` — 📖 Read Message Status
+- `p3st-0003-4d03-9d03-600000000003` — 🧾 Reconcile Status
+- `p3st-0004-4d04-9d04-600000000004` — 💾 Upsert Message Status
+- `p3st-0005-4d05-9d05-600000000005` — 🔴 Status Failed?
+- `p3st-0006-4d06-9d06-600000000006` — 💾 Log Failed Status
+- `f1a2b3c4-0052-4e52-9e52-400000000052` — 📊 Log Quick
+- `f1a2b3c4-0061-4e61-9e61-400000000061` — 📊 Log AI Chat
+- `f1a2b3c4-0063-4e63-9e63-400000000063` — 🛑 Flag Handoff
+- `f1a2b3c4-0064-4e64-9e64-400000000064` — 📣 Admin Configured?
+- `f1a2b3c4-0066-4e66-9e66-400000000066` — 🎯 Lead?
+- `f1a2b3c4-0067-4e67-9e67-400000000067` — 🧾 Save Lead
+- `a0e1b2c3-0022-4a22-8a22-000000000022` — 🗂️ Touch State
+- `p3handoff-0002-4d02-9d02-a00000000002` — 📖 Read Handoff Case
+- `p3handoff-0003-4d03-9d03-a00000000003` — 🧾 Prepare Handoff Case
+- `p3handoff-0004-4d04-9d04-a00000000004` — 💾 Upsert Handoff Case
+- `p3handoff-0005-4d05-9d05-a00000000005` — ✅ Handoff Created?
+
+#### terminal_outcomes
+
+- `a0e1b2c3-0007-4a07-8a07-000000000007` — ✅ Respond Challenge
+- `a0e1b2c3-0008-4a08-8a08-000000000008` — ⛔ Respond 403
+- `a0e1b2c3-0013-4a13-8a13-000000000013` — ⛔ Respond 401
+- `a0e1b2c3-0024-4a24-8a24-000000000024` — 🛑 Owner Echo (Phase 4)
+- `a0e1b2c3-0025-4a25-8a25-000000000025` — 🚨 Account Event (Phase 7)
+- `a0e1b2c3-0026-4a26-8a26-000000000026` — ⏭️ Skip
+- `f1a2b3c4-0036-4e36-9e36-400000000036` — 📨 Confirm Opt-Out
+- `f1a2b3c4-0038-4e38-9e38-400000000038` — 📨 Confirm Opt-In
+- `f1a2b3c4-0048-4e48-9e48-400000000048` — ✔️ Mark Merged
+- `a0e1b2c3-0023-4a23-8a23-000000000023` — 📊 Status (Phase 2)
+- `p3admin-0007-4d07-9d07-800000000007` — 📝 Admin Audit
+- `p3lease-0006-4d06-9d06-700000000006` — 🔓 Release Customer Lease
+
+### Evidence
+
+- Baseline/rollback export: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/before-workflow.json`
+- Applied proposal: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/layout-proposal.json`
+- Pre-apply verification: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/pre-apply-verification.json`
+- Post-write draft readback: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/after-workflow.json`
+- Post-write active readback: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/after-active-workflow.json`
+- Machine-readable manifest: `tasks/WHATSAPP-GOLDEN-LAYOUT-MANIFEST.json`
+- Zoom-to-fit deterministic preview: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/layout-preview.png`
+- Actual n8n after screenshot: unavailable from authenticated runtime tools; browser UI was not used as writer.
+
+### Checklist
+
+- [x] current Golden readback captured
+- [x] rollback artifact captured
+- [x] deterministic layout proposal created
+- [x] allowlist diff passed
+- [x] position-only update applied
+- [x] readback matched proposal
+- [x] node/connection/function checksums preserved
+- [x] overlap/visibility checks passed
+- [x] validator checked
+- [x] manifest updated
+- [x] ledger updated
+- [x] local commit created (final hash is reported in the handoff; a commit cannot embed its own final hash without changing it)
+- [x] no push performed
+
+### Release boundary
+
+This run changed canvas organization only. It did not close or alter any production-readiness, provider, customer, operator-lifecycle, security, configuration, data-plane, media, follow-up, or acceptance gate.

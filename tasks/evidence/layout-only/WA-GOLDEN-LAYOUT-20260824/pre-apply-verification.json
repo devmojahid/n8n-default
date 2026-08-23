@@ -1,0 +1,25 @@
+{
+  "runId": "WA-GOLDEN-LAYOUT-20260824",
+  "changedFields": [
+    "nodes[*].position"
+  ],
+  "diffCount": 195,
+  "badDiffs": [],
+  "counts": {
+    "canvasNodes": 98,
+    "enabledFunctionalNodes": 92,
+    "connections": 108
+  },
+  "checks": {
+    "allNodesAssignedOnce": true,
+    "uniquePositions": true,
+    "estimatedRectangleOverlaps": 0,
+    "allowlistDiffPassed": true
+  },
+  "canvasBounds": {
+    "minX": 0,
+    "minY": 0,
+    "maxX": 14110,
+    "maxY": 3300
+  }
+}

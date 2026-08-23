@@ -1,0 +1,97 @@
+{
+  "runId": "WA-GOLDEN-LAYOUT-20260824",
+  "result": "PASS_LAYOUT_ONLY",
+  "allowlistedWorkflowChange": [
+    "nodes[*].position"
+  ],
+  "serverMetadataChange": [
+    "updatedAt",
+    "versionId",
+    "activeVersionId",
+    "versionCounter"
+  ],
+  "serverBehaviorNote": "No publish or activation operation was sent. n8n persisted the position-only save as version/history 1014 and advanced the active pointer to the same visual-only version.",
+  "equivalence": {
+    "functionalPayload": true,
+    "nodeCount": true,
+    "enabledState": true,
+    "nodeOrder": true,
+    "nodeIds": true,
+    "nodeNames": true,
+    "nodeTypesAndVersions": true,
+    "parameters": true,
+    "expressions": true,
+    "credentialReferences": true,
+    "connections": true,
+    "webhook": true,
+    "settings": true,
+    "errorWorkflow": true,
+    "staticData": true,
+    "pinData": true,
+    "nodeGroups": true,
+    "tags": true,
+    "notesAndStickyContent": true,
+    "activeBoolean": true
+  },
+  "counts": {
+    "canvasNodesBefore": 98,
+    "canvasNodesAfter": 98,
+    "enabledFunctionalBefore": 92,
+    "enabledFunctionalAfter": 92,
+    "connectionsBefore": 108,
+    "connectionsAfter": 108,
+    "expressionsBefore": 277,
+    "expressionsAfter": 277
+  },
+  "validation": {
+    "before": {
+      "valid": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "invalidConnections": 0
+    },
+    "after": {
+      "valid": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "invalidConnections": 0
+    }
+  },
+  "visual": {
+    "positionsMatchProposal": true,
+    "uniquePositions": 98,
+    "estimatedRectangleOverlaps": 0,
+    "offCanvasNodes": 0,
+    "mainFlowLeftToRight": true,
+    "majorBranchesSeparated": true,
+    "executeWorkflowBoundariesPreserved": true,
+    "exactN8nBezierCrossingMetricAvailable": false
+  },
+  "checksums": {
+    "rawExportBefore": "7fa5f8688ebd4de20f4c15a63eb1e8cfdb7194dd9a9a2c82c859b3cc90c9c3a3",
+    "rawExportAfter": "421b04789628829200709b4bc0a84ac3b7d7c393777941f014c36c40bc1b04fc",
+    "canonicalExportBefore": "c56b2f726e88c46f6fa3a7af56e9cf30f0356d9d934c63842d0f5610ce4e9284",
+    "canonicalExportAfter": "29311d193c82992214903c5748902de49af7b99922900793dc830d89edc9d86e",
+    "functionalBefore": "f39149600eca7aaca0391299b5a5d1863f39b361ea2b74d35713330cdb6e8a36",
+    "functionalAfter": "f39149600eca7aaca0391299b5a5d1863f39b361ea2b74d35713330cdb6e8a36",
+    "nodeIdListBeforeAfter": "2ca54a472c1c0833b0a2e2b1751f8023f1c7f4671371f2532b57074f845e98a5",
+    "nodeNameTypeBeforeAfter": "05ae2d702cf6d8e3593dee07c758cdec3c895942503d189af82cc5db399658b9",
+    "connectionsBeforeAfter": "5ba90e49c84607400f8a59ad7a544aca5d21249c07e17805b59fdeacf40aa2e7",
+    "credentialReferencesBeforeAfter": "53b6b1a4b9e600a43d22c6bb997d7407479d3e5d42431cbf1d9500e4fba3e2c0",
+    "settingsBeforeAfter": "b2fbc2c3b48deb9c5645cc7d91c6174b6a556a1665f02dad1ede8acb76435365",
+    "webhooksBeforeAfter": "d84fda4bbf45957d2d2599baf3aa7677f44d4f51b39d02706172450455e8629a"
+  },
+  "executionSafety": {
+    "testToolCalled": false,
+    "providerSendCalled": false,
+    "customerSendCalled": false,
+    "latestObservedExecutionId": "7125303",
+    "latestObservedExecutionStartedAt": "2026-08-23T18:03:54.327Z",
+    "layoutWriteAt": "2026-08-23T18:42:24.235Z",
+    "executionAfterLayoutWriteObserved": false
+  },
+  "limitations": [
+    "No authenticated browser screenshot capability was available. A deterministic zoom-to-fit SVG/PNG preview was generated from the exact applied readback.",
+    "The supplied screenshot showed an editor tab; repeated n8n-local readback still matched the applied layout. Owner should hard-refresh before any manual edit."
+  ]
+}
