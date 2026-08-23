@@ -534,3 +534,100 @@ absent and no provider/customer test was authorized in this run.
 - Push: `NO_PUSH=true`
 
 `BLOCKED: protected remediation requires owner-controlled editor/write safety, approved business/config data and compliant template, an approved transactional data-plane decision, read-only credential/audit permission, rotation of the exposed Context7 bearer token, and an authorized redacted acceptance recipient/window | OWNER ACTION: revoke and rotate the exposed Context7 bearer token through its provider account without sharing the replacement value | AFTER THAT: verify the Context7 route succeeds with redacted configuration before opening the controlled W1 write gate`
+
+## Single-agent remediation gate `WA-GOLDEN-SINGLE-AGENT-20260823-R2`
+
+This section supersedes only the owner-action assumptions in the immediately
+preceding resume section. It does not rewrite or upgrade historical evidence.
+
+### Settled owner inputs
+
+- `SINGLE_AGENT_RUN=true`; `MULTI_AGENT_USED=false`.
+- The owner confirmed all Golden editor tabs are closed/refreshed.
+- Context7 token rotation is explicitly not part of this run. No token was
+  read, printed, changed, or added to an approval request.
+- Owner-supplied screenshot evidence identifies candidate template
+  `human_support_request`, Utility, English, `Active - Quality pending`, visible
+  template ID `1606631144420355`, updated 2026-08-22. This is candidate evidence,
+  not a current provider send/status or sender-compatibility PASS.
+- No live-test authorization packet, publish/cutover authorization, Data Table
+  mutation approval, or provider-send authorization was supplied.
+
+### Current baseline and rollback
+
+- Pre-run HEAD: `e838463dafc1621aff0746e63970cd81b20a806d`.
+- `n8n-local` health again resolved `https://vibeacademy.cloud`.
+- Golden `2pCu0eK2LPUGQngX` remains active with identical saved and published
+  pointers `70136b15-813b-4ab5-8a57-dfa714eb42a3`, 98 canvas nodes and 78
+  connection sources. No runtime drift was found.
+- Existing exact rollback artifact was reused and verified:
+  `tasks/backups/whatsapp-remediation-2026-08-23/2pCu0eK2LPUGQngX-70136b15-813b-4ab5-8a57-dfa714eb42a3.json`, SHA-256
+  `51b010276104569f049d6fbd83c775370e1d89e6f905cef9d5168c4e73261aa4`.
+- Server history reference remains Golden history ID `1013`. No restore was
+  executed.
+
+### Newly reconciled gates
+
+- Current `wa_config_cache` contains 62 rows and snapshot
+  `cfg-mt4aoo7d-9668143e` / checksum `9668143e`, synced 2026-08-22. It is not an
+  approved coherent business source: BusinessInfo describes an electronics
+  catalog while Products contains sample T-shirts; payment sources differ;
+  media wording promises disabled modalities; `handoffPauseMinutes=0`; and
+  snapshot maximum-age/last-success/last-error enforcement is absent.
+- Existing WA-04 `9nj2rDvOxQkRP0IO` remains inactive at draft
+  `7c69bebf-0748-4cd8-8529-122c3eba9c7e`. It was not mutated.
+- Supported `validateOnly` operations proved that WA-04 and active async
+  projection `GUK5cNasnlD1OUpS` can structurally change their `errorWorkflow`
+  setting from inactive `Mpjm0J2RnXZV1azn` to current active
+  `0Nzkbi3rTdU4Tr6W`. The operations were not applied because the release gate
+  and active-workflow publication boundary remain unmet.
+- n8n official documentation describes Data Table upsert as filter-based
+  update-or-insert; it does not establish the unique-constraint/transactional
+  guarantees required for the inbox/outbox/lease claims. No approved project
+  PostgreSQL resource was found.
+- Credential inventory still returns HTTP 403 `NOT_SUPPORTED`; the built-in
+  security audit still reports HTTP 403. The custom scan found 23 heuristic
+  items across 22 workflows and remains partial evidence only.
+- Official Meta documentation requests were rate-limited with HTTP 429, and
+  no supported provider-management read was available. Template exact language
+  code/current sender compatibility therefore remain `BLOCKED_EXTERNAL`.
+- Golden execution listing remains empty; live provider/customer acceptance
+  remains unrun and unauthorised.
+
+### Safe repository remediation completed
+
+- Added current-runtime authority warnings to README, START-HERE, and
+  ARCHITECTURE so the historical five-workflow activation instructions are no
+  longer presented as current release actions.
+- Created exactly one local, Git-ignored owner decision file:
+  `tasks/OWNER-APPROVAL-PACKET.local.md`. It contains the discovered non-secret
+  business facts, source conflicts, A/B data-plane choice, template fields,
+  retention fields, security-permission request, and optional bounded live-test
+  authorization. It contains no token or raw phone number.
+- `AUD-DOC-001` remains `OPEN`: repository entry-point drift is repaired
+  offline, but current runtime workflow names/Sticky Notes still contain stale
+  `(INACTIVE)` or unpublished wording.
+- No workflow, credential, Google Sheet, Data Table row, webhook, provider,
+  customer, activation, publication, rollback, or remote state was changed.
+
+### R2 release decision
+
+- Targeted R2 verification: HMAC authenticity fixtures `12/12 PASS`; inbox
+  boundary audit `7/7 PASS` as a detector of the current non-atomic risk;
+  soft-failure audit `PASS` as a detector with 19 critical continued nodes and
+  no integrated typed runtime envelope; owner state `7/7 PASS`; policy gate
+  `10/10 PASS`; grounding guard `8/8 PASS`; injection corpus 18 checks across
+  19 cases; single-business isolation `9/9 PASS`; handoff recovery `33/33
+  PASS` from the pre-existing modified worktree file; recovery artifacts
+  `12/12 PASS`; isolated PostgreSQL data-plane `34/34 PASS`. None of these
+  offline/staging results is live integration or provider/customer evidence.
+- Task counts remain: total `20`; `OPEN=8`, `IN_PROGRESS=0`,
+  `FIXED_OFFLINE=2`, `VERIFIED_STAGING=0`, `VERIFIED_LIVE=0`,
+  `BLOCKED_EXTERNAL=8`, `BLOCKED_EVIDENCE=1`, `ROLLED_BACK=0`, `CLOSED=1`.
+- Final status: `BLOCKED_EXTERNAL_APPROVAL`.
+- `READY_FOR_FEATURE_DEVELOPMENT=false`.
+- Context7 rotation and editor-tab closure are no longer blockers.
+- Evidence commit: `PENDING_THIS_COMMIT`.
+- `NO_PUSH=true`.
+
+`BLOCKED: the current source contains conflicting real-versus-sample business data, no A/B transactional-store decision is recorded for this run, human_support_request language/sender compatibility is unverified, security metadata remains HTTP 403, retention periods are unset, and no bounded live-test authorization exists | OWNER ACTION: open tasks/OWNER-APPROVAL-PACKET.local.md and fill the six short decision sections without adding any phone number or token | AFTER THAT: re-read the approved packet and run the WA-04/source/template/data-plane preflight once`

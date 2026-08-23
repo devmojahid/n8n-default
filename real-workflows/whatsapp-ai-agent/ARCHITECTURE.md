@@ -1,5 +1,13 @@
 # System Architecture — WhatsApp AI Customer Automation Agent
 
+> **Current runtime overlay (2026-08-23):** This document preserves the design
+> history, but the current runtime authority is the single Golden workflow
+> `2pCu0eK2LPUGQngX` at saved/published version
+> `70136b15-813b-4ab5-8a57-dfa714eb42a3` plus its active dependencies recorded
+> in `../../tasks/WHATSAPP-MASTER-READONLY-AUDIT-LEDGER.md`. Diagrams and IDs
+> below that name the older WA-01 family are historical unless the ledger and a
+> fresh `n8n-local` readback confirm them.
+
 > Design as of v1.0.0 (2026-07-22). Every decision below is research-backed — sources in
 > `PHASE-0-RESEARCH-2026-07-22.md`. When a later phase changes this document, update the
 > phase tracker in `README.md` and the `CHANGELOG.md`.

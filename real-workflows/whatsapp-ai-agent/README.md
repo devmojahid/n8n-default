@@ -1,5 +1,13 @@
 # WhatsApp AI Customer Automation Agent
 
+> **Current runtime authority (2026-08-23):** The single customer-facing
+> Golden is `2pCu0eK2LPUGQngX`. Its current saved and published version is
+> `70136b15-813b-4ab5-8a57-dfa714eb42a3`. Older WA-01/SUB-1/WA-03/WA-04
+> activation tables and phase labels below are historical setup context, not
+> current deployment instructions. Use
+> `../../tasks/WHATSAPP-MASTER-READONLY-AUDIT-LEDGER.md` for the current release
+> gate. Do not publish, activate, or restore from this README.
+
 Supervised small-business WhatsApp text pilot for one business. The current release
 boundary covers the active inbound text path, buffered replies, quick replies, AI/text
 handling, opt-out controls, configuration cache, and manual human fallback. Media,

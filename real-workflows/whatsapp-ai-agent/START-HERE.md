@@ -1,5 +1,12 @@
 # START HERE — Configure & Test the WhatsApp AI Agent (beginner, click-by-click)
 
+> **STOP — historical setup guide.** As of 2026-08-23 the only
+> customer-facing Golden is `2pCu0eK2LPUGQngX`, with saved/published version
+> `70136b15-813b-4ab5-8a57-dfa714eb42a3`. The five-workflow publish table and
+> activation sequence below do not describe the current runtime. Do not follow
+> them for remediation or release. Current authority is
+> `../../tasks/WHATSAPP-MASTER-READONLY-AUDIT-LEDGER.md`.
+
 > **Status when this was written (2026-07-24, verified live against `vibeacademy-cloud`):**
 > HISTORICAL header (2026-07-24). Reality as of 2026-07-28: all 5 workflows PUBLISHED, config
 > cache populated, credentials created, Meta connected, first successful sends delivered
