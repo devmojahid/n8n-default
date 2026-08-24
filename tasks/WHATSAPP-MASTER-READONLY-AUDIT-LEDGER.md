@@ -958,3 +958,40 @@ Production-readiness status was not changed by this layout-only refinement.
 - [x] no push performed
 
 Production-readiness status was not changed by this V3 layout-only run.
+
+## LAYOUT_EXECUTION_ORDER_INCIDENT — `WA-GOLDEN-RAW-ORDER-INCIDENT-20260824`
+
+- Date: `2026-08-24` (Asia/Dhaka).
+- User-visible symptom: incoming messages were acknowledged by the webhook but received no automated response.
+- Runtime evidence: executions `7160135` and `7160616` each completed green in under one second, but `🧩 Config + Parse Events` emitted `kind=parse_error` with `Node '📦 Raw→Text' hasn't been executed`; `🚦 Route Events` then selected output `4` and terminated at `⏭️ Skip`.
+- Verified root cause: workflow setting `executionOrder=v1` executes parallel branches by canvas position, top-to-bottom. `📦 Raw→Text` was at `[-48,1024]`, below `🔐 HMAC (App Secret)` at `[128,736]`; the HMAC/ACK/config branch therefore reached the parser before the cross-branch raw-body node executed.
+- Why the original layout verifier missed it: it treated `nodes[*].position` as execution-neutral and removed positions from the functional fingerprint. Official n8n behavior makes position an execution-order input for sibling branches under `v1`.
+- Drift observed before repair: after verified V3 version `f8f8c785-c23b-4d3e-be4c-80e883fe7356`, the current workflow had advanced to version `6fba655e-0c31-42d3-b998-8826e33247ba`, counter `57`, at `2026-08-24T07:17:45.019Z`. The non-position fingerprint and connections still matched V3 exactly; the subsequent saves changed positions only.
+- Minimal repair: one atomic n8n-local `moveNode` operation moved existing `📦 Raw→Text` to `[-48,592]`, above HMAC, without changing any code, parameter, expression, connection, credential, state, node identity, active state, or publish setting.
+- Live version before/after repair: `6fba655e-0c31-42d3-b998-8826e33247ba` / `d5cedcd4-86c3-420a-8e5d-fe99923cd741`.
+- Functional fingerprint before/after: `6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823` / `6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823`.
+- Allowlisted workflow diff: `nodes[8].position[1]` only. Server autosave metadata changed `updatedAt`, `versionId`, `activeVersionId`, and `versionCounter`. Non-allowlisted diffs: `0`.
+- Validator after repair: `valid=true`, `92` enabled nodes, `108` valid connections, `0` invalid connections, `277` expressions, `0` errors, `0` warnings.
+- No workflow execution, provider/customer send, publish operation, activation change, credential mutation, Data Table mutation, or Google Sheets mutation was initiated by the repair. Latest observed execution remained incident execution `7160616`.
+- Runtime customer acceptance is pending the next real incoming message; structural/readback proof is complete, but no new customer message was manufactured by this run.
+- Evidence: `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-live-20260824.json`, `incident-after-order-fix-20260824.json`, and `incident-order-fix-verification-20260824.json`.
+- Official contract: n8n “Understand execution order” — `v1` completes branches in canvas order, topmost to bottommost, then leftmost on ties.
+
+Incident checklist:
+
+- [x] current live drift captured
+- [x] failing executions inspected without exposing customer data
+- [x] root cause verified from runtime path
+- [x] official execution-order contract checked
+- [x] exact rollback artifact captured
+- [x] one-position dry-run passed
+- [x] one-position update applied atomically
+- [x] readback matched intended position
+- [x] functional/connection/parameter/credential fingerprints preserved
+- [x] validator passed
+- [x] generator execution-order regression guard added
+- [x] manifest and ledger updated
+- [ ] fresh real incoming-message acceptance observed
+- [x] no push performed
+
+Production-readiness status was not changed by this incident repair.

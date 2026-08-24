@@ -1,0 +1,52 @@
+{
+  "runId": "WA-GOLDEN-RAW-ORDER-INCIDENT-20260824",
+  "result": "PASS",
+  "rootCause": "n8n executionOrder v1 schedules parallel branches by canvas position; Raw→Text was below HMAC, so Config + Parse Events read it before execution",
+  "executionEvidence": [
+    "7160135",
+    "7160616"
+  ],
+  "error": "Node '📦 Raw→Text' hasn't been executed",
+  "route": "Config + Parse Events → Route Events output 4 → Skip",
+  "versionBefore": "6fba655e-0c31-42d3-b998-8826e33247ba",
+  "versionAfter": "d5cedcd4-86c3-420a-8e5d-fe99923cd741",
+  "functionalFingerprintBefore": "6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823",
+  "functionalFingerprintAfter": "6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823",
+  "changedWorkflowFields": [
+    "nodes[8].position[1]"
+  ],
+  "serverMetadataChanged": [
+    "updatedAt",
+    "versionId",
+    "activeVersionId",
+    "versionCounter"
+  ],
+  "nonAllowlistedDiffs": [],
+  "checks": {
+    "sameFunctionalFingerprint": true,
+    "sameConnections": true,
+    "sameParameters": true,
+    "sameCredentials": true,
+    "sameNodeIdsOrder": true,
+    "rawPositionBefore": [
+      -48,
+      1024
+    ],
+    "rawPositionAfter": [
+      -48,
+      592
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "enabledNodes": 92,
+    "validConnections": 108,
+    "invalidConnections": 0,
+    "expressionsValidated": 277,
+    "errorCount": 0,
+    "warningCount": 0
+  },
+  "noExecutionTriggered": true,
+  "noPublishOperation": true,
+  "noActivationChange": true
+}

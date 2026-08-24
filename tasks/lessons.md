@@ -1037,3 +1037,37 @@ Full audit (3 agents + live MCP) then fixes. New defects and their lessons — d
 - Regression: `T34-AUTHORITATIVE-CATALOG-COUNT-DOES-NOT-HANDOFF`; focused suite `33/33 PASS`.
 - Scope: Golden `Extract & Clean` only. Backup version `1012` is the rollback pointer; no credential,
   external configuration, customer state, or stored product data was changed.
+
+## 2026-08-24 — In n8n execution order v1, canvas layout can change runtime behavior
+
+### Symptom
+
+The WhatsApp webhook acknowledged incoming messages and executions were green, but no reply was
+sent. The short executions ended at `⏭️ Skip`.
+
+### Verified root cause
+
+`🧩 Config + Parse Events` reads output from the sibling `📦 Raw→Text` branch. The workflow uses
+`executionOrder=v1`, which n8n executes by canvas position from topmost branch to bottommost. A
+visual layout pass placed `Raw→Text` below the HMAC/ACK/config branch, so the parser ran first and
+returned `Node '📦 Raw→Text' hasn't been executed` → `parse_error` → `Skip`.
+
+### Why checks missed it
+
+The layout verifier excluded `nodes[*].position` from its functional fingerprint and correctly
+proved that code, parameters, connections, credentials, and node order were unchanged. That proof
+was insufficient because under execution order v1, sibling-node Y position is itself a scheduling
+input.
+
+### Fix and regression rule
+
+- Position-only repair: keep `📦 Raw→Text` above `🔐 HMAC (App Secret)` so it executes first.
+- Every layout generator must identify cross-branch node references and assert their producer branch
+  is scheduled before its consumer branch under the workflow's configured execution order.
+- A position-excluded checksum proves structural preservation, not runtime equivalence, when a graph
+  contains parallel branches and cross-branch expressions.
+- After a layout change, run a real or safely replayed representative path before claiming runtime
+  equivalence. Validation and a green unrelated execution are insufficient.
+
+Evidence: Golden executions `7160135` and `7160616`; incident record
+`tasks/WHATSAPP-MASTER-READONLY-AUDIT-LEDGER.md`; official n8n “Understand execution order” contract.

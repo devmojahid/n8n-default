@@ -44,7 +44,9 @@ set('⚡ WhatsApp Webhook', 0, 720);
 rail(['📖 Get Verify Token', '🔎 Verify OK?'], 0, 500);
 set('✅ Respond Challenge', 480, 420);
 set('⛔ Respond 403', 480, 580);
-set('📦 Raw→Text', 0, 920);
+// executionOrder=v1 schedules sibling branches by canvas position. Raw→Text must
+// stay above HMAC because Config + Parse Events reads Raw→Text cross-branch.
+set('📦 Raw→Text', 0, 600);
 rail(['🔐 HMAC (App Secret)', '🛂 Signature Gate', '📨 Respond 200', '📖 Load Config', '🧩 Config + Parse Events'], 160, 720);
 set('⛔ Respond 401', 320, 920);
 set('🚦 Route Events', 960, 720);
@@ -339,6 +341,10 @@ const checksums = {
   })),
 };
 
+const executionOrderGuards = {
+  rawTextBeforeHmac: proposedByName['📦 Raw→Text'].position[1] < proposedByName['🔐 HMAC (App Secret)'].position[1],
+};
+
 const strictVisualImprovement =
   candidateMetrics.overlaps.length === 0
   && candidateMetrics.uniquePositions === proposal.nodes.length
@@ -348,7 +354,8 @@ const strictVisualImprovement =
   && candidateMetrics.edgeLengthPx.p95 <= baselineMetrics.edgeLengthPx.p95
   && candidateMetrics.longEdgeCount <= baselineMetrics.longEdgeCount
   && candidateMetrics.bounds.aspectRatio >= 1.8
-  && candidateMetrics.bounds.aspectRatio <= 4.2;
+  && candidateMetrics.bounds.aspectRatio <= 4.2
+  && Object.values(executionOrderGuards).every(Boolean);
 
 const preApply = {
   runId: 'WA-GOLDEN-LAYOUT-20260824-V3',
@@ -368,6 +375,7 @@ const preApply = {
   baselineMetrics,
   candidateMetrics,
   strictVisualImprovement,
+  executionOrderGuards,
   checksums,
 };
 

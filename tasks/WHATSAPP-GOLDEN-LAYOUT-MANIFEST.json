@@ -6,9 +6,9 @@
     "id": "2pCu0eK2LPUGQngX",
     "name": "WA · Customer Automation Control Plane — v1.0.0 (CANDIDATE)",
     "beforeVersion": "e2f37db9-60b2-4fd8-9eb6-8999235426ae",
-    "afterVersion": "f8f8c785-c23b-4d3e-be4c-80e883fe7356",
+    "afterVersion": "d5cedcd4-86c3-420a-8e5d-fe99923cd741",
     "beforeActiveVersion": "e2f37db9-60b2-4fd8-9eb6-8999235426ae",
-    "afterActiveVersion": "f8f8c785-c23b-4d3e-be4c-80e883fe7356",
+    "afterActiveVersion": "d5cedcd4-86c3-420a-8e5d-fe99923cd741",
     "activeBefore": true,
     "activeAfter": true,
     "publishedStateBefore": "published",
@@ -33,13 +33,10 @@
     "rectangleSafetyMarginPx": 15
   },
   "canvasBounds": {
-    "minX": 0,
-    "minY": 0,
-    "maxX": 7170,
-    "maxY": 2340,
-    "width": 7170,
-    "height": 2340,
-    "aspectRatio": 3.064
+    "minX": -96,
+    "minY": -912,
+    "maxX": 7538,
+    "maxY": 2340
   },
   "semanticRegions": [
     {
@@ -49,31 +46,31 @@
           "id": "a0e1b2c3-0001-4a01-8a01-000000000001",
           "name": "🗒️ READ ME",
           "position": [
-            0,
-            0
+            -96,
+            -896
           ]
         },
         {
           "id": "a0e1b2c3-0002-4a02-8a02-000000000002",
           "name": "🗒️ 1 · Verify (GET)",
           "position": [
-            720,
-            0
+            608,
+            -896
           ]
         },
         {
           "id": "a0e1b2c3-0003-4a03-8a03-000000000003",
           "name": "🗒️ 2 · Signature",
           "position": [
-            720,
-            180
+            608,
+            -624
           ]
         },
         {
           "id": "a0e1b2c3-0004-4a04-8a04-000000000004",
           "name": "⚡ WhatsApp Webhook",
           "position": [
-            0,
+            -64,
             720
           ]
         },
@@ -81,39 +78,39 @@
           "id": "a0e1b2c3-0005-4a05-8a05-000000000005",
           "name": "📖 Get Verify Token",
           "position": [
-            0,
-            500
+            -48,
+            384
           ]
         },
         {
           "id": "a0e1b2c3-0006-4a06-8a06-000000000006",
           "name": "🔎 Verify OK?",
           "position": [
-            160,
-            500
+            128,
+            384
           ]
         },
         {
           "id": "a0e1b2c3-0009-4a09-8a09-000000000009",
           "name": "📦 Raw→Text",
           "position": [
-            0,
-            920
+            -48,
+            592
           ]
         },
         {
           "id": "a0e1b2c3-0010-4a10-8a10-000000000010",
           "name": "🔐 HMAC (App Secret)",
           "position": [
-            160,
-            720
+            128,
+            736
           ]
         },
         {
           "id": "a0e1b2c3-0011-4a11-8a11-000000000011",
           "name": "🛂 Signature Gate",
           "position": [
-            320,
+            288,
             720
           ]
         },
@@ -163,7 +160,7 @@
           "id": "a0e1b2c3-0017-4a17-8a17-000000000017",
           "name": "🆔 New wamid?",
           "position": [
-            1320,
+            1328,
             720
           ]
         },
@@ -171,8 +168,8 @@
           "id": "a0e1b2c3-0018-4a18-8a18-000000000018",
           "name": "🆕 Record wamid",
           "position": [
-            1320,
-            920
+            1328,
+            928
           ]
         }
       ]
@@ -184,15 +181,15 @@
           "id": "f1a2b3c4-0030-4e30-9e30-400000000030",
           "name": "🗒️ 3 · Gates & Buffer",
           "position": [
-            1920,
-            0
+            1696,
+            -912
           ]
         },
         {
           "id": "a0e1b2c3-0019-4a19-8a19-000000000019",
           "name": "🤖 Bot On?",
           "position": [
-            1480,
+            1488,
             720
           ]
         },
@@ -200,7 +197,7 @@
           "id": "f1a2b3c4-0032-4e32-9e32-400000000032",
           "name": "📇 Read State",
           "position": [
-            1640,
+            1648,
             720
           ]
         },
@@ -208,7 +205,7 @@
           "id": "f1a2b3c4-0033-4e33-9e33-400000000033",
           "name": "🚻 Gatekeeper",
           "position": [
-            1800,
+            1808,
             720
           ]
         },
@@ -216,7 +213,7 @@
           "id": "f1a2b3c4-0034-4e34-9e34-400000000034",
           "name": "🚥 Route Gate",
           "position": [
-            1960,
+            1968,
             720
           ]
         },
@@ -224,7 +221,7 @@
           "id": "f1a2b3c4-0035-4e35-9e35-400000000035",
           "name": "🚫 Save Opt-Out",
           "position": [
-            1960,
+            1968,
             1040
           ]
         },
@@ -232,15 +229,15 @@
           "id": "f1a2b3c4-0037-4e37-9e37-400000000037",
           "name": "✅ Clear Opt-Out",
           "position": [
-            1800,
-            1220
+            1808,
+            1232
           ]
         },
         {
           "id": "p3lease-0001-4d01-9d01-700000000001",
           "name": "📖 Read Customer Lease",
           "position": [
-            2920,
+            2928,
             720
           ]
         },
@@ -248,7 +245,7 @@
           "id": "p3lease-0002-4d02-9d02-700000000002",
           "name": "🧾 Decide Customer Lease",
           "position": [
-            3080,
+            3088,
             720
           ]
         },
@@ -256,7 +253,7 @@
           "id": "p3lease-0003-4d03-9d03-700000000003",
           "name": "🔒 Lease Available?",
           "position": [
-            3240,
+            3248,
             720
           ]
         },
@@ -264,111 +261,111 @@
           "id": "p3lease-0004-4d04-9d04-700000000004",
           "name": "💾 Acquire Customer Lease",
           "position": [
-            3560,
-            660
+            3568,
+            704
           ]
         },
         {
           "id": "p3lease-0005-4d05-9d05-700000000005",
           "name": "🗃️ Record Lease DLQ",
           "position": [
-            3400,
-            1080
+            2736,
+            1184
           ]
         },
         {
           "id": "p3owner-0001-4d01-9d01-900000000001",
           "name": "📖 Final State Recheck",
           "position": [
-            4040,
-            660
+            4048,
+            704
           ]
         },
         {
           "id": "p3owner-0002-4d02-9d02-900000000002",
           "name": "🧾 Final Ownership Veto",
           "position": [
-            4360,
-            660
+            4368,
+            704
           ]
         },
         {
           "id": "p3owner-0003-4d03-9d03-900000000003",
           "name": "🛑 Human Ownership Veto?",
           "position": [
-            4520,
-            660
+            4528,
+            704
           ]
         },
         {
           "id": "p3owner-0004-4d04-9d04-900000000004",
           "name": "💾 Log Ownership Veto",
           "position": [
-            4520,
-            980
+            4528,
+            1024
           ]
         },
         {
           "id": "p3admin-0001-4d01-9d01-800000000001",
           "name": "🧾 Capture Admin Event",
           "position": [
-            1800,
-            1620
+            1808,
+            1632
           ]
         },
         {
           "id": "p3admin-0002-4d02-9d02-800000000002",
           "name": "📖 Read Admin Confirmation",
           "position": [
-            1960,
-            1620
+            1968,
+            1632
           ]
         },
         {
           "id": "f1a2b3c4-0039-4e39-9e39-400000000039",
           "name": "🛠️ Admin Command",
           "position": [
-            2120,
-            1620
+            2128,
+            1632
           ]
         },
         {
           "id": "p3admin-0003-4d03-9d03-800000000003",
           "name": "🔐 Confirmation Needed?",
           "position": [
-            2280,
-            1620
+            2288,
+            1632
           ]
         },
         {
           "id": "p3admin-0004-4d04-9d04-800000000004",
           "name": "📝 Write Confirmation",
           "position": [
-            2920,
-            1420
+            2928,
+            1424
           ]
         },
         {
           "id": "p3admin-0005-4d05-9d05-800000000005",
           "name": "🔐 Confirmation Accepted?",
           "position": [
-            2760,
-            1860
+            2768,
+            1872
           ]
         },
         {
           "id": "p3handoff-0008-4d08-9d08-a00000000008",
           "name": "🧾 Handoff Action?",
           "position": [
-            2760,
-            2140
+            2768,
+            2144
           ]
         },
         {
           "id": "p3handoff-0009-4d09-9d09-a00000000009",
           "name": "📝 Update Handoff Case",
           "position": [
-            2920,
+            2928,
             2240
           ]
         },
@@ -376,7 +373,7 @@
           "id": "8334829c-cb70-4143-9d90-7e601ceecc9c",
           "name": "🛡️ Sync Handoff Ownership",
           "position": [
-            3080,
+            3088,
             2240
           ]
         },
@@ -384,40 +381,40 @@
           "id": "f1a2b3c4-0040-4e40-9e40-400000000040",
           "name": "🔀 Admin Action",
           "position": [
-            3080,
-            1620
+            3088,
+            1632
           ]
         },
         {
           "id": "f1a2b3c4-0041-4e41-9e41-400000000041",
           "name": "📝 Write Override",
           "position": [
-            2920,
-            1800
+            2928,
+            1808
           ]
         },
         {
           "id": "f1a2b3c4-0042-4e42-9e42-400000000042",
           "name": "📝 Write Pause",
           "position": [
-            3080,
-            1980
+            3088,
+            1984
           ]
         },
         {
           "id": "p3admin-0006-4d06-9d06-800000000006",
           "name": "📝 Consume Confirmation",
           "position": [
-            3240,
-            1800
+            3248,
+            1808
           ]
         },
         {
           "id": "f1a2b3c4-0043-4e43-9e43-400000000043",
           "name": "📨 Admin Reply",
           "position": [
-            3400,
-            1620
+            3408,
+            1632
           ]
         }
       ]
@@ -429,15 +426,15 @@
           "id": "f1a2b3c4-0031-4e31-9e31-400000000031",
           "name": "🗒️ 4 · Brain",
           "position": [
-            4160,
-            0
+            3936,
+            -880
           ]
         },
         {
           "id": "f1a2b3c4-0044-4e44-9e44-400000000044",
           "name": "📥 Buffer Insert",
           "position": [
-            2120,
+            2128,
             720
           ]
         },
@@ -445,7 +442,7 @@
           "id": "f1a2b3c4-0045-4e45-9e45-400000000045",
           "name": "⏳ Debounce",
           "position": [
-            2280,
+            2288,
             720
           ]
         },
@@ -453,7 +450,7 @@
           "id": "f1a2b3c4-0046-4e46-9e46-400000000046",
           "name": "📤 Drain Buffer",
           "position": [
-            2440,
+            2448,
             720
           ]
         },
@@ -461,7 +458,7 @@
           "id": "f1a2b3c4-0047-4e47-9e47-400000000047",
           "name": "🏁 Winner + Merge",
           "position": [
-            2600,
+            2608,
             720
           ]
         },
@@ -469,80 +466,80 @@
           "id": "p4ctx-lease-20260817",
           "name": "🧾 Restore Turn Context After Lease",
           "position": [
-            3720,
-            660
+            3728,
+            704
           ]
         },
         {
           "id": "f1a2b3c4-0049-4e49-9e49-400000000049",
           "name": "⚡ Quick Match",
           "position": [
-            3880,
-            660
+            3888,
+            704
           ]
         },
         {
           "id": "p4ctx-state-20260817",
           "name": "🧾 Restore Turn Context After State Recheck",
           "position": [
-            4200,
-            660
+            4208,
+            704
           ]
         },
         {
           "id": "f1a2b3c4-0050-4e50-9e50-400000000050",
           "name": "🔀 Quick or Brain",
           "position": [
-            4680,
-            660
+            4688,
+            704
           ]
         },
         {
           "id": "f1a2b3c4-0053-4e53-9e53-400000000053",
           "name": "🧠 Build Prompt",
           "position": [
-            4840,
-            700
+            4848,
+            736
           ]
         },
         {
           "id": "f1a2b3c4-0054-4e54-9e54-400000000054",
           "name": "🤖 AI Agent",
           "position": [
-            5000,
-            700
+            5008,
+            736
           ]
         },
         {
           "id": "f1a2b3c4-0055-4e55-9e55-400000000055",
           "name": "🧠 Brain Model",
           "position": [
-            4840,
-            980
+            4848,
+            1024
           ]
         },
         {
           "id": "f1a2b3c4-0056-4e56-9e56-400000000056",
           "name": "💾 Memory",
           "position": [
-            5000,
-            980
+            5008,
+            1024
           ]
         },
         {
           "id": "f1a2b3c4-0057-4e57-9e57-400000000057",
           "name": "📐 Output Schema",
           "position": [
-            5160,
-            980
+            5168,
+            1024
           ]
         },
         {
           "id": "f1a2b3c4-0058-4e58-9e58-400000000058",
           "name": "🩹 Fixer Model",
           "position": [
-            5160,
-            1160
+            5168,
+            1200
           ]
         },
         {
@@ -550,7 +547,7 @@
           "name": "🧾 Extract & Clean",
           "position": [
             5280,
-            700
+            736
           ]
         },
         {
@@ -558,7 +555,7 @@
           "name": "🔎 Pre-Handoff?",
           "position": [
             5440,
-            700
+            736
           ]
         },
         {
@@ -566,7 +563,7 @@
           "name": "🧾 Restore Handoff Context",
           "position": [
             6080,
-            1220
+            1264
           ]
         },
         {
@@ -582,7 +579,7 @@
           "name": "🚨 Needs Human?",
           "position": [
             6560,
-            700
+            704
           ]
         }
       ]
@@ -594,8 +591,8 @@
           "id": "f1a2b3c4-0051-4e51-9e51-400000000051",
           "name": "📨 Send Quick",
           "position": [
-            4840,
-            460
+            4848,
+            496
           ]
         },
         {
@@ -603,7 +600,7 @@
           "name": "📨 Send AI Reply",
           "position": [
             6240,
-            700
+            736
           ]
         },
         {
@@ -611,7 +608,7 @@
           "name": "📣 Alert Admin",
           "position": [
             6880,
-            1000
+            1008
           ]
         }
       ]
@@ -623,8 +620,8 @@
           "id": "c0a744b9-2e8f-4f34-b257-7590a2c42872",
           "name": "🗒️ 5 · Handoff & Observability",
           "position": [
-            4960,
-            0
+            4928,
+            -912
           ]
         },
         {
@@ -632,7 +629,7 @@
           "name": "🧾 Capture Status Event",
           "position": [
             1120,
-            540
+            544
           ]
         },
         {
@@ -640,7 +637,7 @@
           "name": "📖 Read Message Status",
           "position": [
             1280,
-            540
+            544
           ]
         },
         {
@@ -648,7 +645,7 @@
           "name": "🧾 Reconcile Status",
           "position": [
             1440,
-            540
+            544
           ]
         },
         {
@@ -656,7 +653,7 @@
           "name": "💾 Upsert Message Status",
           "position": [
             1600,
-            540
+            544
           ]
         },
         {
@@ -664,7 +661,7 @@
           "name": "🔴 Status Failed?",
           "position": [
             1760,
-            540
+            544
           ]
         },
         {
@@ -672,15 +669,15 @@
           "name": "💾 Log Failed Status",
           "position": [
             1920,
-            460
+            464
           ]
         },
         {
           "id": "f1a2b3c4-0052-4e52-9e52-400000000052",
           "name": "📊 Log Quick",
           "position": [
-            5000,
-            460
+            5008,
+            496
           ]
         },
         {
@@ -688,7 +685,7 @@
           "name": "📊 Log AI Chat",
           "position": [
             6400,
-            700
+            704
           ]
         },
         {
@@ -696,7 +693,7 @@
           "name": "🛑 Flag Handoff",
           "position": [
             6560,
-            1000
+            1008
           ]
         },
         {
@@ -704,7 +701,7 @@
           "name": "📣 Admin Configured?",
           "position": [
             6720,
-            1000
+            1008
           ]
         },
         {
@@ -712,23 +709,23 @@
           "name": "🎯 Lead?",
           "position": [
             6720,
-            700
+            704
           ]
         },
         {
           "id": "f1a2b3c4-0067-4e67-9e67-400000000067",
           "name": "🧾 Save Lead",
           "position": [
-            6880,
-            500
+            7056,
+            688
           ]
         },
         {
           "id": "a0e1b2c3-0022-4a22-8a22-000000000022",
           "name": "🗂️ Touch State",
           "position": [
-            6880,
-            300
+            7248,
+            688
           ]
         },
         {
@@ -736,7 +733,7 @@
           "name": "📖 Read Handoff Case",
           "position": [
             5440,
-            1320
+            1360
           ]
         },
         {
@@ -744,7 +741,7 @@
           "name": "🧾 Prepare Handoff Case",
           "position": [
             5600,
-            1320
+            1360
           ]
         },
         {
@@ -752,7 +749,7 @@
           "name": "💾 Upsert Handoff Case",
           "position": [
             5760,
-            1320
+            1360
           ]
         },
         {
@@ -760,7 +757,7 @@
           "name": "✅ Handoff Created?",
           "position": [
             5920,
-            1320
+            1360
           ]
         }
       ]
@@ -773,7 +770,7 @@
           "name": "✅ Respond Challenge",
           "position": [
             480,
-            420
+            304
           ]
         },
         {
@@ -781,15 +778,15 @@
           "name": "⛔ Respond 403",
           "position": [
             480,
-            580
+            464
           ]
         },
         {
           "id": "a0e1b2c3-0013-4a13-8a13-000000000013",
           "name": "⛔ Respond 401",
           "position": [
-            320,
-            920
+            288,
+            1024
           ]
         },
         {
@@ -797,7 +794,7 @@
           "name": "🛑 Owner Echo (Phase 4)",
           "position": [
             800,
-            180
+            192
           ]
         },
         {
@@ -805,22 +802,22 @@
           "name": "🚨 Account Event (Phase 7)",
           "position": [
             1120,
-            360
+            368
           ]
         },
         {
           "id": "a0e1b2c3-0026-4a26-8a26-000000000026",
           "name": "⏭️ Skip",
           "position": [
-            1160,
-            1080
+            1168,
+            1088
           ]
         },
         {
           "id": "f1a2b3c4-0036-4e36-9e36-400000000036",
           "name": "📨 Confirm Opt-Out",
           "position": [
-            2120,
+            2128,
             1040
           ]
         },
@@ -828,40 +825,40 @@
           "id": "f1a2b3c4-0038-4e38-9e38-400000000038",
           "name": "📨 Confirm Opt-In",
           "position": [
-            1960,
-            1220
+            1968,
+            1232
           ]
         },
         {
           "id": "f1a2b3c4-0048-4e48-9e48-400000000048",
           "name": "✔️ Mark Merged",
           "position": [
-            2440,
-            920
+            2448,
+            928
           ]
         },
         {
           "id": "a0e1b2c3-0023-4a23-8a23-000000000023",
           "name": "📊 Status (Phase 2)",
           "position": [
-            3400,
-            260
+            2512,
+            400
           ]
         },
         {
           "id": "p3admin-0007-4d07-9d07-800000000007",
           "name": "📝 Admin Audit",
           "position": [
-            3560,
-            1620
+            3568,
+            1632
           ]
         },
         {
           "id": "p3lease-0006-4d06-9d06-700000000006",
           "name": "🔓 Release Customer Lease",
           "position": [
-            7040,
-            300
+            7408,
+            688
           ]
         }
       ]
@@ -872,31 +869,31 @@
       "id": "a0e1b2c3-0001-4a01-8a01-000000000001",
       "name": "🗒️ READ ME",
       "position": [
-        0,
-        0
+        -96,
+        -896
       ]
     },
     {
       "id": "a0e1b2c3-0002-4a02-8a02-000000000002",
       "name": "🗒️ 1 · Verify (GET)",
       "position": [
-        720,
-        0
+        608,
+        -896
       ]
     },
     {
       "id": "a0e1b2c3-0003-4a03-8a03-000000000003",
       "name": "🗒️ 2 · Signature",
       "position": [
-        720,
-        180
+        608,
+        -624
       ]
     },
     {
       "id": "a0e1b2c3-0004-4a04-8a04-000000000004",
       "name": "⚡ WhatsApp Webhook",
       "position": [
-        0,
+        -64,
         720
       ]
     },
@@ -904,16 +901,16 @@
       "id": "a0e1b2c3-0005-4a05-8a05-000000000005",
       "name": "📖 Get Verify Token",
       "position": [
-        0,
-        500
+        -48,
+        384
       ]
     },
     {
       "id": "a0e1b2c3-0006-4a06-8a06-000000000006",
       "name": "🔎 Verify OK?",
       "position": [
-        160,
-        500
+        128,
+        384
       ]
     },
     {
@@ -921,7 +918,7 @@
       "name": "✅ Respond Challenge",
       "position": [
         480,
-        420
+        304
       ]
     },
     {
@@ -929,30 +926,30 @@
       "name": "⛔ Respond 403",
       "position": [
         480,
-        580
+        464
       ]
     },
     {
       "id": "a0e1b2c3-0009-4a09-8a09-000000000009",
       "name": "📦 Raw→Text",
       "position": [
-        0,
-        920
+        -48,
+        592
       ]
     },
     {
       "id": "a0e1b2c3-0010-4a10-8a10-000000000010",
       "name": "🔐 HMAC (App Secret)",
       "position": [
-        160,
-        720
+        128,
+        736
       ]
     },
     {
       "id": "a0e1b2c3-0011-4a11-8a11-000000000011",
       "name": "🛂 Signature Gate",
       "position": [
-        320,
+        288,
         720
       ]
     },
@@ -968,8 +965,8 @@
       "id": "a0e1b2c3-0013-4a13-8a13-000000000013",
       "name": "⛔ Respond 401",
       "position": [
-        320,
-        920
+        288,
+        1024
       ]
     },
     {
@@ -1000,7 +997,7 @@
       "id": "a0e1b2c3-0017-4a17-8a17-000000000017",
       "name": "🆔 New wamid?",
       "position": [
-        1320,
+        1328,
         720
       ]
     },
@@ -1008,15 +1005,15 @@
       "id": "a0e1b2c3-0018-4a18-8a18-000000000018",
       "name": "🆕 Record wamid",
       "position": [
-        1320,
-        920
+        1328,
+        928
       ]
     },
     {
       "id": "a0e1b2c3-0019-4a19-8a19-000000000019",
       "name": "🤖 Bot On?",
       "position": [
-        1480,
+        1488,
         720
       ]
     },
@@ -1024,16 +1021,16 @@
       "id": "a0e1b2c3-0022-4a22-8a22-000000000022",
       "name": "🗂️ Touch State",
       "position": [
-        6880,
-        300
+        7248,
+        688
       ]
     },
     {
       "id": "a0e1b2c3-0023-4a23-8a23-000000000023",
       "name": "📊 Status (Phase 2)",
       "position": [
-        3400,
-        260
+        2512,
+        400
       ]
     },
     {
@@ -1041,7 +1038,7 @@
       "name": "🛑 Owner Echo (Phase 4)",
       "position": [
         800,
-        180
+        192
       ]
     },
     {
@@ -1049,38 +1046,38 @@
       "name": "🚨 Account Event (Phase 7)",
       "position": [
         1120,
-        360
+        368
       ]
     },
     {
       "id": "a0e1b2c3-0026-4a26-8a26-000000000026",
       "name": "⏭️ Skip",
       "position": [
-        1160,
-        1080
+        1168,
+        1088
       ]
     },
     {
       "id": "f1a2b3c4-0030-4e30-9e30-400000000030",
       "name": "🗒️ 3 · Gates & Buffer",
       "position": [
-        1920,
-        0
+        1696,
+        -912
       ]
     },
     {
       "id": "f1a2b3c4-0031-4e31-9e31-400000000031",
       "name": "🗒️ 4 · Brain",
       "position": [
-        4160,
-        0
+        3936,
+        -880
       ]
     },
     {
       "id": "f1a2b3c4-0032-4e32-9e32-400000000032",
       "name": "📇 Read State",
       "position": [
-        1640,
+        1648,
         720
       ]
     },
@@ -1088,7 +1085,7 @@
       "id": "f1a2b3c4-0033-4e33-9e33-400000000033",
       "name": "🚻 Gatekeeper",
       "position": [
-        1800,
+        1808,
         720
       ]
     },
@@ -1096,7 +1093,7 @@
       "id": "f1a2b3c4-0034-4e34-9e34-400000000034",
       "name": "🚥 Route Gate",
       "position": [
-        1960,
+        1968,
         720
       ]
     },
@@ -1104,7 +1101,7 @@
       "id": "f1a2b3c4-0035-4e35-9e35-400000000035",
       "name": "🚫 Save Opt-Out",
       "position": [
-        1960,
+        1968,
         1040
       ]
     },
@@ -1112,7 +1109,7 @@
       "id": "f1a2b3c4-0036-4e36-9e36-400000000036",
       "name": "📨 Confirm Opt-Out",
       "position": [
-        2120,
+        2128,
         1040
       ]
     },
@@ -1120,63 +1117,63 @@
       "id": "f1a2b3c4-0037-4e37-9e37-400000000037",
       "name": "✅ Clear Opt-Out",
       "position": [
-        1800,
-        1220
+        1808,
+        1232
       ]
     },
     {
       "id": "f1a2b3c4-0038-4e38-9e38-400000000038",
       "name": "📨 Confirm Opt-In",
       "position": [
-        1960,
-        1220
+        1968,
+        1232
       ]
     },
     {
       "id": "f1a2b3c4-0039-4e39-9e39-400000000039",
       "name": "🛠️ Admin Command",
       "position": [
-        2120,
-        1620
+        2128,
+        1632
       ]
     },
     {
       "id": "f1a2b3c4-0040-4e40-9e40-400000000040",
       "name": "🔀 Admin Action",
       "position": [
-        3080,
-        1620
+        3088,
+        1632
       ]
     },
     {
       "id": "f1a2b3c4-0041-4e41-9e41-400000000041",
       "name": "📝 Write Override",
       "position": [
-        2920,
-        1800
+        2928,
+        1808
       ]
     },
     {
       "id": "f1a2b3c4-0042-4e42-9e42-400000000042",
       "name": "📝 Write Pause",
       "position": [
-        3080,
-        1980
+        3088,
+        1984
       ]
     },
     {
       "id": "f1a2b3c4-0043-4e43-9e43-400000000043",
       "name": "📨 Admin Reply",
       "position": [
-        3400,
-        1620
+        3408,
+        1632
       ]
     },
     {
       "id": "f1a2b3c4-0044-4e44-9e44-400000000044",
       "name": "📥 Buffer Insert",
       "position": [
-        2120,
+        2128,
         720
       ]
     },
@@ -1184,7 +1181,7 @@
       "id": "f1a2b3c4-0045-4e45-9e45-400000000045",
       "name": "⏳ Debounce",
       "position": [
-        2280,
+        2288,
         720
       ]
     },
@@ -1192,7 +1189,7 @@
       "id": "f1a2b3c4-0046-4e46-9e46-400000000046",
       "name": "📤 Drain Buffer",
       "position": [
-        2440,
+        2448,
         720
       ]
     },
@@ -1200,7 +1197,7 @@
       "id": "f1a2b3c4-0047-4e47-9e47-400000000047",
       "name": "🏁 Winner + Merge",
       "position": [
-        2600,
+        2608,
         720
       ]
     },
@@ -1208,80 +1205,80 @@
       "id": "f1a2b3c4-0048-4e48-9e48-400000000048",
       "name": "✔️ Mark Merged",
       "position": [
-        2440,
-        920
+        2448,
+        928
       ]
     },
     {
       "id": "f1a2b3c4-0049-4e49-9e49-400000000049",
       "name": "⚡ Quick Match",
       "position": [
-        3880,
-        660
+        3888,
+        704
       ]
     },
     {
       "id": "f1a2b3c4-0050-4e50-9e50-400000000050",
       "name": "🔀 Quick or Brain",
       "position": [
-        4680,
-        660
+        4688,
+        704
       ]
     },
     {
       "id": "f1a2b3c4-0051-4e51-9e51-400000000051",
       "name": "📨 Send Quick",
       "position": [
-        4840,
-        460
+        4848,
+        496
       ]
     },
     {
       "id": "f1a2b3c4-0053-4e53-9e53-400000000053",
       "name": "🧠 Build Prompt",
       "position": [
-        4840,
-        700
+        4848,
+        736
       ]
     },
     {
       "id": "f1a2b3c4-0054-4e54-9e54-400000000054",
       "name": "🤖 AI Agent",
       "position": [
-        5000,
-        700
+        5008,
+        736
       ]
     },
     {
       "id": "f1a2b3c4-0055-4e55-9e55-400000000055",
       "name": "🧠 Brain Model",
       "position": [
-        4840,
-        980
+        4848,
+        1024
       ]
     },
     {
       "id": "f1a2b3c4-0056-4e56-9e56-400000000056",
       "name": "💾 Memory",
       "position": [
-        5000,
-        980
+        5008,
+        1024
       ]
     },
     {
       "id": "f1a2b3c4-0057-4e57-9e57-400000000057",
       "name": "📐 Output Schema",
       "position": [
-        5160,
-        980
+        5168,
+        1024
       ]
     },
     {
       "id": "f1a2b3c4-0058-4e58-9e58-400000000058",
       "name": "🩹 Fixer Model",
       "position": [
-        5160,
-        1160
+        5168,
+        1200
       ]
     },
     {
@@ -1289,7 +1286,7 @@
       "name": "🧾 Extract & Clean",
       "position": [
         5280,
-        700
+        736
       ]
     },
     {
@@ -1297,7 +1294,7 @@
       "name": "📨 Send AI Reply",
       "position": [
         6240,
-        700
+        736
       ]
     },
     {
@@ -1305,7 +1302,7 @@
       "name": "🚨 Needs Human?",
       "position": [
         6560,
-        700
+        704
       ]
     },
     {
@@ -1313,7 +1310,7 @@
       "name": "🛑 Flag Handoff",
       "position": [
         6560,
-        1000
+        1008
       ]
     },
     {
@@ -1321,7 +1318,7 @@
       "name": "📣 Admin Configured?",
       "position": [
         6720,
-        1000
+        1008
       ]
     },
     {
@@ -1329,7 +1326,7 @@
       "name": "📣 Alert Admin",
       "position": [
         6880,
-        1000
+        1008
       ]
     },
     {
@@ -1337,23 +1334,23 @@
       "name": "🎯 Lead?",
       "position": [
         6720,
-        700
+        704
       ]
     },
     {
       "id": "f1a2b3c4-0067-4e67-9e67-400000000067",
       "name": "🧾 Save Lead",
       "position": [
-        6880,
-        500
+        7056,
+        688
       ]
     },
     {
       "id": "f1a2b3c4-0052-4e52-9e52-400000000052",
       "name": "📊 Log Quick",
       "position": [
-        5000,
-        460
+        5008,
+        496
       ]
     },
     {
@@ -1361,7 +1358,7 @@
       "name": "📊 Log AI Chat",
       "position": [
         6400,
-        700
+        704
       ]
     },
     {
@@ -1369,7 +1366,7 @@
       "name": "🧾 Capture Status Event",
       "position": [
         1120,
-        540
+        544
       ]
     },
     {
@@ -1377,7 +1374,7 @@
       "name": "📖 Read Message Status",
       "position": [
         1280,
-        540
+        544
       ]
     },
     {
@@ -1385,7 +1382,7 @@
       "name": "🧾 Reconcile Status",
       "position": [
         1440,
-        540
+        544
       ]
     },
     {
@@ -1393,7 +1390,7 @@
       "name": "💾 Upsert Message Status",
       "position": [
         1600,
-        540
+        544
       ]
     },
     {
@@ -1401,7 +1398,7 @@
       "name": "🔴 Status Failed?",
       "position": [
         1760,
-        540
+        544
       ]
     },
     {
@@ -1409,14 +1406,14 @@
       "name": "💾 Log Failed Status",
       "position": [
         1920,
-        460
+        464
       ]
     },
     {
       "id": "p3lease-0001-4d01-9d01-700000000001",
       "name": "📖 Read Customer Lease",
       "position": [
-        2920,
+        2928,
         720
       ]
     },
@@ -1424,7 +1421,7 @@
       "id": "p3lease-0002-4d02-9d02-700000000002",
       "name": "🧾 Decide Customer Lease",
       "position": [
-        3080,
+        3088,
         720
       ]
     },
@@ -1432,7 +1429,7 @@
       "id": "p3lease-0003-4d03-9d03-700000000003",
       "name": "🔒 Lease Available?",
       "position": [
-        3240,
+        3248,
         720
       ]
     },
@@ -1440,112 +1437,112 @@
       "id": "p3lease-0004-4d04-9d04-700000000004",
       "name": "💾 Acquire Customer Lease",
       "position": [
-        3560,
-        660
+        3568,
+        704
       ]
     },
     {
       "id": "p3lease-0005-4d05-9d05-700000000005",
       "name": "🗃️ Record Lease DLQ",
       "position": [
-        3400,
-        1080
+        2736,
+        1184
       ]
     },
     {
       "id": "p3lease-0006-4d06-9d06-700000000006",
       "name": "🔓 Release Customer Lease",
       "position": [
-        7040,
-        300
+        7408,
+        688
       ]
     },
     {
       "id": "p3admin-0001-4d01-9d01-800000000001",
       "name": "🧾 Capture Admin Event",
       "position": [
-        1800,
-        1620
+        1808,
+        1632
       ]
     },
     {
       "id": "p3admin-0002-4d02-9d02-800000000002",
       "name": "📖 Read Admin Confirmation",
       "position": [
-        1960,
-        1620
+        1968,
+        1632
       ]
     },
     {
       "id": "p3admin-0003-4d03-9d03-800000000003",
       "name": "🔐 Confirmation Needed?",
       "position": [
-        2280,
-        1620
+        2288,
+        1632
       ]
     },
     {
       "id": "p3admin-0004-4d04-9d04-800000000004",
       "name": "📝 Write Confirmation",
       "position": [
-        2920,
-        1420
+        2928,
+        1424
       ]
     },
     {
       "id": "p3admin-0005-4d05-9d05-800000000005",
       "name": "🔐 Confirmation Accepted?",
       "position": [
-        2760,
-        1860
+        2768,
+        1872
       ]
     },
     {
       "id": "p3admin-0006-4d06-9d06-800000000006",
       "name": "📝 Consume Confirmation",
       "position": [
-        3240,
-        1800
+        3248,
+        1808
       ]
     },
     {
       "id": "p3admin-0007-4d07-9d07-800000000007",
       "name": "📝 Admin Audit",
       "position": [
-        3560,
-        1620
+        3568,
+        1632
       ]
     },
     {
       "id": "p3owner-0001-4d01-9d01-900000000001",
       "name": "📖 Final State Recheck",
       "position": [
-        4040,
-        660
+        4048,
+        704
       ]
     },
     {
       "id": "p3owner-0002-4d02-9d02-900000000002",
       "name": "🧾 Final Ownership Veto",
       "position": [
-        4360,
-        660
+        4368,
+        704
       ]
     },
     {
       "id": "p3owner-0003-4d03-9d03-900000000003",
       "name": "🛑 Human Ownership Veto?",
       "position": [
-        4520,
-        660
+        4528,
+        704
       ]
     },
     {
       "id": "p3owner-0004-4d04-9d04-900000000004",
       "name": "💾 Log Ownership Veto",
       "position": [
-        4520,
-        980
+        4528,
+        1024
       ]
     },
     {
@@ -1553,7 +1550,7 @@
       "name": "🔎 Pre-Handoff?",
       "position": [
         5440,
-        700
+        736
       ]
     },
     {
@@ -1561,7 +1558,7 @@
       "name": "📖 Read Handoff Case",
       "position": [
         5440,
-        1320
+        1360
       ]
     },
     {
@@ -1569,7 +1566,7 @@
       "name": "🧾 Prepare Handoff Case",
       "position": [
         5600,
-        1320
+        1360
       ]
     },
     {
@@ -1577,7 +1574,7 @@
       "name": "💾 Upsert Handoff Case",
       "position": [
         5760,
-        1320
+        1360
       ]
     },
     {
@@ -1585,7 +1582,7 @@
       "name": "✅ Handoff Created?",
       "position": [
         5920,
-        1320
+        1360
       ]
     },
     {
@@ -1593,7 +1590,7 @@
       "name": "🧾 Restore Handoff Context",
       "position": [
         6080,
-        1220
+        1264
       ]
     },
     {
@@ -1608,15 +1605,15 @@
       "id": "p3handoff-0008-4d08-9d08-a00000000008",
       "name": "🧾 Handoff Action?",
       "position": [
-        2760,
-        2140
+        2768,
+        2144
       ]
     },
     {
       "id": "p3handoff-0009-4d09-9d09-a00000000009",
       "name": "📝 Update Handoff Case",
       "position": [
-        2920,
+        2928,
         2240
       ]
     },
@@ -1624,23 +1621,23 @@
       "id": "p4ctx-lease-20260817",
       "name": "🧾 Restore Turn Context After Lease",
       "position": [
-        3720,
-        660
+        3728,
+        704
       ]
     },
     {
       "id": "p4ctx-state-20260817",
       "name": "🧾 Restore Turn Context After State Recheck",
       "position": [
-        4200,
-        660
+        4208,
+        704
       ]
     },
     {
       "id": "8334829c-cb70-4143-9d90-7e601ceecc9c",
       "name": "🛡️ Sync Handoff Ownership",
       "position": [
-        3080,
+        3088,
         2240
       ]
     },
@@ -1648,8 +1645,8 @@
       "id": "c0a744b9-2e8f-4f34-b257-7590a2c42872",
       "name": "🗒️ 5 · Handoff & Observability",
       "position": [
-        4960,
-        0
+        4928,
+        -912
       ]
     }
   ],
@@ -1722,7 +1719,21 @@
     "estimatedCurveProximityFlags": 7,
     "estimatedCurveProximityLimitation": "Conservative generated estimate, not an exact n8n rendered Bezier collision result; accepted by explicit owner decision after objective improvement from 14 to 7.",
     "exactN8nBezierCrossingMetricAvailable": false,
-    "noExecutionAfterWrite": true
+    "noExecutionAfterWrite": true,
+    "executionOrderGuard": {
+      "executionOrder": "v1",
+      "rawTextPosition": [
+        -48,
+        592
+      ],
+      "hmacPosition": [
+        128,
+        736
+      ],
+      "rawTextRunsBeforeHmac": true,
+      "officialContract": "n8n executionOrder v1 orders branches by canvas position top-to-bottom"
+    },
+    "incidentRepairResult": "PASS_POSITION_ONLY_ORDER_FIX"
   },
   "evidencePaths": {
     "beforeWorkflow": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/before-workflow.json",
@@ -1741,7 +1752,10 @@
     "v3PostApplyVerification": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/post-apply-verification-v3.json",
     "v3Metrics": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-metrics-before-after.json",
     "v3PreviewPng": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-preview-v3.png",
-    "v3PreviewSvg": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-preview-v3.svg"
+    "v3PreviewSvg": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-preview-v3.svg",
+    "incidentLiveBefore": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-live-20260824.json",
+    "incidentLiveAfter": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-after-order-fix-20260824.json",
+    "incidentVerification": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-order-fix-verification-20260824.json"
   },
   "declarations": {
     "noSecrets": true,
@@ -1766,18 +1780,21 @@
     "v3AfterWorkflow": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/after-workflow-v3.json",
     "v3PostApplyVerification": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/post-apply-verification-v3.json",
     "v3ZoomToFitPreview": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-preview-v3.png",
-    "v3VectorPreview": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-preview-v3.svg"
+    "v3VectorPreview": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/layout-preview-v3.svg",
+    "incidentLiveBefore": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-live-20260824.json",
+    "incidentLiveAfter": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-after-order-fix-20260824.json",
+    "incidentVerification": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-order-fix-verification-20260824.json"
   },
   "latestV3Attempt": {
     "runId": "WA-GOLDEN-LAYOUT-20260824-V3",
     "date": "2026-08-24",
-    "status": "COMPLETE_LAYOUT_ONLY",
+    "status": "COMPLETE_LAYOUT_ONLY_WITH_EXECUTION_ORDER_GUARD",
     "goldenId": "2pCu0eK2LPUGQngX",
     "verifiedLiveVersionBefore": "e2f37db9-60b2-4fd8-9eb6-8999235426ae",
-    "verifiedLiveVersionAfter": "f8f8c785-c23b-4d3e-be4c-80e883fe7356",
+    "verifiedLiveVersionAfter": "d5cedcd4-86c3-420a-8e5d-fe99923cd741",
     "currentBaseline": "current live/manual layout read through n8n-local",
     "candidate": "V3-professional-zones",
-    "ownerDecision": "Apply the objectively improved V3 candidate while explicitly accepting the conservative seven curve-proximity estimate limitation.",
+    "ownerDecision": "V3 retained with one position-only execution-order correction: Raw→Text is above HMAC so n8n v1 branch scheduling preserves the required cross-branch dependency.",
     "layoutAlgorithm": {
       "name": "semantic-professional-zones-fixed-grid",
       "version": "3.0.0-owner-approved",
@@ -1889,6 +1906,69 @@
       "noPublish": true,
       "noActivationChange": true,
       "noProviderOrCustomerMutation": true,
+      "noPush": true
+    }
+  },
+  "latestIncident": {
+    "runId": "WA-GOLDEN-RAW-ORDER-INCIDENT-20260824",
+    "date": "2026-08-24",
+    "status": "POSITION_ONLY_FIX_APPLIED_RUNTIME_ACCEPTANCE_PENDING",
+    "symptom": "Incoming messages were acknowledged but produced no reply.",
+    "rootCause": "n8n executionOrder v1 schedules parallel branches by canvas position; Raw→Text was below HMAC, so Config + Parse Events read it before execution",
+    "executionEvidence": [
+      "7160135",
+      "7160616"
+    ],
+    "error": "Node '📦 Raw→Text' hasn't been executed",
+    "route": "Config + Parse Events → Route Events output 4 → Skip",
+    "versionBefore": "6fba655e-0c31-42d3-b998-8826e33247ba",
+    "versionAfter": "d5cedcd4-86c3-420a-8e5d-fe99923cd741",
+    "changedWorkflowFields": [
+      "nodes[8].position[1]"
+    ],
+    "serverMetadataChanged": [
+      "updatedAt",
+      "versionId",
+      "activeVersionId",
+      "versionCounter"
+    ],
+    "functionalFingerprintBefore": "6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823",
+    "functionalFingerprintAfter": "6b33445213347831610383ad9e987908a81c7d7653d5ae09fd324dabc99fe823",
+    "nonAllowlistedDiffs": [],
+    "validation": {
+      "valid": true,
+      "enabledNodes": 92,
+      "validConnections": 108,
+      "invalidConnections": 0,
+      "expressionsValidated": 277,
+      "errorCount": 0,
+      "warningCount": 0
+    },
+    "executionOrderGuard": {
+      "rawTextBefore": [
+        -48,
+        1024
+      ],
+      "rawTextAfter": [
+        -48,
+        592
+      ],
+      "hmac": [
+        128,
+        736
+      ]
+    },
+    "evidencePaths": {
+      "before": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-live-20260824.json",
+      "after": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-after-order-fix-20260824.json",
+      "verification": "tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-order-fix-verification-20260824.json"
+    },
+    "declarations": {
+      "noSecrets": true,
+      "noRawCustomerData": true,
+      "noExecutionTriggered": true,
+      "noPublishOperation": true,
+      "noActivationChange": true,
       "noPush": true
     }
   }
