@@ -1142,3 +1142,10 @@ no post-fix provider submission or final delivered/read correlation exists.
 - Meta review reason/outcome, sender device/app/session/network history, WABA/phone quality, provider/customer acceptance, credential/security audit fields blocked by permission, configuration freshness, and exactly-once external delivery remain `BLOCKED`, `UNPROVEN`, or `DEFERRED_NOT_CURRENT_SCOPE`.
 - Files changed by this run: this ledger only. No workflow, dependency, credential, token, Meta asset, provider, account, device, or customer state changed.
 - Local commit subject/hash: the subject is reported in the final handoff; Git cannot embed the final commit's own hash in the same commit. `NO_PUSH=true`.
+
+## GOLDEN_SINGLE_WORKFLOW_RELIABILITY_REMEDIATION_RESUME — `2026-08-26T15:34:20Z`
+
+- Fresh live readback: Golden `2pCu0eK2LPUGQngX`, version `2d45eef0-c3e5-4436-980d-31b2b35a56fe`, active `true`; 98 canvas items, 92 functional nodes, 108 validated connections, 277 expressions, and 8 `executeWorkflow` nodes. Draft and active readbacks match.
+- Result: `NO_CHANGE_BLOCKED`. The single technical blocker is the absence of a proven atomic claim primitive in the already-configured storage: `wa_dedupe` contains only `wamid` and `ts`, and the live Data Table node/docs provide separate existence/read and insert/update/upsert operations without a documented unique constraint, compare-and-set, or transaction. `wa_buffer` also has no claim-owner field, so concurrent buffer ownership cannot be proven.
+- No Golden update, child inlining, dependency change, manual execution, provider/customer send, publish, or activation change was performed. All 8 child-call nodes and old child workflow records remain untouched.
+- Validation was read-only (`valid=true`, 0 errors, 0 warnings). Duplicate, concurrency, and failure-injection fixtures were not run because no safe repair exists to test. `NO_PUSH=true`.
