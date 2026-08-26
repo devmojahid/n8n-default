@@ -1150,6 +1150,12 @@ no post-fix provider submission or final delivered/read correlation exists.
 - No Golden update, child inlining, dependency change, manual execution, provider/customer send, publish, or activation change was performed. All 8 child-call nodes and old child workflow records remain untouched.
 - Validation was read-only (`valid=true`, 0 errors, 0 warnings). Duplicate, concurrency, and failure-injection fixtures were not run because no safe repair exists to test. `NO_PUSH=true`.
 
+## GOLDEN_SINGLE_WORKFLOW_RELIABILITY_RESUME_3 — `2026-08-26`
+
+- Fresh targeted readback: Golden `2pCu0eK2LPUGQngX`, version `2d45eef0-c3e5-4436-980d-31b2b35a56fe`, active `true`; 8 `executeWorkflow` nodes remain.
+- Exact blocker: the already-configured n8n Data Table resources expose only separate match-based read/insert/update/upsert operations. `wa_dedupe` has only `wamid` and `ts`, with no proven unique/CAS/transactional claim; `wa_buffer` has no claim-owner field. Concurrent single ownership therefore cannot be guaranteed.
+- No Golden, child workflow, dependency, credential, provider, account, or customer state changed. No live send, publish, activation, or test execution occurred. `NO_PUSH=true`.
+
 ## GOLDEN_SINGLE_WORKFLOW_RELIABILITY_RESUME_2 — `2026-08-26`
 
 - Fresh targeted gate: Golden `2pCu0eK2LPUGQngX`, version `2d45eef0-c3e5-4436-980d-31b2b35a56fe`, active `true`, `8` `executeWorkflow` nodes remain.
