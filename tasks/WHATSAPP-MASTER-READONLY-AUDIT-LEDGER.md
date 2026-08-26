@@ -1104,3 +1104,41 @@ no post-fix provider submission or final delivered/read correlation exists.
 - One next action: owner supplies one bounded, redacted post-fix acceptance window and confirms the permitted language-continuity/state decision; then run C09–C12 plus the smallest C01–C08 regression set one message at a time and correlate provider status callbacks before changing any other workflow.
 - Local commit hash: recorded as the final repository `HEAD` in the handoff; Git cannot embed its own final hash without a second commit.
 - `NO_PUSH=true`.
+
+## GOLDEN_SINGLE_WORKFLOW_RELIABILITY_REMEDIATION — `2026-08-26`
+
+### Decision and scope
+
+- Target: `n8n-local` configured for `https://vibeacademy.cloud`; Golden `2pCu0eK2LPUGQngX`, `WA · Customer Automation Control Plane — v1.0.0 (CANDIDATE)`.
+- Fresh live version: `2d45eef0-c3e5-4436-980d-31b2b35a56fe`, version counter `59`; active `true` and archived `false`.
+- Final status: `NO_CHANGE_BLOCKED`. The Golden was not mutated because the required race-safe inbound claim and buffer ownership cannot be proven with the currently configured resources.
+- Direct screenshot facts remain owner-supplied: WhatsApp Business UI, `Account in review`, review requested `26 August 2026`, compliance/device check wording, typical result within 24 hours, and no stated cause, code, message ID, or n8n reference. This is review evidence, not proof of a ban or workflow cause.
+
+### Fresh baseline and repair gate
+
+| Metric | Before | After | Result |
+|---|---:|---:|---|
+| Canvas items | 98 | 98 | unchanged; no workflow write |
+| Enabled functional nodes | 92 | 92 | unchanged |
+| Sticky Notes | 6 | 6 | unchanged |
+| Validated connections | 108 | 108 | unchanged |
+| Validator expressions | 277 | 277 | unchanged |
+| `executeWorkflow` nodes | 8 | 8 | child-free target not reached |
+
+- Fresh validation was `valid=true`, `0` errors, and `0` warnings; this is structural evidence only.
+- `wa_dedupe` currently exposes only `wamid` and `ts`. The Golden performs a separate `rowNotExists` read and `insert`; current Data Table node/docs expose no unique constraint, compare-and-set, or atomic claim operation. This is `BLOCKED`, not a proven dedupe guarantee.
+- `wa_buffer` has no owner/claim column and uses read-unprocessed-rows followed by a later mark; `wa_customer_leases_p3` uses read/upsert without a documented atomic ownership primitive. Buffer ownership and concurrent lease safety are therefore also `BLOCKED`.
+- The sender and projection child contracts were read-only mapped. Sender behavior includes pacing/read-typing, cap/breaker/counter state, provider response validation, and failure logging; projection behavior includes Google Sheets append and projection-failure logging. Inlining was not attempted because the claim gate failed. Child workflows and the error workflow were not mutated.
+
+### Runtime evidence and test disposition
+
+- Fresh retained execution sample: 38 webhook parent executions, 16 parsed message events, and 22 status events. Repeated redacted `wamid` groups account for 9 extra parent executions; this is evidence of duplicate deliveries/processing risk, not proof of Meta account enforcement.
+- Six historical sender-child executions were observed as provider-accepted; one later parent path received `Workflow is not active and cannot be executed.` while the parent remained successful. This confirms an existing truthful-outcome defect in the current path; no injection or execution was run in this remediation.
+- Duplicate fixture, concurrent buffer fixture, failure-injection suite, isolation fixture, and C01–C12 rerun: `NOT_RUN` because the live repair was correctly blocked before any mutation or manual execution. No new provider/customer traffic was created.
+- Duplicate/claim guarantee: `UNPROVEN/BLOCKED`. Child elimination: `NOT ACHIEVED`. Outbound cardinality after repair: `NOT VERIFIED`. Live/provider/customer testing: `NOT_RUN`.
+
+### Unchanged external blockers and repository record
+
+- Meta review reason/outcome, sender device/app/session/network history, WABA/phone quality, provider/customer acceptance, credential/security audit fields blocked by permission, configuration freshness, and exactly-once external delivery remain `BLOCKED`, `UNPROVEN`, or `DEFERRED_NOT_CURRENT_SCOPE`.
+- Files changed by this run: this ledger only. No workflow, dependency, credential, token, Meta asset, provider, account, device, or customer state changed.
+- Local commit subject/hash: the subject is reported in the final handoff; Git cannot embed the final commit's own hash in the same commit. `NO_PUSH=true`.
