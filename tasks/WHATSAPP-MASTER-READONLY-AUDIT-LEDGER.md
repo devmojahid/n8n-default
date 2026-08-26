@@ -1149,3 +1149,9 @@ no post-fix provider submission or final delivered/read correlation exists.
 - Result: `NO_CHANGE_BLOCKED`. The single technical blocker is the absence of a proven atomic claim primitive in the already-configured storage: `wa_dedupe` contains only `wamid` and `ts`, and the live Data Table node/docs provide separate existence/read and insert/update/upsert operations without a documented unique constraint, compare-and-set, or transaction. `wa_buffer` also has no claim-owner field, so concurrent buffer ownership cannot be proven.
 - No Golden update, child inlining, dependency change, manual execution, provider/customer send, publish, or activation change was performed. All 8 child-call nodes and old child workflow records remain untouched.
 - Validation was read-only (`valid=true`, 0 errors, 0 warnings). Duplicate, concurrency, and failure-injection fixtures were not run because no safe repair exists to test. `NO_PUSH=true`.
+
+## GOLDEN_SINGLE_WORKFLOW_RELIABILITY_RESUME_2 — `2026-08-26`
+
+- Fresh targeted gate: Golden `2pCu0eK2LPUGQngX`, version `2d45eef0-c3e5-4436-980d-31b2b35a56fe`, active `true`, `8` `executeWorkflow` nodes remain.
+- Exact blocker: no already-configured race-safe atomic storage operation exists for the `wamid` claim and buffer-row ownership. The live Data Table API/node/docs expose match-based existence/read plus insert/update/upsert, while `wa_dedupe` has only `wamid`/`ts` and `wa_buffer` has no claim-owner field. Therefore `rowNotExists` + insert and read + later mark/upsert cannot prove single ownership under concurrency.
+- No workflow, child, dependency, credential, provider, account, or customer state changed. No live send, publish, activation, or test execution occurred. Canonical ledger only; `NO_PUSH=true`.
