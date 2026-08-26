@@ -995,3 +995,112 @@ Incident checklist:
 - [x] no push performed
 
 Production-readiness status was not changed by this incident repair.
+
+## TARGETED_C01_C12_REMEDIATION — `WA-GOLDEN-C01-C12-20260826T184238+0600`
+
+### Final status and scope
+
+- Run date/time: `2026-08-26 18:42:38` Asia/Dhaka.
+- Target instance: `n8n-local` → configured `https://vibeacademy.cloud`.
+- Golden: `2pCu0eK2LPUGQngX` — `WA · Customer Automation Control Plane — v1.0.0 (CANDIDATE)`.
+- Version before: `d5cedcd4-86c3-420a-8e5d-fe99923cd741`; version after: `2d45eef0-c3e5-4436-980d-31b2b35a56fe`; version counter `59`.
+- State before/after: active `true`; active/published pointer moved from `d5ced…` to `2d45…` when the already-active workflow was saved. No separate publish, activate, or deactivate operation was issued. The active readback contains the approved repair, so this is not reported as draft-only.
+- Scope result: `IMPLEMENTED_VALIDATED_OFFLINE_ONLY`; current post-fix customer acceptance remains `BLOCKED/UNRUN`.
+- `NO_PUSH=true`; no dependency workflow was mutated.
+
+### Before/after safety summary
+
+| Invariant | Before | After | Result |
+|---|---:|---:|---|
+| Canvas items | 98 | 98 | unchanged |
+| Enabled functional nodes | 92 | 92 | unchanged |
+| Valid connections | 108 | 108 | unchanged |
+| Validator expressions | 277 | 277 | unchanged |
+| Sticky notes | 6 | 6 | unchanged |
+| Raw-to-text position | `[-48,592]` | `[-48,592]` | unchanged |
+| Node IDs/types/type versions | baseline | baseline | unchanged |
+| Positions, credentials, topology, settings | baseline | baseline | unchanged |
+| Non-target core fingerprint | `b2c93398` | `b2c93398` | unchanged |
+
+The V3 layout functional fingerprint `6b334452…` is not used as an after-fix
+equality claim because this run intentionally changed the approved semantic Code
+node. The V3 visual/order invariant remains preserved. Exact pre-change rollback
+is `tasks/evidence/layout-only/WA-GOLDEN-LAYOUT-20260824/v3/incident-after-order-fix-20260824.json`, SHA-256 `7c19a1e822c6567ea95073e2bd46e1e0c9ac3e9e78ee107f47a8ca77368c8ae0`, and n8n-local history record `1018`.
+
+### Task counts
+
+These counts distinguish current acceptance from offline evidence; they are not
+claims that the current version was accepted by a customer.
+
+| Count | Value |
+|---|---:|
+| TOTAL | 12 |
+| PASS (current acceptance) | 0 |
+| FAIL (current acceptance) | 0 |
+| BLOCKED | 1 |
+| UNRUN (post-fix live/customer) | 12 |
+| OFFLINE_ONLY | 12 |
+| CUSTOMER_VISIBLE (supplied pre-fix observation) | 12 |
+| PROVIDER_VERIFIED (post-fix) | 0 |
+
+Initial supplied customer evidence remains `C09–C11 FAIL` and `C12 REGRESSION
+CONCERN`; C01–C08 were only apparent passes until rechecked against the current
+version. The pre-fix runtime sender executions reported `PROVIDER_ACCEPTED`, but
+no post-fix provider submission or final delivered/read correlation exists.
+
+### C01–C12 targeted matrix
+
+| Case | Expected | Actual in this run | Evidence | Status | Next action |
+|---|---|---|---|---|---|
+| C01 | Friendly Bangla greeting | Synthetic current-node greeting passed language/no-handoff assertions | offline fixture | OFFLINE_ONLY | one bounded live regression |
+| C02 | MojarSoft identity/business answer | Synthetic current-node English business answer passed | offline fixture | OFFLINE_ONLY | one bounded live regression |
+| C03 | Active approved product categories | Synthetic Bangla business answer passed | offline fixture | OFFLINE_ONLY | verify current approved source live |
+| C04 | Current opening hours | Synthetic Bangla answer passed | offline fixture | OFFLINE_ONLY | verify current approved source live |
+| C05 | Friday hours | Synthetic Bangla answer passed | offline fixture | OFFLINE_ONLY | verify current approved source live |
+| C06 | Outside-Dhaka delivery answer | Synthetic mixed-language answer passed | offline fixture | OFFLINE_ONLY | verify current approved source live |
+| C07 | Inside-Dhaka delivery answer | Synthetic mixed-language answer passed | offline fixture | OFFLINE_ONLY | verify current approved source live |
+| C08 | Payment methods | Synthetic mixed-language answer passed | offline fixture | OFFLINE_ONLY | verify full approved content live |
+| C09 | Approved return policy or safe unavailable clarification | `businessInfo` policy section is now source-readable; mixed Bangla policy fixture returned approved-policy action without queue text | offline fixture; pre-fix customer FAIL in `7251757` | OFFLINE_ONLY | bounded live customer proof |
+| C10 | No invention; no permanent handoff poisoning | deterministic unknown-behavior answer returned; `needs_human=false`; no internal queue wording | offline fixture; pre-fix customer FAIL in `7251809` | OFFLINE_ONLY | bounded live customer proof |
+| C11 | Active approved product list or safe unavailable clarification | deterministic active-catalog list returned from `Google Sheets:Products`; no handoff | offline fixture; pre-fix customer FAIL in `7251875` | OFFLINE_ONLY | bounded live customer proof |
+| C12 | Current-turn language/state continuity | safe non-handoff emoji greeting fixture passed, but mode was `OTHER_SUPPORTED` and durable prior-language state is absent from `wa_state` | offline partial; pre-fix customer concern in `7251947` | BLOCKED | approve a state-compatible continuity decision, then live test |
+
+### Fix and regression disposition
+
+| ID | Result | Evidence / exact scope |
+|---|---|---|
+| FIX-C09-POLICY-ROUTING | OFFLINE_ONLY | `🧾 Extract & Clean` reads the bounded `Returns / Refunds` section from the active `businessInfo` source, accepts only topic/number-safe model policy text, and returns a same-language safe clarification otherwise. |
+| FIX-C10-UNKNOWN-FALLBACK | OFFLINE_ONLY | Explicit unknown-answer questions receive a deterministic no-invention response and do not set `needs_human`; explicit human requests and unknown products retain the existing handoff behavior. |
+| FIX-C11-CATALOG-LIST | OFFLINE_ONLY | Catalog-list intent gets a deterministic list of active normalized Products rows; unavailable catalogs get a safe clarification; catalog prices are excluded from the unsupported-unknown numeric guard. |
+| FIX-C12-LANGUAGE-CONTINUITY | BLOCKED | Current Golden can preserve a language already present in the state envelope, but `wa_state` has no language column and this Golden-only task forbids table/dependency mutation. Emoji-only continuity is therefore not proven. |
+| FIX-HANDOFF-STATE-SCOPE | OFFLINE_ONLY | Handoff case key remains `handoff:<normalized customer key>`; only `needs_human=true` enters `🔎 Pre-Handoff?`; queued is not used as the Final Ownership Veto. Handoff recovery suite `33/33` passed. |
+| FIX-HANDOFF-ITEM-LINKING | NOT PROVEN | Current static scan found `114` `.first()` references, including `91` state/handoff/log-related references. C09–C12 each produced one current Winner/Extract item, but no multi-customer runtime proof exists; no broad rewrite was made. |
+| REG-C01-C08 | OFFLINE_ONLY | Exact current `🧾 Extract & Clean` fixture assertions `8/8` passed. |
+| REG-C09-C12 | OFFLINE_ONLY / BLOCKED for C12 continuity | Exact current-node fixture assertions `4/4` passed for routing/non-handoff criteria; C12 language continuity remains blocked. |
+| REG-HANDOFF-SAFETY | OFFLINE_ONLY | `test-handoff-recovery-final.mjs` `33/33`; `prompt4-context-continuity.mjs` `21/21`; `prompt4-systemic-contract.mjs` `32/32`; `test-prompt4-controls.mjs` `176/176`. |
+| REG-CUSTOMER-ISOLATION | OFFLINE_ONLY | Existing context/handoff suites cover separate-turn/customer isolation; no new live cross-customer acceptance was run. |
+
+### First divergence and changed Golden fields
+
+- First failing node: `🧾 Extract & Clean` (`f1a2b3c4-0059-4e59-9e59-400000000059`).
+- C09 root cause: `policyAnswer` searched `cfg.knowledge` only, while the active approved policy was in `cfg.businessInfo`; the hardcoded Bangla reply then failed the existing MIXED assertion and became `FALLBACK_HANDOFF`.
+- C11 root cause: `product_list` had no catalog-list renderer; it fell through the unmatched `productQuestion` handoff path.
+- C10 consequence: model uncertainty was allowed to remain a human-needed turn, so the existing queued case rendered its duplicate acknowledgement instead of a deterministic no-invention answer. This was a downstream state/rendering consequence, not proof that `HANDOFF_QUEUED` owns the customer.
+- Changed Golden fields only: `🧾 Extract & Clean.parameters.jsCode`; 11 strict find/replace patches. Added source-section policy lookup, unknown-answer routing, active catalog-list rendering, product-intent recognition, catalog numeric-guard exemption, MIXED-language acceptance for a supported same-turn script, and `catalog_list_answered` output. No node, connection, position, credential, setting, sticky note, Data Table, or dependency changed.
+
+### Validation and runtime evidence
+
+- Pre-write validation: `valid=true`, `92` enabled nodes, `108` valid connections, `277` expressions, `0` errors, `0` warnings.
+- Post-write validation: `valid=true`, `92` enabled nodes, `108` valid connections, `277` expressions, `0` errors, `0` warnings.
+- Exact post-write readback: saved and active reads contain the tested Code body; non-target core hash and all V3 layout/order invariants match.
+- Offline current-node fixture: `12/12` assertions passed; C12 assertion covers only safe non-handoff output, not language continuity.
+- Existing relevant suites: `35/35`, `33/33`, `9/9`, `21/21`, `32/32`, and `176/176` passed; all are offline/synthetic evidence and had no provider side effects.
+- No post-write Golden execution exists. The latest listed Golden webhook execution `7257467` stopped before the `12:37:21Z` write; it is not post-fix evidence.
+- Provider/customer: no customer or provider send was initiated by this run. Supplied screenshots and executions `7251757`, `7251809`, `7251875`, `7251947` remain pre-fix customer/runtime evidence; their sender children were only `PROVIDER_ACCEPTED`, not final delivered/read proof. Operator notification and operator-to-customer reply remain NOT PROVEN.
+
+### Blockers and one next action
+
+- Blockers: no bounded post-fix live-test start/end window or fresh send authorization was supplied; C12 durable language continuity requires a state-compatible decision outside the current `wa_state` schema; existing `.first()` and operator-reply limitations remain unchanged.
+- One next action: owner supplies one bounded, redacted post-fix acceptance window and confirms the permitted language-continuity/state decision; then run C09–C12 plus the smallest C01–C08 regression set one message at a time and correlate provider status callbacks before changing any other workflow.
+- Local commit hash: recorded as the final repository `HEAD` in the handoff; Git cannot embed its own final hash without a second commit.
+- `NO_PUSH=true`.
