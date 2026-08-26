@@ -1161,3 +1161,9 @@ no post-fix provider submission or final delivered/read correlation exists.
 - Fresh targeted gate: Golden `2pCu0eK2LPUGQngX`, version `2d45eef0-c3e5-4436-980d-31b2b35a56fe`, active `true`, `8` `executeWorkflow` nodes remain.
 - Exact blocker: no already-configured race-safe atomic storage operation exists for the `wamid` claim and buffer-row ownership. The live Data Table API/node/docs expose match-based existence/read plus insert/update/upsert, while `wa_dedupe` has only `wamid`/`ts` and `wa_buffer` has no claim-owner field. Therefore `rowNotExists` + insert and read + later mark/upsert cannot prove single ownership under concurrency.
 - No workflow, child, dependency, credential, provider, account, or customer state changed. No live send, publish, activation, or test execution occurred. Canonical ledger only; `NO_PUSH=true`.
+
+## GOLDEN_SINGLE_WORKFLOW_TRANSACTIONAL_DB_GATE — `2026-08-26T16:35:40Z`
+
+- Fresh target readback: Golden `2pCu0eK2LPUGQngX`, version `2d45eef0-c3e5-4436-980d-31b2b35a56fe`, active `true`, with 8 `executeWorkflow` nodes; validation remains `valid=true`.
+- Exact missing mechanism: an n8n-reachable, project-approved transactional database endpoint/credential with a proven unique or compare-and-set schema for the inbox (`wamid`) and buffer ownership. The repository PostgreSQL artifact is disposable isolated staging only; current release evidence says no remote endpoint or project credential is available, the live Golden contains no database node, and credential enumeration returns HTTP 403.
+- No Golden or child workflow change was made; no live send, publish, activation, dependency, credential, provider, account, or customer state changed. `NO_PUSH=true`.
