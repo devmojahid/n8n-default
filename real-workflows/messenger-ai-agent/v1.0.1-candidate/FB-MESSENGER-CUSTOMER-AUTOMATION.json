@@ -1,5 +1,11 @@
 {
+  "updatedAt": "2026-08-28T07:07:50.983Z",
+  "createdAt": "2026-08-27T17:52:51.869Z",
+  "id": "Y2PjUf1n7qsvk8VW",
   "name": "FB Messenger · Customer Automation Control Plane — v1.0.1 (CANDIDATE)",
+  "description": null,
+  "active": false,
+  "isArchived": false,
   "nodes": [
     {
       "id": "3e7d660d-09ac-4393-b248-ff637945b5a2",
@@ -38,39 +44,6 @@
         "encoding": "hex"
       },
       "onError": "continueRegularOutput"
-    },
-    {
-      "id": "88dbaf8b-199d-4127-b4a6-8f552ee40e1f",
-      "name": "03 · Read Verify Digest",
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        -100,
-        220
-      ],
-      "parameters": {
-        "resource": "row",
-        "operation": "get",
-        "dataTableId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "B1fxIalYyWzk4zkk",
-          "cachedResultName": "wa_config_cache"
-        },
-        "matchType": "allConditions",
-        "filters": {
-          "conditions": [
-            {
-              "keyName": "key",
-              "condition": "eq",
-              "keyValue": "messengerVerifyTokenHmac"
-            }
-          ]
-        },
-        "returnAll": true
-      },
-      "alwaysOutputData": true,
-      "onError": "stopWorkflow"
     },
     {
       "id": "beaae506-560d-4fbc-bf72-1f5b830325d9",
@@ -256,33 +229,6 @@
       "onError": "stopWorkflow"
     },
     {
-      "id": "43272a92-2a11-4287-99fc-57d318c70bd0",
-      "name": "13 · Load Shared Config",
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        1100,
-        540
-      ],
-      "parameters": {
-        "resource": "row",
-        "operation": "get",
-        "dataTableId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "B1fxIalYyWzk4zkk",
-          "cachedResultName": "wa_config_cache"
-        },
-        "matchType": "allConditions",
-        "filters": {
-          "conditions": []
-        },
-        "returnAll": true
-      },
-      "alwaysOutputData": true,
-      "onError": "stopWorkflow"
-    },
-    {
       "id": "dc4d2b33-e7fc-4fb9-ac64-7142ef5f4381",
       "name": "14 · Expand Messenger Events",
       "type": "n8n-nodes-base.code",
@@ -293,7 +239,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "\nconst allHooks = $('01 · Messenger Webhook').all();\nconst hook = allHooks.find((item) => item && item.json && item.json.body) || allHooks.find((item) => item && item.json) || {json:{}};\nconst body = hook.json && hook.json.body && typeof hook.json.body === 'object' ? hook.json.body : (hook.json || {});\nconst defaults = {botOn:true,messengerOn:false,messengerPageId:'',messengerGraphApiVersion:'',messengerAdminPsid:'',\n  messengerWebhookPath:'fb-messenger-v1',config_snapshot_status:'LEGACY_FALLBACK',config_version:'legacy-unpinned',\n  config_snapshot_id:'legacy-unpinned',context_contract_version:'MESSENGER-TURN-CONTEXT-1',defaultLanguage:'auto',\n  maxReplyChars:900,memoryWindow:12,typingIndicatorOn:true,markReadOn:true,quickRepliesOn:true,spamFilterOn:true,\n  adminCommandsOn:true,escalationOn:true,confidenceThreshold:0.5,messagingWindowHours:24,\n  minReplyDelaySeconds:0,maxReplyDelaySeconds:0,leaseSeconds:300};\nconst cfg = {...defaults};\nlet snapshot = null; let quickReplies=[]; let knowledge=[]; let products=[]; let override='';\nconst direct={};\nfor (const item of $input.all()) {\n  const row=item.json || {}; const key=String(row.key || '').trim();\n  if (key==='__config_snapshot') { try {snapshot=JSON.parse(String(row.value || ''));} catch {} continue; }\n  if (key==='__quick_replies') { try {quickReplies=JSON.parse(String(row.value || ''));} catch {} continue; }\n  if (key==='__knowledge') { try {knowledge=JSON.parse(String(row.value || ''));} catch {} continue; }\n  if (key==='__products') { try {const p=JSON.parse(String(row.value || ''));products=Array.isArray(p)?p:(Array.isArray(p.products)?p.products:[]);} catch {} continue; }\n  if (key==='__messengerBotOnOverride') {override=String(row.value || '').trim().toLowerCase();continue;}\n  if (!key || key.startsWith('__')) continue;\n  if (row.value !== undefined && row.value !== null && String(row.value).trim()!=='') direct[key]=String(row.value).trim();\n}\nif (snapshot && snapshot.schema==='wa_config_snapshot' && Number(snapshot.schema_version)===1 && snapshot.config_version\n  && snapshot.domains && snapshot.domains.config && Array.isArray(snapshot.domains.quick_replies)\n  && Array.isArray(snapshot.domains.knowledge) && Array.isArray(snapshot.domains.products)) {\n  Object.assign(cfg,snapshot.domains.config); quickReplies=snapshot.domains.quick_replies;\n  knowledge=snapshot.domains.knowledge; products=snapshot.domains.products;\n  cfg.config_version=String(snapshot.config_version); cfg.config_snapshot_id=String(snapshot.config_version);\n  cfg.config_snapshot_status='ACTIVE_SNAPSHOT';\n}\nObject.assign(cfg,direct);\nfor (const key of ['botOn','messengerOn','typingIndicatorOn','markReadOn','quickRepliesOn','spamFilterOn','adminCommandsOn','escalationOn'])\n  cfg[key]=String(cfg[key]).toLowerCase()==='true';\nif (override==='true' || override==='false') cfg.messengerOn=override==='true';\ncfg.messengerPageId=String(cfg.messengerPageId || '').trim();\ncfg.messengerGraphApiVersion=String(cfg.messengerGraphApiVersion || '').trim();\ncfg.messengerAdminPsid=String(cfg.messengerAdminPsid || '').trim();\ncfg.config_version=String(cfg.config_version || 'legacy-unpinned');\ncfg.config_snapshot_id=String(cfg.config_snapshot_id || cfg.config_version);\ncfg.quickReplies=Array.isArray(quickReplies)?quickReplies:[];\ncfg.knowledge=Array.isArray(knowledge)?knowledge:[];\ncfg.products=Array.isArray(products)?products.filter((p)=>p && p.active!==false && p.id && p.name):[];\ncfg.messengerVerifyTokenHmac='';\nconst trace=()=> 'mtr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,10);\nconst safe=(value,max=512)=>{const s=String(value ?? '').trim();return s && s.length<=max && !/[\\u0000-\\u001F\\u007F]/.test(s)?s:'';};\nconst keyFor=(page,value)=>'messenger:' + page + ':' + value;\nif (cfg.config_snapshot_status!=='ACTIVE_SNAPSHOT')\n  return [{json:{channel:'messenger',event_kind:'config_error',error_code:'CONFIG_SNAPSHOT_UNAVAILABLE',config_version:cfg.config_version,\n    config_snapshot_status:cfg.config_snapshot_status,config_snapshot_id:cfg.config_snapshot_id,trace_id:trace()}}];\nif (!cfg.messengerPageId)\n  return [{json:{channel:'messenger',event_kind:'config_error',error_code:'MESSENGER_PAGE_ID_NOT_CONFIGURED',config_version:cfg.config_version,\n    config_snapshot_status:cfg.config_snapshot_status,config_snapshot_id:cfg.config_snapshot_id,trace_id:trace()}}];\nif (!body || body.object!=='page' || !Array.isArray(body.entry))\n  return [{json:{channel:'messenger',event_kind:'unsupported',unsupported_reason:'OBJECT_NOT_PAGE_OR_ENTRY_NOT_ARRAY',\n    config_version:cfg.config_version,config_snapshot_status:cfg.config_snapshot_status,config_snapshot_id:cfg.config_snapshot_id,trace_id:trace()}}];\nconst out=[]; let sequence=0;\nfor (const entry of body.entry) {\n  const entryPage=safe(entry && entry.id,160);\n  for (const event of Array.isArray(entry.messaging)?entry.messaging:[]) {\n    sequence++;\n    const msg=event && event.message && typeof event.message==='object'?event.message:{};\n    const delivery=event && event.delivery && typeof event.delivery==='object'?event.delivery:null;\n    const read=event && event.read && typeof event.read==='object'?event.read:null;\n    const echo=msg.is_echo===true; const statusEvent=Boolean(delivery || read);\n    const page=safe(statusEvent || echo ? event.sender && event.sender.id : event.recipient && event.recipient.id,160) || entryPage;\n    const psid=safe(statusEvent || echo ? event.recipient && event.recipient.id : event.sender && event.sender.id,160);\n    const timestamp=event && event.timestamp!==undefined?String(event.timestamp):'';\n    const postback=event && event.postback && typeof event.postback==='object'?event.postback:{};\n    const quick=msg.quick_reply && typeof msg.quick_reply==='object'?msg.quick_reply:{};\n    const kind=msg.mid?'message':postback.payload?'postback':delivery?'delivery':read?'read':'other';\n    const rawId=safe(msg.mid || postback.mid,512) || ('ts-' + (timestamp || 'unknown') + '-' + kind + '-' + sequence);\n    const eventKey=keyFor(page || 'unknown',rawId);\n    if (!page || !psid) {out.push({json:{channel:'messenger',event_kind:'unsupported',unsupported_reason:'MISSING_PAGE_OR_PSID',\n      page_id:page,psid,event_key:eventKey,trace_id:trace(),config_version:cfg.config_version}});continue;}\n    if (page!==cfg.messengerPageId) {out.push({json:{channel:'messenger',event_kind:'unsupported',unsupported_reason:'PAGE_ID_NOT_ALLOWLISTED',\n      page_id:page,psid,event_key:eventKey,trace_id:trace(),config_version:cfg.config_version}});continue;}\n    const common={channel:'messenger',page_id:page,psid,wa_id:keyFor(page,psid),cfg,config_version:cfg.config_version,\n      config_snapshot_status:cfg.config_snapshot_status,config_snapshot_id:cfg.config_snapshot_id,\n      context_contract_version:'MESSENGER-TURN-CONTEXT-1',event_timestamp:timestamp};\n    if (delivery && Array.isArray(delivery.mids)) {\n      for (const raw of delivery.mids.map((v)=>safe(v,512)).filter(Boolean)) {\n        const statusKey=keyFor(page,raw); out.push({json:{...common,event_kind:'status',status:'delivered',\n          provider_message_id:statusKey,provider_message_id_raw:raw,event_id:raw,event_key:statusKey,wamid:statusKey,\n          recipient_id:psid,recipient_key:keyFor(page,psid),trace_id:trace(),current_turn_id:'status_' + raw}});\n      } continue;\n    }\n    if (read) {\n      const raw=safe(read.watermark,160) || ('watermark-' + timestamp); const statusKey=keyFor(page,raw);\n      out.push({json:{...common,event_kind:'status',status:'read',provider_message_id:statusKey,provider_message_id_raw:raw,\n        event_id:raw,event_key:statusKey,wamid:statusKey,recipient_id:psid,recipient_key:keyFor(page,psid),\n        trace_id:trace(),current_turn_id:'status_' + raw}}); continue;\n    }\n    if (echo) {out.push({json:{...common,event_kind:'owner_echo',event_id:rawId,event_key:eventKey,\n      provider_message_id:eventKey,trace_id:trace(),current_turn_id:'echo_' + rawId}});continue;}\n    const attachmentCount=Array.isArray(msg.attachments)?msg.attachments.length:0;\n    const text=safe(msg.text || postback.title || quick.payload || '',4000);\n    const traceId=trace(); const customerKey=keyFor(page,psid);\n    out.push({json:{...common,event_kind:'customer_message',event_type:kind,event_id:rawId,mid:rawId,event_key:eventKey,\n      customer_key:customerKey,wamid:eventKey,name:'',message_type:text?'text':attachmentCount?'attachment':'unsupported',\n      attachment_count:attachmentCount,user_text:text,current_turn_text:text,timestamp,trace_id:traceId,\n      current_turn_id:'turn_' + traceId,business_scope_key:'business:current',recipient_key:customerKey,\n      turn_context:{channel:'messenger',page_id:page,psid,customer_key:customerKey,event_key:eventKey,trace_id:traceId,\n        current_turn_id:'turn_' + traceId,config_version:cfg.config_version,config_snapshot_status:cfg.config_snapshot_status,\n        config_snapshot_id:cfg.config_snapshot_id,context_contract_version:'MESSENGER-TURN-CONTEXT-1'}}});\n  }\n}\nreturn out.length?out:[{json:{channel:'messenger',event_kind:'unsupported',unsupported_reason:'NO_MESSAGING_EVENTS',config_version:cfg.config_version,trace_id:trace()}}];\n"
+        "jsCode": "const allHooks = $('01 · Messenger Webhook').all();\nconst hook = allHooks.find((item) => item && item.json && item.json.body) || allHooks.find((item) => item && item.json) || {json:{}};\nconst body = hook.json && hook.json.body && typeof hook.json.body === 'object' ? hook.json.body : (hook.json || {});\nconst MESSENGER_SHEET_ID = '1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac';\nconst defaults = {botOn:true,messengerOn:false,messengerPageId:'',messengerGraphApiVersion:'',messengerAdminPsid:'',\n  messengerWebhookPath:'fb-messenger-v1',config_snapshot_status:'UNAVAILABLE',config_version:'messenger-sheet-v1',\n  config_snapshot_id:'messenger-sheet-v1',context_contract_version:'MESSENGER-TURN-CONTEXT-1',defaultLanguage:'auto',\n  maxReplyChars:900,memoryWindow:12,typingIndicatorOn:true,markReadOn:true,quickRepliesOn:true,spamFilterOn:true,\n  adminCommandsOn:true,escalationOn:true,confidenceThreshold:0.5,messagingWindowHours:24,\n  minReplyDelaySeconds:0,maxReplyDelaySeconds:0,leaseSeconds:300,sheetId:MESSENGER_SHEET_ID};\nconst cfg = {...defaults};\nconst direct = {};\nconst configRows = $('13a · Read Messenger Config').all().map((item) => item.json || {});\nconst quickRows = $('13b · Read Messenger Quick Replies').all().map((item) => item.json || {});\nconst knowledgeRows = $('13c · Read Messenger Knowledge').all().map((item) => item.json || {});\nconst productRows = $('13d · Read Messenger Products').all().map((item) => item.json || {});\nconst overrideRows = $('13 · Read Messenger Override').all().map((item) => item.json || {});\nconst sensitiveConfigKey = /(?:secret|password|access[_-]?token|api[_-]?key)/i;\nfor (const row of configRows) {\n  const key = String(row.key || '').trim();\n  if (!key || key.startsWith('__') || key === 'sheetId' || sensitiveConfigKey.test(key)) continue;\n  if (row.value !== undefined && row.value !== null && String(row.value).trim() !== '') direct[key] = String(row.value).trim();\n}\nconst packedBusinessInfo = String(direct.businessName || '').trim();\nif (!String(direct.businessInfo || '').trim() && /Business Name:|Products\\s*\\/\\s*Services:/i.test(packedBusinessInfo)) {\n  const nameMatch = packedBusinessInfo.match(/^Business Name:\\s*([^\\r\\n]+)/im);\n  direct.businessInfo = packedBusinessInfo;\n  if (nameMatch && nameMatch[1]) direct.businessName = nameMatch[1].trim();\n}\nObject.assign(cfg, direct);\nfor (const key of ['botOn','messengerOn','typingIndicatorOn','markReadOn','quickRepliesOn','spamFilterOn','adminCommandsOn','escalationOn'])\n  cfg[key] = String(cfg[key]).toLowerCase() === 'true';\nconst override = overrideRows.find((row) => String(row.key || '').trim() === '__messengerBotOnOverride');\nconst overrideValue = String(override && override.value || '').trim().toLowerCase();\nif (overrideValue === 'true' || overrideValue === 'false') cfg.messengerOn = overrideValue === 'true';\ncfg.messengerPageId = String(cfg.messengerPageId || '').trim();\ncfg.messengerGraphApiVersion = String(cfg.messengerGraphApiVersion || '').trim();\ncfg.messengerAdminPsid = String(cfg.messengerAdminPsid || '').trim();\ncfg.config_version = String(cfg.config_version || cfg.configVersion || 'messenger-sheet-v1').trim();\ncfg.config_snapshot_id = String(cfg.config_snapshot_id || ('messenger-sheet:' + cfg.config_version)).trim();\ncfg.config_snapshot_status = 'ACTIVE_LIVE_SHEET';\ncfg.sheetId = MESSENGER_SHEET_ID;\ncfg.quickReplies = quickRows.filter((row) => String(row.id || row.trigger_phrases || row.reply_text || '').trim() !== '');\ncfg.knowledge = knowledgeRows.filter((row) => String(row.question || row.answer || '').trim() !== '');\ncfg.products = productRows.filter((row) => row && (String(row.id || '').trim() !== '' || String(row.name || '').trim() !== ''));\ncfg.messengerVerifyTokenHmac = '';\nconst trace=()=> 'mtr_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,10);\nconst safe=(value,max=512)=>{const s=String(value ?? '').trim();return s && s.length<=max && !/[\\u0000-\\u001F\\u007F]/.test(s)?s:'';};\nconst keyFor=(page,value)=>'messenger:' + page + ':' + value;\nif (!Object.keys(direct).length)\n  return [{json:{channel:'messenger',event_kind:'config_error',error_code:'MESSENGER_CONFIG_SHEET_EMPTY',\n    config_version:cfg.config_version,config_snapshot_status:cfg.config_snapshot_status,config_snapshot_id:cfg.config_snapshot_id,trace_id:trace()}}];\nif (!cfg.messengerPageId)\n  return [{json:{channel:'messenger',event_kind:'config_error',error_code:'MESSENGER_PAGE_ID_NOT_CONFIGURED',config_version:cfg.config_version,\n    config_snapshot_status:cfg.config_snapshot_status,config_snapshot_id:cfg.config_snapshot_id,trace_id:trace()}}];\nif (!body || body.object!=='page' || !Array.isArray(body.entry))\n  return [{json:{channel:'messenger',event_kind:'unsupported',unsupported_reason:'OBJECT_NOT_PAGE_OR_ENTRY_NOT_ARRAY',\n    config_version:cfg.config_version,config_snapshot_status:cfg.config_snapshot_status,config_snapshot_id:cfg.config_snapshot_id,trace_id:trace()}}];\nconst out=[]; let sequence=0;\nfor (const entry of body.entry) {\n  const entryPage=safe(entry && entry.id,160);\n  for (const event of Array.isArray(entry.messaging)?entry.messaging:[]) {\n    sequence++;\n    const msg=event && event.message && typeof event.message==='object'?event.message:{};\n    const delivery=event && event.delivery && typeof event.delivery==='object'?event.delivery:null;\n    const read=event && event.read && typeof event.read==='object'?event.read:null;\n    const echo=msg.is_echo===true; const statusEvent=Boolean(delivery || read);\n    const page=safe(statusEvent || echo ? event.sender && event.sender.id : event.recipient && event.recipient.id,160) || entryPage;\n    const psid=safe(statusEvent || echo ? event.recipient && event.recipient.id : event.sender && event.sender.id,160);\n    const timestamp=event && event.timestamp!==undefined?String(event.timestamp):'';\n    const postback=event && event.postback && typeof event.postback==='object'?event.postback:{};\n    const quick=msg.quick_reply && typeof msg.quick_reply==='object'?msg.quick_reply:{};\n    const kind=msg.mid?'message':postback.payload?'postback':delivery?'delivery':read?'read':'other';\n    const rawId=safe(msg.mid || postback.mid,512) || ('ts-' + (timestamp || 'unknown') + '-' + kind + '-' + sequence);\n    const eventKey=keyFor(page || 'unknown',rawId);\n    if (!page || !psid) {out.push({json:{channel:'messenger',event_kind:'unsupported',unsupported_reason:'MISSING_PAGE_OR_PSID',\n      page_id:page,psid,event_key:eventKey,trace_id:trace(),config_version:cfg.config_version}});continue;}\n    if (page!==cfg.messengerPageId) {out.push({json:{channel:'messenger',event_kind:'unsupported',unsupported_reason:'PAGE_ID_NOT_ALLOWLISTED',\n      page_id:page,psid,event_key:eventKey,trace_id:trace(),config_version:cfg.config_version}});continue;}\n    const common={channel:'messenger',page_id:page,psid,wa_id:keyFor(page,psid),cfg,config_version:cfg.config_version,\n      config_snapshot_status:cfg.config_snapshot_status,config_snapshot_id:cfg.config_snapshot_id,\n      context_contract_version:'MESSENGER-TURN-CONTEXT-1',event_timestamp:timestamp};\n    if (delivery && Array.isArray(delivery.mids)) {\n      for (const raw of delivery.mids.map((v)=>safe(v,512)).filter(Boolean)) {\n        const statusKey=keyFor(page,raw); out.push({json:{...common,event_kind:'status',status:'delivered',\n          provider_message_id:statusKey,provider_message_id_raw:raw,event_id:raw,event_key:statusKey,wamid:statusKey,\n          recipient_id:psid,recipient_key:keyFor(page,psid),trace_id:trace(),current_turn_id:'status_' + raw}});\n      } continue;\n    }\n    if (read) {\n      const raw=safe(read.watermark,160) || ('watermark-' + timestamp); const statusKey=keyFor(page,raw);\n      out.push({json:{...common,event_kind:'status',status:'read',provider_message_id:statusKey,provider_message_id_raw:raw,\n        event_id:raw,event_key:statusKey,wamid:statusKey,recipient_id:psid,recipient_key:keyFor(page,psid),\n        trace_id:trace(),current_turn_id:'status_' + raw}}); continue;\n    }\n    if (echo) {out.push({json:{...common,event_kind:'owner_echo',event_id:rawId,event_key:eventKey,\n      provider_message_id:eventKey,trace_id:trace(),current_turn_id:'echo_' + rawId}});continue;}\n    const attachmentCount=Array.isArray(msg.attachments)?msg.attachments.length:0;\n    const text=safe(msg.text || postback.title || quick.payload || '',4000);\n    const traceId=trace(); const customerKey=keyFor(page,psid);\n    out.push({json:{...common,event_kind:'customer_message',event_type:kind,event_id:rawId,mid:rawId,event_key:eventKey,\n      customer_key:customerKey,wamid:eventKey, message_type:text?'text':attachmentCount?'attachment':'unsupported',\n      attachment_count:attachmentCount,user_text:text,current_turn_text:text,timestamp,trace_id:traceId,\n      current_turn_id:'turn_' + traceId,business_scope_key:'business:current',recipient_key:customerKey,\n      turn_context:{channel:'messenger',page_id:page,psid,customer_key:customerKey,event_key:eventKey,trace_id:traceId,\n        current_turn_id:'turn_' + traceId,config_version:cfg.config_version,config_snapshot_status:cfg.config_snapshot_status,\n        config_snapshot_id:cfg.config_snapshot_id,context_contract_version:'MESSENGER-TURN-CONTEXT-1'}}});\n  }\n}\nreturn out.length?out:[{json:{channel:'messenger',event_kind:'unsupported',unsupported_reason:'NO_MESSAGING_EVENTS',config_version:cfg.config_version,trace_id:trace()}}];"
       },
       "onError": "stopWorkflow"
     },
@@ -1565,7 +1511,8 @@
         "documentId": {
           "__rl": true,
           "mode": "id",
-          "value": "={{ ($json.cfg && $json.cfg.sheetId) || $json.sheetId || '' }}"
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
         },
         "sheetName": {
           "__rl": true,
@@ -1592,7 +1539,8 @@
         },
         "options": {
           "timeout": 15000,
-          "cellFormat": "USER_ENTERED"
+          "cellFormat": "USER_ENTERED",
+          "valueInputMode": "USER_ENTERED"
         }
       },
       "credentials": {
@@ -1651,7 +1599,8 @@
         "documentId": {
           "__rl": true,
           "mode": "id",
-          "value": "={{ ($json.cfg && $json.cfg.sheetId) || $json.sheetId || '' }}"
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
         },
         "sheetName": {
           "__rl": true,
@@ -1676,7 +1625,8 @@
         },
         "options": {
           "timeout": 15000,
-          "cellFormat": "USER_ENTERED"
+          "cellFormat": "USER_ENTERED",
+          "valueInputMode": "USER_ENTERED"
         }
       },
       "credentials": {
@@ -1712,7 +1662,7 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "workflow_name": "FB Messenger · Customer Automation Control Plane — v1.0.0 (CANDIDATE)",
+            "workflow_name": "FB Messenger · Customer Automation Control Plane — v1.0.1 (CANDIDATE)",
             "node": "50 · Send Messenger Reply",
             "error_message": "={{ $json.provider_error_message || 'PROVIDER_SEND_FAILED' }}",
             "execution_id": "={{ $execution.id }}",
@@ -1811,7 +1761,7 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "workflow_name": "FB Messenger · Customer Automation Control Plane — v1.0.0 (CANDIDATE)",
+            "workflow_name": "FB Messenger · Customer Automation Control Plane — v1.0.1 (CANDIDATE)",
             "node": "14 · Expand Messenger Events",
             "error_message": "={{ $json.unsupported_reason || 'UNSUPPORTED_MESSENGER_EVENT' }}",
             "execution_id": "={{ $execution.id }}",
@@ -1849,7 +1799,7 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "workflow_name": "FB Messenger · Customer Automation Control Plane — v1.0.0 (CANDIDATE)",
+            "workflow_name": "FB Messenger · Customer Automation Control Plane — v1.0.1 (CANDIDATE)",
             "node": "14 · Expand Messenger Events",
             "error_message": "={{ $json.error_code || 'CONFIG_SNAPSHOT_UNAVAILABLE' }}",
             "execution_id": "={{ $execution.id }}",
@@ -3506,6 +3456,294 @@
         "jsCode": "\nconst source=$('94a · Restore Messenger Typing Context').all().map((item)=>item.json || {});\nreturn source.map((j)=>({json:{...j,send_context_restored:true}}));\n"
       },
       "onError": "stopWorkflow"
+    },
+    {
+      "id": "07495ca9-d043-45f9-bd1b-8f105c59d6c5",
+      "name": "03 · Read Messenger Verify Config",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -100,
+        220
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config",
+          "cachedResultName": "Config"
+        },
+        "options": {
+          "dataStructure": "object",
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically",
+              "readRowsUntil": "lastRowInSheet"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          },
+          "returnFirstMatch": true
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "key",
+              "lookupValue": "messengerVerifyTokenHmac"
+            }
+          ]
+        },
+        "combineFilters": "AND"
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "stopWorkflow",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "4e662643-3069-4ce9-b862-4d0db493cc8f",
+      "name": "13 · Read Messenger Override",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        1340
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "condition": "eq",
+              "keyValue": "__messengerBotOnOverride"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "onError": "stopWorkflow",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "fb5689fa-f4aa-4211-8bc3-01c68f4a6e71",
+      "name": "13a · Read Messenger Config",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1320,
+        1340
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config",
+          "cachedResultName": "Config"
+        },
+        "options": {
+          "dataStructure": "object",
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically",
+              "readRowsUntil": "lastRowInSheet"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "stopWorkflow",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "5917159b-9e69-46c0-983c-0280a1e47cda",
+      "name": "13b · Read Messenger Quick Replies",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1540,
+        1340
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Quick_Replies",
+          "cachedResultName": "Quick_Replies"
+        },
+        "options": {
+          "dataStructure": "object",
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically",
+              "readRowsUntil": "lastRowInSheet"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "stopWorkflow",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "78fa4bef-d851-46b5-969f-16a6e951ee93",
+      "name": "13c · Read Messenger Knowledge",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1760,
+        1340
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Knowledge",
+          "cachedResultName": "Knowledge"
+        },
+        "options": {
+          "dataStructure": "object",
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically",
+              "readRowsUntil": "lastRowInSheet"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "stopWorkflow",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "5d0f18eb-c7c2-43fc-9988-329f54da45ba",
+      "name": "13d · Read Messenger Products",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1980,
+        1340
+      ],
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Products",
+          "cachedResultName": "Products"
+        },
+        "options": {
+          "dataStructure": "object",
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically",
+              "readRowsUntil": "lastRowInSheet"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "stopWorkflow",
+      "alwaysOutputData": true
     }
   ],
   "connections": {
@@ -3521,28 +3759,6 @@
         [
           {
             "node": "08 · Messenger POST HMAC",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "02 · Messenger Verify HMAC": {
-      "main": [
-        [
-          {
-            "node": "03 · Read Verify Digest",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "03 · Read Verify Digest": {
-      "main": [
-        [
-          {
-            "node": "04 · Evaluate GET Verification",
             "type": "main",
             "index": 0
           }
@@ -3612,28 +3828,6 @@
         [
           {
             "node": "12 · Respond POST 401",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "11 · Respond POST 200": {
-      "main": [
-        [
-          {
-            "node": "13 · Load Shared Config",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "13 · Load Shared Config": {
-      "main": [
-        [
-          {
-            "node": "14 · Expand Messenger Events",
             "type": "main",
             "index": 0
           }
@@ -4751,6 +4945,94 @@
           }
         ]
       ]
+    },
+    "02 · Messenger Verify HMAC": {
+      "main": [
+        [
+          {
+            "node": "03 · Read Messenger Verify Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 · Read Messenger Verify Config": {
+      "main": [
+        [
+          {
+            "node": "04 · Evaluate GET Verification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11 · Respond POST 200": {
+      "main": [
+        [
+          {
+            "node": "13 · Read Messenger Override",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13 · Read Messenger Override": {
+      "main": [
+        [
+          {
+            "node": "13a · Read Messenger Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13a · Read Messenger Config": {
+      "main": [
+        [
+          {
+            "node": "13b · Read Messenger Quick Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13b · Read Messenger Quick Replies": {
+      "main": [
+        [
+          {
+            "node": "13c · Read Messenger Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13c · Read Messenger Knowledge": {
+      "main": [
+        [
+          {
+            "node": "13d · Read Messenger Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "13d · Read Messenger Products": {
+      "main": [
+        [
+          {
+            "node": "14 · Expand Messenger Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
@@ -4760,15 +5042,34 @@
     "saveDataSuccessExecution": "all",
     "saveManualExecutions": true
   },
-  "active": false,
-  "id": "Y2PjUf1n7qsvk8VW",
-  "versionId": "f7b27880-c454-4803-a611-d23502248895",
-  "activeVersionId": null,
-  "versionCounter": 17,
-  "createdAt": "2026-08-27T17:52:51.869Z",
-  "updatedAt": "2026-08-27T18:57:40.516Z",
-  "description": null,
-  "isArchived": false,
+  "staticData": null,
   "meta": null,
+  "nodeGroups": [],
+  "pinData": null,
+  "versionId": "72dfe0e4-5a1b-401c-837d-084294122ca1",
+  "activeVersionId": null,
+  "versionCounter": 19,
+  "triggerCount": 0,
+  "sourceWorkflowId": null,
+  "shared": [
+    {
+      "updatedAt": "2026-08-27T17:52:51.869Z",
+      "createdAt": "2026-08-27T17:52:51.869Z",
+      "role": "workflow:owner",
+      "workflowId": "Y2PjUf1n7qsvk8VW",
+      "projectId": "j9SlAImLtvq8EKYJ",
+      "project": {
+        "updatedAt": "2026-06-29T10:36:33.249Z",
+        "createdAt": "2026-06-29T10:35:34.599Z",
+        "id": "j9SlAImLtvq8EKYJ",
+        "name": "Parvez Hasan <parvez.ph903@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "9140f2e6-0828-426a-bf3d-056dc0753524"
+      }
+    }
+  ],
   "tags": []
 }

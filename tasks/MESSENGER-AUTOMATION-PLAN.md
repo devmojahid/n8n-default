@@ -1,9 +1,9 @@
 # Facebook Messenger Automation — Canonical Build and Handoff Tracker
 
-Last updated: 2026-08-28 01:20:27 +06
+Last updated: 2026-08-28 13:08:47 +06
 Branch: main
-Pre-final repository HEAD before the focused commit: 1b77f85
-Focused commit subject: feat(messenger): complete v1.0.1 parity candidate
+Pre-migration repository HEAD: f5acef5
+Focused commit subject: feat(messenger): isolate v1.0.1 on Facebook workbook
 NO_PUSH: true
 
 This is the only canonical Messenger tracker. The project-directory plan pointer, the user-supplied v1.0.1 planning documents, and historical exports are comparison/context material; they are not additional ledgers or operational workflows.
@@ -26,6 +26,8 @@ Important conflicts were not merged silently:
 
 - The live WhatsApp Golden readback is 171 graph nodes, 202 valid edges, and zero child/PostgreSQL nodes. A stale untracked WhatsApp export reported 98 nodes and eight child calls; the live readback wins and the stale export was not staged.
 - The existing Messenger tracker and v1.0.0 README recorded a clean validation result. Fresh strict validation found the v1.0.0 delay-type error, so those old claims are superseded here.
+- The supplied Facebook workbook is a separate source workbook from the WhatsApp workbook. Its screenshots show the workbook ID and tab IDs; the candidate now selects the named tabs from that Facebook workbook directly. The private workbook and complete headers still require owner confirmation through the n8n Google credential.
+- The shared `wa_config_cache` remains WhatsApp-owned. Messenger reads only its explicitly scoped `__messengerBotOnOverride` row and does not consume or change the WhatsApp `sheetId` or `__botOnOverride` rows.
 - Meta developer pages were rate-limited during research. The official Meta Messenger Webhooks and Messenger Platform Postman collections were used for the current contract; no community workaround overrode official behavior.
 - Context7 resolved `/n8n-io/n8n-docs`. A Meta Context7 resolution was not relied on for vendor truth.
 
@@ -70,13 +72,13 @@ Important conflicts were not merged silently:
 
 - ID: `Y2PjUf1n7qsvk8VW` (new n8n-generated ID)
 - Name: `FB Messenger · Customer Automation Control Plane — v1.0.1 (CANDIDATE)`
-- Draft version: `f7b27880-c454-4803-a611-d23502248895`
+- Draft version: `72dfe0e4-5a1b-401c-837d-084294122ca1`
 - Active: `false`; active version: `null`; unpublished.
-- Full graph: 107 nodes, all enabled; 131 valid connections; 87 connection sources.
+- Full graph: 111 nodes, all enabled; 135 valid connections; 91 connection sources.
 - Execute Workflow/child calls: 0.
 - PostgreSQL/database/queue/Redis nodes: 0.
 - Webhook: multiple-method `01 · Messenger Webhook`, path `fb-messenger-v1`, raw body enabled, response-node mode.
-- Strict n8n-local validation: `valid=true`, 0 errors, 131 valid connections, 227 expressions, 47 non-fatal recommendations.
+- Strict n8n-local validation: `valid=true`, 0 errors, 135 valid connections, 225 expressions, 48 non-fatal recommendations.
 - Runtime-profile validation: `valid=true`, 0 errors, 0 warnings.
 - Versioned export: [v1.0.1 workflow JSON](../real-workflows/messenger-ai-agent/v1.0.1-candidate/FB-MESSENGER-CUSTOMER-AUTOMATION.json)
 - Candidate README: [v1.0.1 README](../real-workflows/messenger-ai-agent/v1.0.1-candidate/README.md)
@@ -85,14 +87,18 @@ The strict recommendations are dispositioned, not hidden: Code-node throw notice
 
 ## 5. Shared contracts and storage
 
-The candidate reuses the existing Google Sheet and existing n8n Data Tables. No new Sheet, tab, database, queue, Redis store, custom API, or credential was created.
+The candidate uses the supplied Facebook workbook for Messenger merchant configuration, knowledge/catalog context, and Messenger logging, while retaining the existing approved n8n Data Tables for lightweight runtime state. No new Sheet, database, queue, Redis store, custom API, or credential was created.
 
-- Sheet contract inspected: Config, Quick_Replies, Knowledge, Products, Conversations_Log, and Leads with existing headers.
+- Facebook workbook ID configured in all sheet-dependent nodes: `1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac`.
+- Direct Facebook workbook reads: `03 · Read Messenger Verify Config` and `13a`–`13d` for `Config`, `Quick_Replies`, `Knowledge`, and `Products`.
+- Direct Facebook workbook writes: `56 · Log Conversation` to `Conversations_Log` and `58 · Save Lead` to `Leads`; both use explicit `USER_ENTERED` value input and `onError=stopWorkflow`.
+- All five Facebook workbook reads (`03`, `13a`–`13d`) use `onError=stopWorkflow`; a missing/private sheet cannot silently become an empty successful context.
+- The screenshots prove the workbook title, ID, and visible tabs/headers for the supplied workbook. Private credential access and every row-1 header must be confirmed by the owner before acceptance. The visible compatibility headers include `Config: key,value,description` and `Conversations_Log: timestamp,wa_id,name,direction,kind,content,intent,language,tier,handled_by`.
 - Existing Data Tables reused: `wa_dedupe`, `wa_buffer`, `wa_state`, `wa_customer_leases_p3`, `wa_provider_context_p4`, `wa_errors`, `wa_config_cache`, `wa_handoffs`, `wa_message_status`, `wa_alert_events_p3`, `wa_admin_audit_p3`, and `wa_admin_confirmations_p3`.
-- Existing compatible credential references remain by name only: `messenger-mybiz-bot`, `OpenAI account 156`, and the Google Sheets account. Secret values were not read or stored.
+- `wa_config_cache` is not redirected. Messenger reads only the scoped `__messengerBotOnOverride` row; WhatsApp `sheetId`, `__botOnOverride`, and other WhatsApp cache rows remain untouched.
+- Existing compatible credential references remain by name only: `messenger-mybiz-bot`, `OpenAI account 156`, and `Google Sheets account`. Secret values were not read or stored. The Google credential must be granted access to the separate Facebook workbook.
 - AI wiring remains visible: Messenger prompt to AI Agent, OpenAI model links, memory link, structured-output parser, and parser utility model.
-- Messenger keys are channel-qualified: `messenger:<page_id>:<psid>` for customers and `messenger:<page_id>:<mid>` for events/provider IDs. Legacy `wa_id`/`wamid` columns carry only those qualified compatibility values.
-- The candidate keeps Messenger configuration separate from WhatsApp configuration, including `__messengerBotOnOverride`; it does not consume `__botOnOverride` as a Messenger switch.
+- Messenger keys are channel-qualified: `messenger:<page_id>:<psid>` for customers and `messenger:<page_id>:<mid>` for events/provider IDs. The Facebook workbook’s legacy `wa_id`/`wamid` headers carry only those qualified compatibility values, never WhatsApp phone identities.
 
 ## 6. Graph implementation zones
 
@@ -104,7 +110,7 @@ The existing v1.0.0 visual layout was preserved. New nodes are placed in bounded
 | 02 Raw-body signature | `07`–`11`: binary raw-body HMAC-SHA256, header comparison, fast acknowledgement, invalid-signature stop |
 | 03 Expansion/identity | `14`: every entry and messaging event expanded independently; customer, Page, status, echo, postback, attachment, and unsupported classification |
 | 04 Dedupe/burst/lease | `16`–`18`, `20`, `66`–`73`, `76`–`82`: duplicate no-op, bounded buffer/debounce/drain/winner, channel-qualified lease and release |
-| 05 Config/Sheet | `03`, `13`, `19`, `56`, `58`: active snapshot, existing Sheet context, AI prompt, conversation/lead logging |
+| 05 Config/Sheet | `03`, `13a`–`13d`, `19`, `56`, `58`: direct Facebook workbook reads/logging; only the scoped Messenger override comes from the existing runtime table |
 | 06 State/admin/handoff | `21`–`24`, `26`–`36`, `83`–`89`, `101`–`104`: state, opt-out, admin confirmation/audit, operator separation, collision checks, case lifecycle |
 | 07 Deterministic layer | `74`, `75`: configured greetings/Quick Replies, product/list/price/stock, FAQ/policy, clarification before LLM |
 | 08 AI | `37`, `42`, `43`: compatible Agent/model/memory/parser, current-turn prompt, output safety and human classification |
@@ -123,10 +129,10 @@ The existing v1.0.0 visual layout was preserved. New nodes are placed in bounded
 | Reply optimization | CHANNEL_ADAPTED | Messenger Quick Replies, mark-seen, typing on/off, bounded delay, deterministic-before-AI, one logical send |
 | Follow-up/engagement | DEFERRED_BY_REFERENCE_SCOPE | No proven live WhatsApp proactive behavior; no scheduler/polling/proactive sender added |
 | Automation controls | CHANNEL_ADAPTED | Messenger-specific global/customer switches, opt-out, admin confirmation, pause/resume, state keys |
-| Business training | PARITY_IMPLEMENTED | Existing Config, Quick_Replies, Knowledge, Products, business/tone/language values reused |
+| Business training | CHANNEL_ADAPTED | Facebook workbook `Config`, `Quick_Replies`, `Knowledge`, and `Products` are read directly; business/tone/language values remain Sheet-driven |
 | Setup/security/infrastructure | OWNER_ACTION_REQUIRED | GET/POST gates are built; dedicated Messenger App Secret, Page configuration, and Meta subscription remain owner setup |
 | Account safety | CHANNEL_ADAPTED | Window/policy gate, bounded delay, no generic retry, provider ID checks, explicit failure paths |
-| Storage/customization | CHANNEL_ADAPTED | Existing Sheet/Data Tables and compatible AI references reused; Data Table concurrency boundary explicitly recorded |
+| Storage/customization | CHANNEL_ADAPTED | Separate Facebook workbook is the Messenger merchant source; existing Data Tables/runtime AI references remain shared-compatible and channel-qualified; concurrency boundary explicitly recorded |
 
 ## 8. Known gap disposition
 
@@ -142,7 +148,7 @@ The existing v1.0.0 visual layout was preserved. New nodes are placed in bounded
 | M-PAR-008 Messenger send/policy guard | OWNER_ACTION_REQUIRED | `25`, `44`, `46`–`50`, `94`; current Page/PSID envelope, 24-hour/window guard, typing, one attempt built; live credentials/Meta acceptance remain |
 | M-PAR-009 Media decision | DEFERRED_BY_REFERENCE_SCOPE | `14` explicit attachment/unsupported classification; no speculative download/send |
 | M-PAR-010 Follow-up/proactive decision | DEFERRED_BY_REFERENCE_SCOPE | No scheduler, polling worker, or proactive sender; reference behavior not proven |
-| M-PAR-011 State/config/Sheet parity | IMPLEMENTED_AND_VALIDATED_OFFLINE | `03`, `13`, `21`, `22`, `66`–`82`, qualified keys and existing tables; no new source of truth |
+| M-PAR-011 State/config/Sheet parity | READY_FOR_BOUNDED_OWNER_ACCEPTANCE | `03`, `13a`–`13d`, `21`, `22`, `56`, `58`, `66`–`82`; direct Facebook workbook source/logging, scoped runtime override, qualified keys, and existing tables read back. Private credential access and full headers require owner confirmation. |
 | M-PAR-012 Error/observability parity | IMPLEMENTED_AND_VALIDATED_OFFLINE | Explicit config/signature/unsupported/no-send/provider/status/error routes; errors stop or persist visibly; no error child workflow |
 
 ## 9. Messenger contract implemented
@@ -187,10 +193,10 @@ The existing v1.0.0 visual layout was preserved. New nodes are placed in bounded
 
 ### Structural/static
 
-- Candidate full readback: PASS, 107/107 enabled, 131 valid edges, zero missing critical targets, zero duplicate names.
-- Strict n8n-local validation: PASS, valid=true, errors=0; 47 non-fatal recommendations dispositioned in Section 4.
+- Candidate full readback: PASS, 111/111 enabled, 135 valid edges, 91 connection sources, zero missing critical targets, zero duplicate names.
+- Strict n8n-local validation: PASS, valid=true, errors=0; 48 non-fatal recommendations dispositioned in Section 4.
 - Runtime-profile validation: PASS, valid=true, errors=0, warnings=0.
-- Candidate has zero Execute Workflow/child references, zero PostgreSQL/database/queue/Redis nodes, zero `.first()` calls, no raw secret literal, no WhatsApp `phone_number_id`/`messaging_product` outbound fields, no critical orphans.
+- Candidate has zero Execute Workflow/child references, zero PostgreSQL/database/queue/Redis nodes, zero `.first()` calls, no raw secret literal, no WhatsApp `phone_number_id`/`messaging_product` outbound fields, no critical orphans. All seven Google Sheets nodes point to the supplied Facebook workbook ID; no old WhatsApp sheet ID is present in the candidate export.
 - AI model/memory/parser links and key branch destinations read back.
 - Code syntax check: PASS, 34/34 candidate Code-node bodies passed `node --check`.
 - Graphify update: PASS, completed after artifact writes.
@@ -241,20 +247,25 @@ No fixture called Meta, n8n provider HTTP side effects, Page subscriptions, or c
 | MSG-012 Candidate export and README | IMPLEMENTED_AND_VALIDATED_OFFLINE | [v1.0.1 JSON](../real-workflows/messenger-ai-agent/v1.0.1-candidate/FB-MESSENGER-CUSTOMER-AUTOMATION.json), [README](../real-workflows/messenger-ai-agent/v1.0.1-candidate/README.md) |
 | MSG-013 Independent post-build release review | IMPLEMENTED_AND_VALIDATED_OFFLINE | Fresh candidate/WhatsApp readback; all static critical checks pass; owner gates remain |
 | MSG-014 Dedicated credential/Page/Meta acceptance | OWNER_ACTION_REQUIRED | Exact owner steps in Section 12 |
-| MSG-015 Focused local commit/no push | READY_FOR_BOUNDED_OWNER_ACCEPTANCE | Subject fixed; commit hash is reported at handoff; no push |
+| MSG-015 Focused local commit/no push | IMPLEMENTED_AND_VALIDATED_OFFLINE | Focused Facebook-workbook migration commit is the handoff commit; exact hash is reported in the final response; no push |
+| MSG-016 Facebook workbook isolation migration | IMPLEMENTED_AND_VALIDATED_OFFLINE | `03`, `13a`–`13d`, `14`, `56`, `58`; all seven Google Sheets nodes read back with the supplied Facebook workbook ID, explicit `stopWorkflow`, and v1.0.1 diagnostics; candidate remains inactive |
+| MSG-017 Facebook workbook access/header contract | OWNER_ACTION_REQUIRED | The private workbook could not be authenticated through the available probe/connector; owner must grant `Google Sheets account` access and confirm tabs/row-1 headers before acceptance |
 
 ## 12. Exact owner actions before bounded acceptance
 
 1. Close or hard-refresh any stale n8n workflow-editor tab before opening the candidate. Do not let an old editor overwrite the API-saved draft.
-2. Configure a dedicated Messenger App Secret through the approved current n8n credential/secret mechanism and bind it only to `02 · Messenger Verify HMAC` and `08 · Messenger POST HMAC`. Do not reuse the WhatsApp App Secret. The current credential-management endpoint was not available for safe creation, so no credential was guessed.
-3. Privately derive the lowercase 64-character HMAC-SHA256 digest for the Meta verify token with that App Secret. Store only the digest/configuration in the approved existing Config/cache contract; never store the raw verify token in the workflow, Sheet, logs, Git, screenshots, or chat.
-4. Configure and sync the existing Config source with `messengerOn`, `messengerPageId`, `messengerGraphApiVersion`, `messengerWebhookPath=fb-messenger-v1`, `messengerAdminPsid`, and approved timing/window values. Keep `messengerOn=false` until acceptance.
-5. Confirm `messenger-mybiz-bot` is the approved Page access-token credential, with the Page messaging task/permissions required by the current Meta contract. Do not paste or expose the token.
-6. Confirm the current supported Graph API version at acceptance time; the candidate reads the configured value and does not silently assume a current version.
-7. Confirm the callback URL in the n8n UI for path `fb-messenger-v1`. The health readback reported base `https://vibeacademy.cloud`; the expected URL is that verified base plus `/webhook/fb-messenger-v1`, subject to owner confirmation.
-8. Complete Meta callback verification and subscribe the intended Page to the required Messenger webhook fields using the private verify token.
-9. Provide one approved test PSID, bounded date/time window, operator destination, and owner approval for real sends. Test GET verification and POST event handling separately.
-10. After setup, re-read the inactive candidate, validate again, and publish/activate only under explicit owner approval. Verify provider acceptance, delivery/read status, customer result, handoff, opt-out, and rollback behavior. Do not modify WhatsApp.
+2. Share the separate Facebook workbook with the Google account behind `Google Sheets account` with edit access. Confirm the tabs `Config`, `Quick_Replies`, `Knowledge`, `Products`, `Conversations_Log`, and `Leads` exist.
+3. Confirm the row-1 headers before testing: `Config` = `key,value,description`; `Quick_Replies` = `id,trigger_phrases,match_type,reply_text,language,active`; `Knowledge` = `question,answer,keywords,category,active`; `Products` = `id,name,price,currency,description,image_urls,stock,category,active`; `Conversations_Log` = `timestamp,wa_id,name,direction,kind,content,intent,language,tier,handled_by`; `Leads` = `timestamp,wa_id,name,contact,intent,score,tier,notes`. Adapt only if the live contract proves a different header set and update the mappings together.
+4. Remove any raw `verifyToken`, App Secret, Page access token, or other secret from the Facebook Config sheet. Keep only the approved verify-token digest/configuration key; never place raw secrets in the workflow, Sheet, logs, Git, screenshots, or chat.
+5. Configure a dedicated Messenger App Secret through the approved current n8n credential/secret mechanism and bind it only to `02 · Messenger Verify HMAC` and `08 · Messenger POST HMAC`. Do not reuse the WhatsApp App Secret. The current credential-management endpoint was not available for safe creation, so no credential was guessed.
+6. Privately derive the lowercase 64-character HMAC-SHA256 digest for the Meta verify token with that App Secret and store only the digest/configuration in the approved Facebook Config contract.
+7. Configure the Facebook Config source with `messengerOn`, `messengerPageId`, `messengerGraphApiVersion`, `messengerWebhookPath=fb-messenger-v1`, `messengerAdminPsid`, and approved timing/window values. Keep `messengerOn=false` until acceptance.
+8. Confirm `messenger-mybiz-bot` is the approved Page access-token credential, with the Page messaging task/permissions required by the current Meta contract. Do not paste or expose the token.
+9. Confirm the current supported Graph API version at acceptance time; the candidate reads the configured value and does not silently assume a current version.
+10. Confirm the callback URL in the n8n UI for path `fb-messenger-v1`. The health readback reported base `https://vibeacademy.cloud`; the expected URL is that verified base plus `/webhook/fb-messenger-v1`, subject to owner confirmation.
+11. Complete Meta callback verification and subscribe the intended Page to the required Messenger webhook fields using the private verify token.
+12. Provide one approved test PSID, bounded date/time window, operator destination, and owner approval for real sends. Test GET verification and POST event handling separately.
+13. After setup, re-read the inactive candidate, validate again, and publish/activate only under explicit owner approval. Verify provider acceptance, delivery/read status, customer result, handoff, opt-out, and rollback behavior. Do not modify WhatsApp.
 
 ## 13. Guarantee and acceptance boundary
 
@@ -271,10 +282,10 @@ ALL_IN_SCOPE_TASKS_CLOSED — READY_FOR_BOUNDED_OWNER_ACCEPTANCE
 This means the safe repository work, single-workflow implementation, live structural readback, offline fixtures, exports, and tracker are complete. It does not mean production acceptance or customer delivery has been proven.
 
 - Candidate: `Y2PjUf1n7qsvk8VW`
-- Version: v1.0.1 candidate, draft `f7b27880-c454-4803-a611-d23502248895`
+- Version: v1.0.1 candidate, draft `72dfe0e4-5a1b-401c-837d-084294122ca1`
 - State: inactive/unpublished
-- Graph: 107 enabled nodes, 131 valid connections
-- Commit: `feat(messenger): complete v1.0.1 parity candidate` (exact final hash in the handoff)
+- Graph: 111 enabled nodes, 135 valid connections
+- Commit: `feat(messenger): isolate v1.0.1 on Facebook workbook` (exact final hash in the handoff)
 - Push: none
 
 ## 15. Official/current sources consulted
@@ -291,8 +302,11 @@ This means the safe repository work, single-workflow implementation, live struct
 - n8n error handling: https://docs.n8n.io/build/flow-logic/handle-errors-gracefully
 - n8n save/publish: https://docs.n8n.io/build/understand-workflows/save-and-publish-workflows
 - n8n MCP reference: https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-server-tools-reference
+- Google Sheets API concepts and workbook/tab IDs: https://developers.google.com/workspace/sheets/api/guides/concepts
+- Google Sheets value input options: https://developers.google.com/workspace/sheets/api/reference/rest/v4/ValueInputOption
+- Google Sheets append values: https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/append
 - Context7 library: `/n8n-io/n8n-docs`
 
 ## 16. Next-session handoff
 
-Read this tracker first, then the v1.0.1 README/export and current live candidate. Confirm owner credential/config/Page setup, re-read and validate, then run one bounded approved acceptance. Keep the candidate inactive until approval. Do not create another Messenger workflow or tracker. Never touch `2pCu0eK2LPUGQngX`.
+Read this tracker first, then the v1.0.1 README/export and current live candidate. Confirm Facebook workbook access and headers, configure owner credentials/Config/Page setup, re-read and validate, then run one bounded approved acceptance. Keep the candidate inactive until approval. Do not create another Messenger workflow or tracker. Never touch `2pCu0eK2LPUGQngX`.
