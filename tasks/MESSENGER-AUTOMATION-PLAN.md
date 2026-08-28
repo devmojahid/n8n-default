@@ -1,9 +1,9 @@
 # Facebook Messenger Automation — Canonical Build and Handoff Tracker
 
-Last updated: 2026-08-28 13:08:47 +06
+Last updated: 2026-08-28 15:49:09 +06
 Branch: main
 Pre-migration repository HEAD: f5acef5
-Focused commit subject: feat(messenger): isolate v1.0.1 on Facebook workbook
+Focused commit subject: fix(messenger): remove WhatsApp HMAC credential binding (`HEAD`)
 NO_PUSH: true
 
 This is the only canonical Messenger tracker. The project-directory plan pointer, the user-supplied v1.0.1 planning documents, and historical exports are comparison/context material; they are not additional ledgers or operational workflows.
@@ -72,7 +72,7 @@ Important conflicts were not merged silently:
 
 - ID: `Y2PjUf1n7qsvk8VW` (new n8n-generated ID)
 - Name: `FB Messenger · Customer Automation Control Plane — v1.0.1 (CANDIDATE)`
-- Draft version: `72dfe0e4-5a1b-401c-837d-084294122ca1`
+- Draft version: `06aeaed8-444d-418f-9244-7b8494fb4126`
 - Active: `false`; active version: `null`; unpublished.
 - Full graph: 111 nodes, all enabled; 135 valid connections; 91 connection sources.
 - Execute Workflow/child calls: 0.
@@ -96,7 +96,7 @@ The candidate uses the supplied Facebook workbook for Messenger merchant configu
 - The screenshots prove the workbook title, ID, and visible tabs/headers for the supplied workbook. Private credential access and every row-1 header must be confirmed by the owner before acceptance. The visible compatibility headers include `Config: key,value,description` and `Conversations_Log: timestamp,wa_id,name,direction,kind,content,intent,language,tier,handled_by`.
 - Existing Data Tables reused: `wa_dedupe`, `wa_buffer`, `wa_state`, `wa_customer_leases_p3`, `wa_provider_context_p4`, `wa_errors`, `wa_config_cache`, `wa_handoffs`, `wa_message_status`, `wa_alert_events_p3`, `wa_admin_audit_p3`, and `wa_admin_confirmations_p3`.
 - `wa_config_cache` is not redirected. Messenger reads only the scoped `__messengerBotOnOverride` row; WhatsApp `sheetId`, `__botOnOverride`, and other WhatsApp cache rows remain untouched.
-- Existing compatible credential references remain by name only: `messenger-mybiz-bot`, `OpenAI account 156`, and `Google Sheets account`. Secret values were not read or stored. The Google credential must be granted access to the separate Facebook workbook.
+- Existing compatible credential references remain by name only: `messenger-mybiz-bot`, `OpenAI account 156`, and `Google Sheets account`. The previously saved `WhatsApp App Secret` reference was removed from both Messenger HMAC nodes; no secret value was read or stored. The owner must bind a dedicated Messenger Crypto credential and grant the Google credential access to the separate Facebook workbook.
 - AI wiring remains visible: Messenger prompt to AI Agent, OpenAI model links, memory link, structured-output parser, and parser utility model.
 - Messenger keys are channel-qualified: `messenger:<page_id>:<psid>` for customers and `messenger:<page_id>:<mid>` for events/provider IDs. The Facebook workbook’s legacy `wa_id`/`wamid` headers carry only those qualified compatibility values, never WhatsApp phone identities.
 
@@ -247,9 +247,10 @@ No fixture called Meta, n8n provider HTTP side effects, Page subscriptions, or c
 | MSG-012 Candidate export and README | IMPLEMENTED_AND_VALIDATED_OFFLINE | [v1.0.1 JSON](../real-workflows/messenger-ai-agent/v1.0.1-candidate/FB-MESSENGER-CUSTOMER-AUTOMATION.json), [README](../real-workflows/messenger-ai-agent/v1.0.1-candidate/README.md) |
 | MSG-013 Independent post-build release review | IMPLEMENTED_AND_VALIDATED_OFFLINE | Fresh candidate/WhatsApp readback; all static critical checks pass; owner gates remain |
 | MSG-014 Dedicated credential/Page/Meta acceptance | OWNER_ACTION_REQUIRED | Exact owner steps in Section 12 |
-| MSG-015 Focused local commit/no push | IMPLEMENTED_AND_VALIDATED_OFFLINE | Focused Facebook-workbook migration commit is the handoff commit; exact hash is reported in the final response; no push |
+| MSG-015 Focused local commit/no push | IMPLEMENTED_AND_VALIDATED_OFFLINE | Focused Facebook-workbook migration plus candidate-only HMAC isolation are committed locally at `HEAD` with subject `fix(messenger): remove WhatsApp HMAC credential binding`; no push |
 | MSG-016 Facebook workbook isolation migration | IMPLEMENTED_AND_VALIDATED_OFFLINE | `03`, `13a`–`13d`, `14`, `56`, `58`; all seven Google Sheets nodes read back with the supplied Facebook workbook ID, explicit `stopWorkflow`, and v1.0.1 diagnostics; candidate remains inactive |
 | MSG-017 Facebook workbook access/header contract | OWNER_ACTION_REQUIRED | The private workbook could not be authenticated through the available probe/connector; owner must grant `Google Sheets account` access and confirm tabs/row-1 headers before acceptance |
+| MSG-018 Messenger HMAC credential isolation repair | IMPLEMENTED_AND_VALIDATED_OFFLINE | Live filtered readback after candidate-only update confirms both `02 · Messenger Verify HMAC` and `08 · Messenger POST HMAC` have no WhatsApp credential reference; strict/runtime validation remain valid; owner must bind a dedicated Messenger Crypto credential |
 
 ## 12. Exact owner actions before bounded acceptance
 
@@ -273,7 +274,7 @@ No fixture called Meta, n8n provider HTTP side effects, Page subscriptions, or c
 - The recorded guarantee is `BEST_EFFORT_NOT_EXACTLY_ONCE`. The workflow does not claim exactly-once delivery, zero loss, perfect concurrent ownership, or 100% production proof.
 - Provider accepted, provider delivered/read, n8n green execution, and customer acceptance remain separate facts.
 - Media and proactive/follow-up behavior are intentionally deferred by reference scope.
-- No live Meta credential, Page subscription, customer message, provider response, or customer acceptance was obtained in this session.
+- No Messenger App Secret credential was created or read, and no live Page subscription, customer message, provider response, or customer acceptance was obtained in this session. The incorrect WhatsApp credential reference was removed from the Messenger candidate only.
 
 ## 14. Final release decision
 
@@ -282,10 +283,10 @@ ALL_IN_SCOPE_TASKS_CLOSED — READY_FOR_BOUNDED_OWNER_ACCEPTANCE
 This means the safe repository work, single-workflow implementation, live structural readback, offline fixtures, exports, and tracker are complete. It does not mean production acceptance or customer delivery has been proven.
 
 - Candidate: `Y2PjUf1n7qsvk8VW`
-- Version: v1.0.1 candidate, draft `72dfe0e4-5a1b-401c-837d-084294122ca1`
+- Version: v1.0.1 candidate, draft `06aeaed8-444d-418f-9244-7b8494fb4126`
 - State: inactive/unpublished
 - Graph: 111 enabled nodes, 135 valid connections
-- Commit: `feat(messenger): isolate v1.0.1 on Facebook workbook` (exact final hash in the handoff)
+- Commit: `fix(messenger): remove WhatsApp HMAC credential binding` (`HEAD`; exact hash is reported in the handoff)
 - Push: none
 
 ## 15. Official/current sources consulted

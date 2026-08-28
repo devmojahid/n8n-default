@@ -38,7 +38,7 @@ Messenger outbound data uses Page ID and PSID. WhatsApp phone-number transport f
 - Offline contract fixtures: 35/35 assertions passed, including GET verification, raw-byte HMAC comparison, batch identity, Page isolation, duplicate no-amplification, burst consolidation, customer isolation, deterministic Sheet routes, opt-out, lease busy suppression, Messenger envelope/window guard, provider ID/error handling, monotonic status, AI fallback, and final ownership veto.
 - The supplied Facebook workbook ID is `1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac`. The workflow selects its tabs by name, so `gid` values are not embedded.
 - The private workbook was not readable through the available unauthenticated probe; the n8n Google Sheets credential must be granted access and the complete header contract must be confirmed before acceptance. All seven Google Sheets nodes use explicit `onError=stopWorkflow` so access or mapping failures remain visible.
-- No live customer message, Meta subscription change, credential mutation, publish, activation, or provider acceptance test was performed.
+- No Messenger App Secret credential was created or read, and no live customer message, Meta subscription change, publish, activation, or provider acceptance test was performed. The incorrect WhatsApp App Secret reference was removed from both Messenger HMAC nodes only.
 
 ## Owner setup before bounded acceptance
 

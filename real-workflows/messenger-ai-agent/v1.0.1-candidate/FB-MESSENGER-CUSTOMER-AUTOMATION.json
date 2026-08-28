@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-08-28T07:07:50.983Z",
+  "updatedAt": "2026-08-28T09:42:04.751Z",
   "createdAt": "2026-08-27T17:52:51.869Z",
   "id": "Y2PjUf1n7qsvk8VW",
   "name": "FB Messenger · Customer Automation Control Plane — v1.0.1 (CANDIDATE)",
@@ -5040,15 +5040,18 @@
     "timezone": "Asia/Dhaka",
     "saveDataErrorExecution": "all",
     "saveDataSuccessExecution": "all",
-    "saveManualExecutions": true
+    "saveManualExecutions": true,
+    "binaryMode": "separate"
   },
   "staticData": null,
-  "meta": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
   "nodeGroups": [],
-  "pinData": null,
-  "versionId": "72dfe0e4-5a1b-401c-837d-084294122ca1",
+  "pinData": {},
+  "versionId": "06aeaed8-444d-418f-9244-7b8494fb4126",
   "activeVersionId": null,
-  "versionCounter": 19,
+  "versionCounter": 24,
   "triggerCount": 0,
   "sourceWorkflowId": null,
   "shared": [
