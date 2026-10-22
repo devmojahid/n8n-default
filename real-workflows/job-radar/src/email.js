@@ -5,6 +5,7 @@ const JR_EMAIL_PATTERNS = [
   { site: 'linkedin', re: /https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/(?:comm\/)?jobs\/view\/(?:[^"'\s<>]*?-)?(\d{6,})/i, canon: m => 'https://www.linkedin.com/jobs/view/' + m[1] + '/' },
   { site: 'upwork', re: /https?:\/\/(?:www\.)?upwork\.com\/(?:jobs|freelance-jobs\/apply)\/[^"'\s<>]*?(~0?[0-9a-z]{10,})/i, canon: m => 'https://www.upwork.com/jobs/' + m[1] },
   { site: 'wellfound', re: /https?:\/\/(?:www\.)?(?:wellfound|angel)\.co(?:m)?\/(?:company\/[^/"'\s<>]+\/)?jobs\/(\d{4,}[^"'\s<>?#]*)/i, canon: m => 'https://wellfound.com/jobs/' + m[1] },
+  { site: 'indeed', re: /https?:\/\/cts\.indeed\.com\/v3\/([A-Za-z0-9_-]{20,})/i, canon: m => 'https://cts.indeed.com/v3/' + m[1] },
   { site: 'indeed', re: /https?:\/\/(?:[a-z]{2,3}\.)?indeed\.com\/(?:viewjob|rc\/clk|pagead\/clk)[^"'\s<>]*?[?&]jk=([0-9a-f]{12,})/i, canon: m => 'https://www.indeed.com/viewjob?jk=' + m[1] },
   { site: 'glassdoor', re: /https?:\/\/(?:www\.)?glassdoor\.[a-z.]+\/job-listing\/[^"'\s<>]*?jl=?(\d{6,})/i, canon: m => 'https://www.glassdoor.com/job-listing/?jl=' + m[1] },
 ];
@@ -18,12 +19,54 @@ function jrEmailFrom(msg) {
   return String(v.address || f.text || '');
 }
 
+// LinkedIn digest plain-text part: blocks separated by dashes: title / company / location / badges / "View job: <url>"
+function jrParseLinkedInText(text) {
+  const out = [];
+  for (const block of String(text || '').split(/^-{5,}\s*$/m)) {
+    const idm = block.match(/linkedin\.com\/(?:comm\/)?jobs\/view\/(?:[^\/?\s]*-)?(\d{6,})/i);
+    if (!idm) continue;
+    const lines = block.split(/\r?\n/).map(x => x.trim()).filter(x => x && !/^https?:/.test(x) && !/^(view job|voir l|ver empleo|stellenanzeige)/i.test(x));
+    const badges = lines.filter(x => /actively (hiring|recruiting)|top applicant|alumni|connection|apply with|easy apply|applicants?|promoted/i.test(x));
+    const core = lines.filter(x => !badges.includes(x) && !/^(your job alert|job alert|new jobs? (for|match)|jobs? you may be interested|see all jobs|unsubscribe|this email was intended)/i.test(x));
+    if (core.length < 2) continue;
+    const c3 = core.length >= 3 ? core.slice(-3) : core;   // title / company / location sit right above "View job"
+    out.push({ id: idm[1], title: c3[0], company: c3[1], location: c3[2] || '', badges: badges.join(' · ') });
+  }
+  return out;
+}
+
 function jrParseAlertEmail(msg) {
   const html = String(msg.html || msg.textAsHtml || '');
   const text = String(msg.text || '');
   const from = jrEmailFrom(msg).toLowerCase();
   const subj = String(msg.subject || '');
   const jobs = {};
+  if (/your application|application (was|has been) (sent|viewed)/i.test(subj)) return [];
+  // LinkedIn: plain-text blocks are the most reliable format (2026 samples); clean URL rebuilt, tracking/otp tokens never stored
+  const liText = /linkedin/.test(from) || /linkedin\.com\/comm\/jobs\/view/i.test(text) ? jrParseLinkedInText(text) : [];
+  if (liText.length) {
+    return liText.map(j => ({ source_id: 'linkedin-email:' + j.id, title: j.title, company: j.company, location: j.location,
+      remote_scope: j.location ? jrLocScope(j.location) : 'unknown', posted_at: msg.date || '', apply_url: 'https://www.linkedin.com/jobs/view/' + j.id + '/',
+      source_url: 'https://www.linkedin.com/jobs/view/' + j.id + '/', description: '', tags: 'email alert: ' + subj.slice(0, 80), is_gig: false,
+      details: { via_email: from.slice(0, 60), applicants: /applicant|actively/i.test(j.badges) ? j.badges.slice(0, 80) : '' }, site: 'linkedin' }));
+  }
+  // Wellfound: <h2>title</h2><p>Company / size</p><p>$pay | location | exp | type</p> … "Learn More" tracking link
+  if (/wellfound/.test(from) || /links\.wellfound\.com/.test(html)) {
+    const wf = [];
+    const cardRe = /<h2[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2|$)/gi; let cm;
+    while ((cm = cardRe.exec(html)) !== null) {
+      const ps = (cm[2].match(/<p[^>]*>[\s\S]*?<\/p>/gi) || []).map(p => jrText(p, 200));
+      const link = (cm[2].match(/href=["'](https:\/\/(?:links\.)?wellfound\.com\/[^"']+)["']/i) || [])[1];
+      if (!link || !ps.length) continue;
+      const company = (ps[0] || '').split('/')[0].trim();
+      const meta = (ps[1] || '').split('|').map(x => x.trim());
+      const loc = meta.find(x => /remote|onsite|on-site|,/.test(x.toLowerCase())) || '';
+      wf.push({ source_id: 'wellfound-email:' + jrHash(link), title: jrText(cm[1], 140), company, location: loc, remote_scope: loc ? jrLocScope(loc.replace(/^remote,?\s*/i, 'remote in ')) : 'unknown',
+        salary: meta.find(x => /\$|€|£|k\b/i.test(x)) || '', posted_at: msg.date || '', apply_url: jrDecode(link), source_url: jrDecode(link), description: ps.join(' | '),
+        tags: 'email alert: ' + subj.slice(0, 80), is_gig: false, details: { via_email: from.slice(0, 60), company_size: (ps[0] || '').split('/')[1] || '' }, site: 'wellfound' });
+    }
+    if (wf.length) return wf;
+  }
   // 1) anchors in HTML
   const aRe = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let m;

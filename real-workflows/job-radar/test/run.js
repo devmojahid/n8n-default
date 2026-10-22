@@ -230,6 +230,17 @@ assert(EJ[2].is_gig && /^\[GIG\]/.test(EJ[2].title) && EJ[2].source_id === 'upwo
 ctx.EM2 = { subject: 'x', text: 'React Developer\nGamma Inc · Worldwide\nhttps://www.linkedin.com/jobs/view/react-developer-at-gamma-4470000001?trk=eml', html: '' };
 assert(run('jrParseAlertEmail(EM2)')[0].remote_scope === 'worldwide', 'email: plain-text fallback works');
 
+// email: real 2026 LinkedIn plain-text digest shape + Wellfound card + application-status mail ignored
+ctx.EM3 = { from: { value: [{ address: 'jobalerts-noreply@linkedin.com' }] }, subject: 'Shopify Developer at Acme', date: new Date(NOW).toISOString(),
+  text: 'Your job alert for shopify developer\n\nShopify Developer\nAcme Commerce\nBangladesh (Remote)\nThis company is actively hiring\nView job: https://www.linkedin.com/comm/jobs/view/4471112223/?trackingId=x&otpToken=SECRET\n\n---------------------------------------------------------\n\nWordPress Engineer\nBeta Agency\nUnited States\n3 connections\nView job: https://www.linkedin.com/comm/jobs/view/4471112224/?otpToken=SECRET2\n\n---------------------------------------------------------', html: '<a href="https://www.linkedin.com/comm/jobs/view/4471112223/?otpToken=SECRET">x</a>' };
+const L3 = run('jrParseAlertEmail(EM3)');
+assert(L3.length === 2 && L3[0].title === 'Shopify Developer' && L3[0].company === 'Acme Commerce' && L3[0].remote_scope === 'bd' && L3[1].remote_scope === 'restricted', 'email: LinkedIn plain-text digest parsed (title/company/location)');
+assert(!JSON.stringify(L3).includes('SECRET'), 'email: LinkedIn auto-login otpToken is never stored');
+ctx.EM4 = { from: { value: [{ address: 'team@hi.wellfound.com' }] }, subject: 'New jobs: Frontend Engineer at Zeta', html: '<h2>Frontend Engineer</h2><p>Zeta / 11-50 Employees</p><p>$60k – $90k | Remote | 3 years of exp | Full-time</p><a href="https://links.wellfound.com/s/c/abc123">Learn More</a>' };
+const W4 = run('jrParseAlertEmail(EM4)'); assert(W4.length === 1 && W4[0].company === 'Zeta' && /60k/.test(W4[0].salary), 'email: Wellfound card parsed (company, salary)');
+ctx.EM5 = { from: { value: [{ address: 'jobs-noreply@linkedin.com' }] }, subject: 'Your application was sent to Acme', text: 'View job: https://www.linkedin.com/comm/jobs/view/4471112223/' };
+assert(run('jrParseAlertEmail(EM5)').length === 0, 'email: "your application was sent" mails ignored');
+
 // routing
 ctx.U = { callback_query: { id: '99', data: 's|abcdef0123456789', message: { message_id: 5, chat: { id: 123 } } } };
 const rt = run('jrRoute(U, cfg)');

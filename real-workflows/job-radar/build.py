@@ -11,7 +11,7 @@ SRC = os.path.join(ROOT, 'src')
 VERSION = 'v1.0.0'
 JOBS, RUNS, STATE = 'uVGI7w9GbtpelEeo', 'QZmO9GYjm9OJgVIn', 'cUwJa0zs490DGIMX'
 GSHEETS_CRED = {"googleSheetsOAuth2Api": {"id": "XajpUM4Odwj70KOy", "name": "Google Sheets account"}}
-GMAIL_QUERY = '(from:jobalerts-noreply@linkedin.com OR from:jobs-noreply@linkedin.com OR from:upwork.com OR from:wellfound.com OR from:angel.co OR from:indeed.com OR from:glassdoor.com) newer_than:3d'
+GMAIL_QUERY = '(from:jobalerts-noreply@linkedin.com OR from:jobs-listings@linkedin.com OR (from:donotreply@upwork.com subject:"new job") OR from:jobalert.indeed.com OR from:alert@indeed.com OR from:match.indeed.com OR from:noreply@glassdoor.com OR (from:team@hi.wellfound.com subject:"new jobs") OR from:no-reply@remoteok.com) -subject:"your application" newer_than:3d'
 RUN_PATH = 'jr-run-' + hashlib.sha1(b'job-radar-run-now-v1').hexdigest()[:12]
 
 args = sys.argv[1:]
@@ -657,7 +657,7 @@ C('🚨 On Error', '📖 Error State'); C('📖 Error State', '🧾 Error Text')
 Y6 = 3820
 sticky('6 · Email alerts', [X(0) - 40, Y6 - 140], X(5), 340, 6, "### 6 · Job-alert emails (Gmail)\nReads LinkedIn / Upwork / Wellfound / Indeed alert emails every 15 min, extracts each job link and feeds it into the same pre-filter → AI → Telegram pipeline. Enabled once a Gmail credential is connected (build.py --gmail-cred).")
 N('📧 Job Alert Emails', 'n8n-nodes-base.gmailTrigger', 1.4, {"pollTimes": {"item": [{"mode": "everyX", "value": 15, "unit": "minutes"}]}, "simple": False,
-  "filters": {"q": GMAIL_QUERY}, "options": {}, "maxResults": 25}, [X(0), Y6], GM_CRED, **({} if GM_CRED else {"disabled": True}))
+  "filters": {"q": GMAIL_QUERY, "readStatus": "both"}, "options": {}, "maxResults": 25}, [X(0), Y6], GM_CRED, **({} if GM_CRED else {"disabled": True}))
 dt_get('📖 Load State (Email)', [X(1), Y6], STATE, 'jr_state', return_all=True, executeOnce=True, alwaysOutputData=True)
 code('🧾 Parse Alert Emails', [X(2), Y6], r"""
 const out = [];
