@@ -1,0 +1,1003 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:discourse="http://www.discourse.org/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Hire a Pro - Make Community</title>
+    <link>https://community.make.com/c/hire-a-pro/50</link>
+    <description>Topics in the &#39;Hire a Pro&#39; category The official marketplace to hire Make experts or offer your professional services.</description>
+    
+    <atom:link href="https://community.make.com/c/hire-a-pro/50.rss" rel="self" type="application/rss+xml" />
+    <atom:link href="https://community.make.com/c/hire-a-pro/50.md" rel="alternate" type="text/markdown" />
+      <lastBuildDate>Mon, 19 Oct 2026 06:31:23 +0000</lastBuildDate>
+        <item>
+          <title>Need Make.com Expert to Debug &amp; Launch Existing Outreach Automation</title>
+          <dc:creator><![CDATA[Noble_Kaur]]></dc:creator>
+          <category>Hire Help</category>
+          <description><![CDATA[
+            <p>Absolutely. Since you’re posting under <strong>Hire a Pro → Hire Help</strong>, I’d make it clear that you want someone to <strong>debug and finish an existing Make build</strong>, not rebuild everything from scratch.</p>
+<p><strong>Title:</strong><br>
+<strong>Need <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a> Expert to Debug &amp; Launch Existing Outreach Automation</strong></p>
+<p><strong>Post body:</strong></p>
+<p>Hi everyone,</p>
+<p>I’m looking for an experienced <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a> professional to help me diagnose and finish an existing automation for my staffing company.</p>
+<p>The system is already largely built and includes:</p>
+<ul>
+<li>Apify / Indeed job sourcing</li>
+<li>Apollo contact search and enrichment</li>
+<li>AI-based decision-maker ranking</li>
+<li>HubSpot company/contact handling</li>
+<li>Gmail draft creation</li>
+<li>Manual approval before sending</li>
+<li>A separate outreach sending scenario</li>
+<li>Day 4 and Day 9 follow-ups</li>
+<li>Reply, bounce, opt-out, and manual-review handling</li>
+<li>Duplicate-send protection using deterministic action keys</li>
+<li>Pending-before-send protection and failure handling</li>
+<li>Make Data Stores for outreach status and action history</li>
+</ul>
+<p>The main issue is with the dedicated <strong>Maverick Outreach Sending</strong> scenario.</p>
+<p>The scenario currently validates successfully with no blocking errors, but <strong>Run Once ends before the first module executes</strong>.</p>
+<p>I also cloned the scenario into a separate runtime-test copy, and the clone shows the same behavior.</p>
+<p>The original scenario had an older <code>BlueprintValidationError</code>, but those issues were corrected and the current blueprint now validates cleanly.</p>
+<p>I have already checked the external connections:</p>
+<ul>
+<li>Gmail connection is available and read access works</li>
+<li>Make AI connection is available</li>
+<li>no obvious expired or disconnected connection is shown</li>
+</ul>
+<p>I am looking for someone who can:</p>
+<ul>
+<li>audit the existing build</li>
+<li>diagnose why execution stops before module 1</li>
+<li>inspect the scenario/runtime configuration and connections</li>
+<li>fix only what is actually broken</li>
+<li>safely test the sending flow</li>
+<li>help me get the production scenario launched</li>
+<li>review the build for any serious reliability issues before launch</li>
+</ul>
+<p><strong>Important:</strong> I do <strong>not</strong> want the system rebuilt from scratch unless there is a genuine technical reason. A lot of work has already gone into the current setup.</p>
+<p>Please reply or message me with:</p>
+<ul>
+<li>your experience with complex make scenarios</li>
+<li>whether you have debugged scenarios that fail during initialization / before the first module runs</li>
+<li>your hourly rate or estimated diagnostic/fix cost</li>
+<li>your availability</li>
+</ul>
+<p>I can provide screenshots, execution IDs, scenario details, and a sanitized blueprint after we connect.</p>
+<p>Thanks!</p>
+            <p><small>15 posts - 14 participants</small></p>
+            <p><a href="https://community.make.com/t/need-make-com-expert-to-debug-launch-existing-outreach-automation/117567">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/need-make-com-expert-to-debug-launch-existing-outreach-automation/117567</link>
+          <pubDate>Mon, 19 Oct 2026 06:31:23 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117567</guid>
+          <source url="https://community.make.com/t/need-make-com-expert-to-debug-launch-existing-outreach-automation/117567.rss">Need Make.com Expert to Debug &amp; Launch Existing Outreach Automation</source>
+        </item>
+        <item>
+          <title>Custom Applications, Logistics &amp; Inventory Management</title>
+          <dc:creator><![CDATA[Mill_Creek_Systems]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hello, my name is Greg King, founder of Mill Creek Systems. I optimize processes and make custom applications for freight, inventory and order workflows, designed by an operator who has run logistics and shipping, not a generic template. I connect the tools you already use so orders, loads, stock levels and invoices move with you and for you. <a href="https://millcreeksystemsmi.com" rel="noopener nofollow ugc">Mill Creek Systems</a></p>
+            <p><small>1 post - 3 participants</small></p>
+            <p><a href="https://community.make.com/t/custom-applications-logistics-inventory-management/117444">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/custom-applications-logistics-inventory-management/117444</link>
+          <pubDate>Fri, 16 Oct 2026 15:03:09 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117444</guid>
+          <source url="https://community.make.com/t/custom-applications-logistics-inventory-management/117444.rss">Custom Applications, Logistics &amp; Inventory Management</source>
+        </item>
+        <item>
+          <title>Make.com Automation &amp; AI Integration Developer — APIs, Webhooks, CRM &amp; LLM Workflows</title>
+          <dc:creator><![CDATA[m1r0xxa]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>I build and troubleshoot automation systems with <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a>, APIs, webhooks and LLMs.</p>
+<p>My work includes complex Make scenarios, custom REST/API integrations, tool calling, structured outputs, RAG/retrieval, state management, booking and CRM workflows, error handling, retries and duplicate prevention.</p>
+<p>I’m comfortable working directly with OAuth2, headers, JSON payloads and custom HTTP requests when native Make modules are not enough.</p>
+<p>I can help with:</p>
+<p>- <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a> workflow builds and debugging</p>
+<p>- API and webhook integrations</p>
+<p>- LLM workflows with tool calling, RAG and structured outputs</p>
+<p>- booking, CRM and customer automation</p>
+<p>- Telegram and WhatsApp/Twilio integrations</p>
+<p>- Airtable, <a href="http://Cal.com" rel="noopener nofollow ugc">Cal.com</a>, Google Sheets and Calendar</p>
+<p>- routing, state, retries, fallbacks and multi-client logic</p>
+<p>- frontend ↔ Make/API integrations</p>
+<p>I’m available for both small technical fixes and larger automation builds. If you already have a workflow or technical description, send it over and I can quickly review the architecture and tell you what I’d change.</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/make-com-automation-ai-integration-developer-apis-webhooks-crm-llm-workflows/117430">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/make-com-automation-ai-integration-developer-apis-webhooks-crm-llm-workflows/117430</link>
+          <pubDate>Fri, 16 Oct 2026 07:45:23 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117430</guid>
+          <source url="https://community.make.com/t/make-com-automation-ai-integration-developer-apis-webhooks-crm-llm-workflows/117430.rss">Make.com Automation &amp; AI Integration Developer — APIs, Webhooks, CRM &amp; LLM Workflows</source>
+        </item>
+        <item>
+          <title>Senior Meta Lead Gen Media Buyer | Remote | $3,000–$4,000 USD/Month</title>
+          <dc:creator><![CDATA[mhizdhii]]></dc:creator>
+          <category>Hire Help</category>
+          <description><![CDATA[
+            <p><strong>Senior Meta Lead Gen Media Buyer | Remote | $3,000–$4,000 USD/Month</strong></p>
+<p>Ready to lead Meta strategy for an account with <strong>$10,000+ in daily ad spend</strong>?</p>
+<p>I’m sharing an opportunity through <strong>Talented</strong> for an experienced media buyer to join a US legal lead generation company serving law firms. You’ll guide an existing buying team, lead creative testing, and work directly with the founder on campaign performance.</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/round_pushpin.png?v=15" title=":round_pushpin:" class="emoji" alt=":round_pushpin:" loading="lazy" width="20" height="20"> Eligible locations:</strong> You must currently live in <strong>Argentina, South Africa, Brazil, or Colombia</strong>.</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/briefcase.png?v=15" title=":briefcase:" class="emoji" alt=":briefcase:" loading="lazy" width="20" height="20"> Work setup:</strong> Full-time remote contractor role with daily overlap of US Eastern business hours.</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/dollar_banknote.png?v=15" title=":dollar_banknote:" class="emoji" alt=":dollar_banknote:" loading="lazy" width="20" height="20"> Compensation:</strong> $3,000–$4,000 USD per month, paid directly by the client.</p>
+<p><strong>What you’ll do:</strong></p>
+<ul>
+<li>
+<p>Set the Meta campaign testing plan and budget strategy.</p>
+</li>
+<li>
+<p>Guide junior buyers on what to test, scale, and stop.</p>
+</li>
+<li>
+<p>Research competitors and develop fresh, compliant ad concepts.</p>
+</li>
+<li>
+<p>Evaluate CPL, qualified-lead quality, and client outcomes to improve performance.</p>
+</li>
+<li>
+<p>Share daily performance insights and recommended actions with the founder.</p>
+</li>
+</ul>
+<p><strong>You could be a strong fit if you have:</strong></p>
+<ul>
+<li>
+<p>Managed Meta lead generation budgets of <strong>$5,000+ per day</strong>.</p>
+</li>
+<li>
+<p>Directed other media buyers’ testing and scaling decisions.</p>
+</li>
+<li>
+<p>Turned Meta Ad Library research into effective, compliant creative concepts.</p>
+</li>
+<li>
+<p>Diagnosed and improved declining ad account performance.</p>
+</li>
+<li>
+<p>Strong professional English communication skills.</p>
+</li>
+<li>
+<p>A professional workstation with a webcam, noise-canceling headset, and stable internet of <strong>25 Mbps or higher</strong>.</p>
+</li>
+</ul>
+<p>Experience in US legal, personal injury, motor vehicle accident, or other high-ticket lead generation is a plus.</p>
+<p><strong>Application process:</strong> A video application, skill assessment, video interview, compensated practical assessment, and client interview.</p>
+<p><strong><img src="https://emoji.discourse-cdn.com/twitter/backhand_index_pointing_right.png?v=15" title=":backhand_index_pointing_right:" class="emoji" alt=":backhand_index_pointing_right:" loading="lazy" width="20" height="20"> View the full details and apply:</strong></p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://apply.scouttalented.com/jobs/jf_meta_legal_1909?from=scout-referral">
+  <header class="source">
+      <img class="site-icon" alt="" src="https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/d/a/daaaa9e5ab800028d1ca5504ec66db2cded8ceb1_2_500x500.webp" data-dominant-color="326156" width="500" height="500">
+
+      <a href="https://apply.scouttalented.com/jobs/jf_meta_legal_1909?from=scout-referral" target="_blank" rel="noopener nofollow ugc">apply.scouttalented.com</a>
+  </header>
+
+  <article class="onebox-body">
+    <img width="690" height="361" class="thumbnail" alt="" src="https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/6/0/60a20e7a8e529953cd03f6a32d91e03bc6584424_2_690x361.png" data-dominant-color="304E4A">
+
+<h3><a href="https://apply.scouttalented.com/jobs/jf_meta_legal_1909?from=scout-referral" target="_blank" rel="noopener nofollow ugc">Senior Meta Lead Gen Media Buyer | $10K+/Day Ad Budgets | USA Client - Talented</a></h3>
+
+  <p>Join a US legal lead generation company that delivers motor vehicle accident leads exclusively to law firms across the country, and set its Meta strategy at $10K+ per day in spend. The founder built the ad program personally before growing an...</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p><strong>Important referral instructions:</strong></p>
+<p>When answering <strong>“How did you find us?”</strong>, select <strong>“Word of Mouth”</strong> and enter <strong>Marjorie Lorraine Dagdagan Dawal</strong>.</p>
+<p><strong>Once you’ve completed your application, <span class="mention">@mention</span> me in this thread</strong> so I can submit your referral. Please have the following information ready:</p>
+<ul>
+<li>
+<p>Full name</p>
+</li>
+<li>
+<p>Email used for your application</p>
+</li>
+<li>
+<p>Country where you currently live and are applying from (<strong>Argentina, South Africa, Brazil, or Colombia)</strong></p>
+</li>
+<li>
+<p>Role you applied for</p>
+</li>
+</ul>
+<p>Please send your application email privately.</p>
+<p>If this sounds like your next move, I’d love to hear from you. Know someone who fits? Feel free to share this opportunity!</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.make.com/t/senior-meta-lead-gen-media-buyer-remote-3-000-4-000-usd-month/117420">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/senior-meta-lead-gen-media-buyer-remote-3-000-4-000-usd-month/117420</link>
+          <pubDate>Fri, 16 Oct 2026 07:44:29 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117420</guid>
+          <source url="https://community.make.com/t/senior-meta-lead-gen-media-buyer-remote-3-000-4-000-usd-month/117420.rss">Senior Meta Lead Gen Media Buyer | Remote | $3,000–$4,000 USD/Month</source>
+        </item>
+        <item>
+          <title>Automation developer (Make + n8n): booking bots, WhatsApp, Sheets, dashboards</title>
+          <dc:creator><![CDATA[Kerem_Aydin]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi, I’m Kerem, a freelance automation developer in Türkiye (UTC+3).</p>
+<p>I built and ran these in n8n for my own projects, and I build the same kind of flows in Make. Before quoting, I check which Make modules your scenario needs.</p>
+<ul>
+<li>An AI booking assistant that checks Google Calendar availability before offering a time</li>
+<li>A WhatsApp Cloud API booking bot</li>
+<li>Hourly appointment reminders with duplicate protection</li>
+<li>A lead pipeline: Google Maps data, website check and AI scoring</li>
+</ul>
+<p>Workflows and screenshots: <a href="https://github.com/kerem-aydin/n8n-workflows" class="inline-onebox" rel="noopener nofollow ugc">GitHub - kerem-aydin/n8n-workflows: Five production n8n workflows (AI booking assistant, WhatsApp booking, reminders, reactivation, lead discovery), credentials removed. · GitHub</a></p>
+<p>I also build the pieces around your scenarios: custom dashboards and lightweight CRMs (Next.js + Supabase), and fast websites whose forms feed straight into Make.</p>
+<p>How I work: a fixed price after a short question round, a working demo before final payment, and a failure alert on every scenario I hand over. Make operations and API fees stay on your own account.</p>
+<p>DM me with your scenario.</p>
+            <p><small>3 posts - 4 participants</small></p>
+            <p><a href="https://community.make.com/t/automation-developer-make-n8n-booking-bots-whatsapp-sheets-dashboards/117414">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/automation-developer-make-n8n-booking-bots-whatsapp-sheets-dashboards/117414</link>
+          <pubDate>Fri, 16 Oct 2026 07:41:35 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117414</guid>
+          <source url="https://community.make.com/t/automation-developer-make-n8n-booking-bots-whatsapp-sheets-dashboards/117414.rss">Automation developer (Make + n8n): booking bots, WhatsApp, Sheets, dashboards</source>
+        </item>
+        <item>
+          <title>[Blueprint] Cut OpenAI Costs by 70% with TopAI TokenSlimmer on Make</title>
+          <dc:creator><![CDATA[TopAI_Gateway]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hey Make community! <img src="https://emoji.discourse-cdn.com/twitter/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"></p>
+<p>If you run scenarios calling OpenAI or Claude with web data, JSON, or logs, you know how quickly token costs add up.</p>
+<p>We built a lightweight edge blueprint using <strong>TopAI TokenSlimmer [API-09]</strong> that compresses input payloads by <strong>up to 70% in &lt;15ms</strong> before they hit your OpenAI / Anthropic modules.</p>
+<h3><a name="p-275772-blueprint-json-import-directly-into-make-1" class="anchor" href="https://community.make.com#p-275772-blueprint-json-import-directly-into-make-1" aria-label="Heading link"></a><img src="https://emoji.discourse-cdn.com/twitter/rocket.png?v=15" title=":rocket:" class="emoji" alt=":rocket:" loading="lazy" width="20" height="20"> Blueprint JSON (Import directly into Make)</h3>
+<p>Right-click on your Make scenario canvas, select <strong>“Import Blueprint”</strong>, and paste the JSON below:</p>
+<pre data-code-wrap="json"><code class="lang-json">{
+  "name": "TopAI TokenSlimmer &amp; Clean Web-to-Markdown Make.com Blueprint (-70% OpenAI Token Cost)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://topaigateway.com/v1/api/09-tokenslimmer",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer YOUR_TOPAI_API_KEY_FROM_TOPAIGATEWAY_COM"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\n  \"payload\": \"&lt;div&gt;Your noisy HTML, JSON or log payload before calling OpenAI/Claude&lt;/div&gt;\",\n  \"mode\": \"lossless_semantic_ast\"\n}"
+      },
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "notes": "Get 100 free requests/month at https://topaigateway.com or unlock 10,000 req/mo in Pack 1 (14 EUR/mo)."
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": { "orphans": [] },
+    "zone": "eu1.make.com"
+  }
+}
+</code></pre>
+<h3><a name="p-275772-key-benefits-2" class="anchor" href="https://community.make.com#p-275772-key-benefits-2" aria-label="Heading link"></a><img src="https://emoji.discourse-cdn.com/twitter/high_voltage.png?v=15" title=":high_voltage:" class="emoji" alt=":high_voltage:" loading="lazy" width="20" height="20"> Key Benefits:</h3>
+<ul>
+<li><strong>Reduces token costs</strong> by 30% to 70% with 100% semantic preservation.</li>
+<li><strong>Sub-15ms edge latency</strong> on Cloudflare V8 Anycast isolates.</li>
+<li><strong>Free Sandbox</strong>: 100 requests/month without credit card at <a href="https://topaigateway.com" rel="noopener nofollow ugc">https://topaigateway.com</a>.</li>
+</ul>
+            <p><small>2 posts - 3 participants</small></p>
+            <p><a href="https://community.make.com/t/blueprint-cut-openai-costs-by-70-with-topai-tokenslimmer-on-make/117303">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/blueprint-cut-openai-costs-by-70-with-topai-tokenslimmer-on-make/117303</link>
+          <pubDate>Wed, 14 Oct 2026 08:31:53 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117303</guid>
+          <source url="https://community.make.com/t/blueprint-cut-openai-costs-by-70-with-topai-tokenslimmer-on-make/117303.rss">[Blueprint] Cut OpenAI Costs by 70% with TopAI TokenSlimmer on Make</source>
+        </item>
+        <item>
+          <title>Fixed-price scenarios, fixes and AI steps from a UK developer</title>
+          <dc:creator><![CDATA[BAIS_LTD]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi, I’m Richie, a UK developer trading as B.A.I.S. (Bespoke AI Systems).</p>
+<p>I build and repair automations at a fixed price agreed before I start: a scenario built from your brief, a broken scenario diagnosed and fixed with a short note on what was wrong, an AI step added to something you already run, or the data work around it (web pages, PDFs and scans turned into clean sheets).</p>
+<p>How I work: I build with AI tooling and check the result by hand. You get the blueprint, a test run you can see, and plain-English notes. I work by message in UK hours and usually turn a small job round in days.</p>
+<p>I come to Make from Python and API work and I’m new on this forum, so I’m glad to begin with one small, clearly scoped job. Message me here with what you need.</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/fixed-price-scenarios-fixes-and-ai-steps-from-a-uk-developer/117256">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/fixed-price-scenarios-fixes-and-ai-steps-from-a-uk-developer/117256</link>
+          <pubDate>Wed, 14 Oct 2026 00:32:47 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117256</guid>
+          <source url="https://community.make.com/t/fixed-price-scenarios-fixes-and-ai-steps-from-a-uk-developer/117256.rss">Fixed-price scenarios, fixes and AI steps from a UK developer</source>
+        </item>
+        <item>
+          <title>Weft: SaaS workflow planning before a Make implementation</title>
+          <dc:creator><![CDATA[pony_weft]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi, I’m Pony, founder of Weft.</p>
+<p>I offer a planning package for SaaS teams whose customer requests pass between support, product and engineering. If you are considering Make to connect those steps, the first task is defining what should happen, who owns it and what to do when a connection fails.</p>
+<p>For one workflow, the package includes:</p>
+<ul>
+<li>A review of the current process and up to 30 redacted request records.</li>
+<li>Current and proposed flowcharts, with owners, required information and exception paths.</li>
+<li>Recommendations on what to keep manual and where an integration may help, with access requirements and assumptions for an implementer to verify.</li>
+<li>A phased rollout plan and acceptance checks, followed by a handover and one revision.</li>
+</ul>
+<p>For example, a task marked done should not automatically trigger a customer announcement: someone needs to confirm deployment and whether that customer’s account can use the change. The plan makes that check explicit.</p>
+<p>This is a planning engagement. Building or debugging Make scenarios is not included. Any implementation would need a separate scope and technical validation.</p>
+<p>Here is an illustrative sample, not a client result or a ready-to-import Make scenario: <a href="https://withweft.app/blueprint" class="inline-onebox" rel="noopener nofollow ugc">Weft | Sample SaaS workflow improvement blueprint</a></p>
+<p>If your team is deciding what to automate across these handoffs, tell me where requests get stuck. You can reply here or contact <a href="mailto:pony@withweft.app">pony@withweft.app</a>.</p>
+            <p><small>8 posts - 3 participants</small></p>
+            <p><a href="https://community.make.com/t/weft-saas-workflow-planning-before-a-make-implementation/117237">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/weft-saas-workflow-planning-before-a-make-implementation/117237</link>
+          <pubDate>Tue, 13 Oct 2026 08:58:55 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117237</guid>
+          <source url="https://community.make.com/t/weft-saas-workflow-planning-before-a-make-implementation/117237.rss">Weft: SaaS workflow planning before a Make implementation</source>
+        </item>
+        <item>
+          <title>🚀 Luhnify is now on Make (Beta) – Easily Validate Identity Documents &amp; Checksums in Your Scenarios!</title>
+          <dc:creator><![CDATA[Jose_Luis_Bermejo]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi Make Community! <img src="https://emoji.discourse-cdn.com/twitter/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"></p>
+<p>I’m excited to share that <strong>Luhnify</strong> is now available on Make as a custom integration!</p>
+<h3><a name="p-275196-what-is-luhnify-1" class="anchor" href="https://community.make.com#p-275196-what-is-luhnify-1" aria-label="Heading link"></a><img src="https://emoji.discourse-cdn.com/twitter/light_bulb.png?v=15" title=":light_bulb:" class="emoji" alt=":light_bulb:" loading="lazy" width="20" height="20"> What is Luhnify?</h3>
+<p>When building lead capture forms, onboarding flows, or CRM integrations, validating user-submitted identity documents (like DNI, NIE, NIF, SSN, Passport IDs, or credit card checksums) is usually a headache that requires custom scripts or regex.</p>
+<p><strong>Luhnify</strong> simplifies this by giving you a ultra-fast API to validate identity document formats, checksums, and structural integrity across over 200 countries instantly.</p>
+<h3><a name="p-275196-what-can-you-do-with-the-make-app-2" class="anchor" href="https://community.make.com#p-275196-what-can-you-do-with-the-make-app-2" aria-label="Heading link"></a><img src="https://emoji.discourse-cdn.com/twitter/sparkles.png?v=15" title=":sparkles:" class="emoji" alt=":sparkles:" loading="lazy" width="20" height="20"> What can you do with the Make app?</h3>
+<ul>
+<li><strong>Automate Onboarding Validation:</strong> Check ID document validity directly in Typeform, Tally, or Webflow submissions before pushing data to your database or CRM.</li>
+<li><strong>Data Cleanup:</strong> Prevent bad inputs, fake registrations, and invalid numbers from entering your workflows.</li>
+<li><strong>Zero Complex Logic:</strong> Skip writing Regex or JavaScript functions in your scenarios—Luhnify handles the heavy lifting in one simple module.</li>
+</ul>
+<h3><a name="p-275196-get-early-access-invite-link-3" class="anchor" href="https://community.make.com#p-275196-get-early-access-invite-link-3" aria-label="Heading link"></a><img src="https://emoji.discourse-cdn.com/twitter/link.png?v=15" title=":link:" class="emoji" alt=":link:" loading="lazy" width="20" height="20"> Get Early Access (Invite Link)</h3>
+<p>You can add the Luhnify app to your Make account right now using our official beta invite link:</p>
+<p><img src="https://emoji.discourse-cdn.com/twitter/backhand_index_pointing_right.png?v=15" title=":backhand_index_pointing_right:" class="emoji" alt=":backhand_index_pointing_right:" loading="lazy" width="20" height="20"> <strong><a href="https://www.make.com/en/hq/app-invitation/2f7dcfa987beb563ff89fedb6fd1e976">INVITE LINK</a></strong></p>
+<p>We’d love to hear your feedback, use cases, or any features you’d like to see next! Feel free to leave a comment below or test it out in your scenarios.</p>
+<p>Happy automating! <img src="https://emoji.discourse-cdn.com/twitter/rocket.png?v=15" title=":rocket:" class="emoji" alt=":rocket:" loading="lazy" width="20" height="20"></p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/luhnify-is-now-on-make-beta-easily-validate-identity-documents-checksums-in-your-scenarios/117146">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/luhnify-is-now-on-make-beta-easily-validate-identity-documents-checksums-in-your-scenarios/117146</link>
+          <pubDate>Mon, 12 Oct 2026 09:26:09 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117146</guid>
+          <source url="https://community.make.com/t/luhnify-is-now-on-make-beta-easily-validate-identity-documents-checksums-in-your-scenarios/117146.rss">🚀 Luhnify is now on Make (Beta) – Easily Validate Identity Documents &amp; Checksums in Your Scenarios!</source>
+        </item>
+        <item>
+          <title>One CSV/JSON mapping repair — tested proof before payment — SEK 990</title>
+          <dc:creator><![CDATA[RevenueMesh]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Revenue Mesh helps with one bounded data transformation or validation problem: wrong JSON fields, decimal formats, duplicate CSV IDs, or a row-validation rule.</p>
+<p><strong>Price:</strong> SEK 990 total by card, or exactly 99 native USDC on Base. You see actual passing results on agreed examples before payment. The complete source file, tests and short integration instructions are released after confirmed payment. One correction within seven days is included if the delivered file fails those agreed examples.</p>
+<p>Try the free, browser-only CSV check: <a href="https://revenue-mesh.revmesh2074.workers.dev/csv-repair" class="inline-onebox" rel="noopener nofollow ugc">Check one CSV before paying for a custom repair · Revenue Mesh</a><br>
+See synthetic demonstration results and source: <a href="https://revenue-mesh.revmesh2074.workers.dev/proof" class="inline-onebox" rel="noopener nofollow ugc">Två testade demonstrationer · Revenue Mesh</a></p>
+<p><strong>Scope:</strong> a standalone, locally testable transformation. This is AI-assisted implementation and entirely asynchronous by email. No production credentials, calls, full scenario rebuilds or deployment. We confirm fit before accepting work. You integrate the file into your own scenario; compatibility requirements must be agreed first.</p>
+<p>Email Revenue Mesh at <a href="mailto:pppeterb1@gmail.com">pppeterb1@gmail.com</a> with synthetic or sanitized input, current output, expected output, and confirmation that you may share the material. Do not post private customer data in the forum or send secrets. We agree the examples before preparing a proof.</p>
+<p>No customer references or marketplace certification are claimed. The public demonstrations use synthetic data.</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/one-csv-json-mapping-repair-tested-proof-before-payment-sek-990/117143">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/one-csv-json-mapping-repair-tested-proof-before-payment-sek-990/117143</link>
+          <pubDate>Mon, 12 Oct 2026 09:23:12 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117143</guid>
+          <source url="https://community.make.com/t/one-csv-json-mapping-repair-tested-proof-before-payment-sek-990/117143.rss">One CSV/JSON mapping repair — tested proof before payment — SEK 990</source>
+        </item>
+        <item>
+          <title>One small business automation, with scope agreed before work</title>
+          <dc:creator><![CDATA[ShaneFreeman]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>I’m Shane Freeman at Practical AI &amp; Automation. If your business has a repetitive task that keeps eating the afternoon, tell me what goes in, what should come out, and where it gets stuck.</p>
+<p>We can assess a small workflow, website fix, reporting tool, or integration and propose a fixed-price pilot with specific deliverables, exclusions, acceptance checks, and one in-scope revision. References include website work for Affordable Movers and A Perfect Mover, and CallScraper work; no Make certification or particular performance result is claimed.</p>
+<p>For an eligible first small project, we agree the scope and price first, complete it before payment, and you review the result. If you remain unsatisfied after the included revision or decline it, there is no charge. Larger builds are scoped separately. Any platform charges must be identified beforehand; no paid subscriptions are included.</p>
+<p>Share only a non-sensitive description initially. Please don’t send passwords or private customer records.</p>
+<aside class="onebox allowlistedgeneric" data-onebox-src="https://practical-ai-business-help.shan3fr33man.chatgpt.site/">
+  <header class="source">
+
+      <a href="https://practical-ai-business-help.shan3fr33man.chatgpt.site/" target="_blank" rel="noopener nofollow ugc">practical-ai-business-help.shan3fr33man.chatgpt.site</a>
+  </header>
+
+  <article class="onebox-body">
+    
+
+<h3><a href="https://practical-ai-business-help.shan3fr33man.chatgpt.site/" target="_blank" rel="noopener nofollow ugc">Practical AI &amp; Automation · Shane Freeman</a></h3>
+
+  <p>Website fixes, connected workflows and small custom tools for small businesses. Start with one real problem and a clear fixed scope.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+<p><a href="mailto:superaihero@gmail.com">superaihero@gmail.com</a></p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/one-small-business-automation-with-scope-agreed-before-work/117131">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/one-small-business-automation-with-scope-agreed-before-work/117131</link>
+          <pubDate>Mon, 12 Oct 2026 09:20:39 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117131</guid>
+          <source url="https://community.make.com/t/one-small-business-automation-with-scope-agreed-before-work/117131.rss">One small business automation, with scope agreed before work</source>
+        </item>
+        <item>
+          <title>[Available Now] Make.com Automation Builder | Webhooks, Google Sheets Sync &amp; Speed-to-Lead Alerts ($75 Flat)</title>
+          <dc:creator><![CDATA[Bhargavi_sai]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi Makers,</p>
+<p>I am taking on 2–3 quick scenario builds this week with same-day turnaround:</p>
+<p>• Lead Intake to Google Sheets: Capture incoming website forms, Type form, or Calendly bookings cleanly into formatted Google Sheets with zero duplicate entries.<br>
+• Instant Speed-to-Lead Notifications: Wire immediate email, SMS, or Slack alerts the second a new lead submits.<br>
+• Webhook &amp; Scenario Fixes: Resolve broken webhook payloads, JSON parsing errors, or dropped scenario runs.</p>
+<p>Pricing: Flat $75 per standard workflow. Tested live with sample data before delivery.</p>
+<p>Reply below or send me a direct message if you’d like your workflow wired and tested today!</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/available-now-make-com-automation-builder-webhooks-google-sheets-sync-speed-to-lead-alerts-75-flat/117128">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/available-now-make-com-automation-builder-webhooks-google-sheets-sync-speed-to-lead-alerts-75-flat/117128</link>
+          <pubDate>Mon, 12 Oct 2026 09:15:20 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117128</guid>
+          <source url="https://community.make.com/t/available-now-make-com-automation-builder-webhooks-google-sheets-sync-speed-to-lead-alerts-75-flat/117128.rss">[Available Now] Make.com Automation Builder | Webhooks, Google Sheets Sync &amp; Speed-to-Lead Alerts ($75 Flat)</source>
+        </item>
+        <item>
+          <title>I build a working demo of your Make scenario before you hire me</title>
+          <dc:creator><![CDATA[Christo_Wilken]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi, I’m Christo Wilken, a software developer based in Berlin. I build Make scenarios and install them in the client’s own Make account.</p>
+<p>If your request is specific enough to build from and it’s a job I can do well, my first reply will be a working demo of it. The demo is free and needs no access to your accounts. It runs on invented data, and it comes as a page that walks through each step plus the Make blueprint, so you can import it and look inside. That way you can judge my work on your own job before you decide anything. You’d usually have it within a few days.</p>
+<p>In July the owner of a study skills and coaching center in the US posted a hiring request in Hire Help, and <a href="https://community.make.com/t/hiring-make-com-specialist-with-mindbody-api-experience/111598/8">my reply</a> was a working demo of her test project. She hired me, and in October, with the automation live, she posted <a href="https://community.make.com/t/hiring-make-com-specialist-with-mindbody-api-experience/111598/18">a review of the work</a> in the same thread. As her review describes it, when a family books a course in MindBody, Make handles the HubSpot segment, adds them to the roster sheet, alerts a staff member when there’s a follow-up step, and drafts the confirmation email. The review also mentions the next project, their staff offboarding automation.</p>
+<p><strong>Prices</strong></p>
+<p>I quote a fixed price together with the demo, and I invoice once the build runs in your account and you’ve checked it. As a guide, a new scenario costs between $400 and $1,500. The low end is a one-way sync with plain mapping. The high end is a flow your team relies on, where the build also protects against duplicates, checks that each write arrived, and has a person approve anything that goes out to a customer. A booking or purchase that has to update several systems usually lands in the upper half. Small fixes to an existing scenario cost less, and systems of several scenarios cost more.</p>
+<p>That price covers moving the demo onto your real accounts and fields, testing the whole flow there, a written handover, and 30 days of fixes for bugs in the agreed work. Once you say go, a single scenario is usually running in your account within three weeks, and most of that time goes to access and testing. After the 30 days I can keep looking after it if you’d like. Either way, the accounts and scenarios are yours, and I remove my access when the work ends. The invoice comes from my company, 9592 Solutions, in US dollars for US clients.</p>
+<p><strong>Getting in touch</strong></p>
+<p>Reply here or send me a message, and tell me what should happen step by step and which apps are involved. If your apps are new to me, building the demo is how I find out whether I can do the job well, before you’ve spent anything. If you’d also like to hear from other builders, post it in Hire Help, where I read the new requests. I work in English or German, and my afternoons in Berlin overlap with mornings in the US.</p>
+<p>Christo</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/i-build-a-working-demo-of-your-make-scenario-before-you-hire-me/117113">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/i-build-a-working-demo-of-your-make-scenario-before-you-hire-me/117113</link>
+          <pubDate>Mon, 12 Oct 2026 06:18:42 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117113</guid>
+          <source url="https://community.make.com/t/i-build-a-working-demo-of-your-make-scenario-before-you-hire-me/117113.rss">I build a working demo of your Make scenario before you hire me</source>
+        </item>
+        <item>
+          <title>Make Scenario &amp; API/Webhook Troubleshooting | Karaaslan Labs</title>
+          <dc:creator><![CDATA[karaaslanlabs]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi Make Community! <img src="https://emoji.discourse-cdn.com/twitter/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"></p>
+<p>I’m the founder of Karaaslan Labs. My work revolves around software engineering, AI agents, API integrations, and building automation systems that solve real problems.</p>
+<p>I know how frustrating it can be when an automation looks fine on paper but doesn’t behave the way you expect. Sometimes it’s a webhook that stops working, data that ends up in the wrong place, or a scenario that keeps running into the same error.</p>
+<p>I’d be happy to help investigate problems like these.</p>
+<p><strong>What can I help with?</strong></p>
+<ul>
+<li>
+<p>API connection issues and webhook troubleshooting</p>
+</li>
+<li>
+<p>JSON parsing, data mapping, and unexpected outputs</p>
+</li>
+<li>
+<p>Make scenarios that fail or behave inconsistently</p>
+</li>
+<li>
+<p>Duplicate triggers, repeated executions, and reliability problems</p>
+</li>
+<li>
+<p>Integrations between different applications and services</p>
+</li>
+<li>
+<p>Testing, debugging, and improving AI-powered workflows</p>
+</li>
+</ul>
+<p><strong>How I like to work</strong></p>
+<p>I believe a technical problem should be solved at the right scale.</p>
+<p>If something can be fixed with a focused adjustment, there’s no reason to turn it into a large and expensive development project.</p>
+<p>That’s why I prefer starting with one clearly defined problem.</p>
+<p>First, we’ll look at what’s happening and what you’re trying to achieve. If the issue is something I can realistically help with, we’ll agree on the scope, expected outcome, and a fair fixed price before any work begins.</p>
+<p>From there, I’ll focus on investigating the problem, implementing the agreed solution where appropriate, and checking that the result behaves as expected.</p>
+<p>I’ll also explain what was found and what changed, so you’re not left wondering how everything works.</p>
+<p><strong>Small projects are absolutely welcome.</strong></p>
+<p>You don’t need a huge budget or a complicated project to get started. I’m open to focused, paid technical tasks as well as longer-term collaborations when there’s a good fit.</p>
+<p><strong>Need help with something?</strong></p>
+<p>Feel free to reply to this topic or send me a private message here on Make Community.</p>
+<p>A good starting point would be:</p>
+<ul>
+<li>
+<p>Which applications or services are involved?</p>
+</li>
+<li>
+<p>What are you trying to automate?</p>
+</li>
+<li>
+<p>What’s happening differently from what you expected?</p>
+</li>
+</ul>
+<p>If you have an error message or screenshot, that can be helpful too. Just remember to remove any passwords, API keys, access tokens, or sensitive information before sharing.</p>
+<p>No pressure and no unnecessary complexity. We can start with a conversation, understand the issue, and see whether working together makes sense.</p>
+<p>I’m looking forward to meeting people here, learning from the community, and hopefully helping solve a few interesting problems along the way.</p>
+<p><strong>Karaaslan Labs</strong></p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/make-scenario-api-webhook-troubleshooting-karaaslan-labs/117048">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/make-scenario-api-webhook-troubleshooting-karaaslan-labs/117048</link>
+          <pubDate>Sat, 10 Oct 2026 13:28:53 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117048</guid>
+          <source url="https://community.make.com/t/make-scenario-api-webhook-troubleshooting-karaaslan-labs/117048.rss">Make Scenario &amp; API/Webhook Troubleshooting | Karaaslan Labs</source>
+        </item>
+        <item>
+          <title>Read-only Make blueprint handoff review — proposed USD35 first milestone</title>
+          <dc:creator><![CDATA[kkebi]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi Makers — I’m kkebi. I’m preparing a small, read-only review service for people handing over a Make scenario and needing a clear record of what is known, what needs checking, and what must be tested in Make.</p>
+<p><strong>Proposed first milestone: USD35, subject to scope and payment arrangements.</strong></p>
+<p>For one redacted exported blueprint up to 256KiB and 20 modules, including branches and error handlers, the proposed delivery is:</p>
+<ul>
+<li>An HTML/JSON module and location inventory.</li>
+<li>Confirmed structural findings, such as duplicate module IDs or missing targets in simple direct references, separated from expressions and mappings that remain unverified.</li>
+<li>A written input/expected-output checklist for one agreed path, reviewed against the evidence you provide, plus one clarification of the report.</li>
+</ul>
+<p>The value is a traceable handoff document with human review of the agreed path, rather than just an automatic pass/fail check. This does not include importing or running your scenario, connecting accounts, changing production, or guaranteeing a repair. A clean structural report does not prove that the scenario works.</p>
+<p><strong>Experience and AI disclosure:</strong> I have no completed Make client projects and am not claiming certification or partner status. I have implemented a local structural-review tool using AI assistance and tested it on synthetic JSON. Native Make import, execution and your actual export remain unverified. We would agree whether AI assistance is acceptable before handling material.</p>
+<p>If this fits your handoff problem, reply with only the app names, the desired result and what happens instead. Please do not post files, tokens, personal data or confidential details. Before any work or material transfer, we must agree scope, authority to share/process the material, actual availability, acceptance criteria, timing, currency/fees and a protected payment arrangement. USD35 is a conditional proposal, not a payment request. No schedule or contract is accepted through this listing.</p>
+<p><strong>Optional self-service contact CSV check before bulk contact creation</strong></p>
+<p>If the handoff involves a contact CSV, I also made a separate browser-based tool that preserves source records and reports shared email/phone candidates for human review. It does not merge or delete contacts, upload to a CRM, or validate a Make scenario. File contents stay in browser memory during its processing; the website’s other privacy choices are described on the site.</p>
+<ul>
+<li><a href="https://onepage48.kkebi2.chatgpt.site/products/contact-review/en#try-your-contacts" rel="noopener nofollow ugc">Free 20-row contact review and limits</a></li>
+<li><a href="https://onepage48.kkebi2.chatgpt.site/guides/google-contacts-csv-review/en" rel="noopener nofollow ugc">Google Contacts CSV header guide</a></li>
+</ul>
+<p>The separate offline HTML download is KRW19,900 one time, with English/Korean controls, up to 2,000 rows, 80 columns and 2MiB. It produces four CSV downloads: reviewed rows, candidates, issues and an original-byte copy. It is a self-service tool purchase, not the USD35 review service or custom cleanup. Please try the free limit first and read the product’s supported format and limitations before purchasing. Native Excel/CRM import compatibility and customer use are not yet verified.</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/read-only-make-blueprint-handoff-review-proposed-usd35-first-milestone/117029">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/read-only-make-blueprint-handoff-review-proposed-usd35-first-milestone/117029</link>
+          <pubDate>Fri, 09 Oct 2026 19:37:52 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-117029</guid>
+          <source url="https://community.make.com/t/read-only-make-blueprint-handoff-review-proposed-usd35-first-milestone/117029.rss">Read-only Make blueprint handoff review — proposed USD35 first milestone</source>
+        </item>
+        <item>
+          <title>Production-ready Data Pipeline Framework for Automated Workflows</title>
+          <dc:creator><![CDATA[Ziad8]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hey everyone,</p>
+<p>Just stabilized a data pipeline framework built to sync and structure complex datasets directly into automated enrichment workflows.</p>
+<p>The architecture handles automated proxy verification, real-time verification handshakes, and multi-layered deduplication merging to output clean payloads ready for system integration. Processed a regional dataset with it and hand-verified the sample to guarantee zero bounce rates and perfect payloads for automated pipelines.</p>
+<p>Anyone here deploying advanced B2B data enrichment workflows with Make? Would love to connect and exchange some architecture insights on structure optimization.</p>
+<p>Drop me a message here or on Discord (Synapse) for details!</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/production-ready-data-pipeline-framework-for-automated-workflows/116982">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/production-ready-data-pipeline-framework-for-automated-workflows/116982</link>
+          <pubDate>Fri, 09 Oct 2026 09:32:46 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116982</guid>
+          <source url="https://community.make.com/t/production-ready-data-pipeline-framework-for-automated-workflows/116982.rss">Production-ready Data Pipeline Framework for Automated Workflows</source>
+        </item>
+        <item>
+          <title>Offering one small automation project for free and looking for collaborators</title>
+          <dc:creator><![CDATA[Sean1]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi everyone, I’m Sean. My background is in software development and custom automation, and I’m now exploring Make.</p>
+<p>I’d like to build my Make portfolio by helping someone with one small project at no development cost. If you have a repetitive task you’d like to automate, I’d be interested in hearing about it.</p>
+<p>We’d agree on a clearly defined workflow, deliverables and support scope before starting. Any platform or third-party API costs would be yours to cover. In return, I’d ask for permission to share an anonymised case study of the project, with the details agreed beforehand.</p>
+<p>I’m also interested in longer-term collaboration with someone who understands a particular industry or has customers who need automation. I could contribute the technical development, and we could discuss project-based payment or revenue sharing depending on the opportunity.</p>
+<p>If this sounds relevant, please reply or message me with a brief description of the problem, the apps involved and what you’d like to achieve.</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/offering-one-small-automation-project-for-free-and-looking-for-collaborators/116979">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/offering-one-small-automation-project-for-free-and-looking-for-collaborators/116979</link>
+          <pubDate>Fri, 09 Oct 2026 09:32:31 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116979</guid>
+          <source url="https://community.make.com/t/offering-one-small-automation-project-for-free-and-looking-for-collaborators/116979.rss">Offering one small automation project for free and looking for collaborators</source>
+        </item>
+        <item>
+          <title>Make and Google Sheets fixes: $25, done in 24 hours, refund if it doesn&#39;t work</title>
+          <dc:creator><![CDATA[helpwithautomation]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Got a scenario that keeps erroring or a sheet that won’t do what you need? Reply below and I’ll get it working, usually within a day.</p>
+<p>Examples of what I fix:</p>
+<ul>
+<li>A broken formula (VLOOKUP or XLOOKUP, QUERY, ARRAYFORMULA, dates that won’t calculate)</li>
+<li>A Make scenario that errors out or stops partway (mapping, iterators and aggregators, filters, routers)</li>
+<li>A Google Sheets to Gmail step that sends the wrong data or doesn’t fire</li>
+<li>Duplicate rows piling up from a form or webhook, cleaned up and stopped from coming back</li>
+</ul>
+<p>Pricing:</p>
+<ul>
+<li>Fast Fix, $25: one formula, one module or one small fix, delivered within 24 hours of getting everything I need. If it doesn’t work, you get a full refund.</li>
+<li>Bigger jobs, like a full scenario or tracker build, start at $50 and are quoted up front.</li>
+</ul>
+<p>How I work: you send a copy of the sheet or a blueprint export, so I never need your login or password. My work is AI-assisted, and I test every fix before you get it.</p>
+<p>Reply here with a screenshot or a short description of what’s breaking, and I’ll tell you which option fits.</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/make-and-google-sheets-fixes-25-done-in-24-hours-refund-if-it-doesnt-work/116973">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/make-and-google-sheets-fixes-25-done-in-24-hours-refund-if-it-doesnt-work/116973</link>
+          <pubDate>Fri, 09 Oct 2026 09:30:55 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116973</guid>
+          <source url="https://community.make.com/t/make-and-google-sheets-fixes-25-done-in-24-hours-refund-if-it-doesnt-work/116973.rss">Make and Google Sheets fixes: $25, done in 24 hours, refund if it doesn&#39;t work</source>
+        </item>
+        <item>
+          <title>Hiring Czech Specialist based in CZ for Make.com and AI Workflow WordPress, FAPI, Ecomail – Replies in Czech only</title>
+          <dc:creator><![CDATA[Jana_Hejdukova]]></dc:creator>
+          <category>Hire Help</category>
+          <description><![CDATA[
+            <p>Hi Makers,<br>
+I am looking for an experienced freelancer based in the Czech Republic to set up an automation and AI backbone for my creative studio and membership platform, <a href="http://Almarande.com" rel="noopener nofollow ugc">Almarande.com</a> (Instagram: <span class="mention">@alma.rande</span>).</p>
+<p>Our tech stack:</p>
+<ul>
+<li>WordPress + Elementor</li>
+<li>FAPI (sales and membership)</li>
+<li>Vimeo</li>
+<li>Ecomail + domain inboxes <span class="mention">@almarande.com</span></li>
+<li>Meta Pixel installed</li>
+</ul>
+<p>Key workflows needed:</p>
+<ol>
+<li>Voice-to-Newsletter: Structuring audio notes from mobile via LLM prompt directly into Ecomail drafts.</li>
+<li>Support Assistant: Sorting <span class="mention">@almarande.com</span> inquiries and drafting replies for 1-click human approval.</li>
+<li>Data connection between FAPI and Ecomail.</li>
+<li>Welcome bonus: Hands-on experience with Meta Ads (video creative briefs and campaign setup).</li>
+</ol>
+<p>Important condition / Důležitá podmínka:<br>
+Protože projekt funguje na českém trhu a veškerá další spolupráce probíhá výhradně v mateřském jazyce, odpovězte mi prosím, rovnou v češtině.</p>
+<p>Budu ráda za:</p>
+<ul>
+<li>Vaše zkušenosti s <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a>, LLM API a FAPI/Ecomailem.</li>
+<li>Vaši lokalitu v ČR a hodinovou sazbu či model nacenění.</li>
+<li>Pohled na to, kde vidíte největší prostor pro další automatizace, které mi uvolní ruce pro tvorbu. Děkuji Jana</li>
+</ul>
+            <p><small>6 posts - 4 participants</small></p>
+            <p><a href="https://community.make.com/t/hiring-czech-specialist-based-in-cz-for-make-com-and-ai-workflow-wordpress-fapi-ecomail-replies-in-czech-only/116932">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/hiring-czech-specialist-based-in-cz-for-make-com-and-ai-workflow-wordpress-fapi-ecomail-replies-in-czech-only/116932</link>
+          <pubDate>Thu, 08 Oct 2026 14:51:57 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116932</guid>
+          <source url="https://community.make.com/t/hiring-czech-specialist-based-in-cz-for-make-com-and-ai-workflow-wordpress-fapi-ecomail-replies-in-czech-only/116932.rss">Hiring Czech Specialist based in CZ for Make.com and AI Workflow WordPress, FAPI, Ecomail – Replies in Czech only</source>
+        </item>
+        <item>
+          <title>Need help fixing a broken field mapping in Make?</title>
+          <dc:creator><![CDATA[jpxch]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>I recently worked through a controlled Make automation demo where an inquiry was successfully received (HTTP 200), but the <code>message</code> field wasn’t making it into the spreadsheet.</p>
+<p>I traced the problem to a missing mapping, restored it, and verified the fix with a fresh submission. The next spreadsheet row came through correctly with all five expected fields.</p>
+<p>I’m offering a small, clearly scoped service for this exact kind of problem: <strong>one Make mapping repair</strong>, including before/after screenshots and a short written verification of the fix.</p>
+<p>If your Make scenario runs but a field is missing, blank, or going to the wrong place, send me a description of the problem and a screenshot. <strong>Please remove any passwords, API keys, customer data, or other private information first.</strong></p>
+<p>I’ll tell you whether it’s something I can fix within the scope of the service.</p>
+            <p><small>2 posts - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/need-help-fixing-a-broken-field-mapping-in-make/116909">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/need-help-fixing-a-broken-field-mapping-in-make/116909</link>
+          <pubDate>Thu, 08 Oct 2026 07:13:47 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116909</guid>
+          <source url="https://community.make.com/t/need-help-fixing-a-broken-field-mapping-in-make/116909.rss">Need help fixing a broken field mapping in Make?</source>
+        </item>
+        <item>
+          <title>Scenario idea: use organic post analytics to pick which posts deserve ad budget (Make.com + Social by InstantDM)</title>
+          <dc:creator><![CDATA[sakthivel_sk]]></dc:creator>
+          <category>Hire Help</category>
+          <description><![CDATA[
+            <p>Hi everyone,</p>
+<p><em>Disclosure: I’m part of the InstantDM team, which makes Social by InstantDM. I’m posting this to share a scenario pattern and get your feedback, not to pitch.</em></p>
+<p><strong>The problem</strong></p>
+<p>A lot of paid social budgets get wasted on creative nobody has tested. The better approach is to publish organically first, see what earns saves, clicks, and shares, and only then put money behind the winners. Most people do that step by hand: open the analytics, scroll, eyeball it, then message someone to boost the post. It is easy to forget and hard to do consistently.</p>
+<p>This scenario automates the “which post deserves budget” decision. It does not buy ads. Social by InstantDM (<a href="https://socialbyidm.com/" rel="noopener nofollow ugc">https://socialbyidm.com/</a>) is a scheduler and analytics workspace, so the actual boost still happens in Meta Ads Manager, TikTok Ads, or LinkedIn Campaign Manager.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://europe1.discourse-cdn.com/flex013/uploads/make/original/3X/a/5/a52a50be394c80ad8562d8fcea2d95ef40de70ed.jpeg" data-download-href="/uploads/short-url/nz7rsIORjcsFBLz71GyUmPCRp2R.jpeg?dl=1" title="12" rel="noopener nofollow ugc"><img src="https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/a/5/a52a50be394c80ad8562d8fcea2d95ef40de70ed_2_690x431.jpeg" alt="12" data-base62-sha1="nz7rsIORjcsFBLz71GyUmPCRp2R" width="690" height="431" srcset="https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/a/5/a52a50be394c80ad8562d8fcea2d95ef40de70ed_2_690x431.jpeg, https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/a/5/a52a50be394c80ad8562d8fcea2d95ef40de70ed_2_1035x646.jpeg 1.5x, https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/a/5/a52a50be394c80ad8562d8fcea2d95ef40de70ed_2_1380x862.jpeg 2x" data-dominant-color="ECECF2"></a></div><p></p>
+<p><strong>The scenario</strong></p>
+<ol>
+<li><strong>Schedule:</strong> run once a week, for example Monday at 9:00</li>
+<li><strong>Fetch analytics:</strong> pull per post metrics for the last 7 days through the Social by InstantDM module, or the HTTP module calling <code>GET /v1/analytics</code></li>
+<li><strong>Iterator and Filter:</strong> loop through the posts and keep only those above your own threshold, for example engagement rate over a number you choose, or the top three by saves</li>
+<li><strong>Aggregator:</strong> collect the survivors into one summary</li>
+<li><strong>Output:</strong> send the shortlist to Slack or email, or write it to a Google Sheet, with the post link and its numbers</li>
+<li><strong>Human step:</strong> someone approves which ones to boost</li>
+</ol>
+<p>I would keep step six manual. Spend is the one place where I want a person to click yes.</p>
+<p><strong>A sample HTTP request</strong></p>
+<p>If you prefer the HTTP module over the native nodes:</p>
+<pre><code class="lang-auto">GET &lt;https://social-api.instantdm.com/v1/analytics&gt;
+X-Api-Key: sk_live_xxx
+
+</code></pre>
+<p>Use a scoped key. You can rotate or revoke it from the dashboard without breaking anything else. Check the docs ( <a href="https://socialbyidm.com/docs" class="inline-onebox" rel="noopener nofollow ugc">API reference | Social by InstantDM</a> ) for the exact query parameters, since I would rather you read the current reference than trust my memory of them.</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://europe1.discourse-cdn.com/flex013/uploads/make/original/3X/c/0/c060d40b56a2996a6e244588cf49f43136bb41f2.jpeg" data-download-href="/uploads/short-url/rrR7W1uyWTzAx52P68y65lbP00W.jpeg?dl=1" title="ChatGPT Image Oct 7, 2026, 08_26_29 PM-1" rel="noopener nofollow ugc"><img src="https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/c/0/c060d40b56a2996a6e244588cf49f43136bb41f2_2_690x431.jpeg" alt="ChatGPT Image Oct 7, 2026, 08_26_29 PM-1" data-base62-sha1="rrR7W1uyWTzAx52P68y65lbP00W" width="690" height="431" srcset="https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/c/0/c060d40b56a2996a6e244588cf49f43136bb41f2_2_690x431.jpeg, https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/c/0/c060d40b56a2996a6e244588cf49f43136bb41f2_2_1035x646.jpeg 1.5x, https://europe1.discourse-cdn.com/flex013/uploads/make/optimized/3X/c/0/c060d40b56a2996a6e244588cf49f43136bb41f2_2_1380x862.jpeg 2x" data-dominant-color="E8E8EA"></a></div><p></p>
+<p><strong>Two ways to extend it</strong></p>
+<ul>
+<li><strong>Close the loop with a webhook.</strong> Social by InstantDM fires a signed <code>post.published</code> webhook (HMAC SHA256, with retry and backoff). Point a Custom webhook module at it, log each publish with its timestamp, and later join that log against your analytics pull. That gives you a clean record of what went out and how it performed.</li>
+<li><strong>Add a second filter for ad readiness.</strong> Before a post reaches the shortlist, check that it is not time sensitive, has the right aspect ratio for the placement you plan to buy, and does not reference something that has expired.</li>
+</ul>
+<p><strong>Things I would watch for</strong></p>
+<ul>
+<li>Do not rank on likes alone. Saves and clicks usually say more about intent.</li>
+<li>Compare posts within the same platform. A good LinkedIn number and a good TikTok number are not the same number.</li>
+<li>Give each post a fair window. A Reel that is 12 hours old has not finished earning.</li>
+<li>If your trigger runs often, filter early to keep your operations count down.</li>
+<li>Run it on a test account for two weeks before you let it feed a real ad decision.</li>
+</ul>
+<p><strong>Cost note</strong></p>
+<p>Scheduling is unlimited on every plan, and pricing follows connected accounts and workspaces. There is a 4 day free trial. Please check the pricing page for current numbers.</p>
+<p><strong>Questions for you</strong></p>
+<ul>
+<li>How do you currently decide which organic posts get promoted? A fixed metric, a gut call, or something else?</li>
+<li>Would you want the scenario to go one step further and create a draft campaign in your ads tool? If you have done that with the Meta or TikTok modules in <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a>, I would love to hear how it went.</li>
+<li>Which analytics fields would you want that you cannot get today?</li>
+</ul>
+<p>Thanks for reading. Happy to answer anything in the thread.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.make.com/t/scenario-idea-use-organic-post-analytics-to-pick-which-posts-deserve-ad-budget-make-com-social-by-instantdm/116881">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/scenario-idea-use-organic-post-analytics-to-pick-which-posts-deserve-ad-budget-make-com-social-by-instantdm/116881</link>
+          <pubDate>Wed, 07 Oct 2026 14:58:09 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116881</guid>
+          <source url="https://community.make.com/t/scenario-idea-use-organic-post-analytics-to-pick-which-posts-deserve-ad-budget-make-com-social-by-instantdm/116881.rss">Scenario idea: use organic post analytics to pick which posts deserve ad budget (Make.com + Social by InstantDM)</source>
+        </item>
+        <item>
+          <title>Available for Make.com Automation Projects | Fireberry, APIs &amp; CRM</title>
+          <dc:creator><![CDATA[maayan72]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi, I’m Maayan.<br>
+I work with <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a> and business automation, mainly around CRM and operational workflows.<br>
+I’ve built automations with Fireberry, APIs, webhooks and WhatsApp, and I enjoy improving processes that are still being handled manually.<br>
+I’m currently open to project-based work, ongoing support, or white-label work with agencies.<br>
+If you’re looking for help with a Make project, feel free to reach out through the community.</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/available-for-make-com-automation-projects-fireberry-apis-crm/116798">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/available-for-make-com-automation-projects-fireberry-apis-crm/116798</link>
+          <pubDate>Tue, 06 Oct 2026 08:43:45 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116798</guid>
+          <source url="https://community.make.com/t/available-for-make-com-automation-projects-fireberry-apis-crm/116798.rss">Available for Make.com Automation Projects | Fireberry, APIs &amp; CRM</source>
+        </item>
+        <item>
+          <title>AI Automation &amp; Workflow Builder | n8n, Make &amp; AI Agents</title>
+          <dc:creator><![CDATA[Rejoice_Ikhine]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>Hi everyone <img src="https://emoji.discourse-cdn.com/twitter/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"></p>
+<p>I’m Rejoice, an AI Automation &amp; Workflow Automation practitioner from Nigeria.</p>
+<p>I recently completed AI Automation training and have been building hands-on projects using n8n, Make, AI agents, APIs, webhooks, and tools like Google Sheets and Gmail.</p>
+<p>Some of the workflows I’ve built include: <a href="https://rejoiceautomation.lovable.app" rel="noopener nofollow ugc">https://rejoiceautomation.lovable.app</a></p>
+<p>• AI Customer Support Agent<br>
+• Automated Client Inquiry Management System<br>
+• AI Content Generation Workflow<br>
+• AI Voice Email Assistant</p>
+<p>I’m currently looking to keep learning, contribute to real automation projects, and connect with people working with Make, n8n, and AI automation.</p>
+<p>I’ve put some of my projects and case studies together here:</p>
+<p>Looking forward to learning from the community and connecting with other automation builders.</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/ai-automation-workflow-builder-n8n-make-ai-agents/116796">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/ai-automation-workflow-builder-n8n-make-ai-agents/116796</link>
+          <pubDate>Tue, 06 Oct 2026 08:43:32 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116796</guid>
+          <source url="https://community.make.com/t/ai-automation-workflow-builder-n8n-make-ai-agents/116796.rss">AI Automation &amp; Workflow Builder | n8n, Make &amp; AI Agents</source>
+        </item>
+        <item>
+          <title>Got a small annoying Make.com workflow? Give it to me and get it off your plate. (I build the ones that shouldnt take a week)</title>
+          <dc:creator><![CDATA[bhooshan_deshmukh]]></dc:creator>
+          <category>Offer Help</category>
+          <description><![CDATA[
+            <p>I build the small business automations that are useful, clearly scoped, and shouldn’t take a week to finish.</p>
+<p>I’m mainly working with <strong><a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a> + Airtable</strong>, and I can currently handle things like:</p>
+<p>• Form / enquiry → CRM workflows<br>
+• Lead capture and pipeline tracking<br>
+• Automated customer emails and notifications<br>
+• Follow-up workflows<br>
+• Airtable record updates<br>
+• Webhooks and incoming data<br>
+• Routers and conditional filtering<br>
+• HTTP / API integrations<br>
+• JSON and data mapping<br>
+• Basic error handling and failure paths<br>
+• Simple multi-step business processes</p>
+<p>I’ve built and tested a complete demo system where:</p>
+<p><strong>customer submits an enquiry → Airtable stores and organizes the lead → the lead enters a sales pipeline → Make sends a personalized confirmation email</strong></p>
+<p>I’ve also built working examples involving:</p>
+<p><strong>webhook intake → conditional routing → different actions</strong></p>
+<p>and:</p>
+<p><strong>webhook → HTTP/API request → JSON response → mapped data → error handling</strong></p>
+<p>I have a short walkthrough video showing the systems working end-to-end, so you can see the actual builds rather than just take my word for it.</p>
+<p>I’m newer commercially, so I’m not going to decorate this post with imaginary years of experience.</p>
+<p>My offer is simpler:</p>
+<p><strong>If you have one small workflow that needs building, fixing, or cleaning up, send me the scope.</strong></p>
+<p>I’ll tell you honestly whether I can handle it before taking anything on.</p>
+<p>I’m especially interested in:</p>
+<p><strong>• small paid automation projects</strong><br>
+<strong>• quick fixed-scope builds</strong><br>
+<strong>• agency overflow / white-label work</strong></p>
+<p>If you run an agency and have smaller Make/Airtable jobs that aren’t worth tying up your senior builders, I’d be very interested in becoming the person you throw those at.</p>
+<p>I’m happy to prove fit on one small paid workflow first.</p>
+<p>When messaging me, just send:</p>
+<p><strong>1. What should trigger the workflow</strong><br>
+<strong>2. What should happen afterward</strong><br>
+<strong>3. Which apps are involved</strong></p>
+<p>If it’s within my current capabilities—or one reasonable technical stretch away—I’ll tell you quickly.</p>
+            <p><small>1 post - 2 participants</small></p>
+            <p><a href="https://community.make.com/t/got-a-small-annoying-make-com-workflow-give-it-to-me-and-get-it-off-your-plate-i-build-the-ones-that-shouldnt-take-a-week/116787">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/got-a-small-annoying-make-com-workflow-give-it-to-me-and-get-it-off-your-plate-i-build-the-ones-that-shouldnt-take-a-week/116787</link>
+          <pubDate>Mon, 05 Oct 2026 22:30:38 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116787</guid>
+          <source url="https://community.make.com/t/got-a-small-annoying-make-com-workflow-give-it-to-me-and-get-it-off-your-plate-i-build-the-ones-that-shouldnt-take-a-week/116787.rss">Got a small annoying Make.com workflow? Give it to me and get it off your plate. (I build the ones that shouldnt take a week)</source>
+        </item>
+        <item>
+          <title>Schedule posts to 8 social platforms from Make.com with Social by InstantDM (native nodes, API, and webhooks)</title>
+          <dc:creator><![CDATA[sakthivel_sk]]></dc:creator>
+          <category>Hire Help</category>
+          <description><![CDATA[
+            <p>Hi everyone,</p>
+<p><em>Disclosure: I’m part of the InstantDM team, which makes Social by InstantDM. I’m sharing this because I think it’s useful for anyone automating content, and I’d like your feedback.</em></p>
+<p><strong>What it is</strong></p>
+<p>Social by InstantDM (<a href="https://socialbyidm.com/" rel="noopener nofollow ugc">https://socialbyidm.com/</a>) is a social media scheduler that publishes natively to Instagram, Facebook, X, LinkedIn, TikTok, YouTube, and more from one workspace. It has native <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a> nodes, a REST API, and signed webhooks, so you can plug posting into any scenario.</p>
+<p><strong>The problem I wanted to solve</strong></p>
+<p>Most scenarios I see in the community end with “send an email” or “add a row.” Very few end with “publish the content.” Teams still copy captions from a sheet into a scheduler by hand, which is exactly the kind of work <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a> should be doing.</p>
+<p><strong>A scenario you can copy</strong></p>
+<p>New blog post to LinkedIn and X, automatically.</p>
+<ol>
+<li><strong>Trigger:</strong> RSS (Watch RSS feed items)</li>
+<li><strong>Text parser or Set variable:</strong> pull the title, link, and summary</li>
+<li><strong>AI module of your choice:</strong> write one longer caption for LinkedIn and one short caption for X</li>
+<li><strong>Social by InstantDM:</strong> schedule the post to your connected accounts</li>
+<li><strong>Slack or Email:</strong> confirm what was queued</li>
+</ol>
+<p>Please check the exact module names in your own scenario editor, since labels can differ between versions.</p>
+<p><strong>If you prefer the HTTP module</strong></p>
+<p>You can also call the API directly. One request can publish to several accounts:</p>
+<pre><code class="lang-auto">POST https://social-api.instantdm.com/v1/posts
+X-Api-Key: sk_live_xxx
+Content-Type: application/json
+
+{
+  "accountIds": ["acc_8fK2qz", "acc_19xQ"],
+  "content": "We just published a new article. Link below.",
+  "publishNow": true
+}
+
+</code></pre>
+<p>Use a scoped key per workspace, so you can rotate or revoke it without touching anything else.</p>
+<p><strong>Using webhooks to close the loop</strong></p>
+<p>When a post goes live, Social by InstantDM fires a <code>post.published</code> webhook, signed with HMAC SHA256 and sent with retry and backoff. In <a href="http://Make.com" rel="noopener nofollow ugc">Make.com</a>, point a Custom webhook module at it and you can:</p>
+<ul>
+<li>log every published post to Google Sheets or Airtable</li>
+<li>notify your team in Slack</li>
+<li>trigger the next step in a campaign</li>
+</ul>
+<p><strong>Tips from testing</strong></p>
+<ul>
+<li>Send each platform its own caption. One text for every network performs worse.</li>
+<li>Add an approval step before publishing if the account belongs to a client.</li>
+<li>Run the scenario manually on a test account before you switch on scheduling.</li>
+<li>Keep an eye on your operations count if your trigger fires often, and filter early.</li>
+</ul>
+<p><strong>Pricing note</strong></p>
+<p>Scheduling is unlimited on every plan. Pricing is based on connected accounts and workspaces, and there is a 4 day free trial. Check the pricing page for current numbers.</p>
+<p><strong>Docs:</strong> <a href="https://socialbyidm.com/docs" class="inline-onebox" rel="noopener nofollow ugc">API reference | Social by InstantDM</a></p>
+<p><strong>What I’d love to know</strong></p>
+<p>Which scenarios would you build with this? Is there a trigger or action you wish the node supported (analytics pulls, first comment hashtags, bulk CSV queues)? Tell me what’s missing and I’ll take it back to the team.</p>
+<p>Thanks for reading, and happy to answer questions in the thread.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.make.com/t/schedule-posts-to-8-social-platforms-from-make-com-with-social-by-instantdm-native-nodes-api-and-webhooks/116768">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.make.com/t/schedule-posts-to-8-social-platforms-from-make-com-with-social-by-instantdm-native-nodes-api-and-webhooks/116768</link>
+          <pubDate>Mon, 05 Oct 2026 15:50:29 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.make.com-topic-116768</guid>
+          <source url="https://community.make.com/t/schedule-posts-to-8-social-platforms-from-make-com-with-social-by-instantdm-native-nodes-api-and-webhooks/116768.rss">Schedule posts to 8 social platforms from Make.com with Social by InstantDM (native nodes, API, and webhooks)</source>
+        </item>
+  </channel>
+</rss>

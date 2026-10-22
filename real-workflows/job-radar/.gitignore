@@ -1,0 +1,5 @@
+# personal data – never commit
+my-real-resume/
+src/resumes.js
+# build output / temp payloads (may contain workflow JSON with ids)
+dist/

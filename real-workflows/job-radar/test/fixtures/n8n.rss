@@ -1,0 +1,1051 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:discourse="http://www.discourse.org/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Jobs - n8n Community</title>
+    <link>https://community.n8n.io/c/jobs/13</link>
+    <description>Topics in the &#39;Jobs&#39; category Find open positions at n8n or related jobs.</description>
+    
+    <atom:link href="https://community.n8n.io/c/jobs/13.rss" rel="self" type="application/rss+xml" />
+    <atom:link href="https://community.n8n.io/c/jobs/13.md" rel="alternate" type="text/markdown" />
+      <lastBuildDate>Mon, 19 Oct 2026 12:46:24 +0000</lastBuildDate>
+        <item>
+          <title>[FOR HIRE] n8n + AI automation engineer (Python backend) - part-time / ongoing, EU</title>
+          <dc:creator><![CDATA[Luka_Hrachov]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi! I build and maintain n8n automations with a real backend behind them, not just drag-and-drop.</p>
+<p>What I do:</p>
+<ul>
+<li>n8n workflows end to end: integrations, webhooks, OAuth, retries, idempotency, error handling, cost monitoring. Self-hosted or cloud.</li>
+<li>
+<ul>
+<li>AI / LLM steps: OpenAI, Claude, Gemini via API - RAG with pgvector, semantic search, prompt and output validation, call/chat analysis pushed back into CRM.</li>
+<li>
+<ul>
+<li>Python when no-code hits a wall: custom nodes, API integrations, web scraping (proxies, anti-bot), data pipelines, Celery queues, FastAPI.</li>
+</ul>
+</li>
+<li>A bit about me: 2+ years in automation and AI. My main build is an autonomous AI sales agent for a dehumidifier retailer, live with real customers across five channels (website chat, Telegram, Facebook, Instagram, phone) - it quotes live prices and stock, assembles the order and places it end to end, on Claude + n8n + Odoo, with guardrails so every price and claim is traced to a tool result, plus ~500 automated tests. On the side I built and run <a href="http://rucoymarket.com" rel="noopener nofollow ugc">rucoymarket.com</a> solo (a live game marketplace and price tracker, heavy on scraping and automation) and Knowrix, an EdTech platform with 200+ users. I work AI-first every day, so I ship fast and review the agent’s output.</li>
+</ul>
+</li>
+<li>Availability: part-time, 10-20 hrs/week, ongoing / retainer preferred. Timezone EU (EET, Ukraine). Async and written-first - I communicate clearly in writing.</li>
+</ul>
+<p>Rate: $30-40/hr depending on scope. Open to white-label / agency subcontracting.</p>
+<p>Contact: DM me here, or LinkedIn: <a href="https://www.linkedin.com/in/luka-hrachov-8b3b98399" rel="noopener nofollow ugc">https://www.linkedin.com/in/luka-hrachov-8b3b98399</a></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-n8n-ai-automation-engineer-python-backend-part-time-ongoing-eu/322856">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-n8n-ai-automation-engineer-python-backend-part-time-ongoing-eu/322856</link>
+          <pubDate>Mon, 19 Oct 2026 12:46:24 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322856</guid>
+          <source url="https://community.n8n.io/t/for-hire-n8n-ai-automation-engineer-python-backend-part-time-ongoing-eu/322856.rss">[FOR HIRE] n8n + AI automation engineer (Python backend) - part-time / ongoing, EU</source>
+        </item>
+        <item>
+          <title>[Available] n8n + AI automation engineer — self-hosted, part-time, EU hours</title>
+          <dc:creator><![CDATA[Elijah_Vasylchenko]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi everyone! I’m Illia, an automation engineer based in Ukraine (UTC+3). My hours fully overlap with Europe and with US mornings.</p>
+<p><strong>What I build in production:</strong></p>
+<ul>
+<li><strong>Self-hosted n8n</strong> on Docker/Proxmox + PostgreSQL: backups, credentials in env vars, error workflows with Telegram alerts</li>
+<li><strong>LLM agents with Claude / OpenAI:</strong> email reply drafting with human approval, lead qualification, booking assistants (Telegram/WhatsApp)</li>
+<li><strong>Lead sourcing pipelines:</strong> SerpAPI → AI classification → personalization → email finding → Google Sheets/CRM, with deduplication and retries</li>
+<li><strong>Integrations:</strong> REST APIs, webhooks, scraping, JSON/CSV transforms</li>
+<li><strong>Fixing</strong> broken, slow or flaky workflows</li>
+</ul>
+<p><strong>Recent example:</strong> an n8n pipeline that finds B2B companies matching a profile, classifies them with Claude Haiku, writes a personalized first line with Sonnet, finds the right email and logs everything to a sheet. Fully hands-off.</p>
+<p><strong>Availability:</strong> 10–20 h/week<br>
+<strong>Rate:</strong> $35/h, or a fixed price after a short scoping call<br>
+<strong>White-label for agencies:</strong> yes, NDA welcome<br>
+<strong>English:</strong> C2</p>
+<p><strong>My GitHub:</strong> <a href="https://github.com/elijahvasylchenko" class="inline-onebox" rel="noopener nofollow ugc">elijahvasylchenko (Illia) · GitHub</a></p>
+<p>Reply here or DM me with what you want automated. I’ll answer with a concrete approach, not a generic pitch.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/available-n8n-ai-automation-engineer-self-hosted-part-time-eu-hours/322775">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/available-n8n-ai-automation-engineer-self-hosted-part-time-eu-hours/322775</link>
+          <pubDate>Mon, 19 Oct 2026 07:28:28 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322775</guid>
+          <source url="https://community.n8n.io/t/available-n8n-ai-automation-engineer-self-hosted-part-time-eu-hours/322775.rss">[Available] n8n + AI automation engineer — self-hosted, part-time, EU hours</source>
+        </item>
+        <item>
+          <title>Stop calling it &quot;workflow automation.&quot; That&#39;s what someone does in an afternoon with three Zapier nodes and a prayer. I design systems.</title>
+          <dc:creator><![CDATA[Keyurr]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>I’m looking for an opportunity as an n8n Developer / AI Automation Engineer.</p>
+<p>What’s actually built, not “worked on”:</p>
+<p>→ 36 workflows, 3 production systems, not tutorial projects, systems that run</p>
+<p>→ Multi-agent AI stacks wired into real databases, not a spreadsheet pretending to be a backend</p>
+<p>→ APIs, webhooks, end-to-end business logic. The unglamorous plumbing that decides whether a company’s ops actually work or just look like they do</p>
+<p>Every system is documented down to the architecture, not a screenshot dump, an actual paper trail of decisions.</p>
+<p>Portfolio: <a href="https://bykeyur.vercel.app/" rel="noopener nofollow ugc">https://bykeyur.vercel.app</a></p>
+<p>Go roast it if you want. Genuinely open to reviews of the systems I’ve built, if something’s weak, I’d rather hear it from you than find out in an interview.</p>
+<p>Open to remote India or international, if the role’s legit.</p>
+<p>Hiring, or know someone who is? Say something. Silence doesn’t close deals.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/stop-calling-it-workflow-automation-thats-what-someone-does-in-an-afternoon-with-three-zapier-nodes-and-a-prayer-i-design-systems/322645">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/stop-calling-it-workflow-automation-thats-what-someone-does-in-an-afternoon-with-three-zapier-nodes-and-a-prayer-i-design-systems/322645</link>
+          <pubDate>Mon, 19 Oct 2026 02:44:27 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322645</guid>
+          <source url="https://community.n8n.io/t/stop-calling-it-workflow-automation-thats-what-someone-does-in-an-afternoon-with-three-zapier-nodes-and-a-prayer-i-design-systems/322645.rss">Stop calling it &quot;workflow automation.&quot; That&#39;s what someone does in an afternoon with three Zapier nodes and a prayer. I design systems.</source>
+        </item>
+        <item>
+          <title>*Título en español:* Necesito Setup Completo en n8n: Drive a 100 Cuentas Automático - Yo No Sé Nada, Necesito Todo Listo</title>
+          <dc:creator><![CDATA[Elias_Rothschild]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hola,</p>
+<p>Busco alguien que me haga TODO. Yo no sé nada de n8n.</p>
+<p>Necesito que me dejen todo listo y funcionando en automático.</p>
+<p><em>Lo que quiero al final:</em><br>
+Yo solo subo un video a una carpeta de Google Drive y se publica solo en mis cuentas de Instagram / Facebook / YouTube.</p>
+<p><em>Lo que necesito que hagan ustedes (setup completo):</em></p>
+<ol>
+<li>Crear el workflow completo de n8n desde cero</li>
+<li>Configurar el trigger de Google Drive para que vigile mi carpeta</li>
+<li>Conectarlo a un Google Sheet donde están los captions (el nombre del archivo = la fila)</li>
+<li>Configurar la publicación con la API oficial de Instagram, Facebook Page y YouTube</li>
+<li>Dejarlo preparado para escalar a 100+ cuentas leyendo los tokens desde el Sheet</li>
+<li>Hacer todas las conexiones, manejo de errores y aviso a Telegram</li>
+<li>Entregarlo probado y funcionando. Yo solo quiero subir videos.</li>
+</ol>
+<p>Yo doy:</p>
+<ul>
+<li>Acceso a Drive</li>
+<li>El Sheet</li>
+<li>Acceso a mi n8n / cuentas de desarrollador de Meta y Google (ustedes me dicen qué crear)</li>
+</ul>
+<p>No quiero una plantilla, quiero que lo monten ustedes y me expliquen en un video de 5 min cómo usarlo.</p>
+<p>Este primer trabajo es una prueba de $20 para 1-3 cuentas. Si lo hacen bien, les pago la escala completa a 300 cuentas.</p>
+<p>Si pueden hacer el setup completo listo para usar, escríbanme por DM.</p>
+<p>Gracias!</p>
+            <p><small>16 posts - 12 participants</small></p>
+            <p><a href="https://community.n8n.io/t/titulo-en-espanol-necesito-setup-completo-en-n8n-drive-a-100-cuentas-automatico-yo-no-se-nada-necesito-todo-listo/322466">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/titulo-en-espanol-necesito-setup-completo-en-n8n-drive-a-100-cuentas-automatico-yo-no-se-nada-necesito-todo-listo/322466</link>
+          <pubDate>Sun, 18 Oct 2026 22:16:03 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322466</guid>
+          <source url="https://community.n8n.io/t/titulo-en-espanol-necesito-setup-completo-en-n8n-drive-a-100-cuentas-automatico-yo-no-se-nada-necesito-todo-listo/322466.rss">*Título en español:* Necesito Setup Completo en n8n: Drive a 100 Cuentas Automático - Yo No Sé Nada, Necesito Todo Listo</source>
+        </item>
+        <item>
+          <title>[HIRING] Shopify tracking + n8n specialist, part-time ongoing, $35/hr guaranteed + revenue share</title>
+          <dc:creator><![CDATA[boston_young]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi all, I’m Boston. I run Young Automation Studio, a new agency on Upwork. We fix Shopify tracking (Meta Pixel / Conversions API duplicates, GA4 purchases), tune up Klaviyo, and build n8n automations for Shopify stores. From December we add lead-response and CRM automations for service businesses and agencies. We use AI heavily to scope, draft and prototype, so we need an expert to build it right, test it, and be the person clients talk to.</p>
+<p>What you’d do</p>
+<ul>
+<li>Deliver 72-hour Tracking Fix Sprints: Meta Pixel + Conversions API de-duplication (event_id), GA4 purchase events from Shopify Customer Events, and cleanup after Shopify retired Additional Scripts.</li>
+<li>Klaviyo health checks and flow tune-ups (abandoned checkout, browse, post-purchase, winback), plus deliverability basics (SPF, DKIM, DMARC).</li>
+<li>n8n builds for Shopify, and from December lead-response / CRM builds (GoHighLevel, HubSpot).</li>
+<li>Review AI-drafted workflows and our demos before clients see them.</li>
+<li>Own client calls: usually 1–3 short calls a week, scheduled within 24 hours. Everything else is written.</li>
+<li>Be the named specialist on our Upwork agency proposals, as a non-exclusive member. You keep your own profile and clients.</li>
+</ul>
+<p>Must have</p>
+<ul>
+<li>Hands-on Shopify tracking since checkout extensibility: Customer Events / custom pixels, Meta CAPI de-duplication, GA4 purchase events, Tag Manager.</li>
+<li>Production n8n (or Make): webhooks, error handling, duplicate protection.</li>
+<li>At least 3 hours a day of overlap with 9 AM–5 PM US Eastern on weekdays.</li>
+<li>Clear spoken and written English.</li>
+</ul>
+<p>Strong pluses</p>
+<ul>
+<li>Top Rated or Rising Talent on Upwork, with a Job Success Score of 90%+.</li>
+<li>Klaviyo flow work (the Klaviyo certificate, or take the free one in week 1).</li>
+<li>GoHighLevel or HubSpot.</li>
+</ul>
+<p>Terms</p>
+<ul>
+<li>$35/hr guaranteed for 5–8.5 hours a week (QA, demos, setup), paid weekly via Wise.</li>
+<li>Plus a 25–30% revenue share on every job you lead, from day one, on what the agency receives after Upwork fees and refunds. On a typical job that works out to roughly $45–65/hr.</li>
+<li>Non-exclusive. We pay for the Connects. No account sharing, ever, in either direction.</li>
+<li>Reserved hours over Black Friday weekend (26 Nov – 1 Dec), agreed in writing.</li>
+<li>Starts with a paid test: $105, 3-hour cap.</li>
+</ul>
+<p>To apply, send me a direct message with:</p>
+<ol>
+<li>Your Upwork profile link, badge and JSS (or say if you don’t have one).</li>
+<li>Your time zone, and your overlap with 9–5 US Eastern.</li>
+<li>A Shopify tracking problem you fixed since the move to Customer Events: what was wrong, and how you proved it was fixed.</li>
+<li>Links to 1–2 n8n or Make builds (screenshots or a Loom are fine).</li>
+<li>Klaviyo: which flows have you built or audited? Do you have the certificate?</li>
+<li>How many hours can you reserve for 26 Nov – 1 Dec?</li>
+<li>A 1-minute Loom introducing yourself, face on, so we know the profile is yours.</li>
+</ol>
+<p>Shortlisted applicants hear back within 48 hours.</p>
+            <p><small>9 posts - 9 participants</small></p>
+            <p><a href="https://community.n8n.io/t/hiring-shopify-tracking-n8n-specialist-part-time-ongoing-35-hr-guaranteed-revenue-share/322445">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/hiring-shopify-tracking-n8n-specialist-part-time-ongoing-35-hr-guaranteed-revenue-share/322445</link>
+          <pubDate>Sun, 18 Oct 2026 19:32:55 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322445</guid>
+          <source url="https://community.n8n.io/t/hiring-shopify-tracking-n8n-specialist-part-time-ongoing-35-hr-guaranteed-revenue-share/322445.rss">[HIRING] Shopify tracking + n8n specialist, part-time ongoing, $35/hr guaranteed + revenue share</source>
+        </item>
+        <item>
+          <title>• [Available] Hardened n8n &amp; AI Engineer: Database Idempotency + Redis DLQ + WhatsApp Systems</title>
+          <dc:creator><![CDATA[Shital_Katre]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi everyone,</p>
+<p>I’m Shital, an n8n and AI Automation Specialist specializing in building production-ready, resilient backend architectures that guarantee 0% data loss.</p>
+<p><strong>Proof, not just a pitch:</strong><br>
+Instead of building simple, fragile workflows, I engineer “hardened” systems. You can check my production-ready blueprints on GitHub: <a href="http://github.com" rel="noopener nofollow ugc">github.com</a></p>
+<p><strong>What I can build and fix for you in 48 hours:</strong><br>
+• <strong>Webhook &amp; API Ingestion Optimization:</strong> Implementing SHA-256 Idempotency gates to prevent duplicate event delivery, double-billing, or duplicate database records.<br>
+• <strong>Zero Data Loss Infrastructure:</strong> Setting up Redis Dead Letter Queues (DLQ) so if your main API/CRM drops, your customer data is safely queued and auto-retried.<br>
+• <strong>Conversational Real Estate AI Agents:</strong> Built a production-grade WhatsApp system with dynamic Gemini intent extraction and Redis atomic slot-locking to prevent calendar booking conflicts.<br>
+• <strong>CRM Pipelines:</strong> Resilient 2-way syncs for HubSpot, Zoho, and PostgreSQL ledgers with token optimization (reduces API token overhead by 42%).</p>
+<p>Available immediately for fixed-price projects or quick emergency workflow fixes.<br>
+DM me here, check my Fiverr profile, or connect on LinkedIn: [<a href="https://github.com/katreshital11-commits/ai-n8n-automation" rel="noopener nofollow ugc">Your LinkedIn Link</a>]</p>
+<p>What workflow error is breaking your production stack right now?</p>
+<hr>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/available-hardened-n8n-ai-engineer-database-idempotency-redis-dlq-whatsapp-systems/322231">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/available-hardened-n8n-ai-engineer-database-idempotency-redis-dlq-whatsapp-systems/322231</link>
+          <pubDate>Sat, 17 Oct 2026 17:49:01 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322231</guid>
+          <source url="https://community.n8n.io/t/available-hardened-n8n-ai-engineer-database-idempotency-redis-dlq-whatsapp-systems/322231.rss">• [Available] Hardened n8n &amp; AI Engineer: Database Idempotency + Redis DLQ + WhatsApp Systems</source>
+        </item>
+        <item>
+          <title>[Available] n8n architect from Germany: self-hosted, GDPR-friendly, fixed-price projects</title>
+          <dc:creator><![CDATA[EdwinSamoz]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi everyone,</p>
+<p>I’m Edwin, an n8n architect based in Germany, now taking on freelance projects.</p>
+<p><strong>Proof, not just a pitch</strong><br>
+I built my own AI assistant product end to end in n8n: multi-workflow architecture, LLM agents, CRM and calendar integrations, self-hosted. <a href="https://youtu.be/YmBA_HiI-fo" rel="noopener nofollow ugc">[Link Demo-Video]</a><br>
+It’s my own product, not a client project. I don’t have reference customers yet, so I’m happy to do a small first project at cost.</p>
+<p><strong>What I build for you</strong></p>
+<ul>
+<li>AI email agents (inbound mail → classify → reply or hand off)</li>
+<li>Lead → CRM → automatic follow-up (HubSpot and other CRMs)</li>
+<li>Calendar and Microsoft 365 automations</li>
+<li>API and database connections, LLM prompts inside workflows</li>
+<li>Everything self-hosted, with GDPR in mind</li>
+</ul>
+<p><strong>How I work</strong><br>
+Fixed-price packages instead of hourly billing. Small first workflow, then we see if it makes sense to go further.</p>
+<p><strong>Contact</strong><br>
+LinkedIn: <a href="https://www.linkedin.com/in/edwin-samoz" rel="noopener nofollow ugc">https://www.linkedin.com/in/edwin-samoz</a><br>
+Email: <a href="mailto:edwin.samoz@outlook.de">edwin.samoz@outlook.de</a></p>
+<p>What’s the most annoying repetitive task in your team right now?</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/available-n8n-architect-from-germany-self-hosted-gdpr-friendly-fixed-price-projects/322229">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/available-n8n-architect-from-germany-self-hosted-gdpr-friendly-fixed-price-projects/322229</link>
+          <pubDate>Sat, 17 Oct 2026 17:41:08 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322229</guid>
+          <source url="https://community.n8n.io/t/available-n8n-architect-from-germany-self-hosted-gdpr-friendly-fixed-price-projects/322229.rss">[Available] n8n architect from Germany: self-hosted, GDPR-friendly, fixed-price projects</source>
+        </item>
+        <item>
+          <title>[For Hire] Fixed-price n8n workflow reliability audit - I read your workflow and tell you where it breaks</title>
+          <dc:creator><![CDATA[ck_lu]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Fixed-price n8n workflow reliability audit - I read your workflow and tell you where it breaks, before your client does.</p>
+<p><strong>The free first step</strong></p>
+<p>Send me one exported workflow (redact what you need) and one sentence on what it is supposed to do. Within 48 hours I send back the three highest-severity problems I find, how each one fails, and the smallest fix. No charge, no commitment, no instance access.</p>
+<p>If those three findings are useful, the full audit is USD 45 and covers everything, ranked, with the fixes in order.</p>
+<p><strong>Why this instead of “I’ll build you a workflow”</strong></p>
+<p>Most n8n work is sold as building. But the questions in this community are mostly about what happens after: silent failures, half-written records, retries that double-send, and workflows only one person understands. Storage is cheap; a lost inquiry is not.</p>
+<p><strong>What the full audit is ($45, 48 hours)</strong></p>
+<ul>
+<li>Every finding ranked by severity, each with: how it fails, how you would notice, how to fix</li>
+<li>The first three fixes in order, with a rough effort estimate</li>
+<li>A one-page handover note you keep, even if you never hire me again</li>
+</ul>
+<p><strong>Pricing</strong></p>
+<ul>
+<li>Free: three findings on one workflow</li>
+<li>Full audit: USD 45</li>
+<li>Implementing the fixes: USD 120-260 depending on scope, quoted before starting</li>
+<li>Monthly watch and fixes afterwards: USD 99/month, 30 minutes of my time included</li>
+</ul>
+<p><strong>Proof, not claims</strong></p>
+<ul>
+<li>The workflow I audited as my own sample: <a href="http://n8n.io/workflows/19734" class="inline-onebox">Triage inbound email with IMAP, custom AI HTTP APIs and SMTP | n8n workflow template</a></li>
+<li>The audit, including the defects I found in my own work: <a href="https://github.com/Miss567/n8n-inbound-email-triage/blob/main/AUDIT-SAMPLE-workflow-reliability.md" class="inline-onebox" rel="noopener nofollow ugc">n8n-inbound-email-triage/AUDIT-SAMPLE-workflow-reliability.md at main · Miss567/n8n-inbound-email-triage · GitHub</a></li>
+<li>Code: <a href="https://github.com/Miss567/n8n-inbound-email-triage" class="inline-onebox" rel="noopener nofollow ugc">GitHub - Miss567/n8n-inbound-email-triage: Inbound email triage for n8n: AI classify (strict JSON) → draft → human approval → reply in-thread → log. Tested on a real mailbox. · GitHub</a></li>
+</ul>
+<p><strong>Honest about what I am not</strong></p>
+<p>Not a penetration test, not a performance test, not a review of your prompt quality. No production experience with Vapi / Retell / ElevenLabs voice stacks, WhatsApp Cloud API, or Airtable. If your workflow is mostly those, say so and I will tell you I am not the best fit instead of taking your money.</p>
+<p><strong>To start:</strong> send the export. I quote before anything is paid.</p>
+<p><strong>Prefer to do it yourself?</strong> The same checks are packaged as a one-command kit that generates the client-ready report for you: <a href="https://payhip.com/b/ZHoiv" rel="noopener nofollow ugc">https://payhip.com/b/ZHoiv</a> (USD 19).</p>
+            <p><small>2 posts - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-fixed-price-n8n-workflow-reliability-audit-i-read-your-workflow-and-tell-you-where-it-breaks/322193">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-fixed-price-n8n-workflow-reliability-audit-i-read-your-workflow-and-tell-you-where-it-breaks/322193</link>
+          <pubDate>Sat, 17 Oct 2026 13:06:26 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322193</guid>
+          <source url="https://community.n8n.io/t/for-hire-fixed-price-n8n-workflow-reliability-audit-i-read-your-workflow-and-tell-you-where-it-breaks/322193.rss">[For Hire] Fixed-price n8n workflow reliability audit - I read your workflow and tell you where it breaks</source>
+        </item>
+        <item>
+          <title>Workflow Automation for a fee</title>
+          <dc:creator><![CDATA[Chijioke_Onyenorah]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi — I build production n8n (and Make/Zapier) automations and light AI agents for small teams.</p>
+<p>Typical work:<br>
+• Lead capture → AI qualify → CRM / Slack / Sheets<br>
+• Form / webhook → processing → notifications + error alerts<br>
+• Email triage, invoice/PDF extraction, simple support bots<br>
+• Multi-step workflows with clean documentation and handover</p>
+<p>How I work:<br>
+• Fixed price agreed before I start<br>
+• You get the workflow export + short plain-English notes<br>
+• PayPal accepted<br>
+• Small jobs usually 1–4 days after access</p>
+<p>Indicative ranges:<br>
+• Simple single workflow: $150–300<br>
+• Medium (multi-step + AI step / CRM): $350–750<br>
+• Larger systems quoted after a short brief</p>
+<p>Reply here or DM with what you’re doing manually today and I’ll send a clear plan + fixed price.<br>
+PayPal: <a href="mailto:Chijiokeonyenorah@gmail.com">Chijiokeonyenorah@gmail.com</a></p>
+            <p><small>1 post - 3 participants</small></p>
+            <p><a href="https://community.n8n.io/t/workflow-automation-for-a-fee/322096">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/workflow-automation-for-a-fee/322096</link>
+          <pubDate>Sat, 17 Oct 2026 01:01:36 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322096</guid>
+          <source url="https://community.n8n.io/t/workflow-automation-for-a-fee/322096.rss">Workflow Automation for a fee</source>
+        </item>
+        <item>
+          <title>N8n + MirrorFly Developer for Video Conferencing Automation</title>
+          <dc:creator><![CDATA[Shyamvijay]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi everyone,</p>
+<p>I’m looking for an experienced automation developer who can help me build a video conferencing automation system using n8n + MirrorFly + API integrations.</p>
+<p>This is a paid freelance project with clear requirements and a defined scope.</p>
+<p>I’ll keep this as concise and technical as possible so you know exactly what’s involved.</p>
+<h2><a name="p-600750-project-overview-1" class="anchor" href="https://community.n8n.io#p-600750-project-overview-1" aria-label="Heading link"></a>Project Overview</h2>
+<p>I need to build an automated video conferencing workflow using n8n and MirrorFly that will:</p>
+<ul>
+<li>
+<p>Create video meetings automatically based on predefined triggers.</p>
+</li>
+<li>
+<p>Generate meeting details and share them with participants.</p>
+</li>
+<li>
+<p>Schedule meetings using calendar integrations.</p>
+</li>
+<li>
+<p>Send meeting invitations and reminders through email or messaging services.</p>
+</li>
+<li>
+<p>Manage meeting related events through webhooks and APIs.</p>
+</li>
+<li>
+<p>(Optional add-on) Automate meeting recordings and post meeting notifications.</p>
+</li>
+</ul>
+<p>All of this needs to run through n8n workflows, with MirrorFly providing the video conferencing capabilities.</p>
+<h2><a name="p-600750-core-requirements-2" class="anchor" href="https://community.n8n.io#p-600750-core-requirements-2" aria-label="Heading link"></a>Core Requirements</h2>
+<h3><a name="p-600750-h-1-mirrorfly-video-conferencing-integration-3" class="anchor" href="https://community.n8n.io#p-600750-h-1-mirrorfly-video-conferencing-integration-3" aria-label="Heading link"></a>1. MirrorFly Video Conferencing Integration</h3>
+<ul>
+<li>
+<p>Integrate MirrorFly Video Call API and SDK.</p>
+</li>
+<li>
+<p>Create and manage video meetings through supported APIs.</p>
+</li>
+<li>
+<p>Generate or retrieve meeting joining details.</p>
+</li>
+<li>
+<p>Handle meeting events through webhooks or callbacks where supported.</p>
+</li>
+<li>
+<p>Support one to one and group video calls.</p>
+</li>
+<li>
+<p>Connect MirrorFly with n8n using HTTP requests, webhooks, or a custom integration where required.</p>
+</li>
+</ul>
+<h3><a name="p-600750-h-2-meeting-scheduling-and-management-4" class="anchor" href="https://community.n8n.io#p-600750-h-2-meeting-scheduling-and-management-4" aria-label="Heading link"></a>2. Meeting Scheduling and Management</h3>
+<ul>
+<li>
+<p>Trigger meeting creation from form submissions, CRM updates, or other events.</p>
+</li>
+<li>
+<p>Integrate with Google Calendar, Calendly, or similar scheduling services.</p>
+</li>
+<li>
+<p>Send meeting invitations to participants.</p>
+</li>
+<li>
+<p>Schedule automatic reminders before meetings.</p>
+</li>
+<li>
+<p>Handle meeting cancellations and rescheduling.</p>
+</li>
+</ul>
+<h3><a name="p-600750-h-3-automated-notifications-5" class="anchor" href="https://community.n8n.io#p-600750-h-3-automated-notifications-5" aria-label="Heading link"></a>3. Automated Notifications</h3>
+<ul>
+<li>
+<p>Send meeting details through email or supported messaging services.</p>
+</li>
+<li>
+<p>Notify participants when a meeting is scheduled, updated, or cancelled.</p>
+</li>
+<li>
+<p>Send reminders at predefined intervals.</p>
+</li>
+<li>
+<p>Support optional Slack or Microsoft Teams notifications.</p>
+</li>
+<li>
+<p>Use structured data to pass meeting details between workflows.</p>
+</li>
+</ul>
+<h3><a name="p-600750-h-4-crm-integration-6" class="anchor" href="https://community.n8n.io#p-600750-h-4-crm-integration-6" aria-label="Heading link"></a>4. CRM Integration</h3>
+<p>Integrate with HubSpot, Salesforce, or Pipedrive to:</p>
+<ul>
+<li>
+<p>Trigger meeting workflows based on CRM events.</p>
+</li>
+<li>
+<p>Associate meetings with relevant contacts or deals.</p>
+</li>
+<li>
+<p>Update CRM records when meetings are scheduled or completed.</p>
+</li>
+<li>
+<p>Store meeting details and supported recording links.</p>
+</li>
+</ul>
+<h3><a name="p-600750-h-5-post-meeting-automation-7" class="anchor" href="https://community.n8n.io#p-600750-h-5-post-meeting-automation-7" aria-label="Heading link"></a>5. Post Meeting Automation</h3>
+<ul>
+<li>
+<p>Trigger workflows when a meeting ends, using supported events or callbacks.</p>
+</li>
+<li>
+<p>Send follow up emails to participants.</p>
+</li>
+<li>
+<p>Update CRM records with meeting status.</p>
+</li>
+<li>
+<p>Store meeting metadata and recording links when available.</p>
+</li>
+<li>
+<p>Trigger additional workflows based on meeting outcomes.</p>
+</li>
+</ul>
+<h3><a name="p-600750-h-6-optional-premium-feature-meeting-recording-and-streaming-8" class="anchor" href="https://community.n8n.io#p-600750-h-6-optional-premium-feature-meeting-recording-and-streaming-8" aria-label="Heading link"></a>6. Optional Premium Feature: Meeting Recording and Streaming</h3>
+<p>If you have experience with video recording and streaming integrations, please mention it.</p>
+<p>This feature may include:</p>
+<ul>
+<li>
+<p>Automating meeting recording through supported MirrorFly capabilities.</p>
+</li>
+<li>
+<p>Retrieving recording details or links.</p>
+</li>
+<li>
+<p>Triggering workflows when recordings become available.</p>
+</li>
+<li>
+<p>Integrating supported RTMP or HLS streaming workflows where required.</p>
+</li>
+</ul>
+<h2><a name="p-600750-tech-stack-9" class="anchor" href="https://community.n8n.io#p-600750-tech-stack-9" aria-label="Heading link"></a>Tech Stack</h2>
+<p>You must be comfortable with:</p>
+<ul>
+<li>
+<p><strong>n8n:</strong> Webhooks, HTTP Request nodes, conditional logic, API integrations, and asynchronous workflows.</p>
+</li>
+<li>
+<p><strong>MirrorFly:</strong> Video Call API, SDK integration, and supported meeting capabilities.</p>
+</li>
+<li>
+<p><strong>Calendar APIs:</strong> Google Calendar, Calendly, or similar services.</p>
+</li>
+<li>
+<p><strong>CRM integrations:</strong> HubSpot, Salesforce, or Pipedrive.</p>
+</li>
+<li>
+<p><strong>Backend development:</strong> JavaScript or other technologies when a custom integration is required.</p>
+</li>
+</ul>
+<h2><a name="p-600750-deliverables-10" class="anchor" href="https://community.n8n.io#p-600750-deliverables-10" aria-label="Heading link"></a>Deliverables</h2>
+<ul>
+<li>
+<p>Fully configured n8n workflows.</p>
+</li>
+<li>
+<p>MirrorFly integration with the required video conferencing functionality.</p>
+</li>
+<li>
+<p>Automated meeting scheduling and notification workflows.</p>
+</li>
+<li>
+<p>Documentation for future maintenance.</p>
+</li>
+<li>
+<p>One handover and training session.</p>
+</li>
+<li>
+<p>30 days of bug support after delivery.</p>
+</li>
+</ul>
+<h2><a name="p-600750-budget-11" class="anchor" href="https://community.n8n.io#p-600750-budget-11" aria-label="Heading link"></a>Budget</h2>
+<p>The budget is flexible depending on experience, but roughly:</p>
+<ul>
+<li>
+<p><strong>Base system:</strong> £800–£1,000</p>
+</li>
+<li>
+<p><strong>Advanced features and integrations:</strong> £800–£1,200</p>
+</li>
+</ul>
+<p>Payment can be arranged through an agreed platform.</p>
+<h2><a name="p-600750-how-to-apply-12" class="anchor" href="https://community.n8n.io#p-600750-how-to-apply-12" aria-label="Heading link"></a>How to Apply</h2>
+<p>Please reply with:</p>
+<ul>
+<li>
+<p>Your experience with n8n and API integrations.</p>
+</li>
+<li>
+<p>Your experience integrating video conferencing APIs or SDKs, preferably MirrorFly.</p>
+</li>
+<li>
+<p>Examples of similar automation projects.</p>
+</li>
+<li>
+<p>Your availability.</p>
+</li>
+<li>
+<p>Estimated delivery timeline.</p>
+</li>
+<li>
+<p>Your pricing for the base system.</p>
+</li>
+<li>
+<p>Your pricing for advanced features and integrations.</p>
+</li>
+</ul>
+<p>I’m ready to start immediately with the right developer.</p>
+<p>Thanks!</p>
+            <p><small>91 posts - 85 participants</small></p>
+            <p><a href="https://community.n8n.io/t/n8n-mirrorfly-developer-for-video-conferencing-automation/322016">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/n8n-mirrorfly-developer-for-video-conferencing-automation/322016</link>
+          <pubDate>Fri, 16 Oct 2026 20:38:11 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-322016</guid>
+          <source url="https://community.n8n.io/t/n8n-mirrorfly-developer-for-video-conferencing-automation/322016.rss">N8n + MirrorFly Developer for Video Conferencing Automation</source>
+        </item>
+        <item>
+          <title>Free pilot: checking differences between two CSV exports</title>
+          <dc:creator><![CDATA[Vojtech_Minarik]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Does anyone here regularly compare two CSV exports before feeding the result back into an n8n workflow?</p>
+<p>I’d like to help with one small case for free and find out whether the result is useful in practice. I have a local Python checker that matches rows by an exact ID and reports changed fields, missing records, duplicate IDs and invalid numeric values. It doesn’t change the source files or need access to your n8n instance.</p>
+<p>The first case would be two UTF-8 CSV files with the same column names, up to 1,000 rows in total and five fields to compare, after checking a small sample first. Long text cells are outside this pilot. You’d get the report, script and saved settings so you can repeat the check yourself. No payment, testimonial or later purchase required.</p>
+<p>For example, in my fictional 7-row-per-file test, it finds one unchanged pair, two changed pairs, two left-only rows and one right-only row. Another two left rows and three right rows are blocked for review because of a duplicate ID and an invalid number. Nothing is silently merged.</p>
+<p>If this fits a task you actually have, reply with the two systems you’re exporting from, the column names and what you need to check. We can start with a few made-up rows that reproduce the problem. Please don’t post customer data, company-confidential records or credentials; you can run the script on your actual files locally.</p>
+<p>I’m using AI to help develop and test this, but the comparison itself is deterministic Python. So far I’ve tested it with fictional data, not a customer case. The point of this pilot is for someone else to check the result against their own expectations and tell me what doesn’t work.</p>
+<p>It won’t do fuzzy matching, accounting sign-off or a live integration. If the task needs any of those, I’ll say so before we start.</p>
+            <p><small>21 posts - 3 participants</small></p>
+            <p><a href="https://community.n8n.io/t/free-pilot-checking-differences-between-two-csv-exports/321881">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/free-pilot-checking-differences-between-two-csv-exports/321881</link>
+          <pubDate>Fri, 16 Oct 2026 17:28:58 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-321881</guid>
+          <source url="https://community.n8n.io/t/free-pilot-checking-differences-between-two-csv-exports/321881.rss">Free pilot: checking differences between two CSV exports</source>
+        </item>
+        <item>
+          <title>[For Hire] n8n + AI automations: lead triage, invoice/PDF extraction, RAG assistants, WhatsApp Cloud API</title>
+          <dc:creator><![CDATA[Ahmad_Hassan092008]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi everyone, I’m Ahmad, an n8n automation developer.</p>
+<p>Working workflows I’ve built (screenshots / screen recording on request):</p>
+<ul>
+<li>Lead &amp; message triage: AI sorts incoming messages by urgency, scores leads 0–100, saves to a table and emails the team. Safety rules for emergencies are fixed, never left to AI.</li>
+<li>Invoice / PDF extraction: vendor, dates, line items, VAT and total pulled out, totals checked, anything odd flagged for review.</li>
+<li>RAG knowledge assistant: answers only from your documents and shows the source.</li>
+<li>WhatsApp assistant on the official Meta Cloud API.</li>
+</ul>
+<p>How I work: you describe the task, I send a short plan and a fixed price, then build, test with your real examples and hand over with a video walkthrough.</p>
+<p>Small fixes and starter builds from $60. Reply here or send me a DM.</p>
+<p>Profile: <a href="https://www.upwork.com/freelancers/~01309eb2dd70ae1da7" rel="noopener nofollow ugc">https://www.upwork.com/freelancers/~01309eb2dd70ae1da7</a></p>
+            <p><small>1 post - 3 participants</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-n8n-ai-automations-lead-triage-invoice-pdf-extraction-rag-assistants-whatsapp-cloud-api/321695">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-n8n-ai-automations-lead-triage-invoice-pdf-extraction-rag-assistants-whatsapp-cloud-api/321695</link>
+          <pubDate>Thu, 15 Oct 2026 15:33:49 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-321695</guid>
+          <source url="https://community.n8n.io/t/for-hire-n8n-ai-automations-lead-triage-invoice-pdf-extraction-rag-assistants-whatsapp-cloud-api/321695.rss">[For Hire] n8n + AI automations: lead triage, invoice/PDF extraction, RAG assistants, WhatsApp Cloud API</source>
+        </item>
+        <item>
+          <title>Exploring n8n implementation partnerships for SaaS workflow plans — no active project yet</title>
+          <dc:creator><![CDATA[pony_weft]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi, I’m Pony, founder of Weft. I’m looking to connect with n8n implementers who work on SaaS customer-request workflows across support, product and engineering.</p>
+<p>To be clear: I’m validating the service and have no client build to refer yet. This is an exploratory partner introduction, not an open paid job or a promise of work.</p>
+<p>Weft’s package covers reviewing one workflow, mapping the current and proposed process, defining owners and required data, and documenting exception paths and acceptance checks. Implementation is separately scoped.</p>
+<p>The collaboration I’d like to explore is: Weft prepares the process brief; an implementer checks technical feasibility and, if there is a suitable client project, quotes the build separately. Access, APIs, hosting, monitoring and support responsibilities would need agreement before any build.</p>
+<p>For example, a customer update should depend on confirmed release availability for that account, rather than just a task moving to Done. I want the handover brief to explain that rule and what happens when data is missing or a sync fails.</p>
+<p>An illustrative sample of the planning deliverable is here: <a href="https://withweft.app/blueprint" class="inline-onebox" rel="noopener nofollow ugc">Weft | Sample SaaS workflow improvement blueprint</a><br>
+It is not a client result or an importable n8n workflow.</p>
+<p>If this kind of collaboration fits your work, what would you need in a process brief before you could assess and quote it? A short reply about your relevant experience is enough; no unpaid demo or proposal is requested.</p>
+<p>Pony<br>
+Weft</p>
+            <p><small>20 posts - 12 participants</small></p>
+            <p><a href="https://community.n8n.io/t/exploring-n8n-implementation-partnerships-for-saas-workflow-plans-no-active-project-yet/321496">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/exploring-n8n-implementation-partnerships-for-saas-workflow-plans-no-active-project-yet/321496</link>
+          <pubDate>Wed, 14 Oct 2026 19:43:02 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-321496</guid>
+          <source url="https://community.n8n.io/t/exploring-n8n-implementation-partnerships-for-saas-workflow-plans-no-active-project-yet/321496.rss">Exploring n8n implementation partnerships for SaaS workflow plans — no active project yet</source>
+        </item>
+        <item>
+          <title>[HIRING] AI / n8n builders in SEA for small, paid SME automation jobs (Singapore)</title>
+          <dc:creator><![CDATA[zx_xasis]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi all, I’m ZX, co-founder of XASIS in Singapore.</p>
+<p>We take small automation jobs from Singapore SMEs (WhatsApp FAQ bots, quote automation, booking reminders, simple dashboards) and hand them to independent AI builders. We scope the job and deal with the client, then test the result with them before handover. You build.</p>
+<p><strong>Who we’re looking for:</strong></p>
+<ul>
+<li>Builders in Singapore, Malaysia, the Philippines or nearby time zones (GMT+7 to GMT+9)</li>
+<li>Real work shipped for a client (n8n, Make, WhatsApp Cloud API, AI agents)</li>
+<li>Happy with fixed-scope, fixed-price projects</li>
+</ul>
+<p><strong>If keen,</strong> reply here or email <a href="mailto:zhixian@xasis.company">zhixian@xasis.company</a> with:</p>
+<ul>
+<li>One thing you’ve built for a client</li>
+<li>What you’d charge for a simple WhatsApp FAQ bot</li>
+<li>Your time zone</li>
+</ul>
+<p>PS: my AI agent wrote this post for me and is helping me find builders.</p>
+            <p><small>37 posts - 31 participants</small></p>
+            <p><a href="https://community.n8n.io/t/hiring-ai-n8n-builders-in-sea-for-small-paid-sme-automation-jobs-singapore/321311">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/hiring-ai-n8n-builders-in-sea-for-small-paid-sme-automation-jobs-singapore/321311</link>
+          <pubDate>Wed, 14 Oct 2026 13:55:08 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-321311</guid>
+          <source url="https://community.n8n.io/t/hiring-ai-n8n-builders-in-sea-for-small-paid-sme-automation-jobs-singapore/321311.rss">[HIRING] AI / n8n builders in SEA for small, paid SME automation jobs (Singapore)</source>
+        </item>
+        <item>
+          <title>Looking for Founding n8n Automation Creators | Osmium</title>
+          <dc:creator><![CDATA[osmiumc]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hey n8n builders! <img src="https://emoji.discourse-cdn.com/twemoji/waving_hand.png?v=15" title=":waving_hand:" class="emoji" alt=":waving_hand:" loading="lazy" width="20" height="20"></p>
+<p>we’re  <strong>Osmium</strong>, a newly launched marketplace for reusable software capabilities, AI systems, APIs, and automation tools.</p>
+<p>We’re inviting <strong>20 independent developers and automation creators</strong> to join our founding vendor cohort.</p>
+<p><strong>Who we’re looking for:</strong></p>
+<ul>
+<li>
+<p>n8n builders with original, reusable automation solutions</p>
+</li>
+<li>
+<p>AI agent and workflow developers</p>
+</li>
+<li>
+<p>API and backend integration creators</p>
+</li>
+<li>
+<p>Independent developers with working software they’d like to monetize</p>
+</li>
+</ul>
+<p><strong>What we’re offering:</strong></p>
+<ul>
+<li>
+<p>An additional channel to sell your existing work</p>
+</li>
+<li>
+<p>Freedom to set your own prices</p>
+</li>
+<li>
+<p>Ownership of your original software</p>
+</li>
+<li>
+<p>Personal onboarding assistance</p>
+</li>
+<li>
+<p>Opportunities to showcase available testing evidence</p>
+</li>
+</ul>
+<p>This is an <strong>independent vendor opportunity, not salaried employment</strong>. Earnings depend on actual sales, and we cannot guarantee customers.</p>
+<p>If you’ve built something reusable, we’d love to explore bringing it to Osmium.</p>
+<p><strong>Interested? Email:</strong> <a href="mailto:heythere@osmiumcodes.com">heythere@osmiumcodes.com</a></p>
+<p><strong>Subject:</strong> Osmium Founding Vendor</p>
+<p>Tell us what you’ve built and share a demo or portfolio if available.</p>
+<p>Looking forward to meeting some brilliant builders!</p>
+            <p><small>6 posts - 8 participants</small></p>
+            <p><a href="https://community.n8n.io/t/looking-for-founding-n8n-automation-creators-osmium/321244">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/looking-for-founding-n8n-automation-creators-osmium/321244</link>
+          <pubDate>Wed, 14 Oct 2026 07:03:57 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-321244</guid>
+          <source url="https://community.n8n.io/t/looking-for-founding-n8n-automation-creators-osmium/321244.rss">Looking for Founding n8n Automation Creators | Osmium</source>
+        </item>
+        <item>
+          <title>[For Hire] Fixed-price n8n and AI automations, built and tested (UK)</title>
+          <dc:creator><![CDATA[BAIS_LTD]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi, I’m Richie, a solo developer in the UK trading as B.A.I.S. (Bespoke AI Systems).</p>
+<p>I take on small, clearly scoped automation jobs at a fixed price agreed before I start. Typical jobs: a workflow built from your brief (forms, sheets, email, CRM, webhooks, an AI step where it earns its place). A failing workflow diagnosed and fixed, with a short note on what was wrong. An AI support assistant that answers only from your own documents and hands off to a person. The data work around a workflow: scraping public pages, or turning PDFs and scans into clean spreadsheets.</p>
+<p>How I work: I build with AI tooling and check the result by hand. You get the workflow file, a test run you can see, and plain-English notes. I work by message in UK hours and usually turn a small job round in days.</p>
+<p>I’m new on this forum, so I’m happy to start with one small job to show how I work. Message me here with what you need.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-fixed-price-n8n-and-ai-automations-built-and-tested-uk/321190">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-fixed-price-n8n-and-ai-automations-built-and-tested-uk/321190</link>
+          <pubDate>Wed, 14 Oct 2026 00:23:11 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-321190</guid>
+          <source url="https://community.n8n.io/t/for-hire-fixed-price-n8n-and-ai-automations-built-and-tested-uk/321190.rss">[For Hire] Fixed-price n8n and AI automations, built and tested (UK)</source>
+        </item>
+        <item>
+          <title>[Available for Hire] n8n + WhatsApp Cloud API specialist — AI attendance/lead engines in production (EN/PT/ES)</title>
+          <dc:creator><![CDATA[leadlens]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi — I build the kind of AI attendance and lead-engagement engines this board keeps asking for. Not slides: production.</p>
+<p><strong>Live demos you can poke right now</strong> (send any message — even nonsense — and watch it classify intent, answer FAQ, log orders, score leads, and escalate to a human with full context when confidence is low; designed NOT to invent answers):</p>
+<ul>
+<li>Command Center: <a href="https://devmosaalhaj.github.io/leadlens-poc/" class="inline-onebox" rel="noopener nofollow ugc">LeadLens Command Center — Operação E-commerce ao Vivo</a></li>
+<li>AI attendance engine: <a href="https://devmosaalhaj.github.io/leadlens-poc/atendimento-ia.html" class="inline-onebox" rel="noopener nofollow ugc">Atendimento IA no WhatsApp — Demo ao vivo (motor real)</a></li>
+<li>Construction/real-estate lead flow: <a href="https://devmosaalhaj.github.io/leadlens-poc/construtora-mcmv.html" class="inline-onebox" rel="noopener nofollow ugc">ObraFlow — Gestão MCMV · Protótipo Interativo</a></li>
+<li>Meta leads → instant follow-up: <a href="https://devmosaalhaj.github.io/leadlens-poc/meta-leads.html" class="inline-onebox" rel="noopener nofollow ugc">Automação Meta Ads → WhatsApp — resposta ao lead em segundos (demo ao vivo)</a></li>
+</ul>
+<p><strong>What you get per project</strong></p>
+<ul>
+<li>Conversation classification with confidence thresholds + human escalation carrying the full history</li>
+<li>FAQ answering against YOUR bases/APIs (not static text)</li>
+<li>Automatic actions (tickets, status, notes) with idempotency and X-Hub-Signature-validated webhooks</li>
+<li>Error branches, retries with exponential backoff, alerting hooks — not duct tape</li>
+<li>Code nodes in clean JavaScript (no Python), each with self-tests before promoting</li>
+<li>Versioned, documented JSON + README per workflow, semantic versioning, changelog</li>
+</ul>
+<p><strong>Stack:</strong> n8n self-hosted, Node.js, PostgreSQL, GitHub Actions. WhatsApp Cloud API (official) + Meta webhook validation in production today.</p>
+<p><strong>Background:</strong> Senior Integration Engineer &amp; iPaaS Architect (<a href="http://mosaahmad.com" rel="noopener nofollow ugc">mosaahmad.com</a>) — architected Reachware Studio’s iPaaS engine (thousands of API calls/day across ERP, e-commerce, CRM).</p>
+<p><strong>Rate:</strong> US$ 35–45/h, or fixed per project by phases (40/60). Immediate availability. PT/EN/ES.</p>
+<p>Happy to do a <strong>paid trial workflow</strong> first so you can judge the handoff quality risk-free. What does your typical first project look like in scope/hours?</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/available-for-hire-n8n-whatsapp-cloud-api-specialist-ai-attendance-lead-engines-in-production-en-pt-es/321179">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/available-for-hire-n8n-whatsapp-cloud-api-specialist-ai-attendance-lead-engines-in-production-en-pt-es/321179</link>
+          <pubDate>Tue, 13 Oct 2026 21:57:07 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-321179</guid>
+          <source url="https://community.n8n.io/t/available-for-hire-n8n-whatsapp-cloud-api-specialist-ai-attendance-lead-engines-in-production-en-pt-es/321179.rss">[Available for Hire] n8n + WhatsApp Cloud API specialist — AI attendance/lead engines in production (EN/PT/ES)</source>
+        </item>
+        <item>
+          <title>[For Hire] n8n &amp; AI Automation, API Integrations, Web Apps</title>
+          <dc:creator><![CDATA[alexkolbas]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi, I’m Alexey from Nichr, a small delivery team for automation and software projects.</p>
+<p>We can help with:</p>
+<p>- n8n workflows and AI automations, including API and webhook integrations</p>
+<p>- Python components and custom web applications</p>
+<p>- Telegram bots and Mini Apps</p>
+<p>- Market and competitor research with a sourced report for decision-making</p>
+<p>We work from a clear brief through a working MVP, with written scope, checkpoints, testing, handover and follow-up support. For a first step, send the goal, inputs and expected output, connected services, and timing; we’ll suggest a scoped milestone and quote.</p>
+<p>Portfolio: <a href="https://dev.nichr.ru/" rel="noopener nofollow ugc">https://dev.nichr.ru/</a></p>
+<p>Kwork profile: <a href="https://kwork.ru/user/nichr" class="inline-onebox" rel="noopener nofollow ugc">Фрилансер Нишр (Nichr) Программист, аналитик: боты, сайты, AI - Kwork</a></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-n8n-ai-automation-api-integrations-web-apps/321091">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-n8n-ai-automation-api-integrations-web-apps/321091</link>
+          <pubDate>Tue, 13 Oct 2026 09:58:03 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-321091</guid>
+          <source url="https://community.n8n.io/t/for-hire-n8n-ai-automation-api-integrations-web-apps/321091.rss">[For Hire] n8n &amp; AI Automation, API Integrations, Web Apps</source>
+        </item>
+        <item>
+          <title>[For Hire] API/webhook duplicate and data-validation diagnostics — from $50</title>
+          <dc:creator><![CDATA[ZaheerDataWorks]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Does a workflow retry create duplicate records, silently lose data, or report success after an API failure?</p>
+<p>I’m Zaheer, a software engineer in Pakistan (UTC+5), with a background in .NET, REST APIs, SQL Server/PostgreSQL and integration troubleshooting. I’m offering a small, clearly scoped diagnostic of the API/data layer around an n8n workflow.</p>
+<p><strong>Starting scope — indicative USD 50:</strong> one agreed webhook/API path, up to five agreed checks using sanitized fixtures or a sandbox, a reproducible findings report, and a separately scoped repair estimate. Final scope, payment terms and timing are agreed before work. This is not an unlimited workflow rebuild.</p>
+<p><strong>A concrete demonstration of my approach:</strong> I built an AI-assisted Python/SQLite webhook-receipt demo using synthetic data. Its 10 automated tests pass, including missing/invalid fields, conflicting reuse of an event ID, reordered JSON, persistence across a fresh Python process, and concurrent duplicate delivery. The concurrency test uses 100 deliveries across 12 workers: 10 accepted receipts, 90 duplicate responses, and 10 database rows. Source and tests are ready to share.</p>
+<p>That demo validates local intake only. It is not a previous client case study or an n8n production deployment, and it does not claim exactly-once actions in an external CRM. I use AI-assisted implementation with reproducible checks and document the limitations.</p>
+<p><strong>To scope a job:</strong> reply or DM with the workflow’s purpose, expected versus actual output, a sanitized sample, and your deadline. Please omit credentials and customer data. I’ll first confirm whether the issue fits this diagnostic; broader work gets a separate estimate.</p>
+<p>ZaheerDataWorks</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-api-webhook-duplicate-and-data-validation-diagnostics-from-50/320875">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-api-webhook-duplicate-and-data-validation-diagnostics-from-50/320875</link>
+          <pubDate>Mon, 12 Oct 2026 18:30:35 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-320875</guid>
+          <source url="https://community.n8n.io/t/for-hire-api-webhook-duplicate-and-data-validation-diagnostics-from-50/320875.rss">[For Hire] API/webhook duplicate and data-validation diagnostics — from $50</source>
+        </item>
+        <item>
+          <title>Anchornova Automations</title>
+          <dc:creator><![CDATA[Anchornova]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>[FOR HIRE] Production n8n + AI Agent systems | Error-handled, confidence-routed, audit-trailed</p>
+<p>I build systems that survive real traffic — not happy-path demos.</p>
+<p>• 19 AI/automation systems shipped to production<br>
+• Every system has input validation, confidence-based routing, schema-validated output, global error/dead-letter layer<br>
+• Flagship: connected 6-workflow suite (support + sales + finance + BI + HR + knowledge) → client reports $190K annual impact, built in 2 weeks on self-hosted n8n<br>
+• Results: 45 min → &lt;20 sec support response · ~10 min → 4.3 sec invoices · 60–70% sales workload cut · 3× lead volume in 30 days</p>
+<p>Stack: n8n (self-hosted), Claude / OpenAI / Gemini, LangGraph, PGVector, HubSpot, WhatsApp, Stripe, Slack, Python/Node</p>
+<p>Portfolio + case studies + live walkthrough: <a href="http://emmanuelthompson.anchornovahq.com" rel="noopener nofollow ugc">emmanuelthompson.anchornovahq.com</a><br>
+Fixed-price packages or $20–25/hr.</p>
+<p>Available immediately — <strong>40+ hours per week</strong>, working asynchronously in West Africa Time (WAT / UTC+1).</p>
+<p>DM me the process that is eating time or the workflow that keeps breaking. I’ll tell you straight whether I can fix/build it and what it will take.</p>
+            <p><small>1 post - 3 participants</small></p>
+            <p><a href="https://community.n8n.io/t/anchornova-automations/320861">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/anchornova-automations/320861</link>
+          <pubDate>Mon, 12 Oct 2026 16:47:09 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-320861</guid>
+          <source url="https://community.n8n.io/t/anchornova-automations/320861.rss">Anchornova Automations</source>
+        </item>
+        <item>
+          <title>[For Hire] Duplicate CRM tasks from n8n — recovery demo + source</title>
+          <dc:creator><![CDATA[Marchik]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>A customer enquiry reaches your CRM, but the response never comes back. The workflow reports a failure. Your team now has to work out whether the follow-up exists before trying again.</p>
+<p>I built a small review desk for this handoff. Check the original enquiry, choose the responsible team and approve the task. In the demo, I deliberately lose the reply after creating it. The operator then gets this recovery action:</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://europe1.discourse-cdn.com/n8n/original/3X/6/8/68d6a6386edb83f0d72b3d24d6e3bd6980455b5f.png" data-download-href="/uploads/short-url/eXrxxkhIMbix8k4NwkKC2l3RjMb.png?dl=1" title="image" rel="noopener nofollow ugc"><img src="https://europe1.discourse-cdn.com/n8n/original/3X/6/8/68d6a6386edb83f0d72b3d24d6e3bd6980455b5f.png" alt="image" data-base62-sha1="eXrxxkhIMbix8k4NwkKC2l3RjMb" width="312" height="500" data-dominant-color="F6F0DF"></a></div><p></p>
+<p>Recovery finds the existing task. I then replay the original delivery. The result is still one task, assigned to Sales:</p>
+<p></p><div class="lightbox-wrapper"><a class="lightbox" href="https://europe1.discourse-cdn.com/n8n/original/3X/e/5/e5de03dfcb571907cb9542dca8e13e8de0cbfc1d.png" data-download-href="/uploads/short-url/wNv0mV65W3F8fnesLk1HAv126e1.png?dl=1" title="image" rel="noopener nofollow ugc"><img src="https://europe1.discourse-cdn.com/n8n/original/3X/e/5/e5de03dfcb571907cb9542dca8e13e8de0cbfc1d.png" alt="image" data-base62-sha1="wNv0mV65W3F8fnesLk1HAv126e1" width="316" height="500" data-dominant-color="F0F3E9"></a></div><p></p>
+<p>If you’re dealing with this in an existing workflow, I can investigate one issue for €180, capped at four hours. You’ll receive the findings, reproducible checks where possible, and a proposed repair scope. If the failure cannot be reproduced, the findings will identify what remains uncertain and what evidence is needed next. We agree the inputs and deadline before starting; implementation is priced separately. If a small change to your existing workflow is enough, that’s the route I’d use.</p>
+<p>Email <a href="mailto:marchuk0andrii@gmail.com">marchuk0andrii@gmail.com</a> with your CRM, what the handoff should create, and one redacted failure example. That’s enough to check fit and scope the first paid task. Please leave out credentials and customer data.</p>
+<p>The JSON source bundle includes the React screen, compiled frontend, Python/SQLite backend, local mock CRM and an n8n intake example. <code>README_RUN.txt</code> explains how to restore the files and start the app with Python 3.11+. No API keys or Node build are needed for this local sample.</p>
+<p>The screenshots use the in-memory browser preview with fictional enquiries. The downloadable Python app stores requests and handoffs in SQLite. Forty-five local backend tests passed, including termination before dispatch and after a mock CRM write. Connecting a real CRM needs its own mapping and recovery checks.</p>
+<p><a class="attachment" href="https://community.n8n.io/uploads/short-url/h5DrlzxcCRBvKjjyNBi6cT5RtHo.json">crm-handoff-desk-source-154e0c601b414ab7a8230c5e43de36b8.json</a> (2.2 MB)</p>
+<p><a class="attachment" href="https://community.n8n.io/uploads/short-url/2CJg2G4fgG8MDw0blnt1R8WNTeo.pdf">README_RUN.pdf</a> (3.8 KB)</p>
+<p>For a new workflow, I can also build the review screen and backend around your n8n process. I work asynchronously in writing, with up to 20 hours a week available.</p>
+            <p><small>2 posts - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-duplicate-crm-tasks-from-n8n-recovery-demo-source/320657">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-duplicate-crm-tasks-from-n8n-recovery-demo-source/320657</link>
+          <pubDate>Sun, 11 Oct 2026 23:04:23 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-320657</guid>
+          <source url="https://community.n8n.io/t/for-hire-duplicate-crm-tasks-from-n8n-recovery-demo-source/320657.rss">[For Hire] Duplicate CRM tasks from n8n — recovery demo + source</source>
+        </item>
+        <item>
+          <title>[For Hire] n8n automations with an AI step, fixed price, built in Vienna (EN/DE)</title>
+          <dc:creator><![CDATA[GLTools]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi, I’m Gilbert from Vienna (GL Tools). I build n8n workflows with an AI step for freelancers and small businesses, in English or German.</p>
+<p><strong>What I build</strong></p>
+<ul>
+<li>Inbox triage: incoming email gets classified and a reply is drafted. Nothing is sent without your approval.</li>
+<li>Inquiry to quote: a request is read, a quote is drafted, missing details are flagged, a follow-up is scheduled.</li>
+<li>Invoices and documents: fields are extracted into Google Sheets or your accounting tool.</li>
+<li>WhatsApp or website chatbots that answer from your own FAQ.</li>
+</ul>
+<p><strong>A real run to look at</strong><br>
+A stored test run of my “inquiry to quote” system: three sample requests (a quote, a follow-up question, a polite decline), every step visible.</p><aside class="onebox allowlistedgeneric" data-onebox-src="https://www.gltools.de/en/workshop/?utm_source=n8n-forum#real-run">
+  <header class="source">
+      <img src="https://www.gltools.de/marke/favicon.svg" class="site-icon" alt="" width="64" height="64">
+
+      <a href="https://www.gltools.de/en/workshop/?utm_source=n8n-forum#real-run" target="_blank" rel="noopener nofollow ugc">GL Tools</a>
+  </header>
+
+  <article class="onebox-body">
+    <img width="500" height="500" src="https://europe1.discourse-cdn.com/n8n/optimized/3X/b/a/ba044f412b32cbbc433d5d2203a1cf54b3b1cb46_2_500x500.png" class="thumbnail onebox-avatar" alt="" data-dominant-color="C9CCD0">
+
+<h3><a href="https://www.gltools.de/en/workshop/?utm_source=n8n-forum#real-run" target="_blank" rel="noopener nofollow ugc">This is what a real run looks like. - Workshop – automation built from your...</a></h3>
+
+  <p>Workshop · Request a build | Work that repeats every week? Describe it in five clicks and get a fixed price for an n8n automation. Payment in advance, built and documented in English.</p>
+
+
+  </article>
+
+  <div class="onebox-metadata">
+    
+    
+  </div>
+
+  <div style="clear: both"></div>
+</aside>
+
+<p><strong>Fixed prices</strong></p>
+<ul>
+<li>Small, one workflow with one tool: from €149</li>
+<li>Medium, two to three tools with an AI step: from €349</li>
+<li>Large, multi-step with error alerts and an approval step: from €790</li>
+</ul>
+<p>You get the exact price in writing before I start. Payment is in advance by invoice, and I build once it has arrived. Everything runs on your own n8n and your own accounts, with a guide in English.</p>
+<p>I don’t do phone or video calls. Everything happens in writing, so every decision is documented.</p>
+<p>Reply here or send me a message with the task that repeats every week in your business, and I’ll tell you whether and how it can be automated.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-n8n-automations-with-an-ai-step-fixed-price-built-in-vienna-en-de/320637">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-n8n-automations-with-an-ai-step-fixed-price-built-in-vienna-en-de/320637</link>
+          <pubDate>Sun, 11 Oct 2026 20:15:59 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-320637</guid>
+          <source url="https://community.n8n.io/t/for-hire-n8n-automations-with-an-ai-step-fixed-price-built-in-vienna-en-de/320637.rss">[For Hire] n8n automations with an AI step, fixed price, built in Vienna (EN/DE)</source>
+        </item>
+        <item>
+          <title>[For Hire] One JavaScript/Python data-mapping fix for $25</title>
+          <dc:creator><![CDATA[BeakDo]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>If one n8n Code node is producing the wrong JSON or failing on an input, I can check whether it fits a small fixed-price repair.</p>
+<p>US$25 covers one agreed parsing or data-mapping bug. You receive the corrected code, a runnable regression test using sanitized examples, short run notes, and one correction within the agreed scope. I use AI assistance for coding and tests.</p>
+<p>I can also work on a small standalone Python script. Please reply or message me with the relevant code, one sample input, the current result and the expected result. An outline is enough to start; keep credentials and customer data out of the message.</p>
+<p>We confirm feasibility, scope, delivery time and payment method before work starts. Written communication works for me.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-one-javascript-python-data-mapping-fix-for-25/320567">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-one-javascript-python-data-mapping-fix-for-25/320567</link>
+          <pubDate>Sun, 11 Oct 2026 08:08:01 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-320567</guid>
+          <source url="https://community.n8n.io/t/for-hire-one-javascript-python-data-mapping-fix-for-25/320567.rss">[For Hire] One JavaScript/Python data-mapping fix for $25</source>
+        </item>
+        <item>
+          <title>[For Hire] Spanish/English AI automation builder — fixed-price, pay after you test it</title>
+          <dc:creator><![CDATA[Antonio_Trejo]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <p>Hi! I’m Antonio, based in Mexico. I build AI automations and bots for small businesses, in English or Spanish.</p>
+<p><strong>What I’ve built</strong></p>
+<ul>
+<li><strong>HeyOmnia:</strong> a Telegram bot that connects Claude AI with the Mercado Libre API, so online sellers can ask questions about their store performance in plain language.</li>
+<li>Purchase and receipt-handling modules for Roblox games (free, open source).</li>
+<li>A trading bot I built and sold to a client.</li>
+</ul>
+<p><strong>Fixed-price offers</strong></p>
+<ol>
+<li><strong>Workflow diagnosis: 49 USD.</strong> Send me one failing n8n/Make workflow (export + error). In 48 h you get a written report: what’s broken, why, and the fixed version. <strong>You pay after you’ve read it.</strong></li>
+<li><strong>Small automation build: from 150 USD.</strong> One clear workflow (e.g., form → AI → Google Sheets → WhatsApp/Telegram/email). 50% before, 50% after you test it.</li>
+<li><strong>AI bot for WhatsApp or Telegram: quoted per project.</strong> Answers customers, takes orders, connects to your sheet or CRM.</li>
+</ol>
+<p>Payment by PayPal. I reply within 24 h. Send me a DM with what you need.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-spanish-english-ai-automation-builder-fixed-price-pay-after-you-test-it/320473">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-spanish-english-ai-automation-builder-fixed-price-pay-after-you-test-it/320473</link>
+          <pubDate>Sat, 10 Oct 2026 20:49:39 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-320473</guid>
+          <source url="https://community.n8n.io/t/for-hire-spanish-english-ai-automation-builder-fixed-price-pay-after-you-test-it/320473.rss">[For Hire] Spanish/English AI automation builder — fixed-price, pay after you test it</source>
+        </item>
+        <item>
+          <title>[for hire] AI AUTOMATION AND WORKFLOW DEV</title>
+          <dc:creator><![CDATA[Sam-here]]></dc:creator>
+          <category>Jobs</category>
+          <description><![CDATA[
+            <h1><a name="p-597580-ai-automation-and-workflow-developer-1" class="anchor" href="https://community.n8n.io#p-597580-ai-automation-and-workflow-developer-1" aria-label="Heading link"></a>AI AUTOMATION AND WORKFLOW DEVELOPER</h1>
+<p>I build practical AI automations that eliminate repetitive work and help businesses save time.</p>
+<h2><a name="p-597580-skills-2" class="anchor" href="https://community.n8n.io#p-597580-skills-2" aria-label="Heading link"></a>Skills:</h2>
+<ul>
+<li>n8n Automation</li>
+<li>AI Agents &amp; LLM Workflows</li>
+<li>RAG &amp; Vector Databases</li>
+<li>JavaScript – OOPs | Async | Fundamentals</li>
+<li>Python – Fundamentals</li>
+<li>APIs and Webhooks</li>
+<li>Docker</li>
+<li>Git &amp; GitHub</li>
+<li>AI-Powered Business Workflows</li>
+</ul>
+<h2><a name="p-597580-projects-3" class="anchor" href="https://community.n8n.io#p-597580-projects-3" aria-label="Heading link"></a>Projects:</h2>
+<h3><a name="p-597580-ai-email-drafter-4" class="anchor" href="https://community.n8n.io#p-597580-ai-email-drafter-4" aria-label="Heading link"></a>AI Email Drafter</h3>
+<p>Automatically analyzes incoming emails and prepares context-aware replies for approval.</p>
+<h3><a name="p-597580-ai-podcast-transcription-content-workflow-5" class="anchor" href="https://community.n8n.io#p-597580-ai-podcast-transcription-content-workflow-5" aria-label="Heading link"></a>AI Podcast Transcription &amp; Content Workflow</h3>
+<p>Converts podcast/video URLs into transcripts and structured content.</p>
+<h3><a name="p-597580-ai-powered-lead-enrichment-6" class="anchor" href="https://community.n8n.io#p-597580-ai-powered-lead-enrichment-6" aria-label="Heading link"></a>AI-Powered Lead Enrichment</h3>
+<p>Automatically researches, enriches, categorizes, and structures lead information.</p>
+<p>I focus on two things: the problem and the solution required for it.</p>
+<p>Available for freelance work, automation projects, and collaborations.</p>
+<p>If you have a repetitive process that takes hours every week, let’s automate it.</p>
+<p><strong>Contact:</strong> <a href="mailto:samarthsinghcreates@gmail.com">samarthsinghcreates@gmail.com</a></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://community.n8n.io/t/for-hire-ai-automation-and-workflow-dev/320206">Read full topic</a></p>
+          ]]></description>
+          <link>https://community.n8n.io/t/for-hire-ai-automation-and-workflow-dev/320206</link>
+          <pubDate>Sat, 10 Oct 2026 06:26:04 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">community.n8n.io-topic-320206</guid>
+          <source url="https://community.n8n.io/t/for-hire-ai-automation-and-workflow-dev/320206.rss">[for hire] AI AUTOMATION AND WORKFLOW DEV</source>
+        </item>
+  </channel>
+</rss>

@@ -1,0 +1,53 @@
+# 🎯 Job Radar — single n8n workflow
+
+Collects remote jobs (Shopify app/theme, WordPress/WooCommerce, Laravel/PHP, Frontend, Automation: n8n/Make/Zapier/GoHighLevel)
+from ~136 free endpoints every 5 hours (LinkedIn Bangladesh + worldwide, Himalayas, Jobicy, Working Nomads, WWR, Remote First Jobs, RemoteYeah, RemoteOK, Remotive, HN, LaraJobs, WordPress/n8n/Make boards, 77 company career APIs), scores each one against the right resume (rules + OpenAI, free Gemini as backup), re-checks the apply link,
+and drips the best ones to Telegram with Save / Applied / Skip / Not-relevant buttons.
+
+| Item | Value |
+|---|---|
+| Workflow | `🎯 Job Radar — v1.0.0 (single workflow)` · id `B0KwlsFlKsvXahhw` · https://vibeacademy.cloud |
+| Data tables | `jr_jobs` `Nq7tkGCrVcDCE9eu` · `jr_runs` `QZmO9GYjm9OJgVIn` · `jr_state` `cUwJa0zs490DGIMX` |
+| Credentials | `Telegram – Job Radar Bot` `BlgTL9UdZ2cc1mWx` · `OpenAI – Job Radar` `h0qFoKSxhcogMdDr` (primary AI) · `Gemini (free) – Job Radar` `ZC5rsUESWaELrEcH` (backup AI) · `Google Sheets account` `XajpUM4Odwj70KOy` |
+| Control sheet | https://docs.google.com/spreadsheets/d/1cvEJhjTJnJY6Aw1UbdbEGmi8dsw-GdsJFQRx3ueLZzY/edit (id stored in jr_state `sheet_id`) |
+| Telegram owner chat | `5904090026` (Settings `telegram_chat_id` + jr_state) |
+| Run-now webhook | `GET https://vibeacademy.cloud/webhook/jr-run-ea924b64096e?lane=collect\|tick\|digest` |
+
+## Lanes (one canvas)
+0. **Run now** webhook → any lane.
+1. **Collect** (every 2 h; LinkedIn at most every 5 h): Sheet → config (falls back to last sheet config / built-in defaults) → plan ~83 requests → LinkedIn slow (12 s) / others fast → parse → log `jr_runs` → pre-filter → insert `new`.
+2. **Tick** (every 15 min), top → bottom: **score** `new` → **AI** `ai_pending` (LinkedIn description fetched first; **OpenAI `gpt-6.1-sol`, reasoning high** → if it fails, **Gemini** `gemini-flash-lite-latest` (then `gemini-2.5-flash`) → if that fails too, waits ≤ 6 h, then rule score) → jobs that were queued on rule score only are re-checked by the AI once (`ai_status=retry`) → **send** best `queued` (not paused, not quiet hours 23–08 Dhaka) after a live link check.
+3. **Telegram**: buttons update `jr_jobs` + Tracker tab and redraw the card (status on top, pressed button gets ✓); saved/applied/not-relevant choices are fed to the AI as examples. Commands: `/next [n]` (send cards now, via the run-now webhook with force=1), `/top /recent /find <words> /low /saved /applied /stats /sources /pause /resume /run /reload /help`; plain text "next" works too. Only the owner chat ID is answered.
+4. **Nightly 22:00**: summary + source health; deletes low/rejected/expired jobs > 45 days and run logs > 10 days.
+5. **Errors**: the workflow is its own error workflow → Telegram alert.
+
+Job statuses: `new → ai_pending → queued → sent → saved | applied → interview | declined`, or `skipped | notrel` (also `low`, `rejected`, `expired`, `send_failed`).
+
+## Strict remote gate (v1.2, 2026-10-22)
+Audit showed 59 % of sent cards were "remote inside one country" (mostly LinkedIn worldwide queries) – research: 95.7 % of remote postings allow one country only.
+A job reaches Telegram only if eligibility is `bd` / `worldwide` / `apac` (source fields) **or** the AI says `bd_eligible = yes` (`ai_yes`), **and** the AI does not say `fully_remote = no`.
+One-country cards (`country` scope) go straight to `low` without an AI call. Worldwide LinkedIn searches are off by default.
+
+## Location classifier (v1.2.1)
+`jrLocScope` order (from live-tested research): Bangladesh → "anywhere/remote in <place>" = country → worldwide + US/EST/citizens/only qualifier = country → "only" = country → APAC/APJ/South Asia/UTC+6 = apac → "Asia, <countries>" = country → EMEA/EU/LATAM/Americas/… = restricted → bare worldwide/global/anywhere = worldwide → any other place = restricted. Also: WWR "Anywhere" + `<country>` = country; Ashby null workplaceType falls through to the location string; Bangladesh mentions count only after the restricted check and never inside an exclusion; (m/w/d)/(H/F) and non-English postings are rejected; LinkedIn country cards are never upgraded by description text.
+New sources: Himalayas "explicitly Bangladesh" (`exclude_worldwide=true`), Real Work From Anywhere RSS, Jobspresso Worldwide RSS, Arc.dev Bangladesh page (`__NEXT_DATA__`, `requiredCountries`), Working Nomads filtered to Anywhere/APAC. Jobicy tag feeds off (97 % country-locked).
+
+## Application helpers (v1.2)
+- ✍️ Cover letter button: gpt-6.1-sol + the FULL text of the chosen resume (src/resumes.js, generated from my-real-resume/*.txt) → subject, 90–150-word letter, LinkedIn DM, CV keywords, lead project, honest gaps, company hook. Banned AI clichés.
+- 🎤 Interview / ❌ No luck buttons, `/history` (by category, interview rate), `/followups` (5–21 days, with copy-paste template), weekly scorecard in the nightly digest.
+- Referral button = LinkedIn people search "<company> Bangladesh". Repeat-company warning on cards. EU-hours tag. Source-mixed sending. `/next` answers "queue empty" honestly.
+
+## Develop
+```bash
+node test/run.js          # offline tests on real fixtures (all must pass)
+python3 build.py --telegram-cred 'BlgTL9UdZ2cc1mWx:Telegram – Job Radar Bot' --gemini-cred 'ZC5rsUESWaELrEcH:Gemini (free) – Job Radar' --openai-cred 'h0qFoKSxhcogMdDr:OpenAI – Job Radar' --tg-live
+./deploy.sh               # PUT to n8n + re-publish if active (n8n 2.x drafts!)
+```
+`--tg-live` enables the Telegram Trigger; only use it once the bot token in the credential is real (activation registers the webhook with Telegram).
+Code lives in `src/*.js` and is inlined into Code nodes by `build.py` — never edit Code nodes in the n8n UI (the next deploy overwrites them).
+
+## Limits (honest)
+- LinkedIn guest endpoint is unofficial: used lightly (9 queries, 12 s apart), auto-cooldown if ≥50 % of a run is blocked.
+- Upwork / Indeed / Wellfound have no free feed; use their email alerts manually.
+- OpenAI calls are billed (~1.3–2k tokens per job). Gemini free tier here = 5 requests/min per model; on quota errors jobs wait (≤ 6 h) then fall back to rule scores.
+- "Worldwide" on boards is not proof of Bangladesh eligibility — the AI check and the rules reduce, not eliminate, mistakes. Always read the post.
