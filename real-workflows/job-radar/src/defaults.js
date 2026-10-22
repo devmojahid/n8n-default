@@ -21,7 +21,7 @@ const JR_DEFAULTS = {
     linkedin_cooldown_hours: 12,
     linkedin_min_hours: 5,
     openai_usd_per_mtok: '',
-    proof_links: 'github.com/devmojahid · linkedin.com/in/devmojahid',
+    proof_links: 'Shopify App Store apps I built: apps.shopify.com/starflow (StarFlow Reviews) · apps.shopify.com/chatconnect (ChatConnect) · apps.shopify.com/dealpulse-discount (DealPulse) · Shopify 2.0 theme Suxnix (107 sales): themeforest.net/user/themeadapt · WordPress/Shopify themes built for ThemePure (Printx, Technix, Insurai, Poorex, Shofy): themeforest.net/user/themepure · GitHub: github.com/devmojahid · LinkedIn: linkedin.com/in/devmojahid',
     include_gigs: 'FALSE',
     desc_chars: 3500,
     candidate_profile: [
