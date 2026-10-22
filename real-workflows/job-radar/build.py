@@ -11,7 +11,7 @@ SRC = os.path.join(ROOT, 'src')
 VERSION = 'v1.0.0'
 JOBS, RUNS, STATE = 'uVGI7w9GbtpelEeo', 'QZmO9GYjm9OJgVIn', 'cUwJa0zs490DGIMX'
 GSHEETS_CRED = {"googleSheetsOAuth2Api": {"id": "XajpUM4Odwj70KOy", "name": "Google Sheets account"}}
-GMAIL_QUERY = '(from:jobalerts-noreply@linkedin.com OR from:jobs-listings@linkedin.com OR (from:donotreply@upwork.com subject:"new job") OR from:jobalert.indeed.com OR from:alert@indeed.com OR from:match.indeed.com OR from:noreply@glassdoor.com OR (from:team@hi.wellfound.com subject:"new jobs") OR from:no-reply@remoteok.com) -subject:"your application" newer_than:3d'
+GMAIL_QUERY = '(from:jobalerts-noreply@linkedin.com OR from:jobs-listings@linkedin.com OR (from:jobs-noreply@linkedin.com subject:hiring) OR from:hi@himalayas.app OR (from:donotreply@upwork.com subject:"new job") OR from:jobalert.indeed.com OR from:alert@indeed.com OR from:match.indeed.com OR (from:team@hi.wellfound.com subject:"new jobs")) -subject:"your application" newer_than:3d'
 RUN_PATH = 'jr-run-' + hashlib.sha1(b'job-radar-run-now-v1').hexdigest()[:12]
 
 args = sys.argv[1:]

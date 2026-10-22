@@ -40,7 +40,7 @@ New sources: Himalayas "explicitly Bangladesh" (`exclude_worldwide=true`), Real 
 ## Develop
 ```bash
 node test/run.js          # offline tests on real fixtures (all must pass)
-python3 build.py --telegram-cred 'BlgTL9UdZ2cc1mWx:Telegram – Job Radar Bot' --gemini-cred 'ZC5rsUESWaELrEcH:Gemini (free) – Job Radar' --openai-cred 'h0qFoKSxhcogMdDr:OpenAI – Job Radar' --tg-live
+python3 build.py --telegram-cred 'BlgTL9UdZ2cc1mWx:Telegram – Job Radar Bot' --gemini-cred 'ZC5rsUESWaELrEcH:Gemini (free) – Job Radar' --openai-cred 'h0qFoKSxhcogMdDr:OpenAI – Job Radar' --gmail-cred '9E8SyAyaT18cnYnP:Gmail account 2912' --tg-live
 ./deploy.sh               # PUT to n8n + re-publish if active (n8n 2.x drafts!)
 ```
 `--tg-live` enables the Telegram Trigger; only use it once the bot token in the credential is real (activation registers the webhook with Telegram).
@@ -61,3 +61,5 @@ Code lives in `src/*.js` and is inlined into Code nodes by `build.py` — never 
 - Applications auto-become 👻 `ghosted` after 30 days without an update; `/history` counts them.
 - AI usage logged to `jr_runs` (`source=ai:openai|ai:gemini`, `fetched`=tokens) → nightly "AI today" line (+ cost if `openai_usd_per_mtok` is set).
 - 6 · Email alerts lane (Gmail Trigger, every 15 min): LinkedIn/Upwork/Wellfound/Indeed/Glassdoor alert emails → `src/email.js` → same pipeline. Disabled until a Gmail OAuth credential exists: build with `--gmail-cred 'ID:NAME'`.
+
+- Email lane live (Gmail read-only). Parser verified on real 2026 emails: LinkedIn digests/reminders/"is hiring" (link-anchored lines, otpToken never stored), Himalayas (awstrack unwrapping, title from URL slug), Upwork/Wellfound/Indeed patterns. Glassdoor removed from the query (its alerts here are US-located).
