@@ -241,6 +241,8 @@ const W4 = run('jrParseAlertEmail(EM4)'); assert(W4.length === 1 && W4[0].compan
 ctx.EM5 = { from: { value: [{ address: 'jobs-noreply@linkedin.com' }] }, subject: 'Your application was sent to Acme', text: 'View job: https://www.linkedin.com/comm/jobs/view/4471112223/' };
 assert(run('jrParseAlertEmail(EM5)').length === 0, 'email: "your application was sent" mails ignored');
 
+for (const [lbl, want] of [['▶️ Next job', 'next'], ['🔝 Top', 'top'], ['🔔 Follow-ups', 'followups'], ['📚 History', 'history'], ['📊 Stats', 'stats'], ['❓ Help', 'help']]) { ctx.U = { message: { text: lbl, chat: { id: 1 } } }; assert(run('jrRoute(U, cfg)').command === want, 'keyboard button "' + lbl + '" → ' + want); }
+
 // routing
 ctx.U = { callback_query: { id: '99', data: 's|abcdef0123456789', message: { message_id: 5, chat: { id: 123 } } } };
 const rt = run('jrRoute(U, cfg)');

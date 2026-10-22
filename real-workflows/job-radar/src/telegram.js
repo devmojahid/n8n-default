@@ -136,6 +136,10 @@ function jrRoute(update, cfg) {
   const msg = update.message || {};
   const text = String(msg.text || '').trim();
   let cmd = (text.match(/^\/([a-z_]+)/i) || [])[1];
+  // bottom keyboard buttons send their label as text
+  const KB = { 'next job': 'next', 'top': 'top', 'recent': 'recent', 'saved': 'saved', 'applied': 'applied', 'history': 'history', 'follow-ups': 'followups', 'followups': 'followups', 'stats': 'stats', 'help': 'help', 'sources': 'sources', 'pause': 'pause', 'resume': 'resume' };
+  const plain = text.replace(/^[^a-z]+/i, '').trim().toLowerCase();
+  if (!cmd && KB[plain]) cmd = KB[plain];
   if (!cmd && /^(next|more|send|another)\b/i.test(text)) cmd = 'next';
   if (!cmd && /^(top|best)\b/i.test(text)) cmd = 'top';
   if (!cmd && /^(find|search)\s+/i.test(text)) cmd = 'find';

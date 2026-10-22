@@ -611,7 +611,13 @@ N('📨 Send Next Now', 'n8n-nodes-base.httpRequest', 4.4, {"method": "GET",
   [X(4), Y3 + 560], onError='continueRegularOutput')
 C('🔀 Route', '📨 Send Next Now', 5)
 # replies
-tg_send('📤 Reply', [X(6), Y3 + 300], "={{ $('🤖 Route Update').first().json.chat_id }}", "={{ $json.reply || $('🤖 Route Update').first().json.reply || 'OK' }}", onError='continueRegularOutput')
+N('📤 Reply', 'n8n-nodes-base.telegram', 1.2, {"chatId": "={{ $('🤖 Route Update').first().json.chat_id }}", "text": "={{ $json.reply || $('🤖 Route Update').first().json.reply || 'OK' }}",
+  "replyMarkup": "replyKeyboard",
+  "replyKeyboard": {"rows": [{"row": {"buttons": [{"text": "▶️ Next job"}, {"text": "🔝 Top"}, {"text": "🆕 Recent"}]}},
+                             {"row": {"buttons": [{"text": "💾 Saved"}, {"text": "✅ Applied"}, {"text": "📚 History"}]}},
+                             {"row": {"buttons": [{"text": "🔔 Follow-ups"}, {"text": "📊 Stats"}, {"text": "❓ Help"}]}}]},
+  "replyKeyboardOptions": {"resize_keyboard": True},
+  "additionalFields": {"appendAttribution": False, "parse_mode": "HTML", "disable_web_page_preview": True}}, [X(6), Y3 + 300], TG_CRED, onError='continueRegularOutput')
 C('🧾 Build Reply', '📤 Reply'); C('💾 Set Paused', '📤 Reply'); C('🔀 Route', '📤 Reply', 4); C('📨 Send Next Now', '📤 Reply')
 
 # ---------------------------------------------------------------- 4 · digest
