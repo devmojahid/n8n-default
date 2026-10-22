@@ -36,6 +36,7 @@ function jrBuildConfig(tabs, nowISO) {
     ai_weight: Math.max(0, Math.min(1, jrNum(settings.ai_weight, 0.65))),
     linkedin_cooldown_hours: jrNum(settings.linkedin_cooldown_hours, 12),
     linkedin_min_hours: jrNum(settings.linkedin_min_hours, 5),
+    openai_usd_per_mtok: jrNum(settings.openai_usd_per_mtok, 0),
     proof_links: String(settings.proof_links || D.settings.proof_links || ''),
     include_gigs: jrBool(settings.include_gigs, false),
     desc_chars: Math.max(800, Math.min(8000, jrNum(settings.desc_chars, 3500))),

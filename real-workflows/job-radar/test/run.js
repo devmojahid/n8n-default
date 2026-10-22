@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SRC = path.join(__dirname, '..', 'src'), FX = path.join(__dirname, 'fixtures');
 const ctx = vm.createContext({ console });
-for (const f of ['lib.js', 'defaults.js', 'build_config.js', 'plan.js', 'parse.js', 'score.js', 'resumes.js', 'ai.js', 'telegram.js']) {
+for (const f of ['lib.js', 'defaults.js', 'build_config.js', 'plan.js', 'parse.js', 'score.js', 'resumes.js', 'ai.js', 'telegram.js', 'email.js']) {
   vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), ctx, { filename: f });
 }
 const run = code => vm.runInContext(code, ctx);
@@ -24,7 +24,7 @@ const planOk = run('jrPlan(cfg, [{run_id:"1",source:"linkedin", http_status:429,
 assert(!planOk.some(p => p.kind === 'skip'), 'single 429 out of 9 does not trigger cooldown');
 const plan2 = run('jrPlan(cfg, [], 49922569, NOW)');
 console.log('plan requests:', plan2.length, 'slow:', plan2.filter(p => p.pace === 'slow').length);
-assert(plan2.filter(p => p.kind === 'linkedin').length === 9, '9 LinkedIn Bangladesh queries (worldwide ones off: one-country remote)');
+assert(plan2.filter(p => p.kind === 'linkedin').length === 13, '13 LinkedIn Bangladesh queries (worldwide ones off: one-country remote)');
 ctx.P = { source: 'linkedin', kind: 'linkedin', location: 'Worldwide', query: 'x' }; ctx.BODY = fs.readFileSync(path.join(FX, 'linkedin.html'), 'utf8');
 assert(run('jrParse(P, {statusCode: 200, body: BODY}, cfg)').jobs.every(j => j.remote_scope !== 'restricted'), 'worldwide LinkedIn cards are not auto-rejected by city');
 assert(!plan2.some(p => p.kind === 'freelancer'), 'gigs off by default');
@@ -208,6 +208,27 @@ assert(/StarFlow/.test(CR.input) && CR.model && /COVER LETTER/.test(CR.input), '
 ctx.CRESP = { output: [{ type: 'message', content: [{ type: 'output_text', text: 'SUBJECT: x\nCOVER LETTER: Hi <team>' }] }] };
 const cf = run('jrCoverFormat(CRESP, {title:"T",company:"C",resume:"Shopify App Developer"})');
 assert(/<b>SUBJECT:<\/b>/.test(cf) && /&lt;team&gt;/.test(cf), 'cover letter formatted + escaped for Telegram');
+
+// rich card facts
+ctx.T2 = Object.assign({}, top, { final_score: 88, ai_status: 'ok', ai_reason: 'fit', reasons: 'title x · skills: laravel, php, mysql · eligibility: worldwide',
+  details: JSON.stringify({ company_summary: 'Builds SaaS for clinics', requirements: ['Laravel 10', 'Vue 3'], timezone: 'overlap 4h with CET', seniority: 'mid', contract: 'contract', applicants: '35 applicants', expires: new Date(NOW + 5 * 86400e3).toISOString() }) });
+const m2 = run('jrMessage(T2, {link_status:"live", why:"HTTP 200"}, cfg, NOW, "")');
+assert(/Builds SaaS for clinics/.test(m2) && /📈 mid/.test(m2) && /💼 contract/.test(m2) && /🕐 overlap 4h with CET/.test(m2) && /👥 35 applicants/.test(m2) && /closes in 5d/.test(m2) && /Must-haves: Laravel 10 · Vue 3/.test(m2) && /You match: laravel, php, mysql/.test(m2), 'card shows company, level, contract, timezone, applicants, deadline, must-haves, matched skills');
+assert(/linkedin\.com\/search\/results\/people/.test(run('jrHiringUrl({company:"Acme Inc"})')), 'hiring-team link built');
+assert(run('jrAiParse({choices:[{message:{content:JSON.stringify({fit_score:70,bd_eligible:"yes",company_summary:"x",key_requirements:["a"],timezone_requirement:"CET",seniority:"mid",contract_type:"contract"})}}]})').details.timezone === 'CET', 'AI extracts card facts');
+
+// email alerts
+ctx.EM = { from: { value: [{ address: 'jobalerts-noreply@linkedin.com' }] }, subject: '"shopify developer": 3 new jobs', date: new Date(NOW - 3600e3).toISOString(),
+  html: '<table><tr><td><a href="https://www.linkedin.com/comm/jobs/view/4481234567/?trackingId=abc&amp;refId=x">Shopify App Developer</a><p>Acme Commerce · Dhaka, Bangladesh</p><a href="https://www.linkedin.com/comm/jobs/view/4481234567/?x=1">View job</a></td></tr>' +
+        '<tr><td><a href="https://www.linkedin.com/comm/jobs/view/4489999999/">Senior Laravel Engineer</a><p>Beta Ltd · United States (Remote)</p></td></tr>' +
+        '<tr><td><a href="https://www.upwork.com/jobs/~01abcdef1234567890?source=rss">Build n8n workflow for Shopify orders</a></td></tr><a href="https://www.linkedin.com/comm/jobs/alerts">Manage</a></table>' };
+const EJ = run('jrParseAlertEmail(EM)');
+assert(EJ.length === 3, 'email: 3 jobs extracted from a LinkedIn/Upwork alert (' + EJ.length + ')');
+assert(EJ[0].apply_url === 'https://www.linkedin.com/jobs/view/4481234567/' && EJ[0].title === 'Shopify App Developer' && EJ[0].company === 'Acme Commerce' && EJ[0].remote_scope === 'bd', 'email: LinkedIn job → canonical URL, title, company, BD scope');
+assert(EJ[1].remote_scope === 'restricted', 'email: "United States (Remote)" stays restricted');
+assert(EJ[2].is_gig && /^\[GIG\]/.test(EJ[2].title) && EJ[2].source_id === 'upwork-email:~01abcdef1234567890', 'email: Upwork job → gig');
+ctx.EM2 = { subject: 'x', text: 'React Developer\nGamma Inc · Worldwide\nhttps://www.linkedin.com/jobs/view/react-developer-at-gamma-4470000001?trk=eml', html: '' };
+assert(run('jrParseAlertEmail(EM2)')[0].remote_scope === 'worldwide', 'email: plain-text fallback works');
 
 // routing
 ctx.U = { callback_query: { id: '99', data: 's|abcdef0123456789', message: { message_id: 5, chat: { id: 123 } } } };

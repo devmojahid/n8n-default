@@ -7,7 +7,7 @@ and drips the best ones to Telegram with Save / Applied / Skip / Not-relevant bu
 | Item | Value |
 |---|---|
 | Workflow | `🎯 Job Radar — v1.0.0 (single workflow)` · id `B0KwlsFlKsvXahhw` · https://vibeacademy.cloud |
-| Data tables | `jr_jobs` `Nq7tkGCrVcDCE9eu` · `jr_runs` `QZmO9GYjm9OJgVIn` · `jr_state` `cUwJa0zs490DGIMX` |
+| Data tables | `jr_jobs2` `uVGI7w9GbtpelEeo` (live; old `jr_jobs` `Nq7tkGCrVcDCE9eu` kept as backup) · `jr_runs` `QZmO9GYjm9OJgVIn` · `jr_state` `cUwJa0zs490DGIMX` |
 | Credentials | `Telegram – Job Radar Bot` `BlgTL9UdZ2cc1mWx` · `OpenAI – Job Radar` `h0qFoKSxhcogMdDr` (primary AI) · `Gemini (free) – Job Radar` `ZC5rsUESWaELrEcH` (backup AI) · `Google Sheets account` `XajpUM4Odwj70KOy` |
 | Control sheet | https://docs.google.com/spreadsheets/d/1cvEJhjTJnJY6Aw1UbdbEGmi8dsw-GdsJFQRx3ueLZzY/edit (id stored in jr_state `sheet_id`) |
 | Telegram owner chat | `5904090026` (Settings `telegram_chat_id` + jr_state) |
@@ -15,8 +15,8 @@ and drips the best ones to Telegram with Save / Applied / Skip / Not-relevant bu
 
 ## Lanes (one canvas)
 0. **Run now** webhook → any lane.
-1. **Collect** (every 2 h; LinkedIn at most every 5 h): Sheet → config (falls back to last sheet config / built-in defaults) → plan ~83 requests → LinkedIn slow (12 s) / others fast → parse → log `jr_runs` → pre-filter → insert `new`.
-2. **Tick** (every 15 min), top → bottom: **score** `new` → **AI** `ai_pending` (LinkedIn description fetched first; **OpenAI `gpt-6.1-sol`, reasoning high** → if it fails, **Gemini** `gemini-flash-lite-latest` (then `gemini-2.5-flash`) → if that fails too, waits ≤ 6 h, then rule score) → jobs that were queued on rule score only are re-checked by the AI once (`ai_status=retry`) → **send** best `queued` (not paused, not quiet hours 23–08 Dhaka) after a live link check.
+1. **Collect** (every 1 h; LinkedIn at most every 5 h): Sheet → config (falls back to last sheet config / built-in defaults) → plan ~83 requests → LinkedIn slow (12 s) / others fast → parse → log `jr_runs` → pre-filter → insert `new`.
+2. **Tick** (every 10 min), top → bottom: **score** `new` → **AI** `ai_pending` (LinkedIn description fetched first; **OpenAI `gpt-6.1-sol`, reasoning high** → if it fails, **Gemini** `gemini-flash-lite-latest` (then `gemini-2.5-flash`) → if that fails too, waits ≤ 6 h, then rule score) → jobs that were queued on rule score only are re-checked by the AI once (`ai_status=retry`) → **send** best `queued` (not paused, not quiet hours 23–08 Dhaka) after a live link check.
 3. **Telegram**: buttons update `jr_jobs` + Tracker tab and redraw the card (status on top, pressed button gets ✓); saved/applied/not-relevant choices are fed to the AI as examples. Commands: `/next [n]` (send cards now, via the run-now webhook with force=1), `/top /recent /find <words> /low /saved /applied /stats /sources /pause /resume /run /reload /help`; plain text "next" works too. Only the owner chat ID is answered.
 4. **Nightly 22:00**: summary + source health; deletes low/rejected/expired jobs > 45 days and run logs > 10 days.
 5. **Errors**: the workflow is its own error workflow → Telegram alert.
@@ -51,3 +51,13 @@ Code lives in `src/*.js` and is inlined into Code nodes by `build.py` — never 
 - Upwork / Indeed / Wellfound have no free feed; use their email alerts manually.
 - OpenAI calls are billed (~1.3–2k tokens per job). Gemini free tier here = 5 requests/min per model; on quota errors jobs wait (≤ 6 h) then fall back to rule scores.
 - "Worldwide" on boards is not proof of Bangladesh eligibility — the AI check and the rules reduce, not eliminate, mistakes. Always read the post.
+
+
+## v1.3 (2026-10-22)
+- Rich cards: AI extracts company summary, must-haves, timezone requirement, seniority, contract type, stated salary; sources add LinkedIn applicant count, Himalayas closing date, Arc overlap → `details` JSON column (table migrated to `jr_jobs2`, 431 rows copied 1:1).
+- Speed: collect hourly (LinkedIn ≤ every 5 h), tick every 10 min, 🔥 fresh 85+ jobs skip the drip (up to 3 extra per tick).
+- Exactly-once sending: rows are claimed (`status=sending`) before the link check; stuck claims are reset after 30 min.
+- Links on cards: 🚀 Apply · 🤝 Referral (company + Bangladesh) · 👤 Hiring team (recruiters/EMs/founders). Cover-letter kit adds a ≤300-char referral note.
+- Applications auto-become 👻 `ghosted` after 30 days without an update; `/history` counts them.
+- AI usage logged to `jr_runs` (`source=ai:openai|ai:gemini`, `fetched`=tokens) → nightly "AI today" line (+ cost if `openai_usd_per_mtok` is set).
+- 6 · Email alerts lane (Gmail Trigger, every 15 min): LinkedIn/Upwork/Wellfound/Indeed/Glassdoor alert emails → `src/email.js` → same pipeline. Disabled until a Gmail OAuth credential exists: build with `--gmail-cred 'ID:NAME'`.

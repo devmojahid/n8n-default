@@ -45,6 +45,7 @@ function jrMk(plan, o, cfg) {
     description: jrText(o.description, max),
     tags: jrList(o.tags).slice(0, 15).join(', ').slice(0, 300),
     is_gig: o.is_gig ? true : false,
+    details: JSON.stringify(Object.assign({ via: plan.source }, o.details || {})).slice(0, 1500),
   };
 }
 
@@ -84,11 +85,12 @@ function jrParseBody(plan, body) {
       jobs.push({ source_id: j.guid, title: j.title, company: j.companyName, location: lr.length ? lr.join(', ') : 'Worldwide' + (tz.length ? ' (UTC ' + Math.min(...tz) + '…+' + Math.max(...tz) + ')' : ''),
         remote_scope: scope, salary: jrSalary(j.minSalary, j.maxSalary, j.currency, j.salaryPeriod === 'annual' ? 'yr' : j.salaryPeriod),
         employment_type: j.employmentType, posted_at: j.pubDate, apply_url: j.applicationLink, source_url: j.guid,
+        details: { expires: jrISO(j.expiryDate), seniority: (j.seniority || []).join(', '), company_page: j.companySlug ? 'https://himalayas.app/companies/' + j.companySlug : '' },
         description: j.description || j.excerpt, tags: (j.categories || []).join(', ') });
     }
   } else if (k === 'jobicy') {
     for (const j of (J().jobs || [])) {
-      jobs.push({ source_id: 'jobicy:' + j.id, title: j.jobTitle, company: j.companyName, location: j.jobGeo, remote_scope: jrLocScope(j.jobGeo),
+      jobs.push({ source_id: 'jobicy:' + j.id, title: j.jobTitle, company: j.companyName, location: j.jobGeo, remote_scope: jrLocScope(j.jobGeo), details: { seniority: j.jobLevel || '' },
         salary: jrSalary(j.annualSalaryMin || j.salaryMin, j.annualSalaryMax || j.salaryMax, j.salaryCurrency, 'yr'),
         employment_type: (j.jobType || []).join(', '), posted_at: j.pubDate, apply_url: j.url, source_url: j.url,
         description: j.jobDescription || j.jobExcerpt, tags: (j.jobIndustry || []).join(', ') });
@@ -193,7 +195,7 @@ function jrParseBody(plan, body) {
       jobs.push({ source_id: 'arc:' + j.randomKey, title: j.title, company: 'Arc.dev client (apply via Arc)',
         location: (rc.length ? rc.join(', ') : 'Worldwide') + (j.overlapHours ? ' · ' + j.overlapHours + 'h overlap with ' + (j.timeZone || '') : ''), remote_scope: scope,
         salary: jrSalary(j.minAnnualSalary, j.maxAnnualSalary, 'USD', 'yr') || jrSalary(j.minHourlyRate, j.maxHourlyRate, 'USD', 'hr'), employment_type: j.jobType,
-        posted_at: j.postedAt, apply_url: url, source_url: url,
+        posted_at: j.postedAt, apply_url: url, source_url: url, details: { timezone: j.overlapHours ? j.overlapHours + 'h overlap with ' + (j.timeZone || '?') : '', seniority: j.experienceLevel || '' },
         description: 'Arc.dev vetted job (apply needs a free Arc profile). Level: ' + (j.experienceLevel || '') + '. Skills: ' + (j.categories || []).map(c => c.name).join(', ') +
           '. Must overlap ' + (j.overlapHours || '?') + ' h with ' + (j.timeZone || '?') + '.', tags: (j.categories || []).map(c => c.name).join(', ') });
     }

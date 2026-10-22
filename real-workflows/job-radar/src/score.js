@@ -33,7 +33,7 @@ function jrCoreHits(text) {
 
 // Returns {keep, reason}
 function jrPrefilter(job, cfg, roles, rules, nowMs) {
-  if (job.is_gig && !cfg.settings.include_gigs) return { keep: false, reason: 'gig disabled' };
+  if (job.is_gig && !cfg.settings.include_gigs && !/-email:/.test(String(job.source_id || ''))) return { keep: false, reason: 'gig disabled' }; // gigs from YOUR alert emails are always allowed
   for (const r of rules) if (r.type === 'reject_title' && r.re.test(job.title)) return { keep: false, reason: 'title rule: ' + (r.notes || r.pattern).slice(0, 60) };
   const age = jrAgeHours(job.posted_at, nowMs);
   if (age !== null && age > cfg.settings.max_age_days * 24) return { keep: false, reason: 'older than ' + cfg.settings.max_age_days + 'd' };

@@ -9,8 +9,9 @@ import json, os, sys, uuid, hashlib
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 VERSION = 'v1.0.0'
-JOBS, RUNS, STATE = 'Nq7tkGCrVcDCE9eu', 'QZmO9GYjm9OJgVIn', 'cUwJa0zs490DGIMX'
+JOBS, RUNS, STATE = 'uVGI7w9GbtpelEeo', 'QZmO9GYjm9OJgVIn', 'cUwJa0zs490DGIMX'
 GSHEETS_CRED = {"googleSheetsOAuth2Api": {"id": "XajpUM4Odwj70KOy", "name": "Google Sheets account"}}
+GMAIL_QUERY = '(from:jobalerts-noreply@linkedin.com OR from:jobs-noreply@linkedin.com OR from:upwork.com OR from:wellfound.com OR from:angel.co OR from:indeed.com OR from:glassdoor.com) newer_than:3d'
 RUN_PATH = 'jr-run-' + hashlib.sha1(b'job-radar-run-now-v1').hexdigest()[:12]
 
 args = sys.argv[1:]
@@ -23,9 +24,11 @@ def cred_arg(flag):
 TG = cred_arg('--telegram-cred')
 GEM = cred_arg('--gemini-cred')
 OAI = cred_arg('--openai-cred')
+GM = cred_arg('--gmail-cred')
 TG_CRED = {"telegramApi": {"id": TG[0], "name": TG[1]}} if TG else None
 GEM_CRED = {"googlePalmApi": {"id": GEM[0], "name": GEM[1]}} if GEM else None
 OAI_CRED = {"openAiApi": {"id": OAI[0], "name": OAI[1]}} if OAI else None
+GM_CRED = {"gmailOAuth2": {"id": GM[0], "name": GM[1]}} if GM else None
 
 def gen_resumes():
     """src/resumes.js is generated from my-real-resume/*.txt (git-ignored personal data)."""
@@ -154,7 +157,7 @@ def keyboard(ref, mark=False):
         text = ("={{ " + ref + ".status === '" + st[a] + "' ? '" + t + " ✓' : '" + t + "' }}") if mark else t
         return {"text": text, "additionalFields": {"callback_data": "=" + a + "|{{ " + ref + ".job_key }}"}}
     return {"rows": [
-        {"row": {"buttons": [url_btn('🚀 Apply', 'apply_url'), url_btn('🔎 Find referral', 'referral_url')]}},
+        {"row": {"buttons": [url_btn('🚀 Apply', 'apply_url'), url_btn('🤝 Referral', 'referral_url'), url_btn('👤 Hiring team', 'hiring_url')]}},
         {"row": {"buttons": [cb_btn('💾 Save', 's'), cb_btn('✅ Applied', 'a'), cb_btn('⏭ Skip', 'k'), cb_btn('👎 Not relevant', 'x')]}},
         {"row": {"buttons": [{"text": "✍️ Cover letter", "additionalFields": {"callback_data": "=c|{{ " + ref + ".job_key }}"}}, cb_btn('🎤 Interview', 'i'), cb_btn('❌ No luck', 'd')]}},
     ]}
@@ -202,9 +205,9 @@ C('🧪 Run Now', '🔀 Which Lane')
 Y1 = 200
 sticky('1 · Collect', [X(0) - 40, Y1 - 140], X(17), 620, 4,
        "### 1 · Collect (every 2 h; LinkedIn at most every 5 h)\nReads the Google Sheet (falls back to last config / defaults if the sheet is down) → plans one request per source/query/company → LinkedIn requests are slow (12 s apart) → every response is parsed into one job shape → logged to jr_runs → pre-filtered (title relevance, age, reject rules) → inserted into jr_jobs as **new** only if the job_key is not already there.")
-N('⏰ Every 2h', 'n8n-nodes-base.scheduleTrigger', 1.2, {"rule": {"interval": [{"field": "hours", "hoursInterval": 2}]}}, [X(0), Y1])
+N('⏰ Every 1h', 'n8n-nodes-base.scheduleTrigger', 1.2, {"rule": {"interval": [{"field": "hours", "hoursInterval": 1}]}}, [X(0), Y1])
 dt_get('📖 Get State', [X(1), Y1], STATE, 'jr_state', return_all=True, executeOnce=True, alwaysOutputData=True)
-C('⏰ Every 2h', '📖 Get State'); C('🔀 Which Lane', '📖 Get State', 0)
+C('⏰ Every 1h', '📖 Get State'); C('🔀 Which Lane', '📖 Get State', 0)
 prev = '📖 Get State'
 for i, tab in enumerate(['Settings', 'Sources', 'Searches', 'Roles', 'Rules', 'Companies']):
     nm = '📗 Read ' + tab
@@ -279,8 +282,9 @@ dt_write('📝 Log Fetch', [X(16), Y1 + 260], 'insert', RUNS, 'jr_runs', {
     onError='continueRegularOutput')
 N('✂️ Split Jobs', 'n8n-nodes-base.splitOut', 1, {"fieldToSplitOut": "jobs", "options": {}}, [X(16), Y1])
 C('🧾 Parse & Normalize', '✂️ Split Jobs'); C('🧾 Parse & Normalize', '📝 Log Fetch')
-code('🧹 Pre-filter & Dedupe', [X(17), Y1], r"""
-const cfg = $('🧩 Build Config').first().json.config;
+code('🧹 Pre-filter & Dedupe', [X(17), Y1], CFG_FROM_STATE + r"""
+let cfg; try { cfg = $('🧩 Build Config').first().json.config; } catch (e) { cfg = null; }
+if (!cfg) cfg = jrCfgFromState($('📖 Load State (Email)').all().map(i => i.json));
 const roles = jrCompileRoles(cfg), rules = jrCompileRules(cfg), now = Date.now();
 const seen = new Set(), out = [];
 for (const it of $input.all()) {
@@ -292,7 +296,7 @@ for (const it of $input.all()) {
   out.push({ json: Object.assign({}, j, { prefilter: p.reason }) });
 }
 return out;
-""", mods=('lib', 'score'))
+""", mods=('lib', 'defaults', 'build_config', 'score'))
 C('✂️ Split Jobs', '🧹 Pre-filter & Dedupe')
 N('🆕 Is New Job?', 'n8n-nodes-base.dataTable', 1.1, {"operation": "rowNotExists", "dataTableId": dt_rl(JOBS, 'jr_jobs'),
   "matchType": "allConditions", "filters": {"conditions": [cond('job_key', "={{ $json.job_key }}")]}}, [X(18), Y1])
@@ -303,7 +307,7 @@ dt_write('💾 Insert Job', [X(19), Y1], 'insert', JOBS, 'jr_jobs', {
     "eligibility": "={{ $json.remote_scope }}", "salary": "={{ $json.salary }}", "employment_type": "={{ $json.employment_type }}",
     "posted_at": "={{ $json.posted_at }}", "apply_url": "={{ $json.apply_url }}", "source_url": "={{ $json.source_url }}",
     "description": "={{ $json.description }}", "tags": "={{ $json.tags }}", "is_gig": "={{ $json.is_gig === true }}",
-    "reasons": "={{ $json.prefilter }}", "rule_score": 0, "final_score": 0, "first_seen": "={{ $now.toISO() }}"})
+    "reasons": "={{ $json.prefilter }}", "rule_score": 0, "final_score": 0, "first_seen": "={{ $now.toISO() }}", "details": "={{ $json.details || '' }}"})
 C('🆕 Is New Job?', '💾 Insert Job')
 
 # ---------------------------------------------------------------- 2 · tick (score → AI → send)
@@ -312,9 +316,9 @@ sticky('2 · Tick', [X(0) - 40, Y2 - 160], X(14), 980, 2,
        "### 2 · Tick (every 15 min) – three branches run top → bottom\n**2a Score:** new jobs → hard rules (region/citizenship/stack) + 0–100 rule score → `ai_pending` / `queued` / `low` / `rejected`.\n"
        "**2b AI:** top `ai_pending` by rule score → LinkedIn jobs get their full description first → OpenAI fit score (primary) → if OpenAI fails: free Gemini (backup) → blended final score. If AI fails or quota ends → falls back to the rule score (never stuck).\n"
        "**2c Send:** only when not paused and outside quiet hours → best `queued` jobs → link re-checked right now (dead = not sent) → Telegram card with buttons → tracker.")
-N('⏱️ Every 15 min', 'n8n-nodes-base.scheduleTrigger', 1.2, {"rule": {"interval": [{"field": "minutes", "minutesInterval": 15}]}}, [X(0), Y2 + 200])
+N('⏱️ Every 10 min', 'n8n-nodes-base.scheduleTrigger', 1.2, {"rule": {"interval": [{"field": "minutes", "minutesInterval": 10}]}}, [X(0), Y2 + 200])
 dt_get('📖 Load State', [X(1), Y2 + 200], STATE, 'jr_state', return_all=True, executeOnce=True, alwaysOutputData=True)
-C('⏱️ Every 15 min', '📖 Load State'); C('🔀 Which Lane', '📖 Load State', 1)
+C('⏱️ Every 10 min', '📖 Load State'); C('🔀 Which Lane', '📖 Load State', 1)
 code('🧭 Context', [X(2), Y2 + 200], CFG_FROM_STATE + r"""
 const st = $input.all().map(i => i.json);
 const cfg = jrCfgFromState(st);
@@ -353,8 +357,8 @@ dt_get('📥 Rule-only Queued', [X(4), Yb - 300], JOBS, 'jr_jobs', [cond('status
 dt_write('💾 Re-check With AI', [X(5), Yb - 300], 'update', JOBS, 'jr_jobs', {"status": "ai_pending", "ai_status": "retry"}, [cond('job_key', "={{ $json.job_key }}")])
 dt_get('📖 Feedback', [X(4), Yb - 140], JOBS, 'jr_jobs', [cond('status', 'saved'), cond('status', 'applied'), cond('status', 'interview'), cond('status', 'notrel')], limit=40, order=('acted_at', 'DESC'), match='anyCondition', executeOnce=True, alwaysOutputData=True)
 dt_get('📥 Get AI Pending', [X(5), Yb - 140], JOBS, 'jr_jobs', [cond('status', 'ai_pending')], limit="={{ $('🧭 Context').first().json.cfg.settings.ai_per_tick }}", order=('rule_score', 'DESC'), executeOnce=True)
-iff('❓ Needs LinkedIn Detail?', [X(4), Yb], "={{ $('🧭 Context').first().json.ai_on && $json.source === 'linkedin' && String($json.description || '').length < 200 }}")
-http('🌐 LinkedIn Detail', [X(5), Yb - 100], "={{ 'https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/' + String($json.source_id || '').replace('li:', '') }}", slow_ms=8000, batch=1, timeout=20000)
+iff('❓ Needs LinkedIn Detail?', [X(4), Yb], "={{ $('🧭 Context').first().json.ai_on && /^linkedin/.test($json.source) && String($json.description || '').length < 200 }}")
+http('🌐 LinkedIn Detail', [X(5), Yb - 100], "={{ 'https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/' + String($json.source_id || '').replace(/^.*:/, '').replace(/\\/$/, '') }}", slow_ms=8000, batch=1, timeout=20000)
 code('🧾 Merge Detail', [X(6), Yb - 100], r"""
 const row = Object.assign({}, $('📥 Get AI Pending').item.json);
 const raw = $json.body !== undefined ? $json.body : $json.data;
@@ -363,6 +367,7 @@ if (Number($json.statusCode) === 200 && body) {
   const d = jrLinkedInDetail(body);
   if (d.description) row.description = (d.description + (d.criteria ? '\n' + d.criteria : '') + (d.applicants ? '\n' + d.applicants : '')).slice(0, 4500);
   if (d.closed) row.closed_detail = true;
+  if (d.applicants) row.li_applicants = d.applicants;
 }
 return { json: row };
 """, mods=('lib', 'telegram'), per_item=True)
@@ -414,12 +419,17 @@ const fin = retryLater ? { status: 'ai_pending', final_score: Number(row.rule_sc
 if (!retryLater && ai.ok) fin.ai_reason = fin.ai_reason || '';
 if (!ai.ok && !retryLater && row.ai_status === 'retry') fin.ai_status = 'fallback_final';
 if (row.closed_detail) { fin.status = 'expired'; fin.ai_reason = 'LinkedIn: no longer accepting applications'; }
-return { json: Object.assign({ job_key: row.job_key, description: row.description || '', resume: row.resume || '', eligibility: row.eligibility || '', ai_score: 0, ai_missing: '', ai_pitch: '', ai_flags: '' }, fin) };
+let det = {}; try { det = JSON.parse(row.details || '{}') || {}; } catch (e) { det = {}; }
+Object.assign(det, fin.details_ai || {}); if (row.li_applicants) det.applicants = row.li_applicants;
+const rb = $json.body !== undefined ? $json.body : $json.data; let usage = 0, provider = '';
+try { const o = typeof rb === 'string' ? JSON.parse(rb) : rb; if (o && o.usage) { usage = Number(o.usage.total_tokens) || 0; provider = 'ai:openai'; } else if (o && o.usageMetadata) { usage = Number(o.usageMetadata.totalTokenCount) || 0; provider = 'ai:gemini'; } } catch (e) {}
+delete fin.details_ai;
+return { json: Object.assign({ job_key: row.job_key, description: row.description || '', resume: row.resume || '', eligibility: row.eligibility || '', ai_score: 0, ai_missing: '', ai_pitch: '', ai_flags: '' }, fin, { details: JSON.stringify(det).slice(0, 3000), ai_tokens: usage, ai_provider: provider }) };
 """, mods=('lib', 'ai'), per_item=True)
 dt_write('💾 Save AI Result', [X(12), Yb], 'update', JOBS, 'jr_jobs', {
     "status": "={{ $json.status }}", "final_score": "={{ $json.final_score }}", "ai_score": "={{ $json.ai_score || 0 }}", "ai_status": "={{ $json.ai_status }}",
     "ai_reason": "={{ $json.ai_reason || '' }}", "ai_missing": "={{ $json.ai_missing || '' }}", "ai_pitch": "={{ $json.ai_pitch || '' }}", "ai_flags": "={{ $json.ai_flags || '' }}",
-    "resume": "={{ $json.resume || '' }}", "description": "={{ $json.description }}", "eligibility": "={{ $json.eligibility || '' }}", "scored_at": "={{ $now.toISO() }}"},
+    "resume": "={{ $json.resume || '' }}", "description": "={{ $json.description }}", "eligibility": "={{ $json.eligibility || '' }}", "details": "={{ $json.details || '' }}", "scored_at": "={{ $now.toISO() }}"},
     [cond('job_key', "={{ $json.job_key }}")])
 C('🧭 Context', '❓ Run AI Now?'); C('❓ Run AI Now?', '📥 Rule-only Queued', 0); C('📥 Rule-only Queued', '💾 Re-check With AI')
 C('❓ Run AI Now?', '📖 Feedback', 0); C('📖 Feedback', '📥 Get AI Pending'); C('📥 Get AI Pending', '❓ Needs LinkedIn Detail?')
@@ -429,17 +439,24 @@ C('🧱 Build AI Request', '❓ AI On?'); C('❓ AI On?', '❓ OpenAI On?', 0); 
 C('❓ OpenAI On?', '🤖 OpenAI Fit Score (primary)', 0); C('❓ OpenAI On?', '🤖 Gemini Fit Score', 1)
 C('🤖 OpenAI Fit Score (primary)', '✅ OpenAI OK?'); C('✅ OpenAI OK?', '🧠 Apply AI', 0); C('✅ OpenAI OK?', '🤖 Gemini Fit Score', 1)
 C('🤖 Gemini Fit Score', '🧠 Apply AI'); C('🧠 Apply AI', '💾 Save AI Result')
+iff('❓ Used AI Tokens?', [X(12), Yb + 180], "={{ !!$json.ai_provider }}")
+dt_write('📝 Log AI Usage', [X(13), Yb + 180], 'insert', RUNS, 'jr_runs', {"run_id": "={{ $execution.id }}", "source": "={{ $json.ai_provider }}", "kind": "ai", "query": "={{ $json.job_key }}",
+  "http_status": 200, "fetched": "={{ $json.ai_tokens }}", "error": "", "ts": "={{ $now.toISO() }}"}, onError='continueRegularOutput')
+C('🧠 Apply AI', '❓ Used AI Tokens?'); C('❓ Used AI Tokens?', '📝 Log AI Usage', 0)
 # 2c send (bottom)
 Yc = Y2 + 560
 iff('❓ Can Send Now?', [X(3), Yc], "={{ $json.can_send }}")
 dt_get('📥 Get Queued', [X(4), Yc], JOBS, 'jr_jobs', [cond('status', 'queued')], limit=20, order=('final_score', 'DESC'), alwaysOutputData=True, executeOnce=True)
 code('🎯 Pick Best Mix', [X(4), Yc + 180], r"""
 const ctx = $('🧭 Context').first().json;
-const picked = jrPickDiverse($input.all().map(i => i.json).filter(r => r && r.job_key), ctx.send_n);
+const pool = $input.all().map(i => i.json).filter(r => r && r.job_key);
+// urgent fast lane: fresh, top-scored jobs are sent now on top of the normal drip (max 3 extra)
+const urgent = ctx.force ? 0 : pool.filter(r => (Number(r.final_score) || 0) >= ctx.cfg.settings.urgent_score && (jrAgeHours(r.posted_at || r.first_seen, Date.now()) || 0) <= 48).length;
+const picked = jrPickDiverse(pool, ctx.send_n + Math.min(3, urgent));
 if (!picked.length && ctx.force) return [{ json: { empty: true, chat_id: ctx.chat_id } }];
 return picked.map(r => ({ json: r }));
 """, mods=('lib', 'telegram'))
-http('🔎 Check Link Live', [X(5), Yc], "={{ $json.source === 'linkedin' ? 'https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/' + String($json.source_id || '').replace('li:', '') : $json.apply_url }}", slow_ms=1500, batch=1, timeout=15000)
+http('🔎 Check Link Live', [X(6), Yc - 160], "={{ /^linkedin/.test($('🎯 Pick Best Mix').item.json.source) ? 'https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/' + String($('🎯 Pick Best Mix').item.json.source_id || '').replace(/^.*:/, '').replace(/\\/$/, '') : $('🎯 Pick Best Mix').item.json.apply_url }}", slow_ms=1500, batch=1, timeout=15000)
 code('🏷️ Build Message', [X(6), Yc], r"""
 const ctx = $('🧭 Context').first().json, cfg = ctx.cfg;
 const row = Object.assign({}, $('🎯 Pick Best Mix').item.json);
@@ -453,7 +470,7 @@ const live = jrLiveness(row, resp);
 const age = jrAgeHours(row.posted_at, now);
 const stale = age !== null && age > cfg.settings.max_age_days * 24;
 return { json: { job_key: row.job_key, expired: live.link_status === 'expired' || stale, link_status: stale ? 'stale' : live.link_status, why: live.why,
-  msg: jrMessage(row, live, cfg, now, ''), apply_url: row.apply_url, referral_url: jrReferralUrl(row), chat_id: ctx.chat_id, sheet_id: ctx.sheet_id,
+  msg: jrMessage(row, live, cfg, now, ''), apply_url: row.apply_url, referral_url: jrReferralUrl(row), hiring_url: jrHiringUrl(row), chat_id: ctx.chat_id, sheet_id: ctx.sheet_id,
   title: row.title, company: row.company, score: Number(row.final_score) || 0, eligibility: row.eligibility, resume: row.resume, source: row.source } };
 """, mods=('lib', 'telegram'), per_item=True)
 iff('❓ Link Dead / Stale?', [X(7), Yc], "={{ $json.expired }}")
@@ -471,10 +488,12 @@ tracker('📗 Tracker: Sent', [X(10), Yc + 40], "={{ $('🏷️ Build Message').
     "source": "={{ $('🏷️ Build Message').item.json.source }}", "apply_url": "={{ $('🏷️ Build Message').item.json.apply_url }}",
     "sent_at": "={{ $now.setZone('Asia/Dhaka').toFormat('yyyy-LL-dd HH:mm') }}", "updated_at": "={{ $now.setZone('Asia/Dhaka').toFormat('yyyy-LL-dd HH:mm') }}"})
 dt_get('📖 Applied History', [X(3), Yc + 180], JOBS, 'jr_jobs', [cond('status', 'applied'), cond('status', 'interview'), cond('status', 'declined')], limit=500, match='anyCondition', executeOnce=True, alwaysOutputData=True)
-C('🧭 Context', '❓ Can Send Now?'); C('❓ Can Send Now?', '📖 Applied History', 0); C('📖 Applied History', '📥 Get Queued'); C('📥 Get Queued', '🎯 Pick Best Mix'); C('🎯 Pick Best Mix', '❓ Have Jobs?')
+dt_write('💾 Unstick Sending', [X(3), Yc + 360], 'update', JOBS, 'jr_jobs', {"status": "queued"}, [cond('status', 'sending'), cond('sent_at', "={{ $now.minus({ minutes: 30 }).toISO() }}", 'lt')], executeOnce=True, alwaysOutputData=True, onError='continueRegularOutput')
+C('🧭 Context', '❓ Can Send Now?'); C('❓ Can Send Now?', '💾 Unstick Sending', 0); C('💾 Unstick Sending', '📖 Applied History'); C('📖 Applied History', '📥 Get Queued'); C('📥 Get Queued', '🎯 Pick Best Mix'); C('🎯 Pick Best Mix', '❓ Have Jobs?')
 iff('❓ Have Jobs?', [X(5), Yc + 180], "={{ !$json.empty }}")
 tg_send('📤 Queue Empty', [X(6), Yc + 300], "={{ $json.chat_id }}", "📭 No new remote jobs waiting right now (every job must be open to Bangladesh and fully remote). New ones are collected every 5 hours.\n\nMeanwhile: /low (near-misses) · /recent · /find laravel · /followups", onError='continueRegularOutput')
-C('❓ Have Jobs?', '🔎 Check Link Live', 0); C('❓ Have Jobs?', '📤 Queue Empty', 1)
+dt_write('💾 Claim For Sending', [X(5), Yc - 160], 'update', JOBS, 'jr_jobs', {"status": "sending", "sent_at": "={{ $now.toISO() }}"}, [cond('job_key', "={{ $json.job_key }}"), cond('status', 'queued')])
+C('❓ Have Jobs?', '💾 Claim For Sending', 0); C('💾 Claim For Sending', '🔎 Check Link Live'); C('❓ Have Jobs?', '📤 Queue Empty', 1)
 C('🔎 Check Link Live', '🏷️ Build Message'); C('🏷️ Build Message', '❓ Link Dead / Stale?')
 C('❓ Link Dead / Stale?', '💾 Mark Expired', 0); C('❓ Link Dead / Stale?', '📤 Send Job Card', 1)
 dt_write('💾 Mark Send Failed', [X(9), Yc + 240], 'update', JOBS, 'jr_jobs', {"status": "send_failed", "link_status": "={{ 'telegram: ' + String(($json.error && ($json.error.message || $json.error.description)) || 'send failed').slice(0, 200) }}"},
@@ -525,7 +544,7 @@ const label = JR_STATUS_LABEL[status] || status;
 const base = row.msg_html || (found ? jrMessage(row, null, cfg, Date.now(), '') : '');
 const stamp = $now.setZone('Asia/Dhaka').toFormat('dd LLL HH:mm');
 return [{ json: { found, job_key: r.job_key, status, answer: found ? (JR_ANSWER[status] || label) : 'Job not found in history', msg: base ? '<b>' + label + ' · ' + stamp + '</b>\n\n' + base : '',
-  chat_id: r.chat_id, message_id: r.message_id, callback_id: r.callback_id, apply_url: row.apply_url || 'https://t.me', referral_url: found ? jrReferralUrl(row) : 'https://t.me',
+  chat_id: r.chat_id, message_id: r.message_id, callback_id: r.callback_id, apply_url: row.apply_url || 'https://t.me', referral_url: found ? jrReferralUrl(row) : 'https://t.me', hiring_url: found ? jrHiringUrl(row) : 'https://t.me',
   title: row.title || '', company: row.company || '', score: Number(row.final_score) || 0, eligibility: row.eligibility || '', resume: row.resume || '', source: row.source || '', sheet_id: r.sheet_id, stamp } }];
 """, mods=('lib', 'defaults', 'build_config', 'telegram'))
 N('✅ Answer Button', 'n8n-nodes-base.telegram', 1.2, {"resource": "callback", "operation": "answerQuery", "queryId": "={{ $json.callback_id }}",
@@ -611,12 +630,13 @@ return [{ json: { text: jrDigest(jobs, runs, cfg, Date.now()), chat_id: String(c
 """, mods=('lib', 'defaults', 'build_config', 'telegram'))
 tg_send('📤 Send Digest', [X(5), Y4], "={{ $json.chat_id }}", "={{ $json.text }}", onError='continueRegularOutput')
 N('🧹 Delete Old Jobs', 'n8n-nodes-base.dataTable', 1.1, {"operation": "deleteRows", "dataTableId": dt_rl(JOBS, 'jr_jobs'), "matchType": "allConditions",
-  "filters": {"conditions": [cond('first_seen', "={{ $now.minus({ days: 45 }).toISO() }}", 'lt'), cond('status', 'saved', 'neq'), cond('status', 'applied', 'neq'), cond('status', 'interview', 'neq')]}},
+  "filters": {"conditions": [cond('first_seen', "={{ $now.minus({ days: 45 }).toISO() }}", 'lt'), cond('status', 'saved', 'neq'), cond('status', 'applied', 'neq'), cond('status', 'interview', 'neq'), cond('status', 'declined', 'neq'), cond('status', 'ghosted', 'neq')]}},
   [X(6), Y4], executeOnce=True, onError='continueRegularOutput')
 N('🧹 Delete Old Runs', 'n8n-nodes-base.dataTable', 1.1, {"operation": "deleteRows", "dataTableId": dt_rl(RUNS, 'jr_runs'), "matchType": "allConditions",
   "filters": {"conditions": [cond('ts', "={{ $now.minus({ days: 10 }).toISO() }}", 'lt')]}}, [X(7), Y4], executeOnce=True, onError='continueRegularOutput')
 C('📖 Digest State', '📖 Digest Jobs'); C('📖 Digest Jobs', '📖 Digest Runs'); C('📖 Digest Runs', '🧾 Build Digest')
-C('🧾 Build Digest', '📤 Send Digest'); C('📤 Send Digest', '🧹 Delete Old Jobs'); C('🧹 Delete Old Jobs', '🧹 Delete Old Runs')
+dt_write('👻 Mark Ghosted', [X(8), Y4], 'update', JOBS, 'jr_jobs', {"status": "ghosted"}, [cond('status', 'applied'), cond('acted_at', "={{ $now.minus({ days: 30 }).toISO() }}", 'lt')], executeOnce=True, alwaysOutputData=True, onError='continueRegularOutput')
+C('🧾 Build Digest', '📤 Send Digest'); C('📤 Send Digest', '🧹 Delete Old Jobs'); C('🧹 Delete Old Jobs', '🧹 Delete Old Runs'); C('🧹 Delete Old Runs', '👻 Mark Ghosted')
 
 # ---------------------------------------------------------------- 5 · errors
 Y5 = 3420
@@ -632,6 +652,24 @@ return [{ json: { text, chat_id: String(cfg.settings.telegram_chat_id || '') } }
 """, mods=('lib', 'defaults', 'build_config'))
 tg_send('📤 Send Error Alert', [X(3), Y5], "={{ $json.chat_id }}", "={{ $json.text }}", onError='continueRegularOutput')
 C('🚨 On Error', '📖 Error State'); C('📖 Error State', '🧾 Error Text'); C('🧾 Error Text', '📤 Send Error Alert')
+
+# ---------------------------------------------------------------- 6 · job-alert emails (Gmail)
+Y6 = 3820
+sticky('6 · Email alerts', [X(0) - 40, Y6 - 140], X(5), 340, 6, "### 6 · Job-alert emails (Gmail)\nReads LinkedIn / Upwork / Wellfound / Indeed alert emails every 15 min, extracts each job link and feeds it into the same pre-filter → AI → Telegram pipeline. Enabled once a Gmail credential is connected (build.py --gmail-cred).")
+N('📧 Job Alert Emails', 'n8n-nodes-base.gmailTrigger', 1.4, {"pollTimes": {"item": [{"mode": "everyX", "value": 15, "unit": "minutes"}]}, "simple": False,
+  "filters": {"q": GMAIL_QUERY}, "options": {}, "maxResults": 25}, [X(0), Y6], GM_CRED, **({} if GM_CRED else {"disabled": True}))
+dt_get('📖 Load State (Email)', [X(1), Y6], STATE, 'jr_state', return_all=True, executeOnce=True, alwaysOutputData=True)
+code('🧾 Parse Alert Emails', [X(2), Y6], r"""
+const out = [];
+for (const it of $('📧 Job Alert Emails').all()) {
+  for (const raw of jrParseAlertEmail(it.json || {})) {
+    const plan = { source: raw.site + '-email', kind: 'email', company: '' };
+    out.push({ json: jrMk(plan, raw, null) });
+  }
+}
+return out;
+""", mods=('lib', 'parse', 'email'))
+C('📧 Job Alert Emails', '📖 Load State (Email)'); C('📖 Load State (Email)', '🧾 Parse Alert Emails'); C('🧾 Parse Alert Emails', '🧹 Pre-filter & Dedupe')
 
 wf = {"name": "🎯 Job Radar — " + VERSION + " (single workflow)", "nodes": nodes, "connections": conns,
       "settings": {"executionOrder": "v1", "timezone": "Asia/Dhaka", "saveManualExecutions": True,

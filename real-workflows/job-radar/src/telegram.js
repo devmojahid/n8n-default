@@ -52,7 +52,7 @@ function jrAgo(iso, nowMs) {
 }
 
 const JR_ELIG_LABEL = { bd: '🇧🇩 REMOTE · Bangladesh OK ✅', worldwide: '🌍 REMOTE · Worldwide ✅', apac: '🌏 REMOTE · Asia/APAC ✅', ai_yes: '✅ REMOTE · AI confirmed open to Bangladesh', unknown: '❔ Eligibility unclear – check', country: '⛔ Remote inside one country only', restricted: '⛔ Region-restricted' };
-const JR_STATUS_LABEL = { saved: '💾 SAVED', applied: '✅ APPLIED', skipped: '⏭ SKIPPED', notrel: '👎 NOT RELEVANT', interview: '🎤 INTERVIEW', declined: '❌ NO LUCK (closed)' };
+const JR_STATUS_LABEL = { ghosted: '👻 NO REPLY (30 days)', saved: '💾 SAVED', applied: '✅ APPLIED', skipped: '⏭ SKIPPED', notrel: '👎 NOT RELEVANT', interview: '🎤 INTERVIEW', declined: '❌ NO LUCK (closed)' };
 const JR_ANSWER = { saved: '💾 Saved! See it any time with /saved', applied: '✅ Marked as applied – tracked in /applied and the sheet', skipped: '⏭ Skipped – it will not be shown again', notrel: '👎 Noted – the AI will avoid jobs like this', interview: '🎤 Interview! Logged – good luck 💪', declined: '❌ Logged as no luck – keep going, it counts in /history' };
 
 function jrSourceLabel(src) {
@@ -82,6 +82,19 @@ function jrMessage(job, live, cfg, nowMs, statusLine) {
   if (ageH !== null && ageH <= 48) L.push('⚡ Fresh – apply today (the first 48 h get the most replies)');
   if (/\b(cet|cest|central european|european time|uk time|gmt|bst|emea hours|europe(an)? hours)\b/i.test(String(job.description || '')) && !/\b(est|pst|cst|us hours)\b/i.test(String(job.description || ''))) L.push('🕐 EU hours – fits Bangladesh (1–10 pm BD covers a full EU day)');
   if (job.prev_applied) L.push('⚠️ You already applied to ' + jrEsc(job.company) + ' (' + jrEsc(job.prev_applied) + ') – mention it or pick the best-fit role');
+  const D = jrDetails(job);
+  if (D.company_summary) L.push('🏢 <i>' + jrEsc(D.company_summary) + '</i>');
+  const facts = [];
+  if (D.seniority && D.seniority !== 'unclear') facts.push('📈 ' + jrEsc(D.seniority));
+  if (D.contract && D.contract !== 'unclear') facts.push('💼 ' + jrEsc(D.contract));
+  if (D.timezone && !/not stated/i.test(D.timezone)) facts.push('🕐 ' + jrEsc(D.timezone));
+  if (D.applicants) facts.push('👥 ' + jrEsc(D.applicants));
+  if (D.expires) { const left = (new Date(D.expires).getTime() - nowMs) / 86400000; if (left > 0 && left < 400) facts.push('⏳ closes in ' + Math.ceil(left) + 'd'); }
+  if (!job.salary && D.salary_text) facts.push('💰 ' + jrEsc(D.salary_text));
+  if (facts.length) L.push(facts.join(' · '));
+  if (D.requirements && D.requirements.length) L.push('🎯 Must-haves: ' + D.requirements.map(jrEsc).join(' · '));
+  const skillsM = String(job.reasons || '').match(/skills: ([^·]+)/);
+  if (skillsM) L.push('🧩 You match: ' + jrEsc(skillsM[1].trim()));
   L.push('');
   const aiOk = job.ai_status === 'ok';
   if (aiOk && job.ai_reason) L.push('🧠 ' + jrEsc(job.ai_reason));
@@ -97,6 +110,17 @@ function jrMessage(job, live, cfg, nowMs, statusLine) {
 }
 
 // Referral finder: people at this company in Bangladesh / South Asia (most likely to refer a fellow Bangladeshi)
+function jrDetails(job) {
+  let d = {};
+  try { d = typeof job.details === 'string' ? JSON.parse(job.details || '{}') : (job.details || {}); } catch (e) { d = {}; }
+  return d || {};
+}
+
+// Hiring team: recruiters / engineering leads / founders at the company
+function jrHiringUrl(job) {
+  return 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent('"' + String(job.company || '').replace(/["(].*$/, '').trim() + '" (recruiter OR "talent acquisition" OR "engineering manager" OR CTO OR founder)');
+}
+
 function jrReferralUrl(job) {
   return 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent('"' + String(job.company || '').replace(/["(].*$/, '').trim() + '" Bangladesh');
 }
@@ -133,7 +157,9 @@ function jrHelp() {
     '/stats – numbers for the last 7 days · /sources – jobs per source',
     '/pause – stop sending · /resume – start again',
     '/run – collect new jobs now · /reload – re-read the Google Sheet',
-    '', 'Buttons on each job: 💾 Save · ✅ Applied · ⏭ Skip · 👎 Not relevant · ✍️ Cover letter (tailored pitch from the right resume) · 🎤 Interview · ❌ No luck.',
+    '', 'Links on each job: 🚀 Apply · 🤝 Referral (people at the company in Bangladesh) · 👤 Hiring team (recruiters, eng. managers, founders).',
+    'Buttons: 💾 Save · ✅ Applied · ⏭ Skip · 👎 Not relevant · ✍️ Cover letter (letter + DM + referral note from the right resume) · 🎤 Interview · ❌ No luck.',
+    'Jobs: collected every hour (LinkedIn every 5 h), scored every 10 min; 🔥 85+ fresh jobs skip the drip queue. Applications with no reply for 30 days become 👻.',
     'The pressed button gets a ✓ and the status appears at the top of the card. 👎 and ✅ also teach the AI what you like.'];
   return lines.join('\n');
 }
@@ -212,6 +238,13 @@ function jrDigest(jobs, runs, cfg, nowMs) {
     if (last3.length === 3 && last3.every(r => r.error || Number(r.fetched) === 0)) bad.push(jrSourceLabel(k) + ': ' + (last3[0].error ? String(last3[0].error).slice(0, 60) : '0 jobs 3 runs in a row'));
   }
   L.push(bad.length ? '<b>⚠️ Source health</b>\n' + bad.map(jrEsc).join('\n') : '✅ All sources healthy');
+  const ai = runs.filter(r => String(r.source).startsWith('ai:') && (jrAgeHours(r.ts, nowMs) || 999) <= 24);
+  if (ai.length) {
+    const tok = ai.reduce((x, r) => x + (Number(r.fetched) || 0), 0);
+    const by = {}; for (const r of ai) by[r.source] = (by[r.source] || 0) + 1;
+    const usd = Number(cfg.settings.openai_usd_per_mtok) || 0;
+    L.push('🤖 AI today: ' + Object.entries(by).map(([k, v]) => k.slice(3) + ' ' + v).join(' · ') + ' · ' + tok.toLocaleString('en-US') + ' tokens' + (usd ? ' ≈ $' + (tok / 1e6 * usd).toFixed(2) : ''));
+  }
   if (cfg.notes && cfg.notes.length) L.push('', 'ℹ️ ' + jrEsc(cfg.notes.join('; ')));
   return L.join('\n').slice(0, 3900);
 }
@@ -229,13 +262,13 @@ function jrPickDiverse(rows, n) {
 
 // /history – applications by category + outcomes
 function jrHistory(rows, nowMs) {
-  const acted = rows.filter(r => ['applied', 'interview', 'declined'].includes(r.status));
+  const acted = rows.filter(r => ['applied', 'interview', 'declined', 'ghosted'].includes(r.status));
   if (!acted.length) return '<b>📚 Application history</b>\n(no applications yet – tap ✅ Applied on a card after you apply)';
   const cat = {};
-  for (const r of acted) { const k = r.category || 'Other'; cat[k] = cat[k] || { a: 0, i: 0, d: 0 }; cat[k].a++; if (r.status === 'interview') cat[k].i++; if (r.status === 'declined') cat[k].d++; }
+  for (const r of acted) { const k = r.category || 'Other'; cat[k] = cat[k] || { a: 0, i: 0, d: 0, g: 0 }; cat[k].a++; if (r.status === 'interview') cat[k].i++; if (r.status === 'declined') cat[k].d++; if (r.status === 'ghosted') cat[k].g++; }
   const tot = acted.length, iv = acted.filter(r => r.status === 'interview').length;
   const L = ['<b>📚 Application history</b>', 'Applied: <b>' + tot + '</b> · Interviews: <b>' + iv + '</b> · Response rate: <b>' + Math.round(100 * iv / tot) + '%</b>', '', '<b>By category</b>'];
-  for (const [k, v] of Object.entries(cat).sort((a, b) => b[1].a - a[1].a)) L.push(jrEsc(k) + ': ' + v.a + ' applied · ' + v.i + ' 🎤 · ' + v.d + ' ❌');
+  for (const [k, v] of Object.entries(cat).sort((a, b) => b[1].a - a[1].a)) L.push(jrEsc(k) + ': ' + v.a + ' applied · ' + v.i + ' 🎤 · ' + v.d + ' ❌ · ' + v.g + ' 👻');
   const elig = {};
   for (const r of acted) { const k = (JR_ELIG_LABEL[r.eligibility] || r.eligibility || '?').replace(/ ✅/, ''); elig[k] = (elig[k] || 0) + 1; }
   L.push('', '<b>By remote type</b>'); for (const [k, v] of Object.entries(elig)) L.push(k + ': ' + v);

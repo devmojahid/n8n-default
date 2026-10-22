@@ -34,7 +34,13 @@ function jrAiPrompt(job, cfg) {
     ' "reason": "max 180 chars, why it fits or not",',
     ' "missing_skills": ["max 4 short items the job wants that the candidate lacks"],',
     ' "pitch": "max 200 chars first-person opening line for the application, using only true facts from the profile",',
-    ' "red_flags": ["max 3: scam signs, unpaid, vague company, payment requests, suspicious repo/take-home"]}'
+    ' "red_flags": ["max 3: scam signs, unpaid, vague company, payment requests, suspicious repo/take-home"],',
+    ' "company_summary": "max 110 chars: what the company does, ONLY from the text, else empty",',
+    ' "key_requirements": ["max 4 short must-haves from the job text"],',
+    ' "timezone_requirement": "short, e.g. \'overlap 4h with EST\', \'CET business hours\', \'async / any\' or \'not stated\'",',
+    ' "seniority": "junior" | "mid" | "senior" | "lead" | "unclear",',
+    ' "contract_type": "full-time" | "part-time" | "contract" | "freelance" | "unclear",',
+    ' "salary_text": "salary/rate ONLY if stated in the text, else empty"}'
   ].join('\n');
   return { sys, prompt };
 }
@@ -95,6 +101,14 @@ function jrAiParse(resp) {
       missing_skills: arr(o.missing_skills).slice(0, 4).join(', ').slice(0, 200),
       pitch: String(o.pitch || '').slice(0, 300),
       red_flags: arr(o.red_flags).slice(0, 3).join('; ').slice(0, 250),
+      details: {
+        company_summary: String(o.company_summary || '').slice(0, 140),
+        requirements: arr(o.key_requirements).slice(0, 4).map(x => x.slice(0, 60)),
+        timezone: String(o.timezone_requirement || '').slice(0, 60),
+        seniority: String(o.seniority || '').slice(0, 12),
+        contract: String(o.contract_type || '').slice(0, 15),
+        salary_text: String(o.salary_text || '').slice(0, 60),
+      },
     };
   } catch (e) {
     return { ok: false, error: 'AI parse: ' + String(e && e.message || e).slice(0, 200) };
@@ -125,6 +139,7 @@ function jrAiFinal(row, ai, cfg) {
   if (status === 'queued' && !structOpen && ai.bd_eligible !== 'yes') { status = 'low'; reason = 'Bangladesh eligibility not confirmed. ' + reason; }
   if (status === 'queued' && ai.fully_remote === 'no' && ai.relocation !== 'yes') { status = 'low'; reason = 'Not fully remote (on-site/hybrid). ' + reason; }
   return {
+    details_ai: ai.details || null,
     eligibility,
     final_score: final, status, ai_status: 'ok', ai_score: ai.fit_score, ai_reason: reason, ai_missing: ai.missing_skills,
     ai_pitch: ai.pitch, ai_flags: ai.red_flags, resume: ai.best_resume || row.resume, ai_bd: ai.bd_eligible,
@@ -149,6 +164,7 @@ function jrCoverRequest(job, cfg) {
     'COVER LETTER: 90-150 words, 3 short paragraphs: (1) the role + the single most relevant proof with a number, (2) 2-3 requirements from the job matched to specific resume projects + 1-2 proof links, (3) logistics: remote from Bangladesh (UTC+6) – 1-10 pm BD covers a full EU workday, mornings overlap US East; contractor via Deel/Remote/Payoneer is fine; ask for a short call.',
     'COMPANY HOOK: one line the candidate should personalise after a 2-minute look at the company (product, recent launch or customers) – write it as a fill-in template, do not invent facts.',
     'SHORT DM: 2-3 sentences for LinkedIn/email to the hiring manager.',
+    'REFERRAL NOTE: under 300 characters (LinkedIn connection-request limit) to a developer at the company (ideally from Bangladesh/South Asia) asking if they would refer him; specific, polite, no flattery.',
     'CV KEYWORDS: up to 8 keywords from the job the CV should contain (only ones he truly has).',
     'LEAD WITH: the one project from the resume to mention first and why.',
     'GAPS: up to 3 requirements he lacks and one honest line on how to address each.'
@@ -163,7 +179,7 @@ function jrCoverFormat(resp, job) {
   try { txt = jrAiText(typeof resp === 'string' ? JSON.parse(resp) : resp).trim(); } catch (e) { txt = ''; }
   if (!txt) return '';
   return ('✍️ <b>Application kit – ' + jrEsc(job.title) + ' @ ' + jrEsc(job.company) + '</b>\n📄 Resume: <b>' + jrEsc(job.resume || 'Full Stack Laravel Developer') + '</b>\n\n' +
-    jrEsc(txt).replace(/^(SUBJECT|COVER LETTER|SHORT DM|CV KEYWORDS|LEAD WITH|GAPS|COMPANY HOOK):/gm, '<b>$1:</b>')).slice(0, 4000);
+    jrEsc(txt).replace(/^(SUBJECT|COVER LETTER|SHORT DM|REFERRAL NOTE|CV KEYWORDS|LEAD WITH|GAPS|COMPANY HOOK|PROOF LINKS):/gm, '<b>$1:</b>')).slice(0, 4000);
 }
 
 function jrOpenAiRequestFallback(job, cfg) { return jrCoverRequest(job, cfg); }

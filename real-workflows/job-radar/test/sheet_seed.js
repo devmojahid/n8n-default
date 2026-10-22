@@ -23,6 +23,7 @@ const NOTES = {
   ai_weight: '0-1: how much the AI score counts vs the rule score.',
   linkedin_cooldown_hours: 'If LinkedIn rate-limits us, skip it for this many hours.',
   linkedin_min_hours: 'Query LinkedIn at most once every N hours (other sources run every 2 h).',
+  openai_usd_per_mtok: 'Optional: your OpenAI price per 1M tokens (USD) to show a daily cost estimate in the nightly summary.',
   proof_links: 'Your proof links used in cover letters (App Store apps, ThemeForest, GitHub, portfolio).',
   include_gigs: 'TRUE = also allow freelance GIG sources (Freelancer.com, Reddit) when enabled in Sources.',
   desc_chars: 'How many description characters to keep/analyse per job.',
