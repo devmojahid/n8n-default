@@ -294,5 +294,8 @@ assert(run('jrAiDesc(JR.description)') === 'Real text.', 'Jobgether "Anywhere" b
 ctx.JR2 = jg.jobs[0];
 assert(!/worldwide/.test(run('jrRuleScore(JR2, cfg, jrCompileRoles(cfg), jrCompileRules(cfg), NOW)').eligibility), 'Jobgether listing text does not upgrade eligibility to worldwide');
 
+const pw = run('jrPlan(cfg, [], 0, 1.8e12)'); const wi = pw.map((r, i) => r.ats === 'workable' ? i : -1).filter(i => i >= 0);
+assert(wi.length > 0 && wi.length < cfg.companies.filter(c => c.enabled && c.ats === 'workable').length && wi.slice(1).every((v, i) => v - wi[i] >= 8), 'Workable boards rotated (1/3 per hour) and spread out (no bursts → no Cloudflare 1015)');
+
 console.log('\n' + (failures ? `❌ ${failures} FAILED` : '✅ ALL TESTS PASSED'));
 process.exit(failures ? 1 : 0);

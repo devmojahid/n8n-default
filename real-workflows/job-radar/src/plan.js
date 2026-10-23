@@ -83,7 +83,11 @@ function jrPlan(cfg, recentRuns, hnStoryId, nowMs) {
         reqs.push(Object.assign({}, base, { query: q.query, url }));
       }
     } else if (src.kind === 'ats') {
+      // Workable rate-limits bursts (Cloudflare 1015): each Workable board is fetched every 3rd hour (a third per run)
+      const hour = Math.floor((nowMs || Date.now()) / 3600e3);
+      let wk = 0;
       for (const c of cfg.companies.filter(x => x.enabled)) {
+        if (c.ats === 'workable' && (wk++ % 3) !== hour % 3) continue;
         const url = jrAtsUrl(c.ats, c.token);
         if (url) reqs.push(Object.assign({}, base, { kind: 'ats_' + c.ats, source: 'ats:' + c.ats + ':' + c.token, company: c.company, ats: c.ats, token: c.token, url }));
       }
@@ -96,5 +100,10 @@ function jrPlan(cfg, recentRuns, hnStoryId, nowMs) {
       reqs.push(Object.assign({}, base, { url: src.url }));
     }
   }
-  return reqs;
+  // spread Workable requests evenly between the others (the fast lane sends 4 at a time)
+  const wkReqs = reqs.filter(r => r.ats === 'workable'), rest = reqs.filter(r => r.ats !== 'workable');
+  if (!wkReqs.length) return reqs;
+  const out = [], step = Math.max(1, Math.floor(rest.length / wkReqs.length));
+  rest.forEach((r, i) => { out.push(r); if (i % step === step - 1 && wkReqs.length) out.push(wkReqs.shift()); });
+  return out.concat(wkReqs);
 }

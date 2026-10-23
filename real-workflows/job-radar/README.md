@@ -73,4 +73,5 @@ Diagnosis: the system ran fine (0 errors) but only ~1 new relevant job per run r
 - **Stability:** successful executions are no longer stored (each collect run was ~190 MB of execution data); LinkedIn spacing/cooldown now reads only LinkedIn run rows (was cut off by 200 rows → LinkedIn ran every ~2 h); digest reads a full 26 h of run logs.
 - **Visibility:** nightly digest + `/stats` show the funnel (new → not open to BD → one-country/on-site → low → good) and how many jobs came from alert emails.
 - **Email lane:** also reads LinkedIn "apply now to …" emails (parser verified on real ones). Create LinkedIn job alerts (daily, email) to feed it.
+- **Companies:** +77 verified boards (64 hiring worldwide/APAC/South Asia, 53 on; Pavago/Huzzle/Airwallex/OKX/Wing off – too large or wrong region). Workable boards rotate (a third per hour) and are spread out (Cloudflare 1015 on bursts).
 - **Rules:** non-English titles, (m|w|d) in titles, non-developer roles without any dev/stack word are rejected.
