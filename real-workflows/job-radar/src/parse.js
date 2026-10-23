@@ -185,6 +185,47 @@ function jrParseBody(plan, body) {
         employment_type: 'freelance ' + (p.type || ''), posted_at: p.time_submitted, apply_url: url, source_url: url,
         description: p.description || p.preview_description, tags: (p.jobs || []).map(x => x.name).join(', '), is_gig: true });
     }
+  } else if (k === 'jobgether') {
+    // Jobgether public API: aggregated remote jobs with a location-eligibility field ("Anywhere", "Anywhere, EMEA", countries)
+    for (const j of (J().jobs || [])) {
+      const loc = jrText(j.location, 200);
+      const fr = /full remote/i.test(String(j.remote || ''));
+      jobs.push({ source_id: 'jg:' + j.id, title: j.title, company: j.company, location: loc + (j.remote ? ' · ' + j.remote : ''),
+        remote_scope: (() => { const sc = loc ? jrLocScope(loc) : 'unknown'; return !fr && j.remote ? 'unknown' : (sc === 'worldwide' ? 'unknown' : sc); })(), employment_type: j.contractType, posted_at: j.postedAt,
+        apply_url: j.url, source_url: j.url, details: { seniority: j.experience || '', contract: j.contractType || '' },
+        description: 'Jobgether listing (full description on the apply page). Region tag: ' + (loc || '?') + '. Remote: ' + (j.remote || '?') +
+          '. Contract: ' + (j.contractType || '?') + '. Experience: ' + (j.experience || '?') + '. Functions: ' + (j.jobFunctions || []).join(', ') + '.',
+        tags: (j.jobFunctions || []).join(', ') });
+    }
+  } else if (k === 'rocketship') {
+    // Remote Rocketship (Next.js page data): jobs open to the chosen country incl. Worldwide/Asia, direct ATS apply links
+    const m = String(body || '').match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+    const pp = m ? ((JSON.parse(m[1]).props || {}).pageProps || {}) : {};
+    for (const j of (pp.initialJobOpenings || [])) {
+      if (j.dateDeleted) continue;
+      const lc = (j.locationCountries || []).map(String);
+      const loc = lc.length ? lc.join(', ') : String(j.location || '');
+      const scope = lc.length ? (lc.some(c => /bangladesh/i.test(c)) ? 'bd' : 'restricted') : (j.locationType && j.locationType !== 'remote' ? 'unknown' : jrLocScope(loc));
+      const lvl = ['isEntryLevel', 'isJunior', 'isMidLevel', 'isSenior', 'isLead'].filter(x => j[x]).map(x => x.slice(2).replace('Level', ''));
+      const comp = j.company || {};
+      jobs.push({ source_id: 'rr:' + j.id, title: j.roleTitle, company: comp.name || '', location: loc + (j.locationType && j.locationType !== 'remote' ? ' · ' + j.locationType : ''),
+        remote_scope: scope, employment_type: j.employmentType, posted_at: j.created_at, apply_url: j.url, source_url: j.url,
+        salary: j.salaryRange ? jrSalary(j.salaryRange.min, j.salaryRange.max, j.salaryRange.currencyCode || 'USD', j.salaryRange.salaryType === 'hourly' ? 'hr' : 'yr') : '',
+        details: { seniority: lvl.join('/'), company_summary: comp.employeeRange ? comp.employeeRange.replace(',', '–') + ' employees' + (comp.homePageURL ? ' · ' + comp.homePageURL : '') : '', ghost_score: j.ghostScore },
+        description: [j.twoLineJobDescriptionSummary || j.jobDescriptionSummary, 'Location: ' + loc + '. Type: ' + (j.employmentType || '?') + '. Level: ' + (lvl.join('/') || '?') + '. Languages: ' + (j.requiredLanguages || []).join(', ') + '.',
+          'Tech: ' + (j.techStack || []).join(', ')].join('\n'), tags: (j.techStack || []).join(', ') });
+    }
+  } else if (k === 'bdjobs') {
+    // bdjobs.com work-from-home search (Bangladesh employers + foreign companies hiring in BD); WorkPlace "Home" = fully remote
+    for (const j of (J().data || [])) {
+      const wp = String(j.WorkPlace || '');
+      const url = 'https://bdjobs.com/h/details/' + j.Jobid;
+      jobs.push({ source_id: 'bdj:' + j.Jobid, title: j.jobTitle, company: j.companyName, location: jrText(j.location, 120) + ' · workplace: ' + wp,
+        remote_scope: /^home$/i.test(wp.trim()) ? 'bd' : 'unknown', salary: /\d/.test(String(j.Salary || '')) ? j.Salary : '', employment_type: j.JobType,
+        posted_at: j.publishDate, apply_url: url, source_url: url, details: { deadline: j.deadlineDB || '', seniority: j.experience || '' },
+        description: 'bdjobs.com job. Workplace: ' + wp + '. Experience: ' + (j.experience || '?') + '. Vacancies: ' + (j.Vacancies || '?') + '. Deadline: ' + (j.deadline || '?') +
+          '.\n' + jrText(j.jobContext, 1500) + '\n' + jrText(j.jobDescription, 1500), tags: '' });
+    }
   } else if (k === 'arc') {
     const m = String(body || '').match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
     const pp = m ? ((JSON.parse(m[1]).props || {}).pageProps || {}) : {};

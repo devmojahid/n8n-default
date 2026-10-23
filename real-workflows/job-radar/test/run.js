@@ -24,7 +24,6 @@ const planOk = run('jrPlan(cfg, [{run_id:"1",source:"linkedin", http_status:429,
 assert(!planOk.some(p => p.kind === 'skip'), 'single 429 out of 9 does not trigger cooldown');
 const plan2 = run('jrPlan(cfg, [], 49922569, NOW)');
 console.log('plan requests:', plan2.length, 'slow:', plan2.filter(p => p.pace === 'slow').length);
-assert(plan2.filter(p => p.kind === 'linkedin').length === 13, '13 LinkedIn Bangladesh queries (worldwide ones off: one-country remote)');
 ctx.P = { source: 'linkedin', kind: 'linkedin', location: 'Worldwide', query: 'x' }; ctx.BODY = fs.readFileSync(path.join(FX, 'linkedin.html'), 'utf8');
 assert(run('jrParse(P, {statusCode: 200, body: BODY}, cfg)').jobs.every(j => j.remote_scope !== 'restricted'), 'worldwide LinkedIn cards are not auto-rejected by city');
 assert(!plan2.some(p => p.kind === 'freelancer'), 'gigs off by default');
@@ -107,7 +106,14 @@ assert(fb.status === 'queued' && fb.ai_status === 'fallback', 'AI failure falls 
 assert(run('jrAiFinal({rule_score: 90, eligibility: "unknown"}, AP, cfg)').status === 'low', 'GATE: AI down + unknown eligibility -> not sent');
 // strict remote gate
 ctx.AP = Object.assign({}, ap, { bd_eligible: 'unclear' });
-assert(run('jrAiFinal({rule_score: 80, eligibility: "unknown"}, AP, cfg)').status === 'low', 'GATE: AI unclear + unknown eligibility -> low');
+const un = run('jrAiFinal({rule_score: 80, eligibility: "unknown"}, AP, cfg)');
+assert(un.status === 'queued' && un.eligibility === 'ai_unclear', 'GATE: AI unclear + no country limit -> sent with ⚠️ check label');
+assert(run('jrAiFinal({rule_score: 80, eligibility: "unknown"}, Object.assign({}, AP, {fully_remote: "no"}), cfg)').status === 'low', 'GATE: unclear but on-site/hybrid -> low');
+assert(run('jrAiFinal({rule_score: 80, eligibility: "unknown"}, AP, Object.assign({}, cfg, {settings: Object.assign({}, cfg.settings, {allow_unclear_eligibility: false})}))').status === 'low', 'GATE: allow_unclear_eligibility=FALSE -> strict again');
+ctx.TB = { Sources: [{ source: 'linkedin', enabled: 'FALSE', kind: 'linkedin', url: '' }], Companies: [{ company: 'X', ats: 'lever', token: 'x', enabled: 'TRUE' }] };
+const mc = run('jrBuildConfig(TB, new Date(NOW).toISOString())');
+assert(mc.sources.find(s => s.source === 'linkedin').enabled === false && mc.sources.length === cfg.sources.length, 'sheet rows win, missing built-in sources are added');
+assert(mc.companies.length === cfg.companies.length + 1, 'missing built-in companies are added to sheet companies');
 assert(run('jrAiFinal({rule_score: 80, eligibility: "worldwide"}, AP, cfg)').status === 'queued', 'GATE: worldwide source passes');
 ctx.AP = Object.assign({}, ap, { bd_eligible: 'yes' });
 const gy = run('jrAiFinal({rule_score: 80, eligibility: "unknown"}, AP, cfg)');
@@ -250,6 +256,43 @@ assert(rt.type === 'callback' && rt.action === 's' && rt.job_key === 'abcdef0123
 ctx.U = { message: { text: '/stats', chat: { id: 123 } } };
 assert(run('jrRoute(U, cfg)').command === 'stats', 'command routed');
 assert(Buffer.byteLength('x|' + 'abcdef0123456789') <= 64, 'callback_data within 64 bytes');
+
+ctx.FD = [{status:'rejected',reasons:'reject: region-restricted (US)'},{status:'low',eligibility:'country'},{status:'sent'},{status:'low',eligibility:'unknown',ai_reason:'weak'},{status:'queued',source_id:'linkedin-email:1'}];
+const fun = run('jrFunnel(FD)');
+assert(/2 good/.test(fun) && /1 not open/.test(fun) && /alert emails: 1/.test(fun), 'digest funnel explains where jobs went');
+
+// new sources 2026-10-23
+const planN = run('jrPlan(cfg, [], 0, NOW)');
+const li = planN.filter(p => p.kind === 'linkedin');
+assert(li.length === 9 && li.some(p => /start=20/.test(p.url)) && li.some(p => !/keywords=/.test(p.url)) && li.every(p => /f_TPR=r(604800|86400)/.test(p.url)), 'LinkedIn: 4 OR-queries, 9 paged requests (10 cards/page), catch-all has no keywords');
+assert(planN.filter(p => p.kind === 'jobgether').length === 18 && planN.some(p => p.kind === 'bdjobs') && planN.some(p => p.source === 'arc-worldwide'), 'Jobgether ×18, bdjobs, Arc worldwide planned');
+assert(planN.some(p => /himalayas.*q=developer.*page=2/.test(p.url)), 'Himalayas paging');
+const pj = (src, kind, f, extra) => { ctx.P = Object.assign({ source: src, kind, url: '' }, extra || {}); ctx.BODY = fs.readFileSync(path.join(FX, f), 'utf8'); return run('jrParse(P, {statusCode: 200, body: BODY}, cfg)'); };
+const jg = pj('jobgether', 'jobgether', 'jobgether.json');
+assert(jg.ok && jg.jobs.length >= 20 && jg.jobs.every(j => /^https:\/\/jobgether\.com\/offer\//.test(j.apply_url)), 'Jobgether parsed: ' + jg.jobs.length + ' jobs');
+const bj = pj('bdjobs-wfh', 'bdjobs', 'bdjobs.json');
+assert(bj.ok && bj.jobs.length >= 10 && bj.jobs.some(j => j.remote_scope === 'bd') && bj.jobs.every(j => /bdjobs\.com\/h\/details\/\d+/.test(j.apply_url)), 'bdjobs parsed: ' + bj.jobs.length + ' jobs (Home = bd)');
+const lo = pj('linkedin', 'linkedin', 'linkedin_or.html', { location: 'Bangladesh' });
+assert(lo.ok && lo.jobs.length === 10, 'LinkedIn OR-query page parsed: ' + lo.jobs.length + ' cards');
+const aw = pj('arc-worldwide', 'arc', 'arc_ww.html');
+assert(aw.ok && aw.jobs.length >= 10, 'Arc worldwide parsed: ' + aw.jobs.length + ' (' + aw.jobs.filter(j => j.remote_scope === 'worldwide').length + ' worldwide)');
+const jd = pj('jobicy-apac-dev', 'jobicy', 'jobicy_apacdev.json');
+assert(jd.ok && jd.jobs.length >= 10, 'Jobicy apac+dev parsed: ' + jd.jobs.length);
+
+ctx.OFFER = fs.readFileSync(path.join(FX, 'jobgether_offer.html'), 'utf8');
+const jld = run('jrJobPostingLd(OFFER)');
+assert(jld.description.length > 500 && jld.countries.length > 100, 'Jobgether offer page: JSON-LD description + country list extracted');
+assert(run('jrForeignText(jrJobPostingLd(OFFER).description)') === true, 'German Jobgether "Anywhere" job detected as local hire');
+assert(jg.jobs.every(j => j.remote_scope !== 'worldwide'), 'Jobgether "Anywhere" not trusted as worldwide (AI checks the real description)');
+
+const rr = pj('rocketship', 'rocketship', 'rocketship.html');
+assert(rr.ok && rr.jobs.length === 20 && rr.jobs.every(j => ['worldwide', 'apac', 'bd'].includes(j.remote_scope)) && rr.jobs.every(j => /^https?:\/\//.test(j.apply_url) && !/remoterocketship/.test(j.apply_url)), 'Rocketship parsed: 20 jobs, Worldwide/Asia scopes, direct company apply links');
+assert(planN.filter(p => p.kind === 'rocketship').length === 16 && planN.some(p => /remote-jobs\/\?locations=Bangladesh&techStack=React$/.test(p.url)), 'Rocketship ×16 planned');
+
+ctx.JR = { title: 'X', description: 'Location eligibility (Jobgether): Anywhere\nThis a Full Remote job, the offer is available from: Anywhere\nReal text. This offer from "Y" has been enriched by Jobgether.com and got a 0% flex score.' };
+assert(run('jrAiDesc(JR.description)') === 'Real text.', 'Jobgether "Anywhere" boilerplate stripped before AI');
+ctx.JR2 = jg.jobs[0];
+assert(!/worldwide/.test(run('jrRuleScore(JR2, cfg, jrCompileRoles(cfg), jrCompileRules(cfg), NOW)').eligibility), 'Jobgether listing text does not upgrade eligibility to worldwide');
 
 console.log('\n' + (failures ? `❌ ${failures} FAILED` : '✅ ALL TESTS PASSED'));
 process.exit(failures ? 1 : 0);

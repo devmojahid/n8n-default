@@ -11,7 +11,7 @@ SRC = os.path.join(ROOT, 'src')
 VERSION = 'v1.0.0'
 JOBS, RUNS, STATE = 'uVGI7w9GbtpelEeo', 'QZmO9GYjm9OJgVIn', 'cUwJa0zs490DGIMX'
 GSHEETS_CRED = {"googleSheetsOAuth2Api": {"id": "XajpUM4Odwj70KOy", "name": "Google Sheets account"}}
-GMAIL_QUERY = '(from:jobalerts-noreply@linkedin.com OR from:jobs-listings@linkedin.com OR (from:jobs-noreply@linkedin.com subject:hiring) OR from:hi@himalayas.app OR (from:donotreply@upwork.com subject:"new job") OR from:jobalert.indeed.com OR from:alert@indeed.com OR from:match.indeed.com OR (from:team@hi.wellfound.com subject:"new jobs")) -subject:"your application" newer_than:3d'
+GMAIL_QUERY = '(from:jobalerts-noreply@linkedin.com OR from:jobs-listings@linkedin.com OR (from:jobs-noreply@linkedin.com subject:hiring) OR (from:jobs-noreply@linkedin.com subject:"apply now") OR from:hi@himalayas.app OR (from:donotreply@upwork.com subject:"new job") OR from:jobalert.indeed.com OR from:alert@indeed.com OR from:match.indeed.com OR (from:team@hi.wellfound.com subject:"new jobs")) -subject:"your application" newer_than:3d'
 RUN_PATH = 'jr-run-' + hashlib.sha1(b'job-radar-run-now-v1').hexdigest()[:12]
 
 args = sys.argv[1:]
@@ -239,7 +239,7 @@ tg_send('📤 Ack Command', [X(11), Y1 + 260], "={{ $('🧩 Build Config').first
         "={{ $('🧩 Build Config').first().json.mode === 'reload' ? '🔄 Settings reloaded.' + ($('🧩 Build Config').first().json.sheet_ok ? ' Google Sheet OK ✅' : ' ⚠️ Google Sheet unreachable – using saved/default settings.') : '🚀 Collecting jobs now. New matches arrive over the next 15-minute ticks.' }}",
         onError='continueRegularOutput')
 C('🔀 Collect or Ack', '📤 Ack Command', 1)
-dt_get('📖 Recent Runs', [X(11), Y1], RUNS, 'jr_runs', limit=200, order=('ts', 'DESC'), executeOnce=True, alwaysOutputData=True)
+dt_get('📖 Recent Runs', [X(11), Y1], RUNS, 'jr_runs', [cond('source', 'linkedin')], limit=60, order=('ts', 'DESC'), executeOnce=True, alwaysOutputData=True)  # LinkedIn rows only: cooldown + 5 h spacing must see the last LinkedIn run even when 200+ other sources are logged per run
 C('🔀 Collect or Ack', '📖 Recent Runs', 0)
 code('🗺️ Plan Fetches', [X(12), Y1], r"""
 const cfg = $('🧩 Build Config').first().json.config;
@@ -357,20 +357,25 @@ dt_get('📥 Rule-only Queued', [X(4), Yb - 300], JOBS, 'jr_jobs', [cond('status
 dt_write('💾 Re-check With AI', [X(5), Yb - 300], 'update', JOBS, 'jr_jobs', {"status": "ai_pending", "ai_status": "retry"}, [cond('job_key', "={{ $json.job_key }}")])
 dt_get('📖 Feedback', [X(4), Yb - 140], JOBS, 'jr_jobs', [cond('status', 'saved'), cond('status', 'applied'), cond('status', 'interview'), cond('status', 'notrel')], limit=40, order=('acted_at', 'DESC'), match='anyCondition', executeOnce=True, alwaysOutputData=True)
 dt_get('📥 Get AI Pending', [X(5), Yb - 140], JOBS, 'jr_jobs', [cond('status', 'ai_pending')], limit="={{ $('🧭 Context').first().json.cfg.settings.ai_per_tick }}", order=('rule_score', 'DESC'), executeOnce=True)
-iff('❓ Needs LinkedIn Detail?', [X(4), Yb], "={{ $('🧭 Context').first().json.ai_on && /^linkedin/.test($json.source) && String($json.description || '').length < 200 }}")
-http('🌐 LinkedIn Detail', [X(5), Yb - 100], "={{ 'https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/' + String($json.source_id || '').replace(/^.*:/, '').replace(/\\/$/, '') }}", slow_ms=8000, batch=1, timeout=20000)
+iff('❓ Needs LinkedIn Detail?', [X(4), Yb], "={{ $('🧭 Context').first().json.ai_on && ((/^linkedin/.test($json.source) && String($json.description || '').length < 200) || (/^jobgether/.test($json.source) && /^Jobgether listing/.test(String($json.description || '')))) }}")
+http('🌐 LinkedIn Detail', [X(5), Yb - 100], "={{ /^jobgether/.test($json.source) ? $json.apply_url : 'https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/' + String($json.source_id || '').replace(/^.*:/, '').replace(/\\/$/, '') }}", slow_ms=8000, batch=1, timeout=20000)
 code('🧾 Merge Detail', [X(6), Yb - 100], r"""
 const row = Object.assign({}, $('📥 Get AI Pending').item.json);
 const raw = $json.body !== undefined ? $json.body : $json.data;
 const body = typeof raw === 'string' ? raw : '';
-if (Number($json.statusCode) === 200 && body) {
+if (Number($json.statusCode) === 200 && body && /^jobgether/.test(row.source)) {
+  const d = jrJobPostingLd(body);
+  if (d.description) row.description = ((d.employment ? 'Type: ' + d.employment + '\n' : '') + jrAiDesc(d.description)).slice(0, 4500);
+  if (d.closed) row.closed_detail = true;
+  if (d.description && jrForeignText(d.description)) row.foreign_detail = true;
+} else if (Number($json.statusCode) === 200 && body) {
   const d = jrLinkedInDetail(body);
   if (d.description) row.description = (d.description + (d.criteria ? '\n' + d.criteria : '') + (d.applicants ? '\n' + d.applicants : '')).slice(0, 4500);
   if (d.closed) row.closed_detail = true;
   if (d.applicants) row.li_applicants = d.applicants;
 }
 return { json: row };
-""", mods=('lib', 'telegram'), per_item=True)
+""", mods=('lib', 'telegram', 'score', 'ai'), per_item=True)
 code('🧱 Build AI Request', [X(7), Yb], r"""
 const cfg = Object.assign({}, $('🧭 Context').first().json.cfg);
 const fbRows = $('📖 Feedback').all().map(i => i.json).filter(r => r && r.job_key);
@@ -418,7 +423,8 @@ else if (Number($json.statusCode) !== 200) {
 const fin = retryLater ? { status: 'ai_pending', final_score: Number(row.rule_score) || 0, ai_status: 'quota_wait', ai_reason: '[' + (row.ai_model_used || '') + '] ' + ai.error } : jrAiFinal(row, ai, cfg);
 if (!retryLater && ai.ok) fin.ai_reason = fin.ai_reason || '';
 if (!ai.ok && !retryLater && row.ai_status === 'retry') fin.ai_status = 'fallback_final';
-if (row.closed_detail) { fin.status = 'expired'; fin.ai_reason = 'LinkedIn: no longer accepting applications'; }
+if (row.closed_detail) { fin.status = 'expired'; fin.ai_reason = 'No longer accepting applications'; }
+if (row.foreign_detail && fin.status !== 'expired') { fin.status = 'rejected'; fin.ai_reason = 'Non-English posting (local hire). ' + (fin.ai_reason || ''); }
 let det = {}; try { det = JSON.parse(row.details || '{}') || {}; } catch (e) { det = {}; }
 Object.assign(det, fin.details_ai || {}); if (row.li_applicants) det.applicants = row.li_applicants;
 const rb = $json.body !== undefined ? $json.body : $json.data; let usage = 0, provider = '';
@@ -491,7 +497,7 @@ dt_get('📖 Applied History', [X(3), Yc + 180], JOBS, 'jr_jobs', [cond('status'
 dt_write('💾 Unstick Sending', [X(3), Yc + 360], 'update', JOBS, 'jr_jobs', {"status": "queued"}, [cond('status', 'sending'), cond('sent_at', "={{ $now.minus({ minutes: 30 }).toISO() }}", 'lt')], executeOnce=True, alwaysOutputData=True, onError='continueRegularOutput')
 C('🧭 Context', '❓ Can Send Now?'); C('❓ Can Send Now?', '💾 Unstick Sending', 0); C('💾 Unstick Sending', '📖 Applied History'); C('📖 Applied History', '📥 Get Queued'); C('📥 Get Queued', '🎯 Pick Best Mix'); C('🎯 Pick Best Mix', '❓ Have Jobs?')
 iff('❓ Have Jobs?', [X(5), Yc + 180], "={{ !$json.empty }}")
-tg_send('📤 Queue Empty', [X(6), Yc + 300], "={{ $json.chat_id }}", "📭 No new remote jobs waiting right now (every job must be open to Bangladesh and fully remote). New ones are collected every 5 hours.\n\nMeanwhile: /low (near-misses) · /recent · /find laravel · /followups", onError='continueRegularOutput')
+tg_send('📤 Queue Empty', [X(6), Yc + 300], "={{ $json.chat_id }}", "📭 No new remote jobs waiting right now – everything good was already sent. New jobs are collected every hour from all sources; only fully-remote jobs open to Bangladesh/worldwide/Asia (or with no country limit) are sent.\n\nMeanwhile: /low (near-misses) · /recent · /find laravel · /followups", onError='continueRegularOutput')
 dt_write('💾 Claim For Sending', [X(5), Yc - 160], 'update', JOBS, 'jr_jobs', {"status": "sending", "sent_at": "={{ $now.toISO() }}"}, [cond('job_key', "={{ $json.job_key }}"), cond('status', 'queued')])
 C('❓ Have Jobs?', '💾 Claim For Sending', 0); C('💾 Claim For Sending', '🔎 Check Link Live'); C('❓ Have Jobs?', '📤 Queue Empty', 1)
 C('🔎 Check Link Live', '🏷️ Build Message'); C('🏷️ Build Message', '❓ Link Dead / Stale?')
@@ -627,7 +633,7 @@ N('🌙 Daily 22:00', 'n8n-nodes-base.scheduleTrigger', 1.2, {"rule": {"interval
 dt_get('📖 Digest State', [X(1), Y4], STATE, 'jr_state', return_all=True, executeOnce=True, alwaysOutputData=True)
 C('🌙 Daily 22:00', '📖 Digest State'); C('🔀 Which Lane', '📖 Digest State', 2)
 dt_get('📖 Digest Jobs', [X(2), Y4], JOBS, 'jr_jobs', [cond('first_seen', "={{ $now.minus({ days: 30 }).toISO() }}", 'gte')], return_all=True, executeOnce=True, alwaysOutputData=True)
-dt_get('📖 Digest Runs', [X(3), Y4], RUNS, 'jr_runs', limit=600, order=('ts', 'DESC'), executeOnce=True, alwaysOutputData=True)
+dt_get('📖 Digest Runs', [X(3), Y4], RUNS, 'jr_runs', [cond('ts', "={{ $now.minus({ hours: 26 }).toISO() }}", 'gte')], return_all=True, executeOnce=True, alwaysOutputData=True)
 code('🧾 Build Digest', [X(4), Y4], CFG_FROM_STATE + r"""
 const cfg = jrCfgFromState($('📖 Digest State').all().map(i => i.json));
 const jobs = $('📖 Digest Jobs').all().map(i => i.json).filter(r => r && r.job_key);
@@ -679,7 +685,7 @@ C('📧 Job Alert Emails', '📖 Load State (Email)'); C('📖 Load State (Email
 
 wf = {"name": "🎯 Job Radar — " + VERSION + " (single workflow)", "nodes": nodes, "connections": conns,
       "settings": {"executionOrder": "v1", "timezone": "Asia/Dhaka", "saveManualExecutions": True,
-                   "saveDataSuccessExecution": "all", "saveDataErrorExecution": "all", "executionTimeout": 1800}}
+                   "saveDataSuccessExecution": "none", "saveDataErrorExecution": "all", "executionTimeout": 1800}}
 os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
 out = os.path.join(ROOT, 'dist', 'job-radar.workflow.json')
 json.dump(wf, open(out, 'w'), ensure_ascii=False, indent=1)

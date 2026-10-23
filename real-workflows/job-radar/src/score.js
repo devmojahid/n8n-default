@@ -47,6 +47,13 @@ function jrPrefilter(job, cfg, roles, rules, nowMs) {
   return { keep: false, reason: 'title not relevant' };
 }
 
+// Non-English postings (German/French/Spanish/Portuguese/Italian/Dutch) are local hires
+function jrForeignText(text) {
+  const t = String(text || '');
+  const foreign = (t.match(/\b(und|wir|mit|für|der|die|das|nous|vous|avec|pour|les|des|somos|para|con|los|una|você|com|uma|per|della|nostro|een|het|zijn|voor)\b/gi) || []).length;
+  return foreign >= 12 && foreign > (t.match(/\b(the|and|with|for|you|our)\b/gi) || []).length;
+}
+
 // Rule score 0-100 with explanation. Input = stored row.
 function jrRuleScore(job, cfg, roles, rules, nowMs) {
   const reasons = [];
@@ -66,8 +73,7 @@ function jrRuleScore(job, cfg, roles, rules, nowMs) {
   const bdText = /\bbangladesh\b|\b(gmt|utc)\s?\+\s?6\b/i.test(text) && !/(except|excluding|not (hiring|available) in|outside)[^.]{0,40}bangladesh/i.test(text);
   if (bdText && eligibility !== 'country') eligibility = 'bd';
   // Non-English postings are local hires
-  const foreign = (text.match(/\b(und|wir|mit|für|der|die|das|nous|vous|avec|pour|les|des|somos|para|con|los|una|você|com|uma|per|della|nostro)\b/gi) || []).length;
-  if (foreign >= 12 && foreign > (text.match(/\b(the|and|with|for|you|our)\b/gi) || []).length) return { status: 'rejected', rule_score: 0, reasons: 'reject: non-English posting (local hire)', category: '', resume: '', eligibility };
+  if (jrForeignText(text)) return { status: 'rejected', rule_score: 0, reasons: 'reject: non-English posting (local hire)', category: '', resume: '', eligibility };
   if (((eligibility === 'unknown') || (eligibility === 'country' && job.source !== 'linkedin')) && /(work from anywhere(?! in| within)|anywhere in the world|remote[\s,(–-]*(worldwide|global|anywhere)\b|\b(worldwide|global(ly)?|international) remote|hire (from )?anywhere|location[^\n]{0,25}(worldwide|anywhere))/i.test(text)) eligibility = 'worldwide';
   if (eligibility === 'unknown' && /(remote[^\n]{0,30}\b(apac|asia[- ]pacific|south asia|asia)\b|\b(apac|asia[- ]pacific|south asia)\b[^\n]{0,30}(remote|time ?zones?|based))/i.test(text)) eligibility = 'apac';
 

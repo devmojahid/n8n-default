@@ -32,7 +32,7 @@ const NOTES = {
 const tabs = {
   Settings: [['key', 'value', 'notes']].concat(Object.entries(D.settings).map(([k, v]) => [k, String(v), NOTES[k] || ''])),
   Sources: [['source', 'enabled', 'kind', 'url', 'notes']].concat(D.sources.map(s => [s.source, s.enabled, s.kind, s.url, s.notes])),
-  Searches: [['source', 'query', 'location', 'enabled']].concat(D.searches.map(s => [s.source, s.query, s.location, s.enabled])),
+  Searches: [['source', 'query', 'location', 'enabled', 'pages', 'window']].concat(D.searches.map(s => [s.source, s.query, s.location, s.enabled, s.pages || 1, s.window || 'day'])),
   Roles: [['category', 'priority', 'resume', 'title_terms', 'skill_terms', 'enabled']].concat(D.roles.map(r => [r.category, String(r.priority), r.resume, r.title_terms, r.skill_terms, r.enabled])),
   Rules: [['type', 'pattern', 'weight', 'enabled', 'notes']].concat(D.rules.map(r => [r.type, r.pattern, String(r.weight), r.enabled, r.notes])),
   Companies: [['company', 'ats', 'token', 'enabled']].concat(D.companies.map(c => [c.company, c.ats, c.token, c.enabled])),
@@ -40,7 +40,7 @@ const tabs = {
   README: [['Job Radar Control — how to use'],
     ['Settings: change numbers/TRUE-FALSE in the value column. Send /reload in Telegram to apply immediately (otherwise applied on next 5-hour run).'],
     ['Sources: enabled TRUE/FALSE switches each job source on/off. kind=rss rows: you can add ANY job RSS feed URL as a new row.'],
-    ['Searches: LinkedIn / Himalayas / Freelancer search queries. Add or disable rows freely.'],
+    ['Searches: LinkedIn / Himalayas / Jobgether search queries. pages = how many result pages (LinkedIn 10 per page), window = day | week | month (LinkedIn). query * = no keywords. Add or disable rows freely.'],
     ['Roles: what jobs you want. title_terms must appear in the job title; skill_terms are scored. priority 1 = most important.'],
     ['Rules: regex rules. reject_title / reject_text drop a job; penalty_text / boost_text change the score by weight.'],
     ['Companies: direct company career boards (ats = greenhouse | lever | ashby | workable | recruitee; token = board name).'],

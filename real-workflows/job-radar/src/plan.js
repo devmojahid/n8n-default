@@ -45,18 +45,36 @@ function jrPlan(cfg, recentRuns, hnStoryId, nowMs) {
     if (src.kind === 'linkedin') {
       if (liBlocked) { reqs.push(Object.assign({}, base, { kind: 'skip', note: 'linkedin cooldown after 429' })); continue; }
       if (liRecent) continue; // not an error: LinkedIn just ran
+      // Guest search returns 10 cards per page (2026-10): page with start=0,10,20. query "*" = no keywords (catch-all, titles filtered locally).
+      const TPR = { day: 'r86400', week: 'r604800', month: 'r2592000' };
       for (const q of cfg.searches.filter(x => x.enabled && x.source === 'linkedin')) {
-        const url = 'https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=' + encodeURIComponent(q.query) +
-          '&location=' + encodeURIComponent(q.location || 'Bangladesh') + '&f_WT=2&f_TPR=r86400&sortBy=DD&start=0';
-        reqs.push(Object.assign({}, base, { pace: 'slow', query: q.query, location: q.location || 'Bangladesh', url }));
+        for (let p = 0; p < Math.max(1, Math.min(4, q.pages || 1)); p++) {
+          const url = 'https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?' + (q.query === '*' ? '' : 'keywords=' + encodeURIComponent(q.query) + '&') +
+            'location=' + encodeURIComponent(q.location || 'Bangladesh') + '&f_WT=2&f_TPR=' + (TPR[q.window] || 'r86400') + '&sortBy=DD&start=' + (p * 10);
+          reqs.push(Object.assign({}, base, { pace: 'slow', query: q.query + (p ? ' p' + (p + 1) : ''), location: q.location || 'Bangladesh', url }));
+        }
       }
     } else if (src.kind === 'himalayas' && src.url) {
       reqs.push(Object.assign({}, base, { url: src.url }));
     } else if (src.kind === 'himalayas') {
       for (const q of cfg.searches.filter(x => x.enabled && x.source === 'himalayas')) {
-        let url = 'https://himalayas.app/jobs/api/search?q=' + encodeURIComponent(q.query) + '&sort=recent';
-        if (q.location) url += '&country=' + encodeURIComponent(q.location);
-        reqs.push(Object.assign({}, base, { query: q.query, location: q.location, url }));
+        for (let p = 1; p <= Math.max(1, Math.min(4, q.pages || 1)); p++) {
+          let url = 'https://himalayas.app/jobs/api/search?q=' + encodeURIComponent(q.query) + '&sort=recent';
+          if (q.location) url += '&country=' + encodeURIComponent(q.location);
+          if (p > 1) url += '&page=' + p;
+          reqs.push(Object.assign({}, base, { query: q.query + (p > 1 ? ' p' + p : ''), location: q.location, url }));
+        }
+      }
+    } else if (src.kind === 'jobgether') {
+      for (const q of cfg.searches.filter(x => x.enabled && x.source === 'jobgether')) {
+        const url = 'https://jobgether.com/api/v1/jobs?keyword=' + encodeURIComponent(q.query) + '&locations=' + encodeURIComponent((q.location || 'bangladesh').toLowerCase()) + '&sort=date&limit=25&page=1';
+        reqs.push(Object.assign({}, base, { query: q.query, location: q.location || 'bangladesh', url }));
+      }
+    } else if (src.kind === 'rocketship') {
+      // query = extra URL params (techStack=React | keywords=shopify | * for none); location = eligibility country (includes Worldwide/Asia)
+      for (const q of cfg.searches.filter(x => x.enabled && x.source === 'rocketship')) {
+        const url = 'https://www.remoterocketship.com/remote-jobs/?locations=' + encodeURIComponent(q.location || 'Bangladesh') + (q.query && q.query !== '*' ? '&' + q.query.split('=').map(encodeURIComponent).join('=') : '');
+        reqs.push(Object.assign({}, base, { query: q.query, location: q.location || 'Bangladesh', url }));
       }
     } else if (src.kind === 'freelancer') {
       for (const q of cfg.searches.filter(x => x.enabled && x.source === 'freelancer')) {

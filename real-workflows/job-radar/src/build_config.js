@@ -7,6 +7,17 @@ function jrBuildConfig(tabs, nowISO) {
     if (!rows.length) { notes.push(name + ': sheet empty/unreachable -> defaults'); return dflt; }
     return rows;
   };
+  // Sheet rows win; built-in rows the sheet does not have yet are added (new sources/companies switch on without editing the sheet).
+  // To turn a built-in row off, keep it in the sheet with enabled = FALSE.
+  const merge = (name, dflt, keyOf) => {
+    const rows = pick(name, dflt);
+    if (rows === dflt) return rows;
+    const have = new Set(rows.map(keyOf));
+    const extra = dflt.filter(r => !have.has(keyOf(r)));
+    if (extra.length) notes.push(name + ': ' + extra.length + ' built-in rows added (not in sheet yet)');
+    return rows.concat(extra);
+  };
+  const low = v => String(v || '').trim().toLowerCase();
 
   // Settings: key/value rows
   const settings = Object.assign({}, D.settings);
@@ -21,6 +32,8 @@ function jrBuildConfig(tabs, nowISO) {
     telegram_chat_id: String(settings.telegram_chat_id || '').trim(),
     min_alert_score: jrNum(settings.min_alert_score, 60),
     urgent_score: jrNum(settings.urgent_score, 85),
+    allow_unclear_eligibility: jrBool(settings.allow_unclear_eligibility, true),
+    unclear_penalty: Math.max(0, Math.min(30, jrNum(settings.unclear_penalty, 5))),
     max_age_days: jrNum(settings.max_age_days, 10),
     send_per_tick: Math.max(1, Math.min(10, jrNum(settings.send_per_tick, 2))),
     quiet_start_hour: jrNum(settings.quiet_start_hour, 23),
@@ -43,18 +56,20 @@ function jrBuildConfig(tabs, nowISO) {
     candidate_profile: String(settings.candidate_profile || D.settings.candidate_profile),
   };
 
-  const sources = pick('Sources', D.sources).map(r => ({
+  const sources = merge('Sources', D.sources, r => low(r.source)).map(r => ({
     source: String(r.source || '').trim(),
     enabled: jrBool(r.enabled, false),
     kind: String(r.kind || '').trim().toLowerCase(),
     url: String(r.url || '').trim(),
   })).filter(r => r.source && r.kind);
 
-  const searches = pick('Searches', D.searches).map(r => ({
+  const searches = merge('Searches', D.searches, r => low(r.source) + '|' + low(r.query) + '|' + low(r.location)).map(r => ({
     source: String(r.source || '').trim(),
     query: String(r.query || '').trim(),
     location: String(r.location || '').trim(),
     enabled: jrBool(r.enabled, false),
+    pages: Math.max(1, Math.min(4, jrNum(r.pages, 1))),
+    window: String(r.window || 'day').trim().toLowerCase(),
   })).filter(r => r.source && r.query);
 
   const roles = pick('Roles', D.roles).map(r => ({
@@ -74,7 +89,7 @@ function jrBuildConfig(tabs, nowISO) {
     notes: String(r.notes || ''),
   })).filter(r => r.type && r.pattern);
 
-  const companies = pick('Companies', D.companies).map(r => ({
+  const companies = merge('Companies', D.companies, r => low(r.ats) + ':' + low(r.token)).map(r => ({
     company: String(r.company || r.token || '').trim(),
     ats: String(r.ats || '').trim().toLowerCase(),
     token: String(r.token || '').trim(),

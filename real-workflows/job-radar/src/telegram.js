@@ -43,6 +43,23 @@ function jrLinkedInDetail(html) {
   return { description: jrText(desc, 6000), criteria: crit.join(' · '), applicants, closed };
 }
 
+// schema.org JobPosting (JSON-LD) on job pages, e.g. Jobgether offers
+function jrJobPostingLd(html) {
+  const h = String(html || '');
+  const re = /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = re.exec(h)) !== null) {
+    let d; try { d = JSON.parse(m[1]); } catch (e) { continue; }
+    const list = Array.isArray(d) ? d : (d && d['@graph']) || [d];
+    const jp = list.find(x => x && x['@type'] === 'JobPosting');
+    if (!jp) continue;
+    const req = (jp.applicantLocationRequirements || []).map(x => String(x && (x.name || x) || ''));
+    return { description: jrText(jp.description, 6000), countries: req, employment: [].concat(jp.employmentType || []).join(', '), valid_through: jp.validThrough || '',
+      closed: !!(jp.validThrough && Date.parse(jp.validThrough) < Date.now()) };
+  }
+  return { description: '', countries: [], employment: '', valid_through: '', closed: false };
+}
+
 function jrAgo(iso, nowMs) {
   const h = jrAgeHours(iso, nowMs);
   if (h === null) return 'date n/a';
@@ -51,7 +68,7 @@ function jrAgo(iso, nowMs) {
   return Math.round(h / 24) + 'd ago';
 }
 
-const JR_ELIG_LABEL = { bd: '🇧🇩 REMOTE · Bangladesh OK ✅', worldwide: '🌍 REMOTE · Worldwide ✅', apac: '🌏 REMOTE · Asia/APAC ✅', ai_yes: '✅ REMOTE · AI confirmed open to Bangladesh', unknown: '❔ Eligibility unclear – check', country: '⛔ Remote inside one country only', restricted: '⛔ Region-restricted' };
+const JR_ELIG_LABEL = { bd: '🇧🇩 REMOTE · Bangladesh OK ✅', worldwide: '🌍 REMOTE · Worldwide ✅', apac: '🌏 REMOTE · Asia/APAC ✅', ai_yes: '✅ REMOTE · AI confirmed open to Bangladesh', ai_unclear: '🌐 REMOTE · no country limit stated ⚠️ check before applying', unknown: '❔ Eligibility unclear – check', country: '⛔ Remote inside one country only', restricted: '⛔ Region-restricted' };
 const JR_STATUS_LABEL = { ghosted: '👻 NO REPLY (30 days)', saved: '💾 SAVED', applied: '✅ APPLIED', skipped: '⏭ SKIPPED', notrel: '👎 NOT RELEVANT', interview: '🎤 INTERVIEW', declined: '❌ NO LUCK (closed)' };
 const JR_ANSWER = { saved: '💾 Saved! See it any time with /saved', applied: '✅ Marked as applied – tracked in /applied and the sheet', skipped: '⏭ Skipped – it will not be shown again', notrel: '👎 Noted – the AI will avoid jobs like this', interview: '🎤 Interview! Logged – good luck 💪', declined: '❌ Logged as no luck – keep going, it counts in /history' };
 
@@ -206,11 +223,26 @@ function jrCommandReply(cmd, rows, cfg, nowMs, arg) {
     const lines = ['<b>📊 Last 7 days</b>', 'Collected: ' + wk.length, 'Sent to you: ' + wk.filter(r => r.sent_at).length,
       'Saved: ' + c('saved') + ' · Applied: ' + (c('applied') + c('interview')) + ' · Skipped: ' + c('skipped') + ' · Not relevant: ' + c('notrel'),
       'Waiting in queue: ' + c('queued') + ' · AI pending: ' + c('ai_pending') + ' · Low score: ' + c('low') + ' · Rejected: ' + c('rejected') + ' · Expired: ' + c('expired'),
+      '', jrFunnel(rows.filter(r => (jrAgeHours(r.first_seen, nowMs) || 999) <= 24)).replace('Today', 'Last 24 h'),
       '', '<b>Sent by source</b>', Object.entries(srcs).sort((a, b) => b[1] - a[1]).map(([k, v]) => k + ': ' + v).join('\n') || '(none yet)',
       '', 'Paused: ' + (cfg.settings.paused ? 'YES' : 'no')];
     return lines.join('\n');
   }
   return jrHelp();
+}
+
+// Where today's new jobs went – explains quiet days honestly
+function jrFunnel(day) {
+  const n = f => day.filter(f).length;
+  const region = n(r => r.status === 'rejected' && /region|not open to bangladesh|only|citizen|authori|resid/i.test(String(r.reasons || '') + ' ' + String(r.ai_reason || '')));
+  const rej = n(r => r.status === 'rejected') - region;
+  const country = n(r => r.status === 'low' && (r.eligibility === 'country' || /eligibility not confirmed|not fully remote/i.test(String(r.ai_reason || ''))));
+  const low = n(r => r.status === 'low') - country;
+  const good = n(r => !['rejected', 'low', 'new', 'ai_pending'].includes(r.status));
+  const wait = n(r => ['new', 'ai_pending'].includes(r.status));
+  const email = n(r => /-email:/.test(String(r.source_id || '')));
+  return '🔎 Today: ' + day.length + ' new → ⛔ ' + region + ' not open to Bangladesh · 📍 ' + country + ' one-country/on-site · 🗑 ' + rej + ' other rejects · 📉 ' + low + ' low score · ✅ ' + good + ' good' + (wait ? ' · ⏳ ' + wait + ' being scored' : '') +
+    '\n📧 From your alert emails: ' + email + (email ? '' : ' (tip: create LinkedIn/Indeed job alerts that email you daily)');
 }
 
 function jrDigest(jobs, runs, cfg, nowMs) {
@@ -220,7 +252,8 @@ function jrDigest(jobs, runs, cfg, nowMs) {
   const c = st => actedToday.filter(r => r.status === st).length;
   const waiting = jobs.filter(r => r.status === 'queued').sort((a, b) => (Number(b.final_score) || 0) - (Number(a.final_score) || 0));
   const L = ['<b>🌙 Job Radar – daily summary</b>', 'New jobs collected: ' + day.length + ' · Sent: ' + sentToday.length,
-    'Today you: 💾 ' + c('saved') + ' · ✅ ' + (c('applied') + c('interview')) + ' · ⏭ ' + c('skipped') + ' · 👎 ' + c('notrel'), ''];
+    'Today you: 💾 ' + c('saved') + ' · ✅ ' + (c('applied') + c('interview')) + ' · ⏭ ' + c('skipped') + ' · 👎 ' + c('notrel')];
+  L.push(jrFunnel(day), '');
   const fu = rows_fu(jobs, nowMs);
   if (fu) L.push(fu, '');
   L.push(jrScorecard(jobs, nowMs), '');

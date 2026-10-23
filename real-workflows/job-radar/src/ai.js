@@ -1,3 +1,9 @@
+// Aggregator boilerplate is not the employer's statement: Jobgether stamps "available from: Anywhere" on every post (often wrong)
+function jrAiDesc(d) {
+  return String(d || '').replace(/^Location eligibility \(Jobgether\):[^\n]*\n?/i, '').replace(/This a Full Remote job, the offer is available from:[^\n]*\n?/gi, '')
+    .replace(/This offer from "[^"]*" has been enriched by Jobgether\.com[^\n]*/gi, '').replace(/^Jobgether listing[^\n]*/i, '').trim();
+}
+
 // Gemini (free tier) fit scoring: request builder + response parser with safe fallback.
 const JR_RESUMES = ['Shopify App Developer', 'Shopify Theme Developer', 'WordPress Developer', 'Full Stack Laravel Developer'];
 
@@ -23,7 +29,7 @@ function jrAiPrompt(job, cfg) {
     'Company: ' + job.company,
     'Location/remote info: ' + (job.location || 'n/a') + ' (pre-classified: ' + (job.eligibility || job.remote_scope || 'unknown') + ')',
     'Employment: ' + (job.employment_type || 'n/a') + ' · Salary: ' + (job.salary || 'n/a'),
-    'Description:', String(job.description || '(no description available; judge from title only and lower confidence)').slice(0, cfg.settings.desc_chars), '',
+    'Description:', jrAiDesc(job.description).slice(0, cfg.settings.desc_chars) || '(no description available; judge from title only and lower confidence)', '',
     'Return JSON with exactly these keys:',
     '{"fit_score": integer 0-100 (how well THIS candidate fits AND can realistically get hired; 85+ only for strong stack match + BD-eligible + matching seniority),',
     ' "bd_eligible": "yes" | "no" | "unclear" — be STRICT: "yes" ONLY if the text explicitly allows worldwide / anywhere / Asia / APAC / Bangladesh / contractors from any country, or the job is based in Bangladesh; "no" if it requires residence or work authorization in another country, a specific country/region (e.g. "remote in India", "US only", "EU", "LATAM", "EMEA"), or on-site/hybrid outside Bangladesh without relocation; "unclear" otherwise,',
@@ -136,7 +142,14 @@ function jrAiFinal(row, ai, cfg) {
   // STRICT REMOTE GATE: queue only if the source says worldwide/BD/Asia OR the AI confirms Bangladesh is allowed
   let eligibility = elig;
   if (ai.bd_eligible === 'yes' && !structOpen) eligibility = 'ai_yes';
-  if (status === 'queued' && !structOpen && ai.bd_eligible !== 'yes') { status = 'low'; reason = 'Bangladesh eligibility not confirmed. ' + reason; }
+  // "unclear" = the post never names a country/region (common on boards and company pages). Sent with a ⚠️ check label when
+  // allow_unclear_eligibility is on, scored a bit lower; one-country / region-only posts were already turned into "no" above.
+  if (!structOpen && ai.bd_eligible === 'unclear' && S.allow_unclear_eligibility) {
+    eligibility = 'ai_unclear';
+    final = Math.max(0, final - (S.unclear_penalty || 0));
+    if (status === 'queued' && final < S.min_alert_score) status = 'low';
+  }
+  if (status === 'queued' && !structOpen && ai.bd_eligible !== 'yes' && eligibility !== 'ai_unclear') { status = 'low'; reason = 'Bangladesh eligibility not confirmed. ' + reason; }
   if (status === 'queued' && ai.fully_remote === 'no' && ai.relocation !== 'yes') { status = 'low'; reason = 'Not fully remote (on-site/hybrid). ' + reason; }
   return {
     details_ai: ai.details || null,
@@ -156,7 +169,7 @@ function jrCoverRequest(job, cfg) {
     'Sound like a confident human engineer, not an AI. NEVER use: "I am writing to express", "excited to apply", "proven track record", "passionate", "thrilled", "leverage", "delve", "dynamic", "fast-paced", "I believe I would be a great fit". No em-dashes, short sentences, plain words.';
   const input = [
     'JOB:', 'Title: ' + job.title, 'Company: ' + job.company, 'Location: ' + (job.location || ''),
-    'Description:', String(job.description || '').slice(0, 5000), '',
+    'Description:', jrAiDesc(job.description).slice(0, 5000), '',
     'RESUME (' + resumeName + '):', resume, '',
     'Write, in plain text with these exact headings:',
     'SUBJECT: one line (role + strongest proof)',

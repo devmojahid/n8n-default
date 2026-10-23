@@ -63,3 +63,14 @@ Code lives in `src/*.js` and is inlined into Code nodes by `build.py` — never 
 - 6 · Email alerts lane (Gmail Trigger, every 15 min): LinkedIn/Upwork/Wellfound/Indeed/Glassdoor alert emails → `src/email.js` → same pipeline. Disabled until a Gmail OAuth credential exists: build with `--gmail-cred 'ID:NAME'`.
 
 - Email lane live (Gmail read-only). Parser verified on real 2026 emails: LinkedIn digests/reminders/"is hiring" (link-anchored lines, otpToken never stored), Himalayas (awstrack unwrapping, title from URL slug), Upwork/Wellfound/Indeed patterns. Glassdoor removed from the query (its alerts here are US-located).
+
+## v1.4 (2026-10-23) – "no new jobs" fix
+Diagnosis: the system ran fine (0 errors) but only ~1 new relevant job per run reached the table – the old sources had nothing new, LinkedIn returned the same 25 cards and read only page 1.
+- **New sources (live-tested):** Remote Rocketship (`rocketship`, jobs open to Bangladesh incl. Worldwide/Asia, direct company apply links, 16 stack/keyword filters), Jobgether (`jobgether`, 18 keywords; its "Anywhere" tag is NOT trusted – the offer page's JSON-LD description is fetched before AI, boilerplate stripped, non-English posts rejected), bdjobs.com work-from-home (`bdjobs`), WWR all-jobs RSS, Jobicy APAC/Anywhere dev, Arc.dev worldwide. First run: 20 new relevant jobs (was 1).
+- **LinkedIn:** the guest API now returns 10 cards per page → 4 OR-queries with paging (`pages`, `window` columns in Searches; `*` = no keywords) replace the 13 single-keyword rows (9 requests instead of 13).
+- **Gate:** `allow_unclear_eligibility` (default TRUE) sends fully-remote jobs whose post names no country, labelled "⚠️ check before applying" (−`unclear_penalty` points). One-country/on-site stay blocked.
+- **Config merge:** built-in Sources/Searches/Companies missing from the sheet are added automatically (sheet rows win; set enabled=FALSE to switch one off).
+- **Stability:** successful executions are no longer stored (each collect run was ~190 MB of execution data); LinkedIn spacing/cooldown now reads only LinkedIn run rows (was cut off by 200 rows → LinkedIn ran every ~2 h); digest reads a full 26 h of run logs.
+- **Visibility:** nightly digest + `/stats` show the funnel (new → not open to BD → one-country/on-site → low → good) and how many jobs came from alert emails.
+- **Email lane:** also reads LinkedIn "apply now to …" emails (parser verified on real ones). Create LinkedIn job alerts (daily, email) to feed it.
+- **Rules:** non-English titles, (m|w|d) in titles, non-developer roles without any dev/stack word are rejected.
