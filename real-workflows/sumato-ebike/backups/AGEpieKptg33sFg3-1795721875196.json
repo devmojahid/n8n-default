@@ -1,0 +1,445 @@
+{
+  "id": "AGEpieKptg33sFg3",
+  "name": "Sumato E-Bike — Central Automation",
+  "description": null,
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-11-26T19:30:49.529Z",
+  "updatedAt": "2026-11-26T19:31:09.318Z",
+  "isArchived": false,
+  "versionId": "0fd65f1a-128f-4b7a-a8db-ef6ed7d0ae2c",
+  "versionCounter": 2,
+  "sourceWorkflowId": null,
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "id": "4e9fe8f8-9297-bd84-8b73-865eea21b05e",
+      "name": "Note · 0 Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -140
+      ],
+      "parameters": {
+        "content": "## 0 · ONE-TIME SETUP (run once, then leave it)\nClick **Execute workflow** on *Run Setup Once*. It creates in your Google Drive:\n- folder **Sumato E-Bike Automation** → subfolder **Posts** (upload post images/videos here)\n- sheet **Sumato Control** (Config, Posts, KB_Products, KB_FAQ, Leads, Handover, Conversations, Errors)\n- doc **Sumato Business Info** (address, delivery, payment, warranty policy)\nRunning it twice makes duplicates — don't.",
+        "width": 1880,
+        "height": 380,
+        "color": 4
+      }
+    },
+    {
+      "id": "69c941b2-32d9-3c8b-1731-9b91fe4c49bc",
+      "name": "Run Setup Once",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "99712661-7656-f7ef-dda0-091492c5d6f4",
+      "name": "Create Root Folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -180,
+        0
+      ],
+      "parameters": {
+        "resource": "folder",
+        "name": "Sumato E-Bike Automation",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DEDWL6JSVXERuR0i",
+          "name": "Sumato - Google Drive"
+        }
+      }
+    },
+    {
+      "id": "878a1341-f86e-1c14-ad39-6180fa5201c3",
+      "name": "Create Posts Folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        40,
+        0
+      ],
+      "parameters": {
+        "resource": "folder",
+        "name": "Posts",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Create Root Folder').item.json.id }}"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DEDWL6JSVXERuR0i",
+          "name": "Sumato - Google Drive"
+        }
+      }
+    },
+    {
+      "id": "7a77bd3e-f612-a2e2-9b58-83ddf24fb0ef",
+      "name": "Create Control Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "resource": "spreadsheet",
+        "operation": "create",
+        "title": "Sumato Control",
+        "sheetsUi": {
+          "sheetValues": [
+            {
+              "title": "Config"
+            },
+            {
+              "title": "Posts"
+            },
+            {
+              "title": "KB_Products"
+            },
+            {
+              "title": "KB_FAQ"
+            },
+            {
+              "title": "Leads"
+            },
+            {
+              "title": "Handover"
+            },
+            {
+              "title": "Conversations"
+            },
+            {
+              "title": "Errors"
+            }
+          ]
+        },
+        "options": {
+          "locale": "en_US"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      }
+    },
+    {
+      "id": "6fdfe411-63b9-7ced-9cc9-2d152d98ec38",
+      "name": "Move Sheet Into Folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Create Control Sheet').item.json.spreadsheetId }}"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Create Root Folder').item.json.id }}"
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DEDWL6JSVXERuR0i",
+          "name": "Sumato - Google Drive"
+        }
+      }
+    },
+    {
+      "id": "f0f12af3-05cb-5c83-52eb-fbb95746da56",
+      "name": "Create Business Doc",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        700,
+        0
+      ],
+      "parameters": {
+        "operation": "create",
+        "driveId": "myDrive",
+        "folderId": "={{ $('Create Root Folder').item.json.id }}",
+        "title": "Sumato Business Info"
+      },
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "Lw4GgVp47HOVvDX5",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "id": "26d13119-bfc4-4d13-dd45-6cf805dd36d8",
+      "name": "Write Doc Template",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        920,
+        0
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $('Create Business Doc').item.json.documentId || $('Create Business Doc').item.json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "Sumato E-Bike Cumilla — Business Information\n(The AI reads this document. Write only TRUE, current facts. Delete the hints in [brackets].)\n\n1. Shop address & Google Maps link:\n[...]\n\n2. Opening hours:\n[...]\n\n3. Contact phone / WhatsApp:\n[...]\n\n4. Delivery (areas, charge, time):\n[...]\n\n5. Payment methods (cash, bKash, Nagad, EMI, down payment):\n[...]\n\n6. Warranty policy (motor, battery, controller — duration and conditions):\n[...]\n\n7. Return / exchange policy:\n[...]\n\n8. Service & spare parts:\n[...]\n\n9. Test ride / showroom visit:\n[...]\n\n10. Anything the AI must NEVER promise or say:\n[...]\n"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "Lw4GgVp47HOVvDX5",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "id": "5e047891-c09e-723a-1d78-e4222cde2ec0",
+      "name": "Write Tab Headers + Config",
+      "notes": "Why HTTP: the Sheets node writes one tab per call and cannot write a header-only row; one batchUpdate writes all 8 tabs at once.",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1140,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Create Control Sheet').item.json.spreadsheetId }}/values:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\"valueInputOption\":\"RAW\",\"data\":[{\"range\":\"Config!A1\",\"values\":[[\"pageId\",\"pageName\",\"graphApiVersion\",\"liveMode\",\"aiEnabled\",\"testerIds\",\"chatModel\",\"fallbackModel\",\"confidenceThreshold\",\"telegramChatId\",\"handoverReleaseHours\",\"defaultPostTime\",\"webSearchEnabled\",\"postsFolderId\",\"businessDocId\",\"handoverText_bn\",\"handoverText_en\"],[\"837233956149449\",\"Sumato E-Bike Cumilla\",\"v27.0\",\"FALSE\",\"TRUE\",\"\",\"gpt-6.1-sol\",\"openai/gpt-5-mini\",\"0.75\",\"\",\"24\",\"10:00\",\"TRUE\",$('Create Posts Folder').item.json.id,($('Create Business Doc').item.json.documentId || $('Create Business Doc').item.json.id),\"ধন্যবাদ! আপনার প্রশ্নটি আমাদের একজন প্রতিনিধির কাছে পাঠানো হয়েছে, তিনি শীঘ্রই আপনাকে উত্তর দেবেন।\",\"Thank you! Your question has been forwarded to our team member, who will reply to you shortly.\"],[\"Facebook Page ID (Sumato E-Bike Cumilla). Events from any other page are ignored.\",\"Shown in AI prompt.\",\"Meta Graph API version used in every URL.\",\"FALSE = dry run: replies/posts are only logged + previewed in Telegram. TRUE = really send.\",\"Master switch for AI replies.\",\"Comma-separated customer IDs. When not empty, ONLY these customers get processed (safe testing).\",\"OpenAI model for customer replies.\",\"OpenRouter model used automatically if OpenAI fails.\",\"Below this, the bot hands over to a human instead of replying.\",\"Telegram group chat ID for handover alerts (filled during setup).\",\"Open handovers older than this let the AI answer again.\",\"Used when a Posts row has no scheduled_time (Asia/Dhaka).\",\"Allow the AI to search the web for general (non-business) facts.\",\"Drive folder where you upload post images/videos.\",\"Google Doc with policies, address, delivery, payment info.\",\"Sent to customer on handover (Bengali).\",\"Sent to customer on handover (English).\"]]},{\"range\":\"Posts!A1\",\"values\":[[\"post_id\",\"title\",\"caption\",\"drive_file_id\",\"media_type\",\"scheduled_date\",\"scheduled_time\",\"status\",\"posted_at\",\"fb_post_id\",\"error\",\"notes\"]]},{\"range\":\"KB_Products!A1\",\"values\":[[\"model\",\"price_bdt\",\"battery\",\"range_km\",\"top_speed_kmh\",\"motor\",\"charging_time\",\"warranty\",\"colors\",\"stock_status\",\"key_features\",\"notes\"]]},{\"range\":\"KB_FAQ!A1\",\"values\":[[\"topic\",\"question\",\"answer_bn\",\"answer_en\",\"keywords\"]]},{\"range\":\"Leads!A1\",\"values\":[[\"customer_id\",\"customer_name\",\"source\",\"first_contact_at\",\"last_contact_at\",\"phone\",\"location\",\"interested_model\",\"requirements\",\"lead_status\",\"handover_status\",\"post_id\",\"last_message\"]]},{\"range\":\"Handover!A1\",\"values\":[[\"customer_id\",\"customer_name\",\"source\",\"status\",\"reason\",\"opened_at\",\"closed_at\",\"last_question\",\"post_id\",\"comment_id\"]]},{\"range\":\"Conversations!A1\",\"values\":[[\"timestamp\",\"direction\",\"channel\",\"customer_id\",\"customer_name\",\"post_id\",\"comment_id\",\"message_id\",\"text\",\"intent\",\"language\",\"confidence\",\"action\",\"kb_refs\",\"execution_id\"]]},{\"range\":\"Errors!A1\",\"values\":[[\"timestamp\",\"section\",\"node\",\"message\",\"execution_id\",\"details\"]]}]} }}",
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      }
+    },
+    {
+      "id": "d26e3882-2e0d-cd3f-8974-723806ffa92e",
+      "name": "Setup Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1360,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "controlSheetId",
+              "type": "string",
+              "value": "={{ $('Create Control Sheet').item.json.spreadsheetId }}"
+            },
+            {
+              "id": "a2",
+              "name": "controlSheetUrl",
+              "type": "string",
+              "value": "={{ $('Create Control Sheet').item.json.spreadsheetUrl }}"
+            },
+            {
+              "id": "a3",
+              "name": "rootFolderId",
+              "type": "string",
+              "value": "={{ $('Create Root Folder').item.json.id }}"
+            },
+            {
+              "id": "a4",
+              "name": "postsFolderId",
+              "type": "string",
+              "value": "={{ $('Create Posts Folder').item.json.id }}"
+            },
+            {
+              "id": "a5",
+              "name": "businessDocId",
+              "type": "string",
+              "value": "={{ $('Create Business Doc').item.json.documentId || $('Create Business Doc').item.json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Run Setup Once": {
+      "main": [
+        [
+          {
+            "node": "Create Root Folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Root Folder": {
+      "main": [
+        [
+          {
+            "node": "Create Posts Folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Posts Folder": {
+      "main": [
+        [
+          {
+            "node": "Create Control Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Control Sheet": {
+      "main": [
+        [
+          {
+            "node": "Move Sheet Into Folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move Sheet Into Folder": {
+      "main": [
+        [
+          {
+            "node": "Create Business Doc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Business Doc": {
+      "main": [
+        [
+          {
+            "node": "Write Doc Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Doc Template": {
+      "main": [
+        [
+          {
+            "node": "Write Tab Headers + Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Tab Headers + Config": {
+      "main": [
+        [
+          {
+            "node": "Setup Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "executionTimeout": 300,
+    "timezone": "Asia/Dhaka",
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "AGEpieKptg33sFg3",
+      "projectId": "DpeUzkZ6X0W937nU",
+      "project": {
+        "id": "DpeUzkZ6X0W937nU",
+        "name": "Mojahid Admin <raofahmedmojahid@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "0334f123-3043-4c75-a9ea-6ef9f3ed95dd",
+        "createdAt": "2026-11-26T17:22:50.696Z",
+        "updatedAt": "2026-11-26T17:23:59.119Z"
+      },
+      "createdAt": "2026-11-26T19:30:49.529Z",
+      "updatedAt": "2026-11-26T19:30:49.529Z"
+    }
+  ],
+  "activeVersion": null,
+  "parentFolder": null
+}

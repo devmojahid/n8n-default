@@ -1,0 +1,21 @@
+{
+  "api": "sheets", "method": "POST",
+  "url": "https://sheets.googleapis.com/v4/spreadsheets/1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc/values:batchUpdate",
+  "body": { "valueInputOption": "RAW", "data": [
+    { "range": "KB_Products!A2", "values": [
+      ["SAMPLE Sumato City", "85000", "48V 20Ah Lithium", "50-60", "35", "350W hub motor", "4-5 hours", "Motor 1 year, battery 1 year", "Black, Red", "In stock", "LED light, digital meter, disc brake, anti-theft alarm", "SAMPLE DATA - replace with real model"],
+      ["SAMPLE Sumato Pro", "120000", "60V 30Ah Lithium", "80-90", "45", "800W hub motor", "6-7 hours", "Motor 2 years, battery 1 year", "Blue, White, Black", "In stock", "Hydraulic shock absorber, USB mobile charger, reverse mode, keyless start", "SAMPLE DATA - replace with real model"],
+      ["SAMPLE Sumato Max", "165000", "72V 40Ah Lithium", "100-120", "55", "1200W motor", "7-8 hours", "Motor 2 years, battery 2 years", "Grey, Red", "Pre-order (7 days)", "Dual disc brake, LCD display, mobile app lock, wide seat", "SAMPLE DATA - replace with real model"]
+    ]},
+    { "range": "KB_FAQ!A2", "values": [
+      ["SAMPLE EMI", "Do you have EMI / installment?", "হ্যাঁ, নির্দিষ্ট ব্যাংকের ক্রেডিট কার্ডে ৩ থেকে ১২ মাসের EMI সুবিধা আছে। বিস্তারিত জানতে আমাদের ইনবক্সে মেসেজ দিন।", "Yes, EMI of 3 to 12 months is available on selected bank credit cards. Message us for details.", "emi, installment, kisti, কিস্তি"],
+      ["SAMPLE Test ride", "Can I take a test ride?", "অবশ্যই! শোরুমে এসে ফ্রি টেস্ট রাইড দিতে পারবেন। আসার আগে একবার মেসেজ দিলে ভালো হয়।", "Of course! You can take a free test ride at our showroom. Please message us before you come.", "test ride, trial, চালিয়ে দেখা"],
+      ["SAMPLE Delivery", "Do you deliver? What is the charge?", "কুমিল্লা শহরের ভিতরে ফ্রি হোম ডেলিভারি (২ দিনের মধ্যে)। কুমিল্লার বাইরে কুরিয়ার চার্জ ১৫০০ টাকা, সময় ৩-৫ দিন।", "Free home delivery inside Cumilla city within 2 days. Outside Cumilla, courier charge is 1500 BDT and it takes 3-5 days.", "delivery, home delivery, courier, ডেলিভারি"],
+      ["SAMPLE Booking", "How do I book / order?", "১০,০০০ টাকা অগ্রিম দিয়ে বুকিং করা যায়, বাকি টাকা ডেলিভারির সময়। ক্যাশ, বিকাশ, নগদ ও ব্যাংক ট্রান্সফার নেওয়া হয়।", "You can book with 10,000 BDT advance and pay the rest on delivery. We accept cash, bKash, Nagad and bank transfer.", "order, book, advance, bkash, nagad, বুকিং"],
+      ["SAMPLE Charging", "How do I charge it?", "বাসার সাধারণ ২২০V সকেটে চার্জ দেওয়া যায়, চার্জার বাইকের সাথেই দেওয়া হয়।", "It charges from a normal 220V home socket. The charger comes with the bike.", "charge, charger, চার্জ"]
+    ]},
+    { "range": "Posts!A2", "values": [
+      ["P001", "SAMPLE welcome post", "🚲 Sumato E-Bike Cumilla-তে আপনাকে স্বাগতম! পেট্রোলের খরচ ছাড়াই শহরে চলুন আরামে। ফ্রি টেস্ট রাইডের জন্য আজই ইনবক্স করুন।", "", "text", "2026-12-01", "10:00", "Draft", "", "", "", "SAMPLE - change status to Scheduled to post it"]
+    ]}
+  ]}
+}

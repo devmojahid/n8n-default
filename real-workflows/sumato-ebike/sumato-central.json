@@ -1,0 +1,4779 @@
+{
+  "name": "Sumato E-Bike — Central Automation",
+  "nodes": [
+    {
+      "id": "ff8d546a-3f4a-cddc-a2de-3aa0abad17ca",
+      "name": "Note · 1 Publisher",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        520
+      ],
+      "parameters": {
+        "content": "## 1 · POST PUBLISHER (every 15 min, Asia/Dhaka)\n**You do:** upload media to Drive folder *Posts*, add a row in **Posts** tab: caption, drive_file_id (from the file link), media_type photo|video|text, scheduled_date `2026-12-31`, scheduled_time `10:00`, status **Scheduled**.\n**It does:** picks the earliest due row → sets **Processing** (lock, no double posts) → posts to the Page → **Posted** + fb_post_id, or **Failed** + error. One post per run. `liveMode=FALSE` → only a Telegram preview and status **Dry Run OK**.",
+        "width": 3000,
+        "height": 720,
+        "color": 5
+      }
+    },
+    {
+      "id": "f8adcb8c-f86c-9f96-1f5c-188ff79a7904",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -400,
+        700
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "49ba7e21-30df-bbd9-634a-cdb8cd3e4a85",
+      "name": "Read Config (Publisher)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -180,
+        700
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRangeA1",
+              "range": "A1:Z2"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "0e53753e-8f86-c53f-429c-f72937e8213d",
+      "name": "Read Scheduled Posts",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        40,
+        700
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Posts"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "Scheduled"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "executeOnce": true
+    },
+    {
+      "id": "0db16847-cd7c-ac0d-b382-84078491b15f",
+      "name": "Pick Due Post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        700
+      ],
+      "parameters": {
+        "jsCode": "// Why Code: Sheets returns dates/times in several display formats (typed by a human); parsing them and\n// picking the single earliest due \"Scheduled\" row needs parsing + sort that no single native node does.\nconst cfg = $('Read Config (Publisher)').first().json;\nconst zone = 'Asia/Dhaka';\nconst now = DateTime.now().setZone(zone);\nconst parseDate = (v) => {\n  if (v === undefined || v === null || String(v).trim() === '') return null;\n  if (typeof v === 'number') return DateTime.fromMillis(Math.round((v - 25569) * 86400000), { zone: 'utc' }).setZone(zone, { keepLocalTime: true });\n  const s = String(v).trim();\n  for (const f of ['yyyy-MM-dd', 'yyyy/MM/dd', 'M/d/yyyy', 'd/M/yyyy', 'dd-MM-yyyy', 'd-M-yyyy']) {\n    const d = DateTime.fromFormat(s, f, { zone });\n    if (d.isValid) return d;\n  }\n  return null;\n};\nconst parseTime = (v) => {\n  const s = String(v === undefined || v === null || String(v).trim() === '' ? (cfg.defaultPostTime || '10:00') : v).trim();\n  for (const f of ['H:mm', 'HH:mm', 'H:mm:ss', 'h:mm a', 'h:mm:ss a', 'h:mma']) {\n    const t = DateTime.fromFormat(s.toUpperCase(), f);\n    if (t.isValid) return t;\n  }\n  return null;\n};\nconst due = [];\nfor (const item of $input.all()) {\n  const r = item.json;\n  if (String(r.status || '').trim().toLowerCase() !== 'scheduled') continue;\n  const d = parseDate(r.scheduled_date);\n  const t = parseTime(r.scheduled_time);\n  if (!d || !t) { due.push({ ...r, schedule_valid: false, due_at: '', problem: 'Cannot read scheduled_date/scheduled_time. Use 2026-12-31 and 10:00.' }); continue; }\n  const when = d.set({ hour: t.hour, minute: t.minute, second: 0, millisecond: 0 });\n  if (when <= now) due.push({ ...r, schedule_valid: true, due_at: when.toISO(), problem: '' });\n}\nif (!due.length) return [];\ndue.sort((a, b) => String(a.due_at).localeCompare(String(b.due_at))); // invalid rows ('' ) first -> flagged for review\nconst p = due[0];\nlet type = String(p.media_type || '').trim().toLowerCase();\nif (!type) type = String(p.drive_file_id || '').trim() ? 'photo' : 'text';\nif (p.schedule_valid && type !== 'text' && !String(p.drive_file_id || '').trim()) { p.schedule_valid = false; p.problem = 'media_type is ' + type + ' but drive_file_id is empty.'; }\nif (p.schedule_valid && type === 'text' && !String(p.caption || '').trim()) { p.schedule_valid = false; p.problem = 'Text post has an empty caption.'; }\nreturn [{ json: { ...p, media_type: type, drive_file_id: String(p.drive_file_id || '').trim() } }];"
+      },
+      "notes": "Why Code: parse human-typed dates/times and pick the earliest due row."
+    },
+    {
+      "id": "24c5ef15-0f7e-a7d6-feee-65b6a15f4c72",
+      "name": "Schedule Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        700
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Pick Due Post').item.json.schedule_valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "e0744c70-52c1-d1cb-31c6-1e1ad7fc0522",
+      "name": "Mark Needs Review",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        700,
+        920
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Posts"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick Due Post').item.json.row_number }}",
+            "status": "Needs Review",
+            "error": "={{ $('Pick Due Post').item.json.problem }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      }
+    },
+    {
+      "id": "da8622b9-7c71-7217-e983-5ca3acc82b80",
+      "name": "Mark Processing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        700,
+        700
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Posts"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick Due Post').item.json.row_number }}",
+            "status": "Processing",
+            "error": ""
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "4b5833d8-f495-cf04-30c2-ab5e47455c24",
+      "name": "Live Mode? (Publish)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        920,
+        700
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ String($('Read Config (Publisher)').first().json.liveMode).trim().toUpperCase() === 'TRUE' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "36ff4b48-b4f9-6d67-fb81-fa2607a648aa",
+      "name": "Post Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1140,
+        700
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c3",
+                    "leftValue": "={{ $('Pick Due Post').item.json.media_type }}",
+                    "rightValue": "photo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "photo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c4",
+                    "leftValue": "={{ $('Pick Due Post').item.json.media_type }}",
+                    "rightValue": "video",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "video"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c5",
+                    "leftValue": "={{ $('Pick Due Post').item.json.media_type }}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Other"
+        }
+      }
+    },
+    {
+      "id": "3c486034-7bd8-6fcd-b53b-da4e715a495c",
+      "name": "Download Photo",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1360,
+        580
+      ],
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Pick Due Post').item.json.drive_file_id }}"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DEDWL6JSVXERuR0i",
+          "name": "Sumato - Google Drive"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "077d17b1-2a54-911c-44a9-d1e10fc12044",
+      "name": "Download Video",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1360,
+        760
+      ],
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Pick Due Post').item.json.drive_file_id }}"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DEDWL6JSVXERuR0i",
+          "name": "Sumato - Google Drive"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "2c150c98-9007-7664-cb12-f84c6520bd72",
+      "name": "Publish Photo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1580,
+        580
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Read Config (Publisher)').first().json.graphApiVersion || 'v27.0' }}/{{ $('Read Config (Publisher)').first().json.pageId }}/photos",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $('Pick Due Post').item.json.caption }}"
+            },
+            {
+              "name": "published",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "mwKcJkH6pXO7jzXG",
+          "name": "Sumato - FB Page Token"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Why HTTP: n8n Facebook Graph node lists API versions only up to v25.0; version comes from Config. No retry on purpose: a retried POST could publish twice."
+    },
+    {
+      "id": "bbe8fced-0f80-1595-e80e-cd410adc7301",
+      "name": "Publish Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1580,
+        760
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph-video.facebook.com/{{ $('Read Config (Publisher)').first().json.graphApiVersion || 'v27.0' }}/{{ $('Read Config (Publisher)').first().json.pageId }}/videos",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('Pick Due Post').item.json.caption }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "mwKcJkH6pXO7jzXG",
+          "name": "Sumato - FB Page Token"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Why HTTP: n8n Facebook Graph node lists API versions only up to v25.0; version comes from Config. No retry on purpose: a retried POST could publish twice."
+    },
+    {
+      "id": "04669b41-1b10-f50e-27cb-c4ca96bc629a",
+      "name": "Publish Text",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1580,
+        940
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Read Config (Publisher)').first().json.graphApiVersion || 'v27.0' }}/{{ $('Read Config (Publisher)').first().json.pageId }}/feed",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { message: $('Pick Due Post').item.json.caption } }}"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "mwKcJkH6pXO7jzXG",
+          "name": "Sumato - FB Page Token"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Why HTTP: n8n Facebook Graph node lists API versions only up to v25.0; version comes from Config. No retry on purpose: a retried POST could publish twice."
+    },
+    {
+      "id": "48ee671f-b79f-b838-8d35-0d7570a21a40",
+      "name": "Mark Posted",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1800,
+        700
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Posts"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick Due Post').item.json.row_number }}",
+            "status": "Posted",
+            "posted_at": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "fb_post_id": "={{ $json.post_id || $json.id }}",
+            "error": ""
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted_at",
+              "displayName": "posted_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fb_post_id",
+              "displayName": "fb_post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "b94176a2-c44d-eba4-8979-3c6709edfb2d",
+      "name": "Mark Failed",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1800,
+        1000
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Posts"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick Due Post').item.json.row_number }}",
+            "status": "Failed",
+            "error": "={{ $json.error ? String($json.error.message || JSON.stringify($json.error)).slice(0, 400) : 'Unknown media_type: ' + $('Pick Due Post').item.json.media_type + ' (use photo, video or text)' }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "a66d22d1-3008-e75a-01e7-cb933efb12d8",
+      "name": "Mark Dry Run OK",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1140,
+        1120
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Posts"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Pick Due Post').item.json.row_number }}",
+            "status": "Dry Run OK",
+            "error": ""
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      }
+    },
+    {
+      "id": "765cac91-e872-03f6-29d3-5c00167b8265",
+      "name": "Log Publish",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2240,
+        800
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Conversations"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "direction": "out",
+            "channel": "post",
+            "post_id": "={{ $('Pick Due Post').item.json.post_id }}",
+            "text": "={{ ($('Pick Due Post').item.json.caption || '').slice(0, 500) }}",
+            "action": "={{ $('Mark Posted').isExecuted ? 'posted' : ($('Mark Failed').isExecuted ? 'failed' : ($('Mark Dry Run OK').isExecuted ? 'dry_run' : 'needs_review')) }}",
+            "execution_id": "={{ $execution.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "action",
+              "displayName": "action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      }
+    },
+    {
+      "id": "07d2aeb3-3ffe-1896-2b0c-e4930cdb6ed9",
+      "name": "Notify Team (Publish)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2020,
+        800
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Read Config (Publisher)').first().json.telegramChatId }}",
+        "text": "={{ String(($('Mark Posted').isExecuted ? '✅ Posted to Facebook' : $('Mark Failed').isExecuted ? '❌ Post FAILED' : $('Mark Dry Run OK').isExecuted ? '🧪 DRY RUN (liveMode=FALSE) — would post now' : '⚠️ Post needs review') + '\\nTitle: ' + ($('Pick Due Post').item.json.title || $('Pick Due Post').item.json.post_id || 'row ' + $('Pick Due Post').item.json.row_number) + '\\nType: ' + $('Pick Due Post').item.json.media_type + '\\n\\n' + String($('Pick Due Post').item.json.caption || '').slice(0, 600) + ($('Mark Failed').isExecuted ? '\\n\\nError: ' + String($json.error || '').slice(0, 300) : '') + ($('Pick Due Post').item.json.problem ? '\\n\\nProblem: ' + $('Pick Due Post').item.json.problem : '')).slice(0, 4000).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "B57yomuzgukqtVw7",
+          "name": "Sumato - Telegram"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "4df6ae15-f8fb-01e2-c0fe-69408515d140",
+      "name": "Note · 2 Meta",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        1580
+      ],
+      "parameters": {
+        "content": "## 2 · FACEBOOK COMMENTS + MESSENGER (AI core)\nFacebook Trigger (app *Sumato Automation*, signature checked) → only Page `pageId` → skip events already seen (no double replies) → **gate**: aiEnabled, testerIds, open handover → AI Agent answers from **KB_Products / KB_FAQ / Business Doc** (web only for general facts) → reply only if confident, else **handover** (Handover tab + Telegram + polite message). Leads → **Leads** tab (one row per customer). Every message in/out → **Conversations**. A human reply from the Page inbox pauses the AI for that customer.",
+        "width": 4600,
+        "height": 1260,
+        "color": 6
+      }
+    },
+    {
+      "id": "0ae106ba-85d2-28c0-0d3c-32d5a66081a4",
+      "name": "Facebook Trigger",
+      "type": "n8n-nodes-base.facebookTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        1800
+      ],
+      "parameters": {
+        "appId": "1123634143639838",
+        "object": "page",
+        "fields": [
+          "feed",
+          "messages",
+          "message_echoes",
+          "messaging_postbacks"
+        ],
+        "options": {
+          "includeValues": true
+        }
+      },
+      "credentials": {
+        "facebookGraphAppApi": {
+          "id": "SDxo663yp3BBKo9s",
+          "name": "Facebook Graph (App) account"
+        }
+      },
+      "webhookId": "sumato-meta-events"
+    },
+    {
+      "id": "2b4eb2aa-2ad0-b846-9cfe-edaf05b83094",
+      "name": "Read Config (Meta)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -180,
+        1800
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRangeA1",
+              "range": "A1:Z2"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "executeOnce": true
+    },
+    {
+      "id": "bd1057f9-4555-1a88-7ac2-c4d62188f938",
+      "name": "Read Handover List",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        40,
+        1800
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Handover"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "452c7998-35ed-7e56-29c5-34c28026dc88",
+      "name": "Normalize Meta Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        1800
+      ],
+      "parameters": {
+        "jsCode": "// Why Code: one Meta webhook can carry several entries, each with messaging[] and changes[] arrays of\n// different shapes; flattening them into one clean item per event (plus the gate decision) needs loops.\nconst cfg = $('Read Config (Meta)').first().json;\nconst pageId = String(cfg.pageId || '').trim();\nconst testers = String(cfg.testerIds || '').split(',').map((s) => s.trim()).filter(Boolean);\nconst aiOn = String(cfg.aiEnabled).trim().toUpperCase() !== 'FALSE';\nconst releaseH = Number(cfg.handoverReleaseHours || 24);\nconst now = DateTime.now();\nconst openHandover = new Set();\nfor (const h of $('Read Handover List').all()) {\n  const r = h.json || {};\n  if (String(r.status || '').trim().toLowerCase() !== 'open' || !r.customer_id) continue;\n  const opened = DateTime.fromISO(String(r.opened_at || ''));\n  if (!opened.isValid || opened.plus({ hours: releaseH }) > now) openHandover.add(String(r.customer_id));\n}\nconst gate = (ev) => {\n  ev.in_handover = openHandover.has(ev.customer_id);\n  ev.skip_reason = !aiOn ? 'ai_disabled' : (testers.length && !testers.includes(ev.customer_id)) ? 'not_tester' : ev.in_handover ? 'in_handover' : !ev.text ? 'empty_text' : '';\n  ev.should_answer = ev.skip_reason === '';\n  return { json: ev };\n};\nconst out = [];\nfor (const item of $('Facebook Trigger').all()) {\n  const body = item.json.body ?? item.json;\n  const entries = Array.isArray(body.entry) ? body.entry : [body];\n  for (const e of entries) {\n    if (String(e.id) !== pageId) continue; // other pages are ignored\n    for (const m of e.messaging || []) {\n      const msg = m.message || {};\n      if (msg.is_echo) {\n        out.push({ json: { event: 'echo', human: !msg.app_id, channel: 'messenger', customer_id: String(m.recipient?.id || ''), message_id: msg.mid || '', text: msg.text || '' } });\n        continue;\n      }\n      if (!msg.mid && !m.postback) continue; // reads, deliveries, reactions\n      const att = (msg.attachments || []).map((a) => a.type).join(',');\n      const text = msg.text || m.postback?.title || (att ? '[customer sent: ' + att + ']' : '');\n      out.push(gate({ event: 'message', channel: 'messenger', customer_id: String(m.sender?.id || ''), customer_name: '',\n        message_id: msg.mid || ('pb_' + m.sender?.id + '_' + m.timestamp), comment_id: '', post_id: '', text }));\n    }\n    for (const c of e.changes || []) {\n      const v = c.value || {};\n      if (c.field !== 'feed' || v.item !== 'comment' || v.verb !== 'add') continue;\n      if (String(v.from?.id || '') === pageId) continue; // our own replies\n      out.push(gate({ event: 'comment', channel: 'comment', customer_id: String(v.from?.id || ''), customer_name: v.from?.name || '',\n        message_id: String(v.comment_id || ''), comment_id: String(v.comment_id || ''), post_id: String(v.post_id || ''), text: String(v.message || '').trim() }));\n    }\n  }\n}\nreturn out;"
+      },
+      "notes": "Why Code: flatten Meta entry/messaging/changes arrays into one item per event + gate decision."
+    },
+    {
+      "id": "4fb0f827-c725-4460-5cd8-fb3f18201832",
+      "name": "Skip Already Seen",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        480,
+        1800
+      ],
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.event + \":\" + $json.message_id }}",
+        "options": {
+          "historySize": 20000
+        }
+      }
+    },
+    {
+      "id": "514743cb-980f-a8d2-2aa9-0a988bc87df9",
+      "name": "Event Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        700,
+        1800
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c6",
+                    "leftValue": "={{ $json.event }}",
+                    "rightValue": "echo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  },
+                  {
+                    "id": "c7",
+                    "leftValue": "={{ $json.human }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "human reply"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c8",
+                    "leftValue": "={{ $json.event }}",
+                    "rightValue": "message",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c9",
+                    "leftValue": "={{ $json.event }}",
+                    "rightValue": "comment",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "comment"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "b1325098-e20d-14f2-82bf-891f60fee46e",
+      "name": "Pause AI (Human Replied)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        920,
+        1620
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Handover"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer_id": "={{ $json.customer_id }}",
+            "source": "messenger",
+            "status": "open",
+            "reason": "Page team replied manually in the inbox",
+            "opened_at": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "closed_at": "",
+            "last_question": ""
+          },
+          "matchingColumns": [
+            "customer_id"
+          ],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "opened_at",
+              "displayName": "opened_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "closed_at",
+              "displayName": "closed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_question",
+              "displayName": "last_question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "849fac16-5b3a-dea7-6253-5b754127eafe",
+      "name": "Log Incoming",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        920,
+        1800
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Conversations"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "direction": "in",
+            "channel": "={{ $('Event Type').item.json.channel }}",
+            "customer_id": "={{ $('Event Type').item.json.customer_id }}",
+            "customer_name": "={{ $('Event Type').item.json.customer_name }}",
+            "post_id": "={{ $('Event Type').item.json.post_id }}",
+            "comment_id": "={{ $('Event Type').item.json.comment_id }}",
+            "message_id": "={{ $('Event Type').item.json.message_id }}",
+            "text": "={{ String($('Event Type').item.json.text).slice(0, 2000) }}",
+            "action": "={{ $('Event Type').item.json.should_answer ? 'received' : 'skipped: ' + $('Event Type').item.json.skip_reason }}",
+            "execution_id": "={{ $execution.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "comment_id",
+              "displayName": "comment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "action",
+              "displayName": "action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "d3e3e61f-6014-1958-a14a-df3f6b0e0f86",
+      "name": "Should AI Answer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        1800
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c10",
+              "leftValue": "={{ $('Event Type').item.json.should_answer }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "a7d5bb93-528a-220b-a10c-db1a0ee66ffc",
+      "name": "In Handover?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1360,
+        2060
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c11",
+              "leftValue": "={{ $('Event Type').item.json.in_handover }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "9e5bd1fa-4275-4af1-a3b4-a8ef0694c5f1",
+      "name": "Forward To Team (Handover Chat)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1580,
+        2060
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Read Config (Meta)').first().json.telegramChatId }}",
+        "text": "={{ String('💬 Customer in HUMAN HANDOVER wrote (AI is paused)\\nChannel: ' + $('Event Type').item.json.channel + '\\nCustomer: ' + ($('Event Type').item.json.customer_name || '-') + ' (' + $('Event Type').item.json.customer_id + ')\\n\\n\"' + String($('Event Type').item.json.text).slice(0, 800) + '\"\\n\\nInbox: ' + 'https://business.facebook.com/latest/inbox/all?asset_id=' + $('Read Config (Meta)').first().json.pageId + '\\nWhen done: /resume ' + $('Event Type').item.json.customer_id).slice(0, 4000).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "B57yomuzgukqtVw7",
+          "name": "Sumato - Telegram"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "80feca58-4e64-b2a4-4c8e-fd983a4b792a",
+      "name": "Is Comment?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1360,
+        1800
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c12",
+              "leftValue": "={{ $('Event Type').item.json.channel }}",
+              "rightValue": "comment",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "f121d0fe-73a7-b911-119b-f5d6c1e984f3",
+      "name": "Fetch Post Text",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1580,
+        1660
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://graph.facebook.com/{{ $('Read Config (Meta)').first().json.graphApiVersion || 'v27.0' }}/{{ $('Event Type').item.json.post_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "message,created_time,permalink_url"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "mwKcJkH6pXO7jzXG",
+          "name": "Sumato - FB Page Token"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "notes": "Why HTTP: Graph version from Config (FB node stops at v25.0). Reads the post the customer commented on so the AI answers about THAT post."
+    },
+    {
+      "id": "acc8b52c-04b8-8f63-0a74-8be01f5072af",
+      "name": "Build AI Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1720,
+        1800
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1session_id",
+              "name": "session_id",
+              "type": "string",
+              "value": "={{ $('Event Type').item.json.channel + ':' + $('Event Type').item.json.customer_id }}"
+            },
+            {
+              "id": "f2channel",
+              "name": "channel",
+              "type": "string",
+              "value": "={{ $('Event Type').item.json.channel }}"
+            },
+            {
+              "id": "f3customer_id",
+              "name": "customer_id",
+              "type": "string",
+              "value": "={{ $('Event Type').item.json.customer_id }}"
+            },
+            {
+              "id": "f4customer_name",
+              "name": "customer_name",
+              "type": "string",
+              "value": "={{ $('Event Type').item.json.customer_name }}"
+            },
+            {
+              "id": "f5text",
+              "name": "text",
+              "type": "string",
+              "value": "={{ String($('Event Type').item.json.text).slice(0, 2000) }}"
+            },
+            {
+              "id": "f6message_id",
+              "name": "message_id",
+              "type": "string",
+              "value": "={{ $('Event Type').item.json.message_id }}"
+            },
+            {
+              "id": "f7comment_id",
+              "name": "comment_id",
+              "type": "string",
+              "value": "={{ $('Event Type').item.json.comment_id }}"
+            },
+            {
+              "id": "f8post_id",
+              "name": "post_id",
+              "type": "string",
+              "value": "={{ $('Event Type').item.json.post_id }}"
+            },
+            {
+              "id": "f9post_text",
+              "name": "post_text",
+              "type": "string",
+              "value": "={{ $('Event Type').item.json.channel === 'comment' ? String($json.message || '').slice(0, 1500) : '' }}"
+            },
+            {
+              "id": "f10post_url",
+              "name": "post_url",
+              "type": "string",
+              "value": "={{ $('Event Type').item.json.channel === 'comment' ? ($json.permalink_url || '') : '' }}"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "id": "ca90418f-2450-f1c1-c06c-297472d1a3e8",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1940,
+        1800
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ 'Channel: ' + $json.channel + '\\nCustomer name: ' + ($json.customer_name || 'unknown') + ($json.channel === 'comment' ? '\\nThe customer commented on this Facebook post of ours:\\n\"\"\"' + ($json.post_text || '(post text not available)') + '\"\"\"' : '') + '\\nCustomer message:\\n\"\"\"' + $json.text + '\"\"\"' }}",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=You are the customer assistant of \"{{ $('Read Config (Meta)').first().json.pageName }}\", an electric bike (e-bike) seller in Cumilla, Bangladesh.\nNow: {{ $now.setZone('Asia/Dhaka').toFormat('cccc d LLLL yyyy, HH:mm') }} (Asia/Dhaka).\n\nTRUTH RULES — never break them:\n1. Business facts (models, prices, specs, range, battery, stock, colours, warranty, delivery, payment, EMI, address, hours, policies) come ONLY from the tools Get_Product_Catalog, Get_FAQ_Answers and Get_Business_Policies. Call the right tool before answering such a question. Copy numbers exactly; never guess, estimate or round.\n2. If the tools do not contain the answer, do NOT invent one: set needs_human=true.\n3. Web search is only for general knowledge (how e-bike batteries work, charging care, road rules). Never use the web for our prices, stock, offers or policies. If you used it, add \"web\" to used_sources and say it is general information.\n4. Never promise discounts, gifts, delivery dates or anything not written in the tools.\n\nLANGUAGE: answer in the customer's language. Bengali script → Bengali. English → English. Banglish (Bengali written in English letters) or mixed → Bengali script, unless the message is mostly English. Natural, polite, short (1-4 sentences). No markdown, at most one emoji.\n\nCHANNEL: \"comment\" replies are PUBLIC — keep them brief, never ask for or repeat a phone number publicly; for orders/details invite them to message the Page. \"messenger\" is private — you may ask for name, phone and area to arrange a visit, test ride or order.\n\nHANDOVER: set needs_human=true (reply may be empty) when the customer asks for a human/owner, complains, has a warranty/repair/payment problem, wants to negotiate price, the answer is missing from the tools, or you are not sure.\n\nLEAD: lead.is_lead=true when the customer shows buying interest (price, availability, test ride, order, EMI, delivery to their area). Fill only what the customer actually said; never invent a name or phone.\n\nconfidence (0-1) = how sure you are the reply is correct AND fully supported by tool data. Simple greetings/thanks: 0.95 without tools.\nReturn ONLY the JSON object.",
+          "maxIterations": 6
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "282a7a51-d34b-71b8-8f58-42a60119da08",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1600,
+        2060
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Read Config (Meta)').first().json.chatModel || 'gpt-6.1-sol' }}"
+        },
+        "responsesApiEnabled": true,
+        "builtInTools": {
+          "webSearch": {
+            "searchContextSize": "low"
+          }
+        },
+        "options": {
+          "maxTokens": 700,
+          "timeout": 60000,
+          "maxRetries": 2,
+          "promptCacheKey": "sumato-assistant"
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "WsO9jaSQyf4ALgcW",
+          "name": "Sumato - OpenAI"
+        }
+      }
+    },
+    {
+      "id": "121d0a52-ca14-d3cd-bb22-7b30f44e84da",
+      "name": "OpenRouter Fallback Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1740,
+        2060
+      ],
+      "parameters": {
+        "model": "={{ $('Read Config (Meta)').first().json.fallbackModel || 'openai/gpt-5-mini' }}",
+        "options": {
+          "maxTokens": 700,
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "ScLYom4hl8qdBymb",
+          "name": "Sumato - OpenRouter"
+        }
+      }
+    },
+    {
+      "id": "76ab2cef-e888-5f87-ead9-3fda84008ebe",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1880,
+        2060
+      ],
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.session_id }}",
+        "contextWindowLength": 6
+      }
+    },
+    {
+      "id": "7b36c949-5550-1e65-2142-0c7cb6593b32",
+      "name": "Get_Product_Catalog",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2020,
+        2060
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "KB_Products"
+        },
+        "options": {},
+        "descriptionType": "manual",
+        "toolDescription": "Returns every Sumato e-bike model with price_bdt, battery, range_km, top_speed_kmh, motor, charging_time, warranty, colors, stock_status and key_features. Call it for ANY question about models, prices, specs, stock or colours. No input needed."
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      }
+    },
+    {
+      "id": "dbe2669a-6c5a-8376-3497-6e008f749b33",
+      "name": "Get_FAQ_Answers",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2160,
+        2060
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "KB_FAQ"
+        },
+        "options": {},
+        "descriptionType": "manual",
+        "toolDescription": "Returns approved FAQ answers (topic, question, answer_bn, answer_en, keywords) written by the owner: EMI, delivery, test ride, documents, servicing etc. Prefer these exact answers. No input needed."
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      }
+    },
+    {
+      "id": "80311e99-b347-978d-0b52-90f40e5e0817",
+      "name": "Get_Business_Policies",
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        2300,
+        2060
+      ],
+      "parameters": {
+        "operation": "get",
+        "documentURL": "1TE4SPRio4LNDNYM-77-k13ti_BYWtlsGlaN_T7qG0wc",
+        "simple": true,
+        "descriptionType": "manual",
+        "toolDescription": "Returns the official business information document: shop address, opening hours, contact, delivery areas and charges, payment methods, warranty, return/exchange and service policy. Call it for any policy, location, delivery or payment question."
+      },
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "Lw4GgVp47HOVvDX5",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "id": "5e0eb18c-4b59-2b75-b07f-5ffc1c98d7a6",
+      "name": "Reply JSON Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2440,
+        2060
+      ],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"reply\": {\n      \"type\": \"string\",\n      \"description\": \"Message to send to the customer (empty if needs_human and nothing safe to say)\"\n    },\n    \"language\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"bn\",\n        \"en\"\n      ]\n    },\n    \"intent\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"greeting\",\n        \"product_question\",\n        \"price\",\n        \"availability\",\n        \"purchase\",\n        \"test_ride\",\n        \"delivery\",\n        \"payment\",\n        \"warranty_service\",\n        \"complaint\",\n        \"human_request\",\n        \"other\"\n      ]\n    },\n    \"confidence\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    },\n    \"needs_human\": {\n      \"type\": \"boolean\"\n    },\n    \"handover_reason\": {\n      \"type\": \"string\"\n    },\n    \"used_sources\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\",\n        \"enum\": [\n          \"KB_Products\",\n          \"KB_FAQ\",\n          \"Business_Doc\",\n          \"web\",\n          \"none\"\n        ]\n      }\n    },\n    \"lead\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"is_lead\": {\n          \"type\": \"boolean\"\n        },\n        \"customer_name\": {\n          \"type\": \"string\"\n        },\n        \"phone\": {\n          \"type\": \"string\"\n        },\n        \"location\": {\n          \"type\": \"string\"\n        },\n        \"interested_model\": {\n          \"type\": \"string\"\n        },\n        \"requirements\": {\n          \"type\": \"string\"\n        }\n      },\n      \"required\": [\n        \"is_lead\"\n      ]\n    }\n  },\n  \"required\": [\n    \"reply\",\n    \"language\",\n    \"intent\",\n    \"confidence\",\n    \"needs_human\",\n    \"used_sources\",\n    \"lead\"\n  ]\n}",
+        "autoFix": true
+      }
+    },
+    {
+      "id": "ef9f0007-c7d3-dce1-d078-3eb932e9e6f3",
+      "name": "Fixer Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        2440,
+        2240
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-6-luna"
+        },
+        "responsesApiEnabled": true,
+        "options": {
+          "maxTokens": 700,
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "WsO9jaSQyf4ALgcW",
+          "name": "Sumato - OpenAI"
+        }
+      }
+    },
+    {
+      "id": "45b0eba9-f3ff-b2bf-0bf3-4ad9207db9dd",
+      "name": "Safe To Auto-Reply?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2260,
+        1740
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c13",
+              "leftValue": "={{ $json.output.needs_human }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c14",
+              "leftValue": "={{ Number($json.output.confidence) }}",
+              "rightValue": "={{ Number($('Read Config (Meta)').first().json.confidenceThreshold || 0.75) }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "c15",
+              "leftValue": "={{ String($json.output.reply || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "733b4fb8-2b1d-898f-d281-77ad134e543e",
+      "name": "Prepare AI Reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2480,
+        1640
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1channel",
+              "name": "channel",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.channel }}"
+            },
+            {
+              "id": "f2customer_id",
+              "name": "customer_id",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.customer_id }}"
+            },
+            {
+              "id": "f3customer_name",
+              "name": "customer_name",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.customer_name }}"
+            },
+            {
+              "id": "f4comment_id",
+              "name": "comment_id",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.comment_id }}"
+            },
+            {
+              "id": "f5post_id",
+              "name": "post_id",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.post_id }}"
+            },
+            {
+              "id": "f6text",
+              "name": "text",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.text }}"
+            },
+            {
+              "id": "f7post_text",
+              "name": "post_text",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.post_text }}"
+            },
+            {
+              "id": "f8post_url",
+              "name": "post_url",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.post_url }}"
+            },
+            {
+              "id": "f9out_text",
+              "name": "out_text",
+              "type": "string",
+              "value": "={{ String($json.output.reply).trim() }}"
+            },
+            {
+              "id": "f10action",
+              "name": "action",
+              "type": "string",
+              "value": "auto_reply"
+            },
+            {
+              "id": "f11intent",
+              "name": "intent",
+              "type": "string",
+              "value": "={{ $json.output.intent }}"
+            },
+            {
+              "id": "f12language",
+              "name": "language",
+              "type": "string",
+              "value": "={{ $json.output.language }}"
+            },
+            {
+              "id": "f13confidence",
+              "name": "confidence",
+              "type": "string",
+              "value": "={{ $json.output.confidence }}"
+            },
+            {
+              "id": "f14kb_refs",
+              "name": "kb_refs",
+              "type": "string",
+              "value": "={{ ($json.output.used_sources || []).join(',') }}"
+            },
+            {
+              "id": "f15reason",
+              "name": "reason",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "id": "990d6f3d-2b17-5df8-c4e8-e2a741bb31ad",
+      "name": "Handover Details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2480,
+        1860
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1channel",
+              "name": "channel",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.channel }}"
+            },
+            {
+              "id": "f2customer_id",
+              "name": "customer_id",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.customer_id }}"
+            },
+            {
+              "id": "f3customer_name",
+              "name": "customer_name",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.customer_name }}"
+            },
+            {
+              "id": "f4comment_id",
+              "name": "comment_id",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.comment_id }}"
+            },
+            {
+              "id": "f5post_id",
+              "name": "post_id",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.post_id }}"
+            },
+            {
+              "id": "f6text",
+              "name": "text",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.text }}"
+            },
+            {
+              "id": "f7post_text",
+              "name": "post_text",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.post_text }}"
+            },
+            {
+              "id": "f8post_url",
+              "name": "post_url",
+              "type": "string",
+              "value": "={{ $('Build AI Input').item.json.post_url }}"
+            },
+            {
+              "id": "f9reason",
+              "name": "reason",
+              "type": "string",
+              "value": "={{ $json.output ? ($json.output.handover_reason || ($json.output.needs_human ? 'AI asked for a human' : 'Low confidence (' + $json.output.confidence + ')')) : 'AI error: ' + String(($json.error && $json.error.message) || $json.error || 'unknown').slice(0, 200) }}"
+            },
+            {
+              "id": "f10language",
+              "name": "language",
+              "type": "string",
+              "value": "={{ ($json.output && $json.output.language) || (/[\\u0980-\\u09FF]/.test($('Build AI Input').item.json.text) ? 'bn' : 'en') }}"
+            },
+            {
+              "id": "f11ai_draft",
+              "name": "ai_draft",
+              "type": "string",
+              "value": "={{ ($json.output && $json.output.reply) || '' }}"
+            },
+            {
+              "id": "f12intent",
+              "name": "intent",
+              "type": "string",
+              "value": "={{ ($json.output && $json.output.intent) || 'other' }}"
+            },
+            {
+              "id": "f13confidence",
+              "name": "confidence",
+              "type": "string",
+              "value": "={{ ($json.output && $json.output.confidence) || 0 }}"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "id": "1c7cf2e2-c996-17f7-3317-3a09efd7e26c",
+      "name": "Open Handover",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2700,
+        1860
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Handover"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer_id": "={{ $('Handover Details').item.json.customer_id }}",
+            "customer_name": "={{ $('Handover Details').item.json.customer_name }}",
+            "source": "={{ $('Handover Details').item.json.channel }}",
+            "status": "open",
+            "reason": "={{ $('Handover Details').item.json.reason }}",
+            "opened_at": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "closed_at": "",
+            "last_question": "={{ String($('Handover Details').item.json.text).slice(0, 500) }}",
+            "post_id": "={{ $('Handover Details').item.json.post_id }}",
+            "comment_id": "={{ $('Handover Details').item.json.comment_id }}"
+          },
+          "matchingColumns": [
+            "customer_id"
+          ],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "opened_at",
+              "displayName": "opened_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "closed_at",
+              "displayName": "closed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_question",
+              "displayName": "last_question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "comment_id",
+              "displayName": "comment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "1eb06d6d-fdbc-d168-f489-6ffdea835105",
+      "name": "Alert Team (Handover)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2920,
+        1860
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Read Config (Meta)').first().json.telegramChatId }}",
+        "text": "={{ String('🙋 HUMAN NEEDED — ' + $('Handover Details').item.json.channel.toUpperCase() + '\\nCustomer: ' + ($('Handover Details').item.json.customer_name || '-') + ' (' + $('Handover Details').item.json.customer_id + ')\\nReason: ' + $('Handover Details').item.json.reason + '\\n\\nQuestion:\\n\"' + String($('Handover Details').item.json.text).slice(0, 800) + '\"' + ($('Handover Details').item.json.channel === 'comment' && $('Handover Details').item.json.post_text ? '\\n\\nOn post: ' + $('Handover Details').item.json.post_text.slice(0, 300) + '\\n' + $('Handover Details').item.json.post_url : '') + ($('Handover Details').item.json.ai_draft ? '\\n\\nAI draft (NOT sent): ' + $('Handover Details').item.json.ai_draft.slice(0, 500) : '') + '\\n\\nReply here: ' + ($('Handover Details').item.json.channel === 'comment' ? 'https://www.facebook.com/' + $('Handover Details').item.json.comment_id : 'https://business.facebook.com/latest/inbox/all?asset_id=' + $('Read Config (Meta)').first().json.pageId) + '\\nAI paused for this customer. When done: /resume ' + $('Handover Details').item.json.customer_id).slice(0, 4000).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "B57yomuzgukqtVw7",
+          "name": "Sumato - Telegram"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "15ceb92b-d7de-d3ce-85dd-9e10dab6b9a2",
+      "name": "Prepare Handover Reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3140,
+        1860
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1channel",
+              "name": "channel",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.channel }}"
+            },
+            {
+              "id": "f2customer_id",
+              "name": "customer_id",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.customer_id }}"
+            },
+            {
+              "id": "f3customer_name",
+              "name": "customer_name",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.customer_name }}"
+            },
+            {
+              "id": "f4comment_id",
+              "name": "comment_id",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.comment_id }}"
+            },
+            {
+              "id": "f5post_id",
+              "name": "post_id",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.post_id }}"
+            },
+            {
+              "id": "f6text",
+              "name": "text",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.text }}"
+            },
+            {
+              "id": "f7post_text",
+              "name": "post_text",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.post_text }}"
+            },
+            {
+              "id": "f8post_url",
+              "name": "post_url",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.post_url }}"
+            },
+            {
+              "id": "f9out_text",
+              "name": "out_text",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.language === 'en' ? $('Read Config (Meta)').first().json.handoverText_en : $('Read Config (Meta)').first().json.handoverText_bn }}"
+            },
+            {
+              "id": "f10action",
+              "name": "action",
+              "type": "string",
+              "value": "handover"
+            },
+            {
+              "id": "f11intent",
+              "name": "intent",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.intent }}"
+            },
+            {
+              "id": "f12language",
+              "name": "language",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.language }}"
+            },
+            {
+              "id": "f13confidence",
+              "name": "confidence",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.confidence }}"
+            },
+            {
+              "id": "f14kb_refs",
+              "name": "kb_refs",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "f15reason",
+              "name": "reason",
+              "type": "string",
+              "value": "={{ $('Handover Details').item.json.reason }}"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "id": "1d96ebb0-ac7b-fa63-b65d-6dc676617021",
+      "name": "Live Mode? (Reply)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3360,
+        1740
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c16",
+              "leftValue": "={{ String($('Read Config (Meta)').first().json.liveMode).trim().toUpperCase() === 'TRUE' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "e81cfe1d-9143-7680-a0d3-6f041d16b98f",
+      "name": "Reply Channel",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3580,
+        1640
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c17",
+                    "leftValue": "={{ $('Live Mode? (Reply)').item.json.channel }}",
+                    "rightValue": "messenger",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "messenger"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c18",
+                    "leftValue": "={{ $('Live Mode? (Reply)').item.json.channel }}",
+                    "rightValue": "comment",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "comment"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "c9157ef7-3f0c-1807-2005-105c72ff88fa",
+      "name": "Send Messenger Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3800,
+        1540
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Read Config (Meta)').first().json.graphApiVersion || 'v27.0' }}/me/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { recipient: { id: $('Live Mode? (Reply)').item.json.customer_id }, messaging_type: 'RESPONSE', message: { text: String($('Live Mode? (Reply)').item.json.out_text).slice(0, 1990) } } }}"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "mwKcJkH6pXO7jzXG",
+          "name": "Sumato - FB Page Token"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Why HTTP: Graph version from Config (FB node stops at v25.0). No retry: a retried send could message the customer twice."
+    },
+    {
+      "id": "1a947d54-f03e-5c3f-6322-216099554725",
+      "name": "Reply To Comment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3800,
+        1720
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Read Config (Meta)').first().json.graphApiVersion || 'v27.0' }}/{{ $('Live Mode? (Reply)').item.json.comment_id }}/comments",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { message: String($('Live Mode? (Reply)').item.json.out_text).slice(0, 7900) } }}"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "mwKcJkH6pXO7jzXG",
+          "name": "Sumato - FB Page Token"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "notes": "Why HTTP: Graph version from Config (FB node stops at v25.0). No retry: a retried send could message the customer twice."
+    },
+    {
+      "id": "477af97e-a042-7290-c63a-4c6f1fc3f8d8",
+      "name": "Dry Run Preview",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3580,
+        1920
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Read Config (Meta)').first().json.telegramChatId }}",
+        "text": "={{ String('🧪 DRY RUN (liveMode=FALSE) — nothing sent to Facebook\\n' + $('Live Mode? (Reply)').item.json.channel + ' · ' + ($('Live Mode? (Reply)').item.json.customer_name || $('Live Mode? (Reply)').item.json.customer_id) + '\\n\\nCustomer: \"' + String($('Live Mode? (Reply)').item.json.text).slice(0, 500) + '\"\\n\\nBot would reply (' + $('Live Mode? (Reply)').item.json.action + ', conf ' + $('Live Mode? (Reply)').item.json.confidence + ', ' + ($('Live Mode? (Reply)').item.json.kb_refs || 'no KB') + '):\\n' + $('Live Mode? (Reply)').item.json.out_text).slice(0, 4000).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "B57yomuzgukqtVw7",
+          "name": "Sumato - Telegram"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b86672cd-58e6-ae0e-f3ed-59fdfbf62059",
+      "name": "Log Outgoing",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4020,
+        1740
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Conversations"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "direction": "out",
+            "channel": "={{ $('Live Mode? (Reply)').item.json.channel }}",
+            "customer_id": "={{ $('Live Mode? (Reply)').item.json.customer_id }}",
+            "customer_name": "={{ $('Live Mode? (Reply)').item.json.customer_name }}",
+            "post_id": "={{ $('Live Mode? (Reply)').item.json.post_id }}",
+            "comment_id": "={{ $('Live Mode? (Reply)').item.json.comment_id }}",
+            "message_id": "={{ $json.message_id || $json.id || '' }}",
+            "text": "={{ String($('Live Mode? (Reply)').item.json.out_text).slice(0, 2000) }}",
+            "intent": "={{ $('Live Mode? (Reply)').item.json.intent }}",
+            "language": "={{ $('Live Mode? (Reply)').item.json.language }}",
+            "confidence": "={{ $('Live Mode? (Reply)').item.json.confidence }}",
+            "action": "={{ ($('Dry Run Preview').isExecuted ? 'dry_run: ' : 'sent: ') + $('Live Mode? (Reply)').item.json.action }}",
+            "kb_refs": "={{ $('Live Mode? (Reply)').item.json.kb_refs }}",
+            "execution_id": "={{ $execution.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "comment_id",
+              "displayName": "comment_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "action",
+              "displayName": "action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "kb_refs",
+              "displayName": "kb_refs",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f9290b5f-edab-521a-7836-f5d6c6ded8e9",
+      "name": "Log Send Failure",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4020,
+        1940
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Errors"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "section": "2 Meta reply",
+            "node": "={{ $('Live Mode? (Reply)').item.json.channel === 'comment' ? 'Reply To Comment' : 'Send Messenger Reply' }}",
+            "message": "={{ String(($json.error && ($json.error.message || JSON.stringify($json.error))) || 'send failed').slice(0, 500) }}",
+            "execution_id": "={{ $execution.id }}",
+            "details": "={{ 'customer ' + $('Live Mode? (Reply)').item.json.customer_id + ' · ' + $('Live Mode? (Reply)').item.json.action }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "section",
+              "displayName": "section",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "node",
+              "displayName": "node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "details",
+              "displayName": "details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "99cf3acf-a297-0b2b-170d-0b65c84d10fe",
+      "name": "Alert Team (Send Failed)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4240,
+        1940
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Read Config (Meta)').first().json.telegramChatId }}",
+        "text": "={{ String('❌ Could not send ' + $('Live Mode? (Reply)').item.json.channel + ' reply to ' + ($('Live Mode? (Reply)').item.json.customer_name || $('Live Mode? (Reply)').item.json.customer_id) + '\\nError: ' + $json.message + '\\nPlease answer manually: ' + ($('Live Mode? (Reply)').item.json.channel === 'comment' ? 'https://www.facebook.com/' + $('Live Mode? (Reply)').item.json.comment_id : 'https://business.facebook.com/latest/inbox/all?asset_id=' + $('Read Config (Meta)').first().json.pageId)).slice(0, 4000).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "B57yomuzgukqtVw7",
+          "name": "Sumato - Telegram"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "14d89825-1e61-fa2f-7456-b3ca7917feea",
+      "name": "Is Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2260,
+        2440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c19",
+              "leftValue": "={{ $json.output.lead && $json.output.lead.is_lead }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "8c630549-3421-2c8f-057c-acc12b80b9ac",
+      "name": "Find Existing Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2480,
+        2440
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "customer_id",
+              "lookupValue": "={{ $('Build AI Input').item.json.customer_id }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "df2f2299-f924-1e4a-7138-16181c2167e9",
+      "name": "Save Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2700,
+        2440
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer_id": "={{ $('Build AI Input').item.json.customer_id }}",
+            "customer_name": "={{ $('Is Lead?').item.json.output.lead.customer_name || $('Build AI Input').item.json.customer_name || $json.customer_name || '' }}",
+            "source": "={{ $('Build AI Input').item.json.channel }}",
+            "first_contact_at": "={{ $json.first_contact_at || $now.setZone('Asia/Dhaka').toISO() }}",
+            "last_contact_at": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "phone": "={{ $('Is Lead?').item.json.output.lead.phone || $json.phone || '' }}",
+            "location": "={{ $('Is Lead?').item.json.output.lead.location || $json.location || '' }}",
+            "interested_model": "={{ $('Is Lead?').item.json.output.lead.interested_model || $json.interested_model || '' }}",
+            "requirements": "={{ $('Is Lead?').item.json.output.lead.requirements || $json.requirements || '' }}",
+            "lead_status": "={{ $json.lead_status || 'New' }}",
+            "handover_status": "={{ $('Is Lead?').item.json.output.needs_human ? 'handover' : 'ai' }}",
+            "post_id": "={{ $('Build AI Input').item.json.post_id || $json.post_id || '' }}",
+            "last_message": "={{ String($('Build AI Input').item.json.text).slice(0, 500) }}"
+          },
+          "matchingColumns": [
+            "customer_id"
+          ],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_contact_at",
+              "displayName": "first_contact_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_contact_at",
+              "displayName": "last_contact_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "interested_model",
+              "displayName": "interested_model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "requirements",
+              "displayName": "requirements",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_status",
+              "displayName": "lead_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "handover_status",
+              "displayName": "handover_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message",
+              "displayName": "last_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "2b81a3b1-4cb7-3a6b-1678-60dd81abba38",
+      "name": "Note · 3 Team",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        3220
+      ],
+      "parameters": {
+        "content": "## 3 · TEAM COMMANDS (Telegram group)\n`/chatid` → shows this group's ID (put it in Config **telegramChatId**).\n`/resume <customer_id>` → AI answers this customer again (closes the handover).\n`/pause <customer_id>` → AI stops answering this customer.\n`/help` → this list. Only the group in **telegramChatId** can use resume/pause.",
+        "width": 2200,
+        "height": 640,
+        "color": 3
+      }
+    },
+    {
+      "id": "281211e0-5eac-3dd9-2fd1-e4eb10d791ac",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -400,
+        3400
+      ],
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "B57yomuzgukqtVw7",
+          "name": "Sumato - Telegram"
+        }
+      },
+      "webhookId": "sumato-team-commands"
+    },
+    {
+      "id": "341bd99c-bfa1-2c78-6aa7-3794cb7495a5",
+      "name": "Read Config (Team)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -180,
+        3400
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRangeA1",
+              "range": "A1:Z2"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "executeOnce": true
+    },
+    {
+      "id": "183621b4-5848-1628-7853-b30ee8c53f70",
+      "name": "Team Command",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        40,
+        3400
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c20",
+                    "leftValue": "={{ String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim() }}",
+                    "rightValue": "/chatid",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "chatid"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c21",
+                    "leftValue": "={{ String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim() }}",
+                    "rightValue": "/resume",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  },
+                  {
+                    "id": "c22",
+                    "leftValue": "={{ String($('Telegram Trigger').item.json.message.chat.id) }}",
+                    "rightValue": "={{ String($('Read Config (Team)').first().json.telegramChatId) }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "resume"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c23",
+                    "leftValue": "={{ String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim() }}",
+                    "rightValue": "/pause",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  },
+                  {
+                    "id": "c24",
+                    "leftValue": "={{ String($('Telegram Trigger').item.json.message.chat.id) }}",
+                    "rightValue": "={{ String($('Read Config (Team)').first().json.telegramChatId) }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pause"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c25",
+                    "leftValue": "={{ String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim() }}",
+                    "rightValue": "/help",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  },
+                  {
+                    "id": "c26",
+                    "leftValue": "={{ String($('Telegram Trigger').item.json.message.chat.id) }}",
+                    "rightValue": "={{ String($('Read Config (Team)').first().json.telegramChatId) }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "help"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "be372d8b-12ff-7ae6-d227-8a8548425768",
+      "name": "Close Handover",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        300,
+        3400
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Handover"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer_id": "={{ (String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().split(/\\s+/)[1] || '') }}",
+            "status": "closed",
+            "closed_at": "={{ $now.setZone('Asia/Dhaka').toISO() }}"
+          },
+          "matchingColumns": [
+            "customer_id"
+          ],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "closed_at",
+              "displayName": "closed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b078b2a2-4603-ef63-db8e-d97389cf6e1f",
+      "name": "Open Manual Pause",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        300,
+        3580
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Handover"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer_id": "={{ (String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().split(/\\s+/)[1] || '') }}",
+            "source": "manual",
+            "status": "open",
+            "reason": "Paused by team via Telegram",
+            "opened_at": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "closed_at": ""
+          },
+          "matchingColumns": [
+            "customer_id"
+          ],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "opened_at",
+              "displayName": "opened_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "closed_at",
+              "displayName": "closed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "851cc4d1-5dc7-2f5b-8fa0-8a07c67b89dc",
+      "name": "Answer Team",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        3460
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ String(String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().startsWith('/chatid') ? 'This chat ID: ' + $('Telegram Trigger').item.json.message.chat.id + '\\nPut it in the Sumato Control sheet → Config → telegramChatId.' : String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().startsWith('/resume') ? ((String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().split(/\\s+/)[1] || '') ? '✅ AI resumed for customer ' + (String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().split(/\\s+/)[1] || '') : 'Usage: /resume <customer_id>') : String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().startsWith('/pause') ? ((String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().split(/\\s+/)[1] || '') ? '⏸ AI paused for customer ' + (String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().split(/\\s+/)[1] || '') + '. Send /resume ' + (String($('Telegram Trigger').item.json.message.text || '').replace(/@\\S+/, '').trim().split(/\\s+/)[1] || '') + ' when done.' : 'Usage: /pause <customer_id>') : 'Commands:\\n/resume <customer_id> – AI answers again\\n/pause <customer_id> – stop AI for a customer\\n/chatid – show this chat ID').slice(0, 4000).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "B57yomuzgukqtVw7",
+          "name": "Sumato - Telegram"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "0e967ef0-9c16-4dc2-d77b-e693cfd57277",
+      "name": "Note · 4 Errors",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        4040
+      ],
+      "parameters": {
+        "content": "## 4 · ERROR MONITOR\nThis workflow is its own Error Workflow: any failed run is written to the **Errors** tab and sent to Telegram with a link to the execution. Customer data is not included.",
+        "width": 1500,
+        "height": 420,
+        "color": 2
+      }
+    },
+    {
+      "id": "1cb4cfe2-4193-d1e5-303d-889301780dd7",
+      "name": "On Workflow Error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        4200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "41f87f99-a16c-22ba-08a6-34a010ce3462",
+      "name": "Read Config (Errors)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -180,
+        4200
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRangeA1",
+              "range": "A1:Z2"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b1f6cc55-84b6-d099-f295-dcd91740a1bb",
+      "name": "Log Error",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        40,
+        4200
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1JVCyHeiB9ZTa8WcsSLmljcTk2jxM34LRosLF_lO_ZPc"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Errors"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.setZone('Asia/Dhaka').toISO() }}",
+            "section": "workflow",
+            "node": "={{ $('On Workflow Error').item.json.execution.lastNodeExecuted || '' }}",
+            "message": "={{ String(($('On Workflow Error').item.json.execution.error && $('On Workflow Error').item.json.execution.error.message) || 'unknown').slice(0, 500) }}",
+            "execution_id": "={{ $('On Workflow Error').item.json.execution.id || '' }}",
+            "details": "={{ $('On Workflow Error').item.json.execution.url || '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "section",
+              "displayName": "section",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "node",
+              "displayName": "node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "execution_id",
+              "displayName": "execution_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "details",
+              "displayName": "details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "useAppend": true
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "1DUh26Rx39IZx0PJ",
+          "name": "Sumato - Google Sheets"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "5c6fc278-c00c-67af-3f4c-e92f6e09d1d8",
+      "name": "Alert Team (Workflow Error)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        4200
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Read Config (Errors)').first().json.telegramChatId }}",
+        "text": "={{ String('🚨 Sumato automation error\\nNode: ' + ($('On Workflow Error').item.json.execution.lastNodeExecuted || '-') + '\\n' + String(($('On Workflow Error').item.json.execution.error && $('On Workflow Error').item.json.execution.error.message) || 'unknown').slice(0, 400) + '\\n' + ($('On Workflow Error').item.json.execution.url || '')).slice(0, 4000).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "B57yomuzgukqtVw7",
+          "name": "Sumato - Telegram"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Read Config (Publisher)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Config (Publisher)": {
+      "main": [
+        [
+          {
+            "node": "Read Scheduled Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Scheduled Posts": {
+      "main": [
+        [
+          {
+            "node": "Pick Due Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Due Post": {
+      "main": [
+        [
+          {
+            "node": "Schedule Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Valid?": {
+      "main": [
+        [
+          {
+            "node": "Mark Processing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Needs Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Needs Review": {
+      "main": [
+        [
+          {
+            "node": "Notify Team (Publish)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Processing": {
+      "main": [
+        [
+          {
+            "node": "Live Mode? (Publish)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live Mode? (Publish)": {
+      "main": [
+        [
+          {
+            "node": "Post Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Dry Run OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Dry Run OK": {
+      "main": [
+        [
+          {
+            "node": "Notify Team (Publish)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Type": {
+      "main": [
+        [
+          {
+            "node": "Download Photo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Publish Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Photo": {
+      "main": [
+        [
+          {
+            "node": "Publish Photo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Publish Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Photo": {
+      "main": [
+        [
+          {
+            "node": "Mark Posted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Video": {
+      "main": [
+        [
+          {
+            "node": "Mark Posted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Text": {
+      "main": [
+        [
+          {
+            "node": "Mark Posted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Posted": {
+      "main": [
+        [
+          {
+            "node": "Notify Team (Publish)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Failed": {
+      "main": [
+        [
+          {
+            "node": "Notify Team (Publish)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Team (Publish)": {
+      "main": [
+        [
+          {
+            "node": "Log Publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Config (Meta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Config (Meta)": {
+      "main": [
+        [
+          {
+            "node": "Read Handover List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Handover List": {
+      "main": [
+        [
+          {
+            "node": "Normalize Meta Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Meta Event": {
+      "main": [
+        [
+          {
+            "node": "Skip Already Seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip Already Seen": {
+      "main": [
+        [
+          {
+            "node": "Event Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Event Type": {
+      "main": [
+        [
+          {
+            "node": "Pause AI (Human Replied)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Incoming",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Incoming",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Incoming": {
+      "main": [
+        [
+          {
+            "node": "Should AI Answer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should AI Answer?": {
+      "main": [
+        [
+          {
+            "node": "Is Comment?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "In Handover?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "In Handover?": {
+      "main": [
+        [
+          {
+            "node": "Forward To Team (Handover Chat)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Comment?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Post Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build AI Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Post Text": {
+      "main": [
+        [
+          {
+            "node": "Build AI Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build AI Input": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Fallback Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_Product_Catalog": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_FAQ_Answers": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_Business_Policies": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply JSON Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fixer Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Reply JSON Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Safe To Auto-Reply?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handover Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Safe To Auto-Reply?": {
+      "main": [
+        [
+          {
+            "node": "Prepare AI Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handover Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handover Details": {
+      "main": [
+        [
+          {
+            "node": "Open Handover",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Handover": {
+      "main": [
+        [
+          {
+            "node": "Alert Team (Handover)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Team (Handover)": {
+      "main": [
+        [
+          {
+            "node": "Prepare Handover Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare AI Reply": {
+      "main": [
+        [
+          {
+            "node": "Live Mode? (Reply)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Handover Reply": {
+      "main": [
+        [
+          {
+            "node": "Live Mode? (Reply)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live Mode? (Reply)": {
+      "main": [
+        [
+          {
+            "node": "Reply Channel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Dry Run Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply Channel": {
+      "main": [
+        [
+          {
+            "node": "Send Messenger Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply To Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Messenger Reply": {
+      "main": [
+        [
+          {
+            "node": "Log Outgoing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Send Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply To Comment": {
+      "main": [
+        [
+          {
+            "node": "Log Outgoing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Send Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry Run Preview": {
+      "main": [
+        [
+          {
+            "node": "Log Outgoing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Send Failure": {
+      "main": [
+        [
+          {
+            "node": "Alert Team (Send Failed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Lead?": {
+      "main": [
+        [
+          {
+            "node": "Find Existing Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Existing Lead": {
+      "main": [
+        [
+          {
+            "node": "Save Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Config (Team)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Config (Team)": {
+      "main": [
+        [
+          {
+            "node": "Team Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Team Command": {
+      "main": [
+        [
+          {
+            "node": "Answer Team",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Close Handover",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Open Manual Pause",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Answer Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Close Handover": {
+      "main": [
+        [
+          {
+            "node": "Answer Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Manual Pause": {
+      "main": [
+        [
+          {
+            "node": "Answer Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On Workflow Error": {
+      "main": [
+        [
+          {
+            "node": "Read Config (Errors)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Config (Errors)": {
+      "main": [
+        [
+          {
+            "node": "Log Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Error": {
+      "main": [
+        [
+          {
+            "node": "Alert Team (Workflow Error)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dhaka",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "executionTimeout": 300,
+    "availableInMCP": true
+  }
+}
