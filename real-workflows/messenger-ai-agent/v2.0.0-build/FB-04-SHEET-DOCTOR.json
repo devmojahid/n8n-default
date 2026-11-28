@@ -1,0 +1,473 @@
+{
+  "name": "FB-04 · Messenger Sheet Doctor",
+  "nodes": [
+    {
+      "id": "00b664b3-47a4-4f3d-b529-1366ac6deafc",
+      "name": "Run Sheet Doctor",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "fb788224-eaaa-47a3-9586-b5d8d803e4f0",
+      "name": "Read Config Tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true,
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config",
+          "cachedResultName": "Config"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "38785e60-eb88-45b9-a0d1-6e90742835f9",
+      "name": "Plan Missing Keys",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\nconst NEW_ROWS=[[\"timezone\",\"Asia/Dhaka\",\"Time zone for quiet hours, the daily report day and the AI clock (IANA name, e.g. Asia/Dhaka, Asia/Kolkata).\"],[\"transcribeModel\",\"gpt-4o-transcribe\",\"Voice-note model: gpt-4o-transcribe (best Bangla) | gpt-4o-mini-transcribe (cheaper) | whisper-1 (old).\"],[\"transcribePrompt\",\"\",\"Optional voice-note hint: brand/product words customers say. Blank = automatic (uses businessName).\"],[\"visionPrompt\",\"\",\"Optional instruction for reading customer photos. Blank = automatic (uses businessName).\"],[\"mediaUnderstandingOn\",\"TRUE\",\"TRUE = AI reads photos and voice notes. FALSE = reply with the \\\"unsupported\\\" text instead.\"],[\"productImagesOn\",\"TRUE\",\"TRUE = send product photos (Products tab image_urls, https) when a customer asks for pictures.\"],[\"suggestionChipsOn\",\"TRUE\",\"TRUE = show tap-to-answer buttons under replies (edit them in chips_* rows).\"],[\"customerSheetControlOn\",\"TRUE\",\"TRUE = Customers tab ai_enabled=FALSE pauses the bot for that customer (applied within 5 minutes); TRUE/blank resumes.\"],[\"handoffOnLowConfidence\",\"FALSE\",\"TRUE = hand over to a human whenever the AI is unsure (below confidenceThreshold). FALSE (recommended) = only when needed.\"],[\"dailyReportOn\",\"TRUE\",\"TRUE = send the daily summary to messengerAdminPsid at 00:10 (needs you to have messaged the Page in the last 24 h).\"],[\"retentionDays\",\"90\",\"Delete chat memory, events and old inbox rows older than this many days (nightly). 0 = keep forever. Minimum 7.\"],[\"businessHoursOn\",\"TRUE\",\"TRUE = outside business hours, a human request is told when the team is back (and the bot keeps helping). FALSE = no hours.\"],[\"businessHoursStart\",\"10:00\",\"Team opens (24 h clock, e.g. 10:00). Uses the timezone row.\"],[\"businessHoursEnd\",\"22:00\",\"Team closes (e.g. 22:00; 02:00 = past midnight).\"],[\"businessDaysOff\",\"\",\"Days the team is off, e.g. Fri or Fri,Sat. Blank = open every day.\"],[\"messengerAppId\",\"920700863915655\",\"Meta App ID (not the Page ID). Used to recognise the bot’s own messages and to re-subscribe the Page.\"],[\"text_unsupported_en\",\"I can read text messages here. Please type your question and I will help right away.\",\"Bot text (English): reply when media understanding is off or an attachment cannot be read. Edit freely; blank = built-in default.\"],[\"text_unsupported_bn\",\"আমি এখানে টেক্সট মেসেজ পড়তে পারি। আপনার প্রশ্নটি লিখে পাঠান, আমি এখনই সাহায্য করছি।\",\"Bot text (Bangla script): reply when media understanding is off or an attachment cannot be read. Edit freely; blank = built-in default.\"],[\"text_unsupported_banglish\",\"Ami ekhane text message porte pari. Apnar proshno-ta likhe pathan, ami ekhoni help korchi.\",\"Bot text (Banglish (Bangla in English letters)): reply when media understanding is off or an attachment cannot be read. Edit freely; blank = built-in default.\"],[\"text_unsupported_hi\",\"मैं यहाँ टेक्स्ट मैसेज पढ़ सकता हूँ। कृपया अपना सवाल लिखकर भेजें, मैं तुरंत मदद करूँगा।\",\"Bot text (Hindi): reply when media understanding is off or an attachment cannot be read. Edit freely; blank = built-in default.\"],[\"text_fallback_en\",\"Sorry, I could not answer that confidently. Could you say it a little differently?\",\"Bot text (English): reply when the AI fails or is unsure. Edit freely; blank = built-in default.\"],[\"text_fallback_bn\",\"দুঃখিত, এটার নিশ্চিত উত্তর দিতে পারছি না। একটু অন্যভাবে বলবেন?\",\"Bot text (Bangla script): reply when the AI fails or is unsure. Edit freely; blank = built-in default.\"],[\"text_fallback_banglish\",\"Dukkhito, eta nishchit bhabe bolte parchi na. Ektu onnobhabe bolben?\",\"Bot text (Banglish (Bangla in English letters)): reply when the AI fails or is unsure. Edit freely; blank = built-in default.\"],[\"text_fallback_hi\",\"माफ़ कीजिए, मैं इसका पक्का जवाब नहीं दे पा रहा। क्या आप थोड़ा अलग तरीके से बता सकते हैं?\",\"Bot text (Hindi): reply when the AI fails or is unsure. Edit freely; blank = built-in default.\"],[\"text_noOperator_en\",\"Thanks for your patience. I have noted your request for our team. Meanwhile, feel free to ask me anything else.\",\"Bot text (English): reply when a human is requested but no operator is set up. Edit freely; blank = built-in default.\"],[\"text_noOperator_bn\",\"ধৈর্য ধরার জন্য ধন্যবাদ। আপনার অনুরোধটি আমাদের টিমের জন্য নোট করে রেখেছি। এর মধ্যে আর কিছু জানতে চাইলে জিজ্ঞেস করুন।\",\"Bot text (Bangla script): reply when a human is requested but no operator is set up. Edit freely; blank = built-in default.\"],[\"text_noOperator_banglish\",\"Dhoirjo dharar jonno dhonnobad. Apnar request-ta amader team-er jonno note kore rekhechi. Er moddhe ar kichu jante chaile jiggesh korun.\",\"Bot text (Banglish (Bangla in English letters)): reply when a human is requested but no operator is set up. Edit freely; blank = built-in default.\"],[\"text_noOperator_hi\",\"धैर्य के लिए धन्यवाद। आपका अनुरोध हमारी टीम के लिए नोट कर लिया है। तब तक कुछ और पूछना हो तो पूछें।\",\"Bot text (Hindi): reply when a human is requested but no operator is set up. Edit freely; blank = built-in default.\"],[\"text_handoffAck_en\",\"Thanks! I am connecting you with a member of our team. Someone will reply here shortly.\",\"Bot text (English): reply when connecting the customer to a human. Edit freely; blank = built-in default.\"],[\"text_handoffAck_bn\",\"ধন্যবাদ! আমি আপনাকে আমাদের টিমের একজনের সাথে যুক্ত করছি, শীঘ্রই এখানে উত্তর পাবেন।\",\"Bot text (Bangla script): reply when connecting the customer to a human. Edit freely; blank = built-in default.\"],[\"text_handoffAck_banglish\",\"Dhonnobad! Ami apnake amader team-er ekjoner shathe connect korchi, shighroi ekhane reply paben.\",\"Bot text (Banglish (Bangla in English letters)): reply when connecting the customer to a human. Edit freely; blank = built-in default.\"],[\"text_handoffAck_hi\",\"धन्यवाद! मैं आपको हमारी टीम के एक सदस्य से जोड़ रहा हूँ, जल्द ही यहाँ जवाब मिलेगा।\",\"Bot text (Hindi): reply when connecting the customer to a human. Edit freely; blank = built-in default.\"],[\"text_optOut_en\",\"You have been unsubscribed and will not receive further messages from us. Reply START to subscribe again.\",\"Bot text (English): reply after STOP / unsubscribe. Edit freely; blank = built-in default.\"],[\"text_optOut_bn\",\"আপনি আনসাবস্ক্রাইব করেছেন, আমরা আর মেসেজ পাঠাব না। আবার চালু করতে START লিখুন।\",\"Bot text (Bangla script): reply after STOP / unsubscribe. Edit freely; blank = built-in default.\"],[\"text_optOut_banglish\",\"Apni unsubscribe korechen, amra ar message pathabo na. Abar chalu korte START likhun.\",\"Bot text (Banglish (Bangla in English letters)): reply after STOP / unsubscribe. Edit freely; blank = built-in default.\"],[\"text_optOut_hi\",\"आपने अनसब्सक्राइब कर दिया है, हम अब मैसेज नहीं भेजेंगे। फिर से शुरू करने के लिए START लिखें।\",\"Bot text (Hindi): reply after STOP / unsubscribe. Edit freely; blank = built-in default.\"],[\"text_optIn_en\",\"You are subscribed again. How can we help?\",\"Bot text (English): reply after START / subscribe again. Edit freely; blank = built-in default.\"],[\"text_optIn_bn\",\"আপনি আবার সাবস্ক্রাইব করেছেন। কীভাবে সাহায্য করতে পারি?\",\"Bot text (Bangla script): reply after START / subscribe again. Edit freely; blank = built-in default.\"],[\"text_optIn_banglish\",\"Apni abar subscribe korechen. Kivabe help korte pari?\",\"Bot text (Banglish (Bangla in English letters)): reply after START / subscribe again. Edit freely; blank = built-in default.\"],[\"text_optIn_hi\",\"आपने फिर से सब्सक्राइब कर लिया है। हम कैसे मदद करें?\",\"Bot text (Hindi): reply after START / subscribe again. Edit freely; blank = built-in default.\"],[\"text_inStock_en\",\"In stock.\",\"Bot text (English): stock label on products. Edit freely; blank = built-in default.\"],[\"text_inStock_bn\",\"স্টকে আছে।\",\"Bot text (Bangla script): stock label on products. Edit freely; blank = built-in default.\"],[\"text_inStock_banglish\",\"Stock-e ache.\",\"Bot text (Banglish (Bangla in English letters)): stock label on products. Edit freely; blank = built-in default.\"],[\"text_inStock_hi\",\"स्टॉक में है।\",\"Bot text (Hindi): stock label on products. Edit freely; blank = built-in default.\"],[\"text_outOfStock_en\",\"Currently out of stock.\",\"Bot text (English): out-of-stock label on products. Edit freely; blank = built-in default.\"],[\"text_outOfStock_bn\",\"এই মুহূর্তে স্টকে নেই।\",\"Bot text (Bangla script): out-of-stock label on products. Edit freely; blank = built-in default.\"],[\"text_outOfStock_banglish\",\"Ekhon stock-e nei.\",\"Bot text (Banglish (Bangla in English letters)): out-of-stock label on products. Edit freely; blank = built-in default.\"],[\"text_outOfStock_hi\",\"अभी स्टॉक में नहीं है।\",\"Bot text (Hindi): out-of-stock label on products. Edit freely; blank = built-in default.\"],[\"text_productIntro_en\",\"Here are some of our products 👇\",\"Bot text (English): text above product picture cards. Edit freely; blank = built-in default.\"],[\"text_productIntro_bn\",\"আমাদের কিছু প্রোডাক্ট দেখুন 👇\",\"Bot text (Bangla script): text above product picture cards. Edit freely; blank = built-in default.\"],[\"text_productIntro_banglish\",\"Amader kichu product dekhun 👇\",\"Bot text (Banglish (Bangla in English letters)): text above product picture cards. Edit freely; blank = built-in default.\"],[\"text_productIntro_hi\",\"हमारे कुछ प्रोडक्ट देखिए 👇\",\"Bot text (Hindi): text above product picture cards. Edit freely; blank = built-in default.\"],[\"text_btnOrder_en\",\"🛒 Order\",\"Bot text (English): Order button on product cards (max 20 chars). Edit freely; blank = built-in default.\"],[\"text_btnOrder_bn\",\"🛒 অর্ডার\",\"Bot text (Bangla script): Order button on product cards (max 20 chars). Edit freely; blank = built-in default.\"],[\"text_btnOrder_banglish\",\"🛒 Order korbo\",\"Bot text (Banglish (Bangla in English letters)): Order button on product cards (max 20 chars). Edit freely; blank = built-in default.\"],[\"text_btnOrder_hi\",\"🛒 ऑर्डर\",\"Bot text (Hindi): Order button on product cards (max 20 chars). Edit freely; blank = built-in default.\"],[\"text_btnDetails_en\",\"ℹ️ Details\",\"Bot text (English): Details button on product cards (max 20 chars). Edit freely; blank = built-in default.\"],[\"text_btnDetails_bn\",\"ℹ️ বিস্তারিত\",\"Bot text (Bangla script): Details button on product cards (max 20 chars). Edit freely; blank = built-in default.\"],[\"text_btnDetails_banglish\",\"ℹ️ Details\",\"Bot text (Banglish (Bangla in English letters)): Details button on product cards (max 20 chars). Edit freely; blank = built-in default.\"],[\"text_btnDetails_hi\",\"ℹ️ जानकारी\",\"Bot text (Hindi): Details button on product cards (max 20 chars). Edit freely; blank = built-in default.\"],[\"text_transcribeFail_en\",\"Sorry, I could not hear that voice note clearly. Could you type it or send it again?\",\"Bot text (English): reply when a voice note cannot be understood. Edit freely; blank = built-in default.\"],[\"text_transcribeFail_bn\",\"দুঃখিত, ভয়েস মেসেজটি পরিষ্কার শুনতে পাইনি। লিখে পাঠাবেন বা আবার পাঠাবেন?\",\"Bot text (Bangla script): reply when a voice note cannot be understood. Edit freely; blank = built-in default.\"],[\"text_transcribeFail_banglish\",\"Dukkhito, voice message-ta clear shunte paini. Likhe pathaben ba abar pathaben?\",\"Bot text (Banglish (Bangla in English letters)): reply when a voice note cannot be understood. Edit freely; blank = built-in default.\"],[\"text_transcribeFail_hi\",\"माफ़ कीजिए, वॉइस मैसेज साफ़ सुनाई नहीं दिया। क्या आप लिखकर या दोबारा भेज सकते हैं?\",\"Bot text (Hindi): reply when a voice note cannot be understood. Edit freely; blank = built-in default.\"],[\"text_offHoursHandoff_en\",\"Thanks! Our team is offline right now and will reply here {opens}. Meanwhile, I am happy to help with anything else.\",\"Bot text (English): handoff reply outside business hours; {opens} = when the team is back. Edit freely; blank = built-in default.\"],[\"text_offHoursHandoff_bn\",\"ধন্যবাদ! আমাদের টিম এখন অফলাইনে আছে, {opens} এখানে উত্তর দেবে। এর মধ্যে আর কিছু জানতে চাইলে আমাকে বলুন।\",\"Bot text (Bangla script): handoff reply outside business hours; {opens} = when the team is back. Edit freely; blank = built-in default.\"],[\"text_offHoursHandoff_banglish\",\"Dhonnobad! Amader team ekhon offline, {opens} ekhane reply debe. Er moddhe ar kichu jante chaile amake bolun.\",\"Bot text (Banglish (Bangla in English letters)): handoff reply outside business hours; {opens} = when the team is back. Edit freely; blank = built-in default.\"],[\"text_offHoursHandoff_hi\",\"धन्यवाद! हमारी टीम अभी ऑफ़लाइन है और {opens} यहाँ जवाब देगी। तब तक कुछ और जानना हो तो मुझसे पूछिए।\",\"Bot text (Hindi): handoff reply outside business hours; {opens} = when the team is back. Edit freely; blank = built-in default.\"],[\"text_followup_en\",\"\",\"Follow-up message (English). Blank = built-in. You may use {name} and {product}.\"],[\"text_followup_bn\",\"\",\"Follow-up message (Bangla script). Blank = built-in. You may use {name} and {product}.\"],[\"text_followup_banglish\",\"\",\"Follow-up message (Banglish (Bangla in English letters)). Blank = built-in. You may use {name} and {product}.\"],[\"text_followup_hi\",\"\",\"Follow-up message (Hindi). Blank = built-in. You may use {name} and {product}.\"],[\"chips_en\",\"🛍️ Products | 🚚 Delivery | 💳 Payment | 👤 Talk to human\",\"Quick-reply buttons (English), separated by | (max 13, 20 characters each).\"],[\"chips_bn\",\"🛍️ প্রোডাক্ট | 🚚 ডেলিভারি | 💳 পেমেন্ট | 👤 মানুষের সাথে কথা\",\"Quick-reply buttons (Bangla script), separated by | (max 13, 20 characters each).\"],[\"chips_banglish\",\"🛍️ Products | 🚚 Delivery charge | 💳 Payment | 👤 Manush chai\",\"Quick-reply buttons (Banglish (Bangla in English letters)), separated by | (max 13, 20 characters each).\"],[\"chips_hi\",\"🛍️ प्रोडक्ट | 🚚 डिलीवरी | 💳 पेमेंट | 👤 इंसान से बात\",\"Quick-reply buttons (Hindi), separated by | (max 13, 20 characters each).\"]];\nconst DESCRIPTIONS={\"adminWaId\":\"WhatsApp only — not used by the Messenger bot (safe to leave).\",\"followupTemplateName\":\"WhatsApp only — not used by the Messenger bot (safe to leave).\",\"followupTemplateLang\":\"WhatsApp only — not used by the Messenger bot (safe to leave).\",\"reengageDays\":\"WhatsApp only — not used by the Messenger bot (safe to leave). Messenger cannot message after 24 h (Meta policy).\",\"phoneNumberId\":\"WhatsApp only — not used by the Messenger bot (safe to leave).\",\"wabaId\":\"WhatsApp only — not used by the Messenger bot (safe to leave).\",\"graphApiVersion\":\"WhatsApp only — not used by the Messenger bot (safe to leave). Messenger uses messengerGraphApiVersion.\",\"sheetId\":\"WhatsApp only — not used by the Messenger bot (safe to leave).\",\"operatorAlertDestinationVerified\":\"WhatsApp only — not used by the Messenger bot (safe to leave).\",\"voiceLang\":\"Not used: the voice model detects Bangla/Banglish/English itself (forcing a language breaks Banglish).\",\"verifyToken\":\"WhatsApp leftover. Messenger uses messengerVerifyTokenHmac. Recommended: clear this value (it is a secret).\",\"messengerWebhookPath\":\"Informational: Meta callback is https://vibeacademy.cloud/webhook/fb-messenger-v2\",\"visionModel\":\"Photo reading model. gpt-5.4-mini (fast, tested) | gpt-6.1-sol (same quality, slower).\",\"handoffAckText\":\"Older single-language text. The text_handoffAck_en/bn/banglish/hi rows below now win.\",\"agentFallbackText\":\"Older single-language text. The text_fallback_en/bn/banglish/hi rows below now win.\",\"optOutConfirmText\":\"Older single-language text. The text_optOut_en/bn/banglish/hi rows below now win.\",\"optInConfirmText\":\"Older single-language text. The text_optIn_en/bn/banglish/hi rows below now win.\",\"transcribeFailText\":\"Older single-language text. The text_transcribeFail_en/bn/banglish/hi rows below now win.\",\"unsupportedMediaText\":\"Older single-language text. The text_unsupported_en/bn/banglish/hi rows below now win.\"};\nconst LEGACY={\"handoffAck\":\"handoffAckText\",\"fallback\":\"agentFallbackText\",\"optOut\":\"optOutConfirmText\",\"optIn\":\"optInConfirmText\",\"transcribeFail\":\"transcribeFailText\",\"unsupported\":\"unsupportedMediaText\"};\nconst UPGRADES={\"transcribeModel\":{\"from\":[\"\",\"whisper-1\"],\"to\":\"gpt-4o-transcribe\",\"description\":\"Voice-note model: gpt-4o-transcribe (best Bangla) | gpt-4o-mini-transcribe (cheaper) | whisper-1 (old).\"},\"chatModel\":{\"from\":[\"\",\"gpt-5.4-mini\"],\"to\":\"gpt-6.1-sol\",\"description\":\"AI chat model. gpt-6.1-sol (best quality, ~1 BDT per AI reply) | gpt-6-luna (fast, ~10x cheaper) | gpt-5.4-mini (old).\"},\"utilityModel\":{\"from\":[\"\",\"gpt-5.4-nano\"],\"to\":\"gpt-6-luna\",\"description\":\"Backup + JSON-repair model. gpt-6-luna (fast, cheap). gpt-5.4-nano retires 2027-04-01.\"}};\nconst rows=$input.all().map((i)=>i.json||{}).filter((r)=>String(r.key||'').trim());\nif(!rows.length)throw new Error('Config tab could not be read (0 rows) - nothing changed');\nconst byKey=new Map(rows.map((r)=>[String(r.key).trim(),r]));\nconst BN=/[ঀ-৿]/;const out=[];\nfor(const [key,def,description] of NEW_ROWS){\n  if(byKey.has(key))continue;\n  let value=def;const m=key.match(/^text_([a-zA-Z]+)_(en|bn|banglish|hi)$/);\n  if(m&&LEGACY[m[1]]){const own=String((byKey.get(LEGACY[m[1]])||{}).value??'').trim();\n    if(own&&((m[2]==='en'&&!BN.test(own))||(m[2]==='bn'&&BN.test(own))))value=own;}// keep the owner's existing wording\n  out.push({json:{op:'append',key,value,description}});\n}\nfor(const [key,description] of Object.entries(DESCRIPTIONS)){\n  const r=byKey.get(key);if(!r)continue;const v=String(r.value??'').trim();\n  if(key==='messengerWebhookPath'&&(!v||v==='fb-messenger-v1')){out.push({json:{op:'set',key,value:'fb-messenger-v2',description}});continue;}\n  if(String(r.description||'')!==description)out.push({json:{op:'describe',key,description}});// value cell untouched\n}\nfor(const [key,u] of Object.entries(UPGRADES)){const r=byKey.get(key);if(!r)continue;const v=String(r.value??'').trim();\n  if(u.from.includes(v)){const i=out.findIndex((x)=>x.json.key===key);if(i>=0)out.splice(i,1);out.push({json:{op:'set',key,value:u.to,description:u.description}});}}\nreturn out.length?out:[{json:{op:'none'}}];"
+      }
+    },
+    {
+      "id": "348041d4-c625-4c10-8666-090dfb291bc0",
+      "name": "New Key?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        672,
+        -120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "op-append",
+              "leftValue": "={{ $json.op }}",
+              "rightValue": "append",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "17f615c0-a56f-4c8e-87e3-4737a47f9752",
+      "name": "Description Update?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        672,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "op-describe",
+              "leftValue": "={{ $json.op }}",
+              "rightValue": "describe",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "975bf87b-495e-49de-9ee4-bee4a9f7a3c4",
+      "name": "Value Upgrade?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        672,
+        360
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "op-set",
+              "leftValue": "={{ $json.op }}",
+              "rightValue": "set",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "19dbc54c-e9aa-49de-822b-80aa31bed6bb",
+      "name": "Append Missing Keys",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        -120
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config",
+          "cachedResultName": "Config"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "={{ $json.key }}",
+            "value": "={{ $json.value }}",
+            "description": "={{ $json.description }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "value",
+              "displayName": "value",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      }
+    },
+    {
+      "id": "48293c2a-b3c5-44e7-8d56-b7658dae04c4",
+      "name": "Update Descriptions",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        120
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config",
+          "cachedResultName": "Config"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "={{ $json.key }}",
+            "description": "={{ $json.description }}"
+          },
+          "matchingColumns": [
+            "key"
+          ],
+          "schema": [
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "value",
+              "displayName": "value",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      }
+    },
+    {
+      "id": "84c961b8-7c3d-4dcb-b926-62952d82f60c",
+      "name": "Upgrade Values",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        360
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config",
+          "cachedResultName": "Config"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "={{ $json.key }}",
+            "value": "={{ $json.value }}",
+            "description": "={{ $json.description }}"
+          },
+          "matchingColumns": [
+            "key"
+          ],
+          "schema": [
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "value",
+              "displayName": "value",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      }
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "Run Sheet Doctor": {
+      "main": [
+        [
+          {
+            "node": "Read Config Tab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Config Tab": {
+      "main": [
+        [
+          {
+            "node": "Plan Missing Keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan Missing Keys": {
+      "main": [
+        [
+          {
+            "node": "New Key?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Description Update?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Value Upgrade?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Key?": {
+      "main": [
+        [
+          {
+            "node": "Append Missing Keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Description Update?": {
+      "main": [
+        [
+          {
+            "node": "Update Descriptions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Value Upgrade?": {
+      "main": [
+        [
+          {
+            "node": "Upgrade Values",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

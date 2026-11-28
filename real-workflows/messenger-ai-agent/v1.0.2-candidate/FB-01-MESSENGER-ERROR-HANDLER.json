@@ -1,0 +1,302 @@
+{
+  "id": "ovcmZmLn9xQrb6Jd",
+  "name": "FB-01 · Messenger Error Handler — v1.0.0",
+  "description": null,
+  "active": false,
+  "createdAt": "2026-09-17T04:54:01.051Z",
+  "updatedAt": "2026-09-17T04:54:16.118Z",
+  "isArchived": false,
+  "versionId": "a2aafb4a-f46c-40c4-b230-3ccb7cfd702b",
+  "nodes": [
+    {
+      "id": "err-trig-0001",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "err-fmt-0001",
+      "name": "Format Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\nconst out=[];\nfor(const item of $input.all()){\n  const j=item.json||{};\n  const ex=j.execution||{}; const wf=j.workflow||{}; const tg=j.trigger||{};\n  const err=ex.error||tg.error||j.error||{};\n  const redact=(s)=>String(s||'').replace(/[\\r\\n]+/g,' ')\n    .replace(/(access_token|Bearer)\\s*[=:]?\\s*[A-Za-z0-9._-]+/gi,'$1=[REDACTED]')\n    .replace(/EAA[A-Za-z0-9]{10,}/g,'[REDACTED_TOKEN]')\n    .slice(0,240);\n  out.push({json:{\n    workflow_name:String(wf.name||'unknown'),\n    workflow_id:String(wf.id||''),\n    node:String((err.node&&err.node.name)||ex.lastNodeExecuted||'unknown'),\n    error_message:redact(err.message||'unknown error'),\n    execution_id:String(ex.id||''),\n    execution_url:String(ex.url||''),\n    ts:new Date().toISOString()\n  }});\n}\nreturn out;\n"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "err-log-0001",
+      "name": "Log Messenger Error",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "l3Nl1jHAhkUGtrdF",
+          "cachedResultName": "wa_errors"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "workflow_name": "={{ $json.workflow_name }}",
+            "node": "={{ $json.node }}",
+            "error_message": "={{ $json.error_message }}",
+            "execution_id": "={{ $json.execution_id }}",
+            "execution_url": "={{ $json.execution_url }}",
+            "ts": "={{ $json.ts }}"
+          }
+        },
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "err-cfg-0001",
+      "name": "Read Messenger Config",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config",
+          "cachedResultName": "Config"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "err-bld-0001",
+      "name": "Build Operator Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\n// Fail closed: never send an operator alert to an unverified or colliding destination.\nconst rows=$('Read Messenger Config').all().map(i=>i.json||{});\nconst get=(k)=>{const r=rows.find(x=>String(x.key||'').trim()===k);return r?String(r.value??'').trim():'';};\nconst psid=get('messengerAdminPsid');\nconst page=get('messengerPageId');\nconst ver=get('messengerGraphApiVersion');\nconst on=String(get('messengerOn')).toLowerCase()==='true';\nconst errs=$('Format Error').all().map(i=>i.json||{});\nconst out=[];\nfor(const e of errs){\n  const ready = psid!=='' && page!=='' && /^v\\d+\\.\\d+$/.test(ver) && on && psid!==page;\n  out.push({json:{...e,\n    operator_psid:psid,\n    alert_ready:ready,\n    alert_block_reason: ready ? '' :\n      (psid===''?'OPERATOR_PSID_NOT_CONFIGURED':\n       page===''?'PAGE_ID_NOT_CONFIGURED':\n       !/^v\\d+\\.\\d+$/.test(ver)?'GRAPH_VERSION_INVALID':\n       !on?'MESSENGER_CHANNEL_OFF':'OPERATOR_COLLIDES_WITH_PAGE'),\n    provider_url: ready ? 'https://graph.facebook.com/'+encodeURIComponent(ver)+'/'+encodeURIComponent(page)+'/messages' : '',\n    operator_text: '[FB Messenger ALERT] '+String(e.workflow_name||'')+' / '+String(e.node||'')+\n      ' failed: '+String(e.error_message||'')+' (exec '+String(e.execution_id||'')+')'\n  }});\n}\nreturn out;\n"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "err-if-0001",
+      "name": "Alert Ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ready",
+              "leftValue": "={{ $json.alert_ready }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "err-snd-0001",
+      "name": "Send Operator Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1320,
+        -90
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.provider_url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({recipient:{id:$json.operator_psid},messaging_type:'RESPONSE',message:{text:$json.operator_text}}) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "W6e2QRAkJVRwdP58",
+          "name": "messenger-mybiz-bot"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "err-noop-001",
+      "name": "No Operator Configured",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        110
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all().map(i=>({json:{...(i.json||{}),outcome:'ALERT_SUPPRESSED_FAIL_CLOSED'}}));"
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Error": {
+      "main": [
+        [
+          {
+            "node": "Log Messenger Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Messenger Error": {
+      "main": [
+        [
+          {
+            "node": "Read Messenger Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Messenger Config": {
+      "main": [
+        [
+          {
+            "node": "Build Operator Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Operator Alert": {
+      "main": [
+        [
+          {
+            "node": "Alert Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Ready?": {
+      "main": [
+        [
+          {
+            "node": "Send Operator Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operator Configured",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "saveManualExecutions": true,
+    "timezone": "Asia/Dhaka",
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [],
+  "activeVersion": null
+}

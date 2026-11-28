@@ -1,0 +1,22 @@
+{
+  "botOn": "TRUE",
+  "messengerOn": "FALSE",
+  "messengerPageId": "920700863915655",
+  "messengerGraphApiVersion": "v26.0",
+  "messengerWebhookPath": "fb-messenger-v1",
+  "chatModel": "gpt-5.4-mini",
+  "utilityModel": "gpt-5.4-nano",
+  "timezone": "Asia/Dhaka",
+  "followupsOn": "FALSE",
+  "quickRepliesOn": "TRUE",
+  "escalationOn": "TRUE",
+  "bufferSeconds": "8",
+  "leaseSeconds": null,
+  "memoryWindow": "12",
+  "minReplyDelaySeconds": "2",
+  "maxReplyDelaySeconds": "6",
+  "messagingWindowHours": null,
+  "messengerAdminPsidConfigured": false,
+  "source": "Authenticated Google Sheets CSV export, 2026-10-09 00:31 Asia/Dhaka",
+  "rowCount": 61
+}

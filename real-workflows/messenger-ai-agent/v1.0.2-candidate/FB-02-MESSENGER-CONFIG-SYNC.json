@@ -1,0 +1,625 @@
+{
+  "id": "CNgxCQuHjFc65e5X",
+  "name": "FB-02 · Messenger Config Sync (Sheets → Cache) — v1.0.0",
+  "description": null,
+  "active": false,
+  "createdAt": "2026-09-17T04:57:11.723Z",
+  "updatedAt": "2026-09-17T04:57:11.723Z",
+  "isArchived": false,
+  "versionId": "86e73d0c-33fe-4ea2-ace3-ad313e7db418",
+  "nodes": [
+    {
+      "id": "fb02-trig-01",
+      "name": "Every Minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fb02-rd-Config",
+      "name": "Read Config",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config",
+          "cachedResultName": "Config"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "fb02-pk-Config",
+      "name": "Pack Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows=$input.all().map((i)=>i.json||{}).filter((r)=>r&&Object.keys(r).length&&!r.error);\nif(!rows.length) return [];            // skip beats overwrite\nreturn [{json:{key:'__messengerConfig',value:JSON.stringify(rows).slice(0,900000),rows:rows.length}}];"
+      }
+    },
+    {
+      "id": "fb02-up-Config",
+      "name": "Cache Config",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "__messengerConfig"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "key": "__messengerConfig",
+            "value": "={{ $json.value }}",
+            "updated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fb02-rd-Quick_",
+      "name": "Read Quick_Replies",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Quick_Replies",
+          "cachedResultName": "Quick_Replies"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "fb02-pk-Quick_",
+      "name": "Pack Quick_Replies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows=$input.all().map((i)=>i.json||{}).filter((r)=>r&&Object.keys(r).length&&!r.error);\nif(!rows.length) return [];            // skip beats overwrite\nreturn [{json:{key:'__messengerQuickReplies',value:JSON.stringify(rows).slice(0,900000),rows:rows.length}}];"
+      }
+    },
+    {
+      "id": "fb02-up-Quick_",
+      "name": "Cache Quick_Replies",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "__messengerQuickReplies"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "key": "__messengerQuickReplies",
+            "value": "={{ $json.value }}",
+            "updated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fb02-rd-Knowle",
+      "name": "Read Knowledge",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Knowledge",
+          "cachedResultName": "Knowledge"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "fb02-pk-Knowle",
+      "name": "Pack Knowledge",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows=$input.all().map((i)=>i.json||{}).filter((r)=>r&&Object.keys(r).length&&!r.error);\nif(!rows.length) return [];            // skip beats overwrite\nreturn [{json:{key:'__messengerKnowledge',value:JSON.stringify(rows).slice(0,900000),rows:rows.length}}];"
+      }
+    },
+    {
+      "id": "fb02-up-Knowle",
+      "name": "Cache Knowledge",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "__messengerKnowledge"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "key": "__messengerKnowledge",
+            "value": "={{ $json.value }}",
+            "updated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fb02-rd-Produc",
+      "name": "Read Products",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Products",
+          "cachedResultName": "Products"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "fb02-pk-Produc",
+      "name": "Pack Products",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows=$input.all().map((i)=>i.json||{}).filter((r)=>r&&Object.keys(r).length&&!r.error);\nif(!rows.length) return [];            // skip beats overwrite\nreturn [{json:{key:'__messengerProducts',value:JSON.stringify(rows).slice(0,900000),rows:rows.length}}];"
+      }
+    },
+    {
+      "id": "fb02-up-Produc",
+      "name": "Cache Products",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "__messengerProducts"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "key": "__messengerProducts",
+            "value": "={{ $json.value }}",
+            "updated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fb02-hb-01",
+      "name": "Heartbeat (only on full success)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B1fxIalYyWzk4zkk",
+          "cachedResultName": "wa_config_cache"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "keyValue": "__messengerSyncedAt"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [],
+          "value": {
+            "key": "__messengerSyncedAt",
+            "value": "={{ $now.toISO() }}",
+            "updated_at": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Every Minute": {
+      "main": [
+        [
+          {
+            "node": "Read Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Config": {
+      "main": [
+        [
+          {
+            "node": "Pack Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pack Config": {
+      "main": [
+        [
+          {
+            "node": "Cache Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cache Config": {
+      "main": [
+        [
+          {
+            "node": "Read Quick_Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Quick_Replies": {
+      "main": [
+        [
+          {
+            "node": "Pack Quick_Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pack Quick_Replies": {
+      "main": [
+        [
+          {
+            "node": "Cache Quick_Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cache Quick_Replies": {
+      "main": [
+        [
+          {
+            "node": "Read Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Pack Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pack Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Cache Knowledge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cache Knowledge": {
+      "main": [
+        [
+          {
+            "node": "Read Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Products": {
+      "main": [
+        [
+          {
+            "node": "Pack Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pack Products": {
+      "main": [
+        [
+          {
+            "node": "Cache Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cache Products": {
+      "main": [
+        [
+          {
+            "node": "Heartbeat (only on full success)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "none",
+    "errorWorkflow": "ovcmZmLn9xQrb6Jd",
+    "timezone": "Asia/Dhaka",
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": null,
+  "meta": null,
+  "tags": [],
+  "activeVersion": null
+}

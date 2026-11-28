@@ -1,0 +1,26 @@
+{
+  "context": {
+    "fileName": ["AGENTS.md"]
+  },
+  "mcpServers": {
+    "n8n-local": {
+      "httpUrl": "http://127.0.0.1:17321/mcp",
+      "headers": { "Authorization": "Bearer $N8N_MCP_TOKEN" },
+      "timeout": 120000,
+      "trust": false,
+      "description": "Primary n8n builder (self-hosted n8n-mcp). See MCP-ROUTING.md."
+    },
+    "n8n-mojarsoft": {
+      "httpUrl": "https://n8n.mojarsoft.com/mcp-server/http",
+      "headers": { "Authorization": "Bearer $N8N_MOJARSOFT_MCP_TOKEN" },
+      "timeout": 120000,
+      "trust": false,
+      "description": "n8n built-in MCP on the target instance. See MCP-ROUTING.md."
+    },
+    "n8n-docs": {
+      "httpUrl": "https://docs.n8n.io/~gitbook/mcp",
+      "trust": false,
+      "description": "Official n8n documentation."
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Facebook Messenger Automation — Canonical Build and Handoff Tracker
 
+> Current audit update: **2026-10-09 — NO-GO for production acceptance/cutover.** See section 18 and the linked audit report. Historical readiness labels below are not current release approval.
+
 Last updated: 2026-08-28 15:49:09 +06
 Branch: main
 Pre-migration repository HEAD: f5acef5
@@ -311,3 +313,89 @@ This means the safe repository work, single-workflow implementation, live struct
 ## 16. Next-session handoff
 
 Read this tracker first, then the v1.0.1 README/export and current live candidate. Confirm Facebook workbook access and headers, configure owner credentials/Config/Page setup, re-read and validate, then run one bounded approved acceptance. Keep the candidate inactive until approval. Do not create another Messenger workflow or tracker. Never touch `2pCu0eK2LPUGQngX`.
+
+## 17. 2026-08-30 live Google Sheets quota incident and bounded repair
+
+This section supersedes the historical inactive-state handoff above for current runtime state.
+
+- Live target: `Y2PjUf1n7qsvk8VW`, active/published version
+  `2251e989-d5e3-4bf2-b6d7-dfcd5593127a`; 111 enabled nodes and 135 valid
+  connections. WhatsApp workflow `2pCu0eK2LPUGQngX` was not modified.
+- Customer symptom: Messenger accepted inbound `Hi` events but sent no reply. Execution `7473384`
+  failed at `13b · Read Messenger Quick Replies`; executions `7446850` and `7448112` failed at
+  `13c · Read Messenger Knowledge`.
+- Provider/runtime evidence: Google Sheets returned HTTP `429`, `RESOURCE_EXHAUSTED`, quota
+  `ReadRequestsPerMinutePerUser`, limit 60 read requests per minute per user/project. This was not a
+  Meta Messenger sending limit.
+- Verified amplification: `13a` emitted 61 Config rows. With downstream Sheet nodes configured with
+  `executeOnce=false`, `13b` ran against every input item and emitted 305 rows (`61 × 5`), after
+  which `13c` attempted the next read against that multiplied input stream. One inbound message
+  could therefore exhaust the minute quota by itself.
+- Bounded repair: set `executeOnce=true` on `13a`, `13b`, `13c`, and `13d` only. Sheet IDs, tab
+  names, credentials, parameters, node positions, connections, Messenger routing, and WhatsApp were
+  unchanged. Pre-change rollback pointer: version-history entry `1050`; repair entry: `1051`.
+- Verification: live readback shows all four nodes with `executeOnce=true`; active version changed
+  from `2d9191d8-7826-41eb-b940-eafa9c003420` to
+  `2251e989-d5e3-4bf2-b6d7-dfcd5593127a`. Runtime-profile validation is valid with 0 errors,
+  135/135 valid connections, and four expected execute-once notices.
+- Acceptance boundary: structural/live configuration repair is published. A fresh signed Meta
+  customer-message execution and observed Messenger reply are still required for runtime and
+  customer acceptance; no synthetic unsigned request can prove that path.
+- Follow-up architecture: do not add short blind retries for this fixed fan-out. For higher traffic,
+  move Config/Quick Replies/Knowledge/Products to a scheduled cached snapshot or Data Table-backed
+  hot path so customer messages do not perform four live Sheet reads each.
+
+## 18. 2026-10-09 — live readback and production-readiness audit
+
+Current objective: understand completed behavior and gaps, retain one complete operational Messenger workflow, and protect the published Messenger/WhatsApp systems during review.
+
+- Target verified through `n8n-local`: `https://vibeacademy.cloud`.
+- v1.0.1 `Y2PjUf1n7qsvk8VW` remains active/published at `2251e989-d5e3-4bf2-b6d7-dfcd5593127a`, 111 nodes / 135 connections. Saved and published nodes/connections match.
+- v1.0.2 `ZSKPOlm1YpkAw9Sn` remains inactive/unpublished at draft `b500c61b-7ccc-464e-8bbb-02e6d01512b6`, 121 nodes / 146 connections. Its error helper is `ovcmZmLn9xQrb6Jd`; config helper is `CNgxCQuHjFc65e5X`. Both are inactive; config producer remains unconsumed.
+- Current local main exports match saved node parameters/code/credential references, connections and settings for both versions. Historical AI-edge corruption is not present in this comparison.
+- Runtime-profile validation: both main workflows valid, zero errors, four intentional execute-once warnings each. Error/config helpers also validate, with one/four execute-once notices respectively.
+- Fresh offline v1.0.2 harness: 35/35 Code bodies compile, **4 safety probes pass / 6 fail**. Failures reproduce default admin routing, duplicate lease admission, delivery/read direction, watermark correlation and reserved global-counter collision. These are not n8n/provider runtime tests.
+- Published WhatsApp also uses `wa_state.__global__`, confirming the inactive candidate's counter namespace collision. WhatsApp was read only and not modified.
+- Execution listing returned zero retained Messenger runs. Messenger provider-context lookup and Messenger config-cache lookup each returned zero rows. `wa_errors` retains Page-allowlist failures in rows 160/161 from Aug 30/Sep 16. Current private Sheet values were not reread; do not present historical switches/Page IDs as freshly verified.
+- Credential-list and built-in audit requests returned HTTP 403. Credential references exist, but validity and instance security posture are unverified. The audit tool's zero-findings summary is not a clean audit because its scan failed. Actual n8n runtime version/mode remain unknown; MCP version is separate.
+- Three specialist explorations used relevant skills, graphify, n8n-local, n8n-docs, Context7 and official/community web research. No production mutation, message send, Sheet write, credential change, activation/deactivation or Page change occurred.
+- Repository improvements: retained offline defect probes, configuration/tab coverage, full review with **24 grouped findings** and single-workflow architecture/acceptance sequence; redacted one historical plaintext verification token from remediation-plan line 156. No token rotation occurred.
+- `graphify update .` completed with AST-only extraction (no LLM/API cost), producing 9,018 nodes and 9,014 edges. Documentation semantic refresh was not performed; use the directly linked audit artifacts for these new findings.
+
+Audit evidence (not replacement trackers):
+
+- [Production-readiness review](../real-workflows/messenger-ai-agent/audit/PRODUCTION-READINESS-2026-10-09.md)
+- [Configuration and all 11 Sheet tabs](../real-workflows/messenger-ai-agent/audit/CONFIG-COVERAGE.md)
+- [Reproducible safety probes](../real-workflows/messenger-ai-agent/audit/readiness-probes.mjs)
+
+Next implementation should refine the existing inactive candidate: fix proven routing/state/privacy defects, consolidate scheduled cache/error/maintenance lanes, complete promised Sheet/media/follow-up features, and run exact-version acceptance. Same-workflow Error Trigger is documented as supported; it must be tested using automatic errors. Current scope does not authorize production cutover or real-message tests. Preserve legacy helpers and rollback versions until replacement coverage is verified.
+
+**Status: AUDIT_COMPLETE; REMEDIATION_AND_CONSOLIDATION_NOT_IMPLEMENTED; NOT_PRODUCTION_VERIFIED.**
+
+---
+
+## 2026-10-22 → 2026-10-23 — v2.0.0 built, activated, accepted, hardened
+
+Plan of record: [MESSENGER-V2-UPGRADE-PLAN.md](../real-workflows/messenger-ai-agent/MESSENGER-V2-UPGRADE-PLAN.md) · [phase 7](../real-workflows/messenger-ai-agent/plans/phase-7-acceptance.md) · [any-industry design](../real-workflows/messenger-ai-agent/plans/ANY-INDUSTRY-PRODUCT-DESIGN.md)
+
+- Live v1.0.1 `Y2PjUf1n7qsvk8VW`: owner-approved hotfixes 2026-10-22 (Page ID was the App ID; buffer timestamp; date types; lease lock-out; handoff crash; STOP crash; multi-line text; burst duplicates). Still active on `fb-messenger-v1` as rollback; receives no traffic since the callback switch.
+- **v2.0.0 `XdUtmM1YSfIRjoWW`** (from v1.0.3 base via `scripts/v2/build.mjs`, 235 nodes): reliability, smart replies (Bangla/Banglish/English, persistent memory), rich UX (chips, product cards, typing, reactions), media (vision, voice), handoff/admin, business (leads, orders, customers, analytics, 24 h follow-ups), acceptance/audit/quality/runtime fixes. 333 offline checks + 10/10 probes; validate 0 errors; published == build.
+- Activated 2026-10-22T17:02Z with owner approval; Meta callback → `fb-messenger-v2`, new verify token. 13-message owner acceptance passed (all accepted by Meta, leases released, no crashes).
+- New Data Tables: `messenger_turns` Yzi2QOKFb8zt5Yee, `messenger_customers` vNqnVDELqb99uKny, `messenger_events` UrxsHcSozoKcDD5y, `messenger_followups` RtFN44DBEBq6YOvO. Manual setup workflow `FB-03` 9zmhlC834adV9lHm (not run).
+- Open: second alert channel, atomic locks, retention, errors-only execution saving after re-test, Bangla voice quality, evals, any-industry roadmap (owner decisions).
+
+**Status: V2_ACTIVE_ON_TEST_PAGE; ACCEPTANCE_PASSED; HARDENING_DEPLOYED; RE-TEST_PENDING.**
+
+### 2026-10-23 — Phase 8: completion against the initial plan
+- [phase 8](../real-workflows/messenger-ai-agent/plans/phase-8-completion.md) · guide [SETUP-AND-OPERATIONS-V2.md](../real-workflows/messenger-ai-agent/SETUP-AND-OPERATIONS-V2.md)
+- Pushed to live v2 (246 nodes): Hindi, time zone, gpt-4o-transcribe, product photos, Customers-tab AI control + pause columns, policy CRITICAL, retention, all texts/chips in Config. FB-04 Sheet Doctor filled the Config tab (127 rows). Daily_Analytics backfilled for 2026-10-22.
+- Open: owner re-test (guide §8), second alert channel (credential), atomic locks, evals, nano-model migration before 2027-04-01.
+
+**Status: V2_ACTIVE; INITIAL_PLAN_FEATURES_DEPLOYED; RE-TEST_PENDING.**
+
+### 2026-10-23 — Phase 9: operations
+- [phase 9](../real-workflows/messenger-ai-agent/plans/phase-9-operations.md): business hours, Orders tab (`messenger_orders` ayybD2Wjp3P7R8HN), daily setup-health warnings, chat model gpt-6.1-sol + utility gpt-6-luna (Responses API). Live 254 nodes.
+- Owner: guide §2a (Meta app Live + pages_messaging Advanced Access), §2b (publish Google OAuth app + reconnect). Waiting: Telegram token; comment replies need App Review.
+
+**Status: V2_ACTIVE; PHASE_9_DEPLOYED; OWNER_CONSOLE_STEPS_PENDING.**
+

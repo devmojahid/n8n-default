@@ -1,0 +1,178 @@
+{
+  "id": "9zmhlC834adV9lHm",
+  "name": "FB-03 · Messenger Profile Setup (run manually once)",
+  "description": null,
+  "active": false,
+  "versionCounter": 1,
+  "sourceWorkflowId": null,
+  "nodes": [
+    {
+      "id": "6a0c4c0e-3f3b-4c5e-9a9e-1f0b0c0d0301",
+      "name": "Run Once (Manual)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "6a0c4c0e-3f3b-4c5e-9a9e-1f0b0c0d0302",
+      "name": "Read Config",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "executeOnce": true,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1qOmapCEO9DRzNXx8_SSGzdmnQSQK0kFpn_2y-QNdOac",
+          "cachedResultName": "Messenger AI Agent"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Config",
+          "cachedResultName": "Config"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          },
+          "outputFormatting": {
+            "values": {
+              "general": "UNFORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XajpUM4Odwj70KOy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "6a0c4c0e-3f3b-4c5e-9a9e-1f0b0c0d0303",
+      "name": "Build Profile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Builds the Page's Messenger Profile: Get Started button, ice breakers (EN + Bangla), persistent menu (EN + Bangla).\n// Button titles reach the bot as normal customer text, so they use the same routing as typed messages.\nconst cfg = {};\nfor (const item of $input.all()) { const k = String(item.json.key || '').trim(); if (k) cfg[k] = String(item.json.value ?? '').trim(); }\nconst ver = cfg.messengerGraphApiVersion;\nif (!/^v\\d+\\.\\d+$/.test(ver || '')) throw new Error('Config messengerGraphApiVersion is missing or invalid: ' + ver);\nconst pb = (title, payload) => ({ type: 'postback', title, payload });\nconst body = {\n  get_started: { payload: 'GET_STARTED' },\n  ice_breakers: [\n    { locale: 'default', call_to_actions: [\n      { question: 'What products do you have?', payload: 'ICE:PRODUCTS' },\n      { question: 'How much is the delivery charge?', payload: 'ICE:DELIVERY' },\n      { question: 'How can I pay?', payload: 'ICE:PAYMENT' },\n      { question: 'I want to talk to a human', payload: 'ICE:HUMAN' } ] },\n    { locale: 'bn_IN', call_to_actions: [\n      { question: 'আপনাদের কী কী প্রোডাক্ট আছে?', payload: 'ICE:PRODUCTS' },\n      { question: 'ডেলিভারি চার্জ কত?', payload: 'ICE:DELIVERY' },\n      { question: 'কীভাবে পেমেন্ট করব?', payload: 'ICE:PAYMENT' },\n      { question: 'আমি মানুষের সাথে কথা বলতে চাই', payload: 'ICE:HUMAN' } ] } ],\n  persistent_menu: [\n    { locale: 'default', composer_input_disabled: false, call_to_actions: [\n      pb('🛍️ Products', 'MENU:PRODUCTS'), pb('🚚 Delivery', 'MENU:DELIVERY'), pb('💳 Payment', 'MENU:PAYMENT'), pb('👤 Talk to human', 'MENU:HUMAN') ] },\n    { locale: 'bn_IN', composer_input_disabled: false, call_to_actions: [\n      pb('🛍️ প্রোডাক্ট', 'MENU:PRODUCTS'), pb('🚚 ডেলিভারি', 'MENU:DELIVERY'), pb('💳 পেমেন্ট', 'MENU:PAYMENT'), pb('👤 মানুষের সাথে কথা', 'MENU:HUMAN') ] } ]\n};\nreturn [{ json: { url: 'https://graph.facebook.com/' + ver + '/me/messenger_profile', body: JSON.stringify(body) } }];"
+      }
+    },
+    {
+      "id": "6a0c4c0e-3f3b-4c5e-9a9e-1f0b0c0d0304",
+      "name": "Set Messenger Profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "W6e2QRAkJVRwdP58",
+          "name": "messenger-mybiz-bot"
+        }
+      }
+    },
+    {
+      "id": "6a0c4c0e-3f3b-4c5e-9a9e-1f0b0c0d0305",
+      "name": "Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const r = $input.first().json || {};\nconst body = r.body || {};\nconst ok = Number(r.statusCode) === 200 && body.result === 'success';\nreturn [{ json: { ok, statusCode: r.statusCode, result: body.result || null, error: body.error ? { code: body.error.code, message: body.error.message } : null,\n  next: ok ? 'Done. Open Messenger from a tester account to see Get Started / ice breakers / menu (only app-role users see them while the app is in Development mode).' : 'Not applied. Check the error above (token permissions: pages_messaging; app mode; Page).' } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Run Once (Manual)": {
+      "main": [
+        [
+          {
+            "node": "Read Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Config": {
+      "main": [
+        [
+          {
+            "node": "Build Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Profile": {
+      "main": [
+        [
+          {
+            "node": "Set Messenger Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Messenger Profile": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "saveManualExecutions": true,
+    "timezone": "Asia/Dhaka",
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

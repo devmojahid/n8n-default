@@ -66,7 +66,7 @@ Is it tightly coupled to this one caller's data shape?
 The reasons to extract go beyond reuse:
 
 - **Readability.** The caller shows one node ("Parse date") instead of five.
-- **Testability.** Run the sub-workflow alone with pinned input (`n8n_test_workflow`).
+- **Testability.** Run the sub-workflow alone with pinned input: `n8n_test_workflow({workflowId, method: "prepare"})` names the nodes that need data, then `method: "pinned"` runs it with what you build (needs `N8N_MCP_ACCESS_TOKEN` and the workflow's "Available in MCP" setting — see **n8n-mcp-tools-expert**). A sub-workflow has no HTTP trigger, so the default `method: "auto"` cannot run it.
 - **Replaceability.** Swap the implementation without rippling to callers.
 
 A 20-node workflow is fine *if it's mostly a linear sequence of Execute Workflow calls and decisions* — each node has one purpose, and you inspect a section by opening the sub-workflow it calls. A 20-node workflow of inline transformations is not fine. If yours has 15+ nodes and isn't mostly sub-workflow calls and branches, extract more.
@@ -129,7 +129,7 @@ Inside the body, read them as `$json.list_of_ids`, or from anywhere downstream a
 
 ### The final Return node — the legitimate Set exception
 
-Shape the output with a final **Set / Edit Fields** node, named `Return` or `Return <thing>`. This is the one place a Set node earns its keep against the usual "don't add a trailing Set node" advice from **n8n-expression-syntax**: the implicit consumer of a sub-workflow's last node is *every caller*, so an explicit Set makes the return contract visible — a reader sees the whole API by reading one node, and you strip any noise fields the last computation node carried.
+Shape the output with a final **Set / Edit Fields** node, named `Return` or `Return <thing>`. This is a return item, one of the named steps where Edit Fields earns its place (the antipattern in **n8n-expression-syntax** is only a Set that re-maps fields for the next node): the implicit consumer of a sub-workflow's last node is *every caller*, so an explicit Set makes the return contract visible — a reader sees the whole API by reading one node, and you strip any noise fields the last computation node carried.
 
 ---
 

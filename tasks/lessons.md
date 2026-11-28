@@ -1071,3 +1071,111 @@ input.
 
 Evidence: Golden executions `7160135` and `7160616`; incident record
 `tasks/WHATSAPP-MASTER-READONLY-AUDIT-LEDGER.md`; official n8n “Understand execution order” contract.
+
+## 2026-08-30 — Multi-item input silently multiplied chained Google Sheets reads
+
+- Symptom: a Messenger customer message received no reply and the workflow failed with Google
+  Sheets HTTP `429` / `RESOURCE_EXHAUSTED`, even after many hours without a customer test.
+- Verified root cause: the Config read emitted 61 items. The next independent Sheet read had
+  `executeOnce=false`, so it ran once per incoming item and emitted 305 Quick Reply rows (`61 × 5`).
+  The following Knowledge read then inherited the multiplied stream and crossed Google's
+  60-read-requests-per-minute-per-user/project quota. The wait only reset the bucket; the next
+  message recreated the fan-out.
+- Why checks missed it: workflow validation proved legal nodes and connections but did not assert
+  external-call cardinality across multi-item boundaries. Offline fixtures did not execute the live
+  Google Sheets node chain.
+- Fix principle: when several independent source reads are chained for sequencing, set every read
+  that does not intentionally depend on each input item to `executeOnce=true`, or aggregate to one
+  item before the next external call. Do not treat short automatic retries as the primary fix for a
+  deterministic request-amplification bug.
+- Regression requirement: for every hot-path external node, calculate expected calls from upstream
+  item counts and assert that an independent read remains one call per workflow execution. A sample
+  output count that is an exact upstream-count multiple is a fan-out warning.
+- Scope and evidence: Messenger nodes `13a`–`13d` only; executions `7446850`, `7448112`, and
+  `7473384`; repair version-history entry `1051`; runtime validation 0 errors and 135 valid
+  connections. Fresh customer reply acceptance remains required.
+- Authority: live n8n execution data, current Google Sheets API quota documentation, and the n8n
+  community's matching many-input-items/execute-once failure mode.
+
+---
+
+## 2026-09-17 · A bot that returns HTTP 200, verifies HMAC, and validates clean — and has never once replied
+
+**Symptom.** FB Messenger v1.0.1 was Published and "healthy": Meta got a 200 in ~0.5s, the
+`X-Hub-Signature-256` check passed, `validate_workflow` said `valid: true, 0 errors`, and executions
+were green. No customer had ever received a reply.
+
+**Cause.** `14 · Expand Messenger Events` gates on `page !== cfg.messengerPageId`. The Page actually
+sending webhooks was `1126406087214015`; the Config sheet said `920700863915655`. Every event became
+`event_kind: 'unsupported'` and dead-ended in a logging node. `wa_errors` rows 160 and 161 show the
+same `PAGE_ID_NOT_ALLOWLISTED` on 2026-08-30 and 2026-09-16. Second blocker: `messengerOn = false`.
+
+**Rules.**
+1. **When a Meta bot is silent but green, read the *routing* output of the parser node first.** Not
+   credentials, not code. A data-driven route into a logging dead end produces a perfect health signal.
+2. **A 16-digit Page ID cannot be stored as a number in Google Sheets.** Sheets keeps 15 significant
+   digits; `1126406087214015` silently becomes `1126406087214020`. Store IDs as text.
+3. **A repo export is not automatically deployable.** Live-vs-repo diff found the committed v1.0.1 JSON
+   had all four `ai_*` sub-node connections mistyped as `"type": "main"` (agent with no model, no
+   memory, no parser), no `crypto` credential on the HMAC nodes (every POST would 401), and an emptied
+   `columns.schema`. All 34 Code nodes were byte-identical — the corruption was only in the parts a
+   human eye skims. **Always rebuild from the live readback; diff before trusting either copy.**
+4. **A pause with no expiry and no operator is a permanent mute.** `29 · Persist Handoff State` wrote
+   `ai_enabled:false` + `pause_reason:'handoff_pending'` + `paused_until:''`, and `91` treated
+   `handoff_pending` as an eternal pause. The only reset was an admin command that could not run
+   because `messengerAdminPsid` was empty. Any customer typing "human" was silenced forever. This is
+   lesson L10 again, without even the 8-hour timer. **Drive pauses from `paused_until > now` alone, and
+   gate the pause on an operator actually being configured.**
+5. **Don't add a counter cap without checking the counter resets.** `msg_count_today` incremented and
+   never compared `count_date`, so switching caps on would have permanently locked out every customer
+   after day one.
+6. **An owner-echo pause must exclude your own echoes.** Meta echoes the bot's own sends. Pausing on
+   any echo makes the bot mute itself after its first reply. Check the `mid` against the outbound
+   context table first.
+7. **The validator's error-output heuristic keys off node names.** A parallel observability branch
+   named `Agent Failed?` was reported as a misconfigured error output. Renaming it to
+   `Fallback Served?` cleared it — and was more accurate anyway, since it tests a data flag.
+8. **Meta tightened the webhook contract:** 200 within **5 seconds** (not 20), and **1 hour** of
+   failures unsubscribes the Page. Message tags `CONFIRMED_EVENT_UPDATE` / `ACCOUNT_UPDATE` /
+   `POST_PURCHASE_UPDATE` return error 100 since 2026-04-27; only `HUMAN_AGENT` survives.
+   Graph API current version is **v26.0**; v27.0 does not exist.
+9. **`entry[].standby[]` is a separate array from `entry[].messaging[]`.** A parser that only walks
+   `messaging` silently drops every customer message sent while a human owns the thread.
+
+Plan of record: `real-workflows/messenger-ai-agent/MESSENGER-V1.0.2-PRODUCTION-REMEDIATION-PLAN.md`
+
+## 2026-10-23 — Messenger v2 acceptance & audit lessons
+
+1. **`}}` inside an n8n expression ends the expression.** `={{ JSON.stringify({a:{b:1}}) }}` is cut at
+   the first `}}` → "invalid syntax" at runtime; `validate_workflow` stays green. It silently broke the
+   owner handoff alert (`33`, also in v1.0.3/v1.0.1) and the 👍 reaction. Write object literals with
+   spaces (`{ a: { b: 1 } }`) or build the payload in a Code node. Scan: count `{`/`}` inside each `{{…}}`.
+2. **Empty Sheets `columns.schema` confirmed failing live** (Analytics_Log, Daily_Analytics never written).
+   Fill the schema from the real header row; never ship `schema: []`.
+3. **`messengerPageId` must be the Page ID, not the App ID.** Both are long numbers on the same Meta screen.
+   The silent-bot outage lasted months. Go-live check: Config Page ID == `entry[].id` of a real event.
+4. **Model `confidence` is poorly calibrated** — don't replace a good answer with a handoff on low
+   confidence alone; escalate on explicit triggers (customer asks, repeated failure, complaint).
+5. **Artificial "human" delays add to real latency.** Burst wait + AI already exceed it; only fill the gap.
+6. **A 1-minute cron in the same workflow floods execution history** (1,440 runs/day vs a 10,000 prune
+   cap) and pushes out real conversations. Use ≥5 minutes or a separate workflow.
+7. **Meta Business Suite automated replies echo with the Page Inbox app id** — the same as a human.
+   Bot sends must carry `metadata` tags; owners should disable Instant Reply/Away messages.
+8. **Verify tokens are write-only in Meta.** Keep them in a password manager; changing the callback URL
+   requires re-entering it.
+9. **A disabled, unconnected node blocks n8n-mcp updates/activation** ("Disconnected nodes detected") even though
+   n8n accepts it. Delete dead nodes instead of disabling them.
+10. **Messenger quick-reply titles are cut at 20 characters** — test default chip text length (a Banglish chip lost
+    half its words); count code points, not bytes.
+11. **Prefer Sheet-key precedence that preserves existing owner text.** When adding per-language `text_*` rows,
+    seed them from the owner's old single-language key, or the new default silently overrides their wording.
+12. **Prove destructive nodes (Data Table deleteRows) on a throwaway table** with old/new rows before they run on
+    real data; a dry-run API call only proves the filter syntax.
+13. **gpt-6 models + tools need the Responses API.** On /v1/chat/completions they reject function tools while reasoning
+    is on; an n8n AI Agent with a structured-output parser uses a tool → "Bad request". Set `responsesApiEnabled: true`
+    on the OpenAI Chat model nodes. A plain LLM-chain test does NOT reveal this — test the real agent chain.
+14. **n8n hides and silently drops `reasoningEffort` for model names outside o*/gpt-5*** (and for expression model
+    names). Prove pass-through with an invalid value: if it doesn't fail, the option never reached the API.
+15. **The AI may keep `order.ready=true` on later turns** — guard new orders against an open order with the same
+    product + phone, or every "thanks" re-registers the order and re-alerts the owner.
+

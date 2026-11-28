@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import {hardenBusiness} from './harden-business.mjs';
+import {hardenTransport} from './harden-transport.mjs';
+import {consolidateLanes} from './consolidate-lanes.mjs';
+import {hardenIngress} from './harden-ingress.mjs';
+import {hardenBatch} from './harden-batch.mjs';
+import {layoutWorkflow} from './layout-workflow.mjs';
+const read=name=>JSON.parse(fs.readFileSync(new URL('../v1.0.2-candidate/'+name,import.meta.url)));
+const base=read('FB-MESSENGER-CUSTOMER-AUTOMATION.json');
+let workflow=structuredClone(base);hardenBusiness(workflow);workflow=hardenTransport(workflow);workflow=hardenBatch(workflow);
+workflow=consolidateLanes(workflow,read('FB-02-MESSENGER-CONFIG-SYNC.json'),read('FB-01-MESSENGER-ERROR-HANDLER.json'));
+workflow=hardenIngress(workflow,{inboxTableId:'veNa7qxabo60ABkc'});
+layoutWorkflow(workflow);
+workflow.name='FB Messenger · Customer Automation Control Plane — v1.0.3 (SETUP REQUIRED)';
+workflow.settings.saveDataSuccessExecution='none';workflow.settings.saveDataErrorExecution='none';workflow.settings.saveManualExecutions=false;
+fs.mkdirSync('build',{recursive:true});
+fs.writeFileSync('build/messenger-hardened.json',JSON.stringify(workflow,null,2)+'\n');
+console.log(JSON.stringify({nodes:workflow.nodes.length,codeNodes:workflow.nodes.filter(n=>n.type==='n8n-nodes-base.code').length}));

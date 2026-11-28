@@ -1,7 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": {
-    "paths": [".agents/skills"]
+    "paths": [
+      ".agents/skills"
+    ]
   },
   "mcp": {
     "n8n-docs": {
@@ -33,7 +35,11 @@
     },
     "tavily": {
       "type": "local",
-      "command": ["npx", "-y", "tavily-mcp@latest"],
+      "command": [
+        "npx",
+        "-y",
+        "tavily-mcp@latest"
+      ],
       "enabled": true,
       "environment": {
         "TAVILY_API_KEY": "{env:TAVILY_API_KEY}"
@@ -42,16 +48,33 @@
     },
     "sequential-thinking": {
       "type": "local",
-      "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
       "enabled": true
     },
     "memory-bank": {
       "type": "local",
-      "command": ["npx", "-y", "@allpepper/memory-bank-mcp"],
+      "command": [
+        "npx",
+        "-y",
+        "@allpepper/memory-bank-mcp"
+      ],
       "enabled": true,
       "environment": {
         "MEMORY_BANK_ROOT": "./memory-bank"
       }
+    },
+    "n8n-mojarsoft": {
+      "type": "remote",
+      "url": "https://n8n.mojarsoft.com/mcp-server/http",
+      "enabled": true,
+      "headers": {
+        "Authorization": "Bearer {env:N8N_MOJARSOFT_MCP_TOKEN}"
+      },
+      "timeout": 120000
     }
   },
   "experimental": {

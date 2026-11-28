@@ -1,0 +1,79 @@
+Verification 2026-10-09 Asia/Dhaka. Offline tests, not provider/customer acceptance.
+
+$ node real-workflows/messenger-ai-agent/scripts/test-harden-business.mjs
+PASS admin prefix retains punctuation
+PASS quick switch honored
+PASS inactive rows excluded from prompt
+PASS escalation disabled on model failure
+PASS public config allowlist installed
+PASS global key namespaced
+PASS counter day uses configured timezone
+PASS unsupported media has honest fallback
+PASS legacy handoff mute is recoverable
+PASS admin pause preserved
+PASS all Code nodes compile
+PASS custom admin prefix parsed
+PASS public config drops unknown and secret fields
+PASS final guard honors channel off
+PASS final guard respects namespaced daily cap
+PASS other Page global cap cannot block current Page
+PASS AI unsafe reply suppressed with escalation off
+PASS operator alert honors escalation switch
+18 assertions passed
+
+$ node real-workflows/messenger-ai-agent/scripts/test-harden-transport.mjs
+COMPILE 36/36 Code bodies
+PASS pure transform preserves input
+PASS added node IDs are UUIDs and unique
+PASS delivery expands every unique mid with correct Page and customer
+PASS read watermark is not invented message ID
+PASS delivery watermark without mids remains supported
+PASS watermark correlates only prior messages for exact customer and Page
+PASS status batch never regresses read and emits one update per mid
+PASS unknown mid is unmatched without writing fake watermark context
+PASS execution-specific lease rejects shared-winner contender
+PASS acquisition readback rejects overwritten and duplicate lease rows
+PASS final lease guard vetoes lost claim and preserves prior veto
+PASS provider acceptance validates recipient and message ID
+PASS ambiguous send is unknown with no automatic replay
+PASS operator result rejects wrong recipient and marks timeout unknown
+TRANSPORT 14 tests passed; Data Table atomicity and provider delivery remain runtime acceptance requirements
+
+$ node real-workflows/messenger-ai-agent/scripts/test-consolidate-lanes.mjs
+COMPILE 47/47 Code bodies
+PASS single snapshot atomically contains all four successful datasets
+PASS read failure cannot publish partial or empty replacement
+PASS empty mandatory Config cannot publish snapshot
+PASS snapshot config excludes verify tokens, credentials, unknown keys and extra row columns
+PASS fresh snapshot restores existing parser source contract
+PASS stale, missing and duplicate snapshots fail closed
+PASS GET verification exposes only exact digest row
+PASS hot path has no Sheets reads or helper workflow references
+PASS error lane needs its own proven operator response window
+PASS error-handler failures do not recursively alert
+PASS all graph targets exist and IDs remain unique
+PASS parser identifies validated cached snapshot and keeps raw token outside customer output
+CONSOLIDATION 12 tests passed; schedule/error trigger execution and cache prime need instance evidence
+
+$ node real-workflows/messenger-ai-agent/scripts/test-harden-batch.mjs
+Batch fixtures passed: physical-row dedup; lease rejection; confirmed-only buffer marking; retained lease/config context; code compilation and connection targets.
+
+$ node real-workflows/messenger-ai-agent/scripts/test-harden-ingress.mjs
+Durable ingress fixtures passed: batch/standby/malformed retention, pure transform, ACK ordering, incomplete-save rejection.
+
+$ node real-workflows/messenger-ai-agent/scripts/test-layout-workflow.mjs
+PASS: no overlaps, all pairwise coordinate priorities preserved, behavioral fields/connections unchanged, idempotent
+
+$ node real-workflows/messenger-ai-agent/audit/readiness-probes.mjs real-workflows/messenger-ai-agent/v1.0.3-candidate/FB-MESSENGER-CUSTOMER-AUTOMATION.json
+COMPILE 49/49 Code bodies; compilation is not behavioral proof
+PASS default admin prefix routes authorized command to admin: expected="admin" actual="admin"
+PASS overlapping drain cannot reuse another execution lease: expected=false actual=false
+PASS delivery receipt customer-to-Page routes as status: expected="status" actual="status"
+PASS read receipt customer-to-Page routes as status: expected="status" actual="status"
+PASS read watermark correlates an earlier message for the recipient: expected=true actual=true
+PASS late delivery cannot regress read status: expected="read" actual="read"
+PASS valid provider result accepted: expected=true actual=true
+PASS missing provider message ID rejected: expected=false actual=false
+PASS mismatched provider recipient rejected: expected=false actual=false
+PASS Messenger avoids reserved shared WhatsApp global counter key: expected=0 actual=0
+SAFETY PROBES 10 passed, 0 failed (offline only; no n8n node-runtime or provider execution)
